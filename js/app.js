@@ -61,8 +61,21 @@
     if (r[0] === 'a' && r[1]) { if (!Store.isAdmin()) return go('admin'); return stepPage('author', r[1], r[2] || 'C1'); }
     if (r[0] === 'r') { if (!App.review) return go('admin'); return stepPage('review', App.review.traceId, r[1] || 'INTRO'); }
     if (r[0] === 'admin') return adminPage();
+    if (r[0] === 'go' && r[1]) return openFamily(decodeURIComponent(r[1]));
     homePage();
   }
+
+  /* ---------------------------- direct link to a trace ---------------------------- */
+  // #/go/<family> opens the trace in the student's language (otherwise English, otherwise any)
+  function openFamily(fam) {
+    const all = Store.allTraces().filter((x) => (x.family || x.id) === fam && x.published !== false && !Store.isHidden(x.id));
+    const x = all.find((y) => (y.lang || 'en') === I18n.lang) || all.find((y) => (y.lang || 'en') === 'en') || all[0];
+    if (!x) { toast(t('ui.traceNotFound')); return go(''); }
+    const w = Store.loadWork(x.id);
+    location.replace('#/t/' + x.id + '/' + (w ? lastStep(w) : 'INTRO'));
+  }
+  const traceLink = (x) => location.origin + location.pathname + '#/go/' + encodeURIComponent(x.family || x.id);
+  const byOrder = (a, b) => (a.order ?? 99) - (b.order ?? 99) || a.title.localeCompare(b.title);
 
   /* ---------------------------- home ---------------------------- */
   function homePage() {
@@ -70,7 +83,7 @@
     const save = () => Store.setStudent({ name: nameIn.value, className: classIn.value });
     const nameIn = h('input', { value: st.name, placeholder: t('home.namePh'), oninput: save });
     const classIn = h('input', { value: st.className, placeholder: t('home.classPh'), style: { width: '150px' }, oninput: save });
-    const traces = Store.studentTraces(I18n.lang);
+    const traces = Store.studentTraces(I18n.lang).sort(byOrder);
     const work = STEPS.filter((s) => s.group);
     root.append(topbar([h('button.btn.small', { onclick: () => go('admin') }, t('home.teacherArea'))]),
       h('div.home',
@@ -176,8 +189,10 @@
     }
     main.appendChild(h('div.stephead', h('div.badge', stp.num), h('div', h('div.sub', stp.group ? t('group.' + stp.group) : trace.title), h('h1', stp.title)), actions));
     const hideSlides = trace.exam && trace.examHideSlides && mode === 'student';
-    if (stp.slides && stp.slides.length && !hideSlides) main.appendChild(UI.slideViewer(stp.slides, { open: !ctx.work.done[stp.id] }));
-    if (stp.task) main.appendChild(h('div.card.task', { style: { marginBottom: '16px' } }, h('h3', ctx.author ? t('author.taskTitle') : t('ui.yourTurn')), h('div', { html: stp.task })));
+    // theory (slides) and task side by side; both can be folded into a thin bar
+    const showSlides = stp.slides && stp.slides.length && !hideSlides;
+    const taskBox = stp.task ? h('details.card.task', { open: true }, h('summary', h('h3', ctx.author ? t('author.taskTitle') : t('ui.yourTurn'))), h('div', { html: stp.task })) : null;
+    if (showSlides || taskBox) main.appendChild(h('div.introrow' + (showSlides && taskBox ? '' : '.single'), showSlides ? UI.slideViewer(stp.slides, { open: !ctx.work.done[stp.id] }) : null, taskBox));
     if (ctx.author && stp.group) {
       main.appendChild(h('div.card', { style: { marginBottom: '16px', borderLeft: '5px solid var(--green)' } }, h('h3', t('author.notesTitle')),
         h('textarea', { rows: 3, value: (ctx.work.notes || {})[stp.id] || '', placeholder: t('author.notesPh'), oninput: (e) => { ctx.work.notes = ctx.work.notes || {}; ctx.work.notes[stp.id] = e.target.value; ctx.save(); } })));
@@ -253,7 +268,7 @@
       return;
     }
     const langName = (c) => (I18n.packs[c] && I18n.packs[c].name) || c;
-    const traces = Store.allTraces();
+    const traces = Store.allTraces().sort((a, b) => byOrder(a, b) || (a.lang || '').localeCompare(b.lang || ''));
     const tb = h('tbody', traces.map((x) => {
       const hidden = Store.isHidden(x.id) || x.published === false;
       const origin = x.origin === 'published' ? h('span.badge-s.builtin', t('admin.originPublished')) : h('span.badge-s.local', x.overrides ? t('admin.originModified') : t('admin.originLocal'));
@@ -268,6 +283,7 @@
           x.exam ? h('label.row', h('input', { type: 'checkbox', checked: !!x.examHideSlides, onchange: setFlag('examHideSlides') }), t('admin.examHideSlides')) : null),
         h('td', h('div.row',
           h('button.btn.small', { disabled: !!x.solutionWithheld, title: x.solutionWithheld ? t('admin.withheldNote') : '', onclick: () => { App.author = null; go(`a/${x.id}/C1`); } }, '✎ ' + t('ui.solution')),
+          h('button.btn.small', { onclick: () => showLink(x), title: t('admin.linkTitle') }, '🔗 ' + t('admin.link')),
           h('button.btn.small', { onclick: () => traceForm(x) }, t('admin.text')),
           h('button.btn.small', { onclick: () => download(`trace_${slug(x.title)}.json`, JSON.stringify(Object.assign({ type: 'entirelatrail-trace' }, strip(x)), null, 1)) }, '⇩ JSON'),
           hidden ? h('button.btn.small', { onclick: () => { Store.unhide(x.id); if (x.published === false) { const c = strip(x); c.published = true; Store.saveTrace(c); } render(); } }, t('admin.show'))
@@ -286,6 +302,15 @@
       h('div.card', h('h3', t('admin.reviewTitle')), h('p', t('admin.reviewHelp')),
         h('button.btn', { onclick: openReview }, '⇧ ' + t('admin.openWork'))),
       h('div.card', h('h3', t('admin.passwordTitle')), h('p.small', { html: t('admin.passwordHelp') }), passwordTool()));
+  }
+  function showLink(x) {
+    const url = traceLink(x);
+    const inp = h('input', { value: url, readonly: true, style: { width: '100%' }, onclick: (e) => e.target.select() });
+    UI.modal('🔗 ' + t('admin.link') + ' – ' + x.title, h('div', h('p.small', t('admin.linkHelp')), inp), {
+      narrow: true,
+      actions: [h('button.btn.primary', { onclick: () => { try { navigator.clipboard.writeText(url).then(() => toast(t('admin.linkCopied')), () => inp.select()); } catch (e) { inp.select(); } } }, t('admin.copy'))]
+    });
+    setTimeout(() => inp.select(), 50);
   }
   const strip = (x) => { const c = JSON.parse(JSON.stringify(x)); delete c.origin; delete c.overrides; return c; };
   function hasSolutionFor(x, id) {
@@ -309,11 +334,12 @@
     const title = h('input', { value: x.title, placeholder: t('admin.titlePh') });
     const source = h('input', { value: x.source || '', placeholder: t('admin.sourcePh') });
     const lang = h('select', I18n.available().map((l) => h('option', { value: l.code, selected: l.code === (x.lang || 'en') }, l.name)));
+    const family = h('input', { value: x.family || '', placeholder: t('admin.linkNamePh') });
     const text = h('textarea', { rows: 14, value: x.text, placeholder: t('admin.textPh') });
     const ops = h('textarea', { rows: 5, value: (x.operations || []).join('\n'), placeholder: t('admin.opsPh') });
-    const body = h('div.formgrid', h('label', t('admin.title')), title, h('label', t('admin.language')), lang, h('label', t('admin.source')), source, h('label', t('admin.textLabel')), text, h('label', t('ops.title')), ops);
+    const body = h('div.formgrid', h('label', t('admin.title')), title, h('label', t('admin.language')), lang, h('label', t('admin.linkName')), family, h('label', t('admin.source')), source, h('label', t('admin.textLabel')), text, h('label', t('ops.title')), ops);
     const finish = () => {
-      Object.assign(x, { title: title.value.trim(), lang: lang.value, source: source.value.trim(), text: text.value.replace(/\r/g, ''), operations: ops.value.split('\n').map((y) => y.trim()).filter(Boolean) });
+      Object.assign(x, { family: slug(family.value.trim() || title.value.trim()), title: title.value.trim(), lang: lang.value, source: source.value.trim(), text: text.value.replace(/\r/g, ''), operations: ops.value.split('\n').map((y) => y.trim()).filter(Boolean) });
       if (!x.solution) x.solution = ERM.emptyWork(x.id);
       Store.saveTrace(x); mdl.close();
       render();

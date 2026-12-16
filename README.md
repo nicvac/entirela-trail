@@ -16,6 +16,15 @@ Every step shows the slides (original images, in Italian), the task, the tool an
 - **Solution** – the reference solution of the step; **Full solution** at the hand-in page.
 - **AI review** – available once the step is marked as completed: it creates a PDF with instructions for an AI chatbot (LLM), the student's work and the reference solution. The student uploads it to ChatGPT, Claude, Gemini… and gets a tutor-style review.
 
+## Sample traces (Italian and English)
+| Order | Trace | Link name |
+|---|---|---|
+| 0 | Summer recovery courses – the case worked out in the slides | `summer-courses` |
+| 1 | Sports centre – 4 main entities, child entities, one case for every step | `sports-centre` |
+| 2 | Educational games platform – adapted from the State exam 2023 | `educational-games-2023` |
+
+Direct link to a trace: `https://nicvac.github.io/entirela-trail/#/go/<link name>` opens it in the student's language (otherwise English). The teacher area shows the link of every trace (🔗 Link). The start page lists all the traces available.
+
 ## Publishing (GitHub Pages)
 1. Upload the whole folder to the `entirela-trail` repository (`index.html` at the root).
 2. *Settings → Pages → Deploy from branch → main / root*.
@@ -58,7 +67,7 @@ js/app.js              navigation, teacher area, export
 js/store.js            storage (to be replaced for Firebase)
 vendor/jspdf.umd.min.js  PDF library (MIT)
 fonts/, js/fontdata.js   Patrick Hand font (SIL OFL)
-tools/build_languages.js, tools/i18n_check.js, tools/build_traces.js
+tools/build_languages.js, tools/i18n_check.js, tools/build_traces.js (+ trace_summer.js, trace_sports.js)
 ```
 
 ## Firebase (next phase)

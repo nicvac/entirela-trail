@@ -1,6 +1,9 @@
 /* EntiRelaTrail — small user-interface helpers */
 (function () {
   'use strict';
+  // append() would write "null" for empty optional parts: skip null, undefined and false everywhere
+  const nativeAppend = Element.prototype.append;
+  Element.prototype.append = function (...kids) { return nativeAppend.apply(this, kids.filter((k) => k !== null && k !== undefined && k !== false)); };
   function h(tag, attrs, ...kids) {
     const [t, ...cls] = tag.split('.');
     const n = document.createElement(t || 'div');

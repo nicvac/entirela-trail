@@ -130,34 +130,32 @@
     delete work.structured[id];
   }
 
-  // attribute editor (entities, relationships, sub-attributes)
+  // attribute editor (entities, relationships, sub-attributes): one compact row per attribute
   function attrEditor(list, { onStruct, onEdit, allowSub = true, ro }) {
     const wrap = h('div.attrs');
     if (!document.getElementById('sqltypes')) document.body.appendChild(h('datalist', { id: 'sqltypes' }, ERM.SQL_TYPES.map((x) => h('option', { value: x }))));
+    if (list.length) wrap.appendChild(h('div.ahead', h('span', t('attr.name')), h('span', t('attr.colDomain')), h('span', t('attr.constraint')), h('span', 'min'), h('span', 'max'), h('span', { title: t('attr.identifierTitle') }, t('attr.colKey')), h('span')));
     const row = (a, arr, i, isSub) => {
       const set = (k) => (ev) => { a[k] = ev.target.value; if (k === 'min') a.min = Number(a.min); if (k === 'ident') a.ident = Number(a.ident); onEdit(); };
       const hasSub = (a.sub || []).length > 0;
       wrap.appendChild(h('div.attr' + (isSub ? '.sub' : ''),
-        h('div.full',
-          h('input.name', { value: a.name, placeholder: t('attr.name'), oninput: set('name') }),
+        h('input.name', { value: a.name, placeholder: t('attr.name'), oninput: set('name'), title: a.name }),
+        hasSub ? h('span.comp', { title: t('attr.compositeNote') }, t('txt.composite')) : h('input', { list: 'sqltypes', value: a.type || '', placeholder: t('attr.domainPh'), oninput: set('type'), title: a.type || '' }),
+        hasSub ? h('span') : h('input', { value: a.constraint || '', placeholder: t('attr.constraintPh'), oninput: set('constraint'), title: a.constraint || '' }),
+        h('select', { onchange: set('min'), title: 'min' }, [0, 1].map((v) => h('option', { value: v, selected: String(a.min) === String(v) }, v))),
+        h('select', { onchange: (ev) => { a.max = ev.target.value; onEdit(); }, title: 'max' }, ['1', 'N', '2', '3', '4', '5'].map((v) => h('option', { value: v, selected: String(a.max) === v }, v))),
+        h('select', { onchange: set('ident'), title: t('attr.identifierTitle') }, [0, 1, 2, 3].map((v) => h('option', { value: v, selected: Number(a.ident || 0) === v }, v ? String(v) : '—'))),
+        h('span.acts',
           h('button.iconbtn', { title: t('attr.up'), onclick: () => { if (i > 0) { arr.splice(i - 1, 0, arr.splice(i, 1)[0]); onStruct(); } } }, '↑'),
           h('button.iconbtn', { title: t('attr.down'), onclick: () => { if (i < arr.length - 1) { arr.splice(i + 1, 0, arr.splice(i, 1)[0]); onStruct(); } } }, '↓'),
           allowSub && !isSub ? h('button.iconbtn', { title: t('attr.addSub'), onclick: () => { a.sub = a.sub || []; a.sub.push(ERM.newAttr(t('attr.part'))); onStruct(); } }, '⊕') : null,
-          h('button.iconbtn', { title: t('ui.delete'), onclick: () => { arr.splice(i, 1); onStruct(); } }, '✕')),
-        hasSub ? h('div.full.small.muted', t('attr.compositeNote')) :
-          h('div', h('span.lbl', t('attr.domain')), h('input', { list: 'sqltypes', value: a.type || '', placeholder: t('attr.domainPh'), oninput: set('type') })),
-        hasSub ? null : h('div', h('span.lbl', t('attr.constraint')), h('input', { value: a.constraint || '', placeholder: t('attr.constraintPh'), oninput: set('constraint') })),
-        h('div', h('span.lbl', t('attr.cardinality')), h('div.row', { style: { flexWrap: 'nowrap' } },
-          h('select', { onchange: set('min') }, [0, 1].map((v) => h('option', { value: v, selected: String(a.min) === String(v) }, v))),
-          h('select', { onchange: (ev) => { a.max = ev.target.value; onEdit(); } }, ['1', 'N', '2', '3', '4', '5'].map((v) => h('option', { value: v, selected: String(a.max) === v }, v))))),
-        h('div', h('span.lbl', t('attr.identifier')), h('select', { onchange: set('ident'), title: t('attr.identifierTitle') },
-          [0, 1, 2, 3].map((v) => h('option', { value: v, selected: Number(a.ident || 0) === v }, v ? t('attr.key', { n: v }) : '—'))))));
-      (a.sub || []).forEach((s, j) => row(s, a.sub, j, true));
+          h('button.iconbtn', { title: t('ui.delete'), onclick: () => { arr.splice(i, 1); onStruct(); } }, '✕'))));
+      (a.sub || []).forEach((x, j) => row(x, a.sub, j, true));
     };
     list.forEach((a, i) => row(a, list, i, false));
     const add = () => { const n = (newIn.value || '').trim(); list.push(ERM.newAttr(n ? ERM.ident(n) : t('attr.default'))); onStruct(); };
     const newIn = h('input', { placeholder: t('attr.newPh'), onkeydown: (e) => { if (e.key === 'Enter') add(); } });
-    if (!ro) wrap.appendChild(h('div.row', newIn, h('button.btn.small', { onclick: add }, t('attr.add'))));
+    if (!ro) wrap.appendChild(h('div.row.addrow', newIn, h('button.btn.small', { onclick: add }, t('attr.add'))));
     return wrap;
   }
 
@@ -243,17 +241,20 @@
         const legend = h('div.legend');
         orderedTerms(w).forEach((x) => {
           const n = w.highlights.filter((y) => y.term === x.id).length;
-          const sw = h('div.swatches', ERM.COLORS.map((c) => h('button', { class: c === x.color ? 'on' : '', style: { background: c }, title: c, onclick: () => { x.color = c; w.terms.forEach((y) => { if (y.parent === x.id) y.color = c; }); changed(); } })));
+          // the colours open only on demand, to keep one row per term
+          const sw = h('div.swatches.hidden', ERM.COLORS.map((c) => h('button', { class: c === x.color ? 'on' : '', style: { background: c }, title: c, onclick: () => { x.color = c; w.terms.forEach((y) => { if (y.parent === x.id) y.color = c; }); changed(); } })));
+          const dot = x.parent ? h('span.dot', { style: { background: x.color, opacity: 0.45 }, title: t('c1.colorFromParent') }) : h('button.dot', { style: { background: x.color }, title: t('c1.color'), onclick: () => sw.classList.toggle('hidden') });
           legend.appendChild(h('div.term' + (x.parent ? '.child' : ''),
-            h('div.top', h('span.sample', { class: 's-' + x.style, style: ulStyle(x) }, 'Abc'),
+            h('div.top',
+              h('span.sample', { class: 's-' + x.style, style: ulStyle(x) }, 'Abc'),
               h('input', { value: x.name, oninput: (e) => { x.name = e.target.value; ctx.save(); } }),
-              h('span.muted.small', { title: t('c1.highlightsCount') }, n + '×'),
-              h('button.btn.small.ghost.danger', { title: t('c1.deleteTerm'), onclick: () => { UI.confirm(t('c1.deleteTermQ', { name: x.name }), () => { deleteTerm(w, x.id); changed(); }); } }, '✕')),
-            h('div.opts',
-              x.parent ? h('span', t('c1.specOf', { name: '' }), h('b', (termById(w, x.parent) || {}).name)) : sw,
-              h('select', { onchange: (e) => { x.style = e.target.value; changed(); }, title: t('c1.underlineStyle') }, ERM.STYLES.map((s) => h('option', { value: s, selected: s === x.style }, t('style.' + s)))),
+              h('span.cnt', { title: t('c1.highlightsCount') }, n + '×'),
+              dot,
+              h('select', { onchange: (e) => { x.style = e.target.value; changed(); }, title: t('c1.underlineStyle') }, ERM.STYLES.map((st) => h('option', { value: st, selected: st === x.style }, t('style.' + st)))),
               h('select', { onchange: (e) => { x.parent = e.target.value || null; if (x.parent) x.color = termById(w, x.parent).color; changed(); }, title: t('c1.makeSpec') },
-                h('option', { value: '' }, t('c1.main')), w.terms.filter((y) => y.id !== x.id && !y.parent).map((y) => h('option', { value: y.id, selected: x.parent === y.id }, '↳ ' + y.name))))));
+                h('option', { value: '' }, t('c1.main')), w.terms.filter((y) => y.id !== x.id && !y.parent).map((y) => h('option', { value: y.id, selected: x.parent === y.id }, '↳ ' + y.name))),
+              h('button.iconbtn.danger', { title: t('c1.deleteTerm'), onclick: () => { UI.confirm(t('c1.deleteTermQ', { name: x.name }), () => { deleteTerm(w, x.id); changed(); }); } }, '✕')),
+            sw));
         });
         const nt = h('input', { placeholder: t('c1.addTermPh') });
         el.append(h('div.c1grid',

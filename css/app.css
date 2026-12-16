@@ -262,3 +262,159 @@ table.grid td.tname { font-family: var(--hand); font-size: 19px; white-space: no
 .report .htext { margin-bottom: 12px; }
 @media print { #print .rdiag { height: 640px; page-break-inside: avoid; } #print .er-tools { display: none; } #print .rsec { page-break-before: always; } }
 .admin td label.row { flex-wrap: nowrap; white-space: nowrap; }
+
+/* =====================================================================
+   Compact layout: more information on screen, tighter line spacing
+   ===================================================================== */
+body { font-size: 14px; line-height: 1.35; }
+.topbar { padding: 5px 12px; gap: 10px; min-height: 40px; }
+.brand { font-size: 21px; gap: 7px; }
+.brand .logo { width: 30px; height: 22px; font-size: 12px; }
+.topbar .btn { padding: 3px 9px; font-size: 13px; }
+.btn { padding: 5px 11px; font-size: 13px; border-radius: 7px; }
+.btn.small { padding: 3px 8px; font-size: 12px; }
+input[type=text], input[type=password], input:not([type]), select, textarea { padding: 4px 7px; border-radius: 6px; }
+.author-banner, .review-banner, .exam-banner { padding: 4px 12px; font-size: 13px; }
+
+.shell { grid-template-columns: 196px 1fr; min-height: calc(100vh - 40px); }
+.sidebar { top: 40px; height: calc(100vh - 40px); padding: 8px 6px 20px; }
+.sidebar h4 { margin: 10px 6px 3px; font-size: 10px; }
+.navitem { padding: 4px 6px; gap: 7px; font-size: 13px; border-radius: 6px; }
+.navitem .num { width: 22px; height: 22px; font-size: 13px; border-width: 1.5px; }
+.main { padding: 10px 16px 40px; }
+
+.stephead { gap: 10px; margin-bottom: 8px; }
+.stephead .badge { width: 34px; height: 34px; font-size: 17px; border-width: 2px; }
+.stephead h1 { font-size: 26px; }
+.stephead .sub { font-size: 10px; }
+.card { padding: 9px 12px; border-radius: 8px; }
+.card + .card { margin-top: 10px; }
+.card h3 { font-size: 18px; margin-bottom: 4px; }
+.tip, .warnbox { padding: 6px 10px; font-size: 13px; }
+.task ol, .task ul { margin: 4px 0 0; padding-left: 18px; }
+.task li { margin: 1px 0; }
+.task p { margin: 3px 0; }
+
+/* theory + task side by side */
+.introrow { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; align-items: start; margin-bottom: 10px; }
+.introrow.single { grid-template-columns: minmax(0, 1fr); }
+.introrow:has(> details.slides:not([open])) { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); }
+.introrow > details.slides { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+.slides > summary { font-size: 17px; padding: 2px 0; }
+.slidestage img { max-height: 36vh; }
+.slidestage .nav { width: 30px; height: 30px; font-size: 16px; }
+.slidecap { font-size: 15px; }
+.thumbs img { height: 38px; }
+.slideview { gap: 6px; }
+details.task { margin: 0 !important; font-size: 13px; }
+details.task > summary { cursor: pointer; list-style: none; }
+details.task > summary::-webkit-details-marker { display: none; }
+details.task > summary h3 { display: inline; }
+details.task > summary::after { content: " ▾"; color: var(--muted); }
+details.task:not([open]) > summary::after { content: " ▸"; }
+
+/* text to underline */
+.c1grid { grid-template-columns: minmax(0, 1fr) 400px; gap: 10px; }
+.htext { font-size: 15px; line-height: 1.75; padding: 10px 14px; border-radius: 8px; }
+.htext.compact { font-size: 14px; line-height: 1.6; padding: 6px 10px; }
+.hl { text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.c1grid > .card { top: 48px; max-height: calc(100vh - 60px); }
+
+/* glossary terms: one row each */
+.legend { gap: 4px; }
+.term { padding: 4px 6px; border-radius: 7px; }
+.term.child { margin-left: 12px; }
+.term .top { gap: 4px; }
+.term .top input { flex: 1; min-width: 60px; padding: 3px 6px; font-size: 13px; }
+.term .top select { max-width: 92px; font-size: 12px; padding: 2px 3px; }
+.term .sample { font-size: 15px; min-width: 32px; }
+.term .cnt { font-size: 11px; color: var(--muted); min-width: 22px; text-align: right; }
+.term .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); padding: 0; cursor: pointer; flex: none; display: inline-block; }
+.term .swatches { margin: 5px 0 1px 36px; }
+.iconbtn { border: 0; background: transparent; cursor: pointer; font-size: 13px; padding: 1px 4px; border-radius: 5px; color: var(--ink2); }
+.iconbtn:hover { background: var(--paper2); }
+.iconbtn.danger { color: #b03a2e; }
+
+/* tables */
+table.grid { font-size: 13px; }
+table.grid th { padding: 5px 6px; font-size: 10px; }
+table.grid td { padding: 4px 6px; }
+table.grid td.tname { font-size: 16px; }
+table.grid textarea { min-height: 30px; }
+.radios { gap: 4px; }
+.radios label { padding: 1px 8px 1px 4px; font-size: 12px; }
+.chip { padding: 1px 7px; font-size: 12px; }
+
+/* structured text */
+.sgrid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+.scard { padding: 6px 9px; }
+.scard h4 { font-size: 18px; margin-bottom: 2px; }
+.scard label { margin: 5px 0 2px; font-size: 10px; }
+.sentence { padding: 3px 6px; font-size: 14px; line-height: 1.55; grid-template-columns: 24px 1fr; }
+.sentences { gap: 3px; }
+
+/* E-R editor: full height, compact panel */
+.ergrid { grid-template-columns: minmax(0, 1fr) 450px; gap: 10px; }
+.er-wrap { height: calc(100vh - 92px); min-height: 420px; border-radius: 8px; }
+.panel { gap: 8px; max-height: calc(100vh - 70px); }
+.panel .card { padding: 8px 10px; }
+.panel h3 { font-size: 17px; }
+.legendbar { gap: 10px; font-size: 11px; margin-top: 4px; }
+.attrs { gap: 2px; }
+.ahead, .attrs .attr { display: grid; grid-template-columns: minmax(70px, 1.35fr) minmax(64px, 1fr) minmax(56px, 1fr) 40px 44px 42px auto; gap: 3px; align-items: center; }
+.ahead { font: 600 9.5px var(--ui); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 0 4px; }
+.attrs .attr { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 2px 4px; background: transparent; }
+.attrs .attr:hover { background: #fff; }
+.attrs .attr.sub { margin-left: 0; border-style: dashed; }
+.attrs .attr.sub input.name { margin-left: 12px; width: calc(100% - 12px); }
+.attrs .attr input, .attrs .attr select { width: 100%; padding: 2px 4px; font-size: 12px; border-radius: 5px; }
+.attrs .attr input.name { font-weight: 600; }
+.attrs .attr .comp { font-size: 11px; color: var(--muted); font-style: italic; }
+.attrs .acts { display: flex; gap: 0; }
+.attrs .addrow { margin-top: 5px; }
+.attrs .addrow input { flex: 1; }
+.ends { grid-template-columns: 1fr 56px 56px; gap: 4px; }
+.sentence-card { font-size: 13px; padding: 5px 8px; }
+.sentence-card b { font-size: 15px; }
+.list { gap: 3px; }
+.listitem { padding: 3px 7px; font-size: 13px; gap: 6px; }
+.listitem .nm { font-size: 15px; }
+.decision { padding: 6px 9px; }
+.decision + .decision { margin-top: 5px; }
+.decision .t { font-size: 16px; }
+.footer-nav { margin-top: 12px; }
+
+/* home and teacher area */
+.home { padding: 18px 18px 50px; max-width: 1180px; }
+.hero { gap: 18px; margin-bottom: 14px; grid-template-columns: 1.4fr 1fr; }
+.hero h1 { font-size: 40px; }
+.hero p { font-size: 15px; margin: 8px 0; }
+.tcards { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+.tcard { padding: 11px 12px; gap: 5px; }
+.tcard h3 { font-size: 21px; }
+.tcard .ex { -webkit-line-clamp: 3; font-size: 12.5px; }
+.admin { padding: 16px 18px 50px; max-width: 1240px; }
+.formgrid { gap: 6px 10px; grid-template-columns: 130px 1fr; }
+
+/* dialogs */
+.modal .mhead { padding: 8px 14px; }
+.modal .mhead h2 { font-size: 23px; }
+.modal .mbody { padding: 10px 14px 16px; }
+.solnote { padding: 7px 11px; margin-bottom: 10px; font-size: 14px; }
+.report .rsec h2 { font-size: 22px; }
+.report .rdiag { height: 560px; }
+
+@media (max-width: 1100px) {
+  .introrow, .introrow:has(> details.slides:not([open])) { grid-template-columns: minmax(0, 1fr); }
+  .ergrid { grid-template-columns: minmax(0, 1fr); }
+  .er-wrap { height: 70vh; }
+}
+/* compact layout: fine tuning */
+.slidestage img { max-height: 30vh; }
+.c1grid { grid-template-columns: minmax(0, 1fr) 450px; }
+.term .top select { max-width: 82px; }
+.term .sample { min-width: 26px; font-size: 14px; }
+.ergrid { grid-template-columns: minmax(0, 1fr) 480px; }
+.ahead, .attrs .attr { grid-template-columns: minmax(84px, 1.5fr) minmax(70px, 1.2fr) minmax(48px, .75fr) 36px 40px 38px 64px; gap: 2px; }
+.attrs .attr select { padding: 1px 0 1px 2px; }
+.attrs .acts .iconbtn { font-size: 12px; padding: 0 2px; }

@@ -3,7 +3,6 @@
  "name": "English",
  "strings": {
   "app.tagline": "Database design step by step",
-
   "ui.home": "Back to the start page",
   "ui.close": "Close",
   "ui.cancel": "Cancel",
@@ -37,7 +36,6 @@
   "ui.replaceWorkQ": "Replace the work already saved in this browser for «{title}»?",
   "ui.imported": "Work imported",
   "ui.storageError": "Cannot save in the browser: {message}",
-
   "slides.summary": "Theory: {n} slides",
   "slide.s01": "The phases of database design",
   "slide.s02": "The Entity-Relationship (E-R) model",
@@ -71,10 +69,8 @@
   "slide.s26_4": "④ Prefer attributes used by many operations",
   "slide.s26_5": "⑤ When none of these applies: an artificial key attribute \"ID\"",
   "slide.s27": "The final logical schema",
-
   "group.conceptual": "Conceptual design",
   "group.logical": "Logical design",
-
   "step.INTRO.title": "Introduction",
   "step.INTRO.short": "Introduction",
   "step.INTRO.task": "<p>The slides show the whole path worked out on the <b>summer recovery courses</b> case. In every step you redo the same things on <b>your trace</b>, below, with the tools of the app.</p><ul><li>Your work is saved automatically in this browser. At the end you export it and hand it in.</li><li>In every step you find <b>Solution</b> and, once the step is completed, <b>AI review</b>: a PDF to upload to an AI chatbot that comments on your work.</li><li>Remember: <b>there is no single solution</b>. The solution is a guide, not a mark.</li></ul>",
@@ -114,10 +110,8 @@
   "step.END.title": "Hand-in",
   "step.END.short": "Hand-in",
   "step.END.task": "<p>You have completed the path. Export your work and hand it in to your teacher:</p><ul><li><b>Export work (.json)</b>: the file to hand in, which the teacher can open in the app;</li><li><b>Print / PDF</b>: a readable summary of all the steps.</li></ul>",
-
   "ops.title": "Required operations",
   "ops.why": "The operations are used in logical design: to decide whether to keep a redundancy and which identifier to choose as key.",
-
   "kind.entity": "Entity",
   "kind.relationship": "Relationship",
   "kind.attribute": "Attribute",
@@ -128,7 +122,6 @@
   "style.wavy": "wavy",
   "style.double": "double",
   "style.dotted": "dotted",
-
   "c1.termName": "name of the term",
   "c1.mainTerm": "— main term —",
   "c1.specOf": "specialisation of {name}",
@@ -156,7 +149,6 @@
   "c1.descriptionPh": "what does it represent?",
   "c1.synonymsPh": "separated by commas",
   "c1.addSynonym": "add as a synonym",
-
   "c2.needTerms": "First create the terms in step 1 (glossary).",
   "c2.classificationOf": "↳ classification of {name}",
   "c2.q1": "has a list of properties",
@@ -168,7 +160,6 @@
   "c2.why": "Why",
   "c2.found": "Entities found ({n})",
   "c2.none": "No entities yet.",
-
   "c3.needEntities": "First mark the entities in step 2.",
   "c3.classifications": "Classifications",
   "c3.classificationsPh": "e.g. with a failed subject / external",
@@ -179,7 +170,6 @@
   "c3.fromGlossary": "from the glossary",
   "c3.withPrefix": "with {name}",
   "c3.coverageTitle": "3.1 Read the trace again: is every sentence covered?",
-
   "er.entity": "Entity",
   "er.emptySchema": "The schema is empty: import the entities in step 4.",
   "er.zoomIn": "Zoom in",
@@ -191,7 +181,6 @@
   "legend.cardinality": "○ min 0 · | min 1 · | max 1 · ⋔ max N",
   "legend.hierarchy": "▲ total hierarchy · △ partial",
   "legend.mouse": "Drag the entities, wheel = zoom, drag the background = move",
-
   "c4.entities": "Entities",
   "c4.import": "⇣ Import entities from step 2",
   "c4.newEntityPh": "new entity…",
@@ -206,30 +195,23 @@
   "c4.parentPh": "— parent —",
   "c4.children": "Children:",
   "c4.needParent": "Choose the parent and at least one child",
-
   "attr.name": "name",
   "attr.up": "Move up",
   "attr.down": "Move down",
   "attr.addSub": "Add a sub-attribute (composite attribute)",
   "attr.part": "part",
   "attr.compositeNote": "Composite attribute: the domain is set on the sub-attributes.",
-  "attr.domain": "Domain (SQL type)",
   "attr.domainPh": "e.g. VARCHAR(30)",
   "attr.constraint": "Constraint",
   "attr.constraintPh": "e.g. BETWEEN 1 AND 5",
-  "attr.cardinality": "Cardinality (min, max)",
-  "attr.identifier": "Identifier",
   "attr.identifierTitle": "Attributes with the same number form one identifier together",
-  "attr.key": "key {n}",
   "attr.default": "attribute",
   "attr.newPh": "new attribute…",
   "attr.add": "+ Add",
-
   "c5.pick": "Click an entity in the schema (or choose it from the list) to define its attributes.",
   "c5.fromStructured": "Data from the structured text",
   "c5.clickToAdd": "Click to add them as attributes:",
   "c5.attributesOf": "Attributes of {name}",
-
   "rel.relationship": "Relationship",
   "rel.entityA": "Entity A",
   "rel.entityB": "Entity B",
@@ -238,7 +220,6 @@
   "rel.range": "to {min}..{max}",
   "rel.howToRead": "min/max of A = how many times an occurrence of A can be linked to B. In the schema the symbol is drawn next to the opposite entity, as in the slides.",
   "rel.attributes": "Attributes of the relationship",
-
   "c6.relationships": "Relationships ({n})",
   "c6.newRel": "+ New relationship",
   "c6.newRelName": "new_relationship",
@@ -250,7 +231,6 @@
   "c6.naryNamePh": "name of the new entity (e.g. Supply)",
   "c6.naryNeed": "Enter the name and at least two entities",
   "c6.naryCreate": "Create entity and relationships",
-
   "l.needConceptual": "Complete the conceptual schema first (steps 4-6).",
   "l.fromConceptual": "Starts from the conceptual schema.",
   "l.fromPrevious": "Starts from the result of the previous step.",
@@ -260,7 +240,6 @@
   "l.manualHelp": "For small fixes (renaming, correcting a domain…). Select an entity or a relationship in the schema.",
   "l.apply": "Apply",
   "l.applied": "Transformations applied",
-
   "l1.derivable": "Derivable items",
   "l1.whyPh": "what is it derived from? why keep/remove it?",
   "l1.isDerivable": "is derivable",
@@ -269,7 +248,6 @@
   "l1.attrCount": "{n} attributes",
   "l1.relationships": "Relationships",
   "l1.tip": "In the schema derivable items are orange (≡). Removed ones are struck through in red and disappear from the next step.",
-
   "l2.toRemove": "Hierarchies to remove",
   "l2.none": "No hierarchies left. ✓",
   "l2.counts": "{name}: {a} attr., {r} rel.",
@@ -277,17 +255,14 @@
   "l2.parentIntoChildren": "parent into the children",
   "l2.partialWarn": "The hierarchy is partial: merging the parent into the children loses the occurrences of the parent that are in no child. Continue?",
   "l2.tip": "After merging the children into the parent, the «type» attribute is green and the attributes coming from the children are blue, as in the slides. If the hierarchy was partial, «type» can also take the value of the parent.",
-
   "strategy.children-into-parent": "children merged into the parent",
   "strategy.parent-into-children": "parent merged into the children",
   "strategy.merge": "merge",
   "strategy.split": "split",
-
   "l3.composite": "Composite attributes",
   "l3.mergeHelp": "if you merge → name and domain:",
   "l3.splitHelp": "if you split → prefix of the new attributes (can be empty):",
   "l3.none": "No composite attributes left. ✓",
-
   "l4.multivalued": "Multivalued attributes",
   "l4.newEntity": "New entity",
   "l4.defaultRel": "has",
@@ -295,7 +270,6 @@
   "l4.none": "No multivalued attributes left. ✓",
   "l4.applied": "{label} → entity {name}",
   "l4.tip": "The new entity appears below the original one: drag it where you like. With «Manual edit» you can rename its attribute (e.g. phone → number).",
-
   "l5.identifiers": "Identifiers",
   "l5.artificial": "artificial ID",
   "l5.key": "key: {attrs}",
@@ -304,20 +278,16 @@
   "pk.many": "{n} identifiers: choose only one",
   "pk.nullable": "identifier {n} ({attrs}): contains attributes that can be null",
   "pk.long": "identifier {n}: long key ({count} attributes), a short key is better",
-
   "model.typeAttr": "type",
   "model.idAttr": "id",
-
   "end.status": "Status of the steps",
   "end.export": "Export work (.json)",
   "end.print": "Print / PDF",
   "end.fullSolution": "Full solution",
   "end.aiReview": "AI review of all completed steps (PDF)",
   "end.aiHelp": "The AI review creates a PDF with instructions, your work and the reference solution: upload it to an AI chatbot (ChatGPT, Claude, Gemini…) and ask it to follow the instructions. It only includes the steps you have marked as completed.",
-
   "sol.notUnique": "⚠ There is no single solution: this is one possible solution. Compare it with yours and ask yourself why they differ.",
   "sol.why": "Why:",
-
   "ai.button": "AI review",
   "ai.buttonTitle": "Creates a PDF to upload to an AI chatbot, which comments on your work for this step",
   "ai.needDone": "Mark the step as completed first",
@@ -336,7 +306,6 @@
   "ai.why": "Reasons of the teacher",
   "ai.studentDiagram": "Student's schema",
   "ai.referenceDiagram": "Schema of the reference solution",
-
   "txt.composite": "composite",
   "txt.constraint": "[{c}]",
   "txt.identifier": "identifier #{n}",
@@ -356,23 +325,18 @@
   "txt.notDone": "(step not done)",
   "txt.decisions": "Decisions",
   "txt.schemaAfter": "Schema after this step",
-
   "print.student": "Student",
   "print.class": "Class",
   "print.date": "Date",
   "print.workTitle": "Student's work",
-
   "exam.badge": "Class test",
   "exam.banner": "CLASS TEST: the solution is not available. Export your work at the end and hand it in to your teacher.",
-
   "author.banner": "AUTHOR MODE: what you do in each step becomes the SOLUTION of the trace. It is saved automatically in the library of this browser.",
   "author.taskTitle": "Task for the student",
   "author.notesTitle": "Explanation of the solution (the student will see it)",
   "author.notesPh": "Why is this a good solution? Which alternatives are acceptable?",
-
   "review.banner": "Work of {name} {className} (read only). Use «Solution» and «AI review» to assess it.",
   "review.student": "student",
-
   "home.title": "Design a <em>database</em> step by step",
   "home.intro": "Redo on a new trace the same path shown in the slides: glossary, entities, hierarchies, attributes, relationships and cardinalities, up to the logical schema. In every step you can look at the solution.",
   "home.who": "Who are you?",
@@ -390,7 +354,6 @@
   "home.noTraces": "No traces available.",
   "home.resume": "Resume from an exported file",
   "home.teacherArea": "Teacher area",
-
   "admin.studentPage": "Student page",
   "admin.passwordPh": "password",
   "admin.wrongPassword": "Wrong password",
@@ -450,6 +413,17 @@
   "admin.later": "Later",
   "admin.editText": "Edit text – {title}",
   "admin.imported": "{n} trace(s) imported",
-  "admin.noValidTrace": "No valid trace in the file"
+  "admin.noValidTrace": "No valid trace in the file",
+  "admin.link": "Link",
+  "admin.linkTitle": "Direct link that opens this trace",
+  "admin.linkHelp": "Give this link to the students: it opens the trace directly, in the language of their browser when a translation with the same link name exists.",
+  "admin.linkCopied": "Link copied",
+  "admin.copy": "Copy",
+  "admin.linkName": "Link name",
+  "admin.linkNamePh": "e.g. sports-centre (same name for the translations of the same trace)",
+  "attr.colDomain": "Domain",
+  "attr.colKey": "Key",
+  "c1.color": "Colour",
+  "c1.colorFromParent": "Same colour as the parent term"
  }
 }

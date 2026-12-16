@@ -3,7 +3,7 @@
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
   const FONT = '"Patrick Hand", "Comic Neue", "Segoe Print", system-ui, sans-serif';
-  const LH = 20, PAD = 10, TITLE_H = 30;
+  const LH = 17, PAD = 8, TITLE_H = 25, FS = 14, FT = 15; // compact sizes: line height, padding, title bar, font sizes
   const IDCOL = ['', '#e4572e', '#2e86de', '#17a589', '#8e44ad', '#d4a017', '#c0392b'];
   let ctx;
   const measure = (t, size = 16, bold = false) => {
@@ -36,10 +36,10 @@
   }
   function boxSize(e, o) {
     const lines = attrLines(e.attrs, o);
-    let w = measure(e.name.toUpperCase(), 17, true) + 2 * PAD;
-    lines.forEach((l) => { w = Math.max(w, measure(l.text, 16) + 2 * PAD + l.indent * 16); });
-    w = Math.max(120, Math.ceil(w));
-    const h = TITLE_H + Math.max(1, lines.length) * LH + (lines.length ? 8 : 0);
+    let w = measure(e.name.toUpperCase(), FT, true) + 2 * PAD;
+    lines.forEach((l) => { w = Math.max(w, measure(l.text, FS) + 2 * PAD + l.indent * 14); });
+    w = Math.max(96, Math.ceil(w));
+    const h = TITLE_H + Math.max(1, lines.length) * LH + (lines.length ? 6 : 0);
     return { w, h, lines };
   }
   function clip(b, cx, cy, tx, ty) { // point on the border of box b towards (tx,ty)
@@ -189,7 +189,7 @@
         const len = Math.hypot(cb.x - ca.x, cb.y - ca.y) || 1;
         const nrm = { x: -(cb.y - ca.y) / len, y: (cb.x - ca.x) / len };
         const sign = [r.ends[0].entity, r.ends[1].entity].sort()[0] === r.ends[0].entity ? 1 : -1;
-        const off = (idx - 1) * 26 * (idx % 2 ? 1 : -1) * sign;
+        const off = (idx - 1) * 34 * (idx % 2 ? 1 : -1) * sign;
         const sa = { x: ca.x + nrm.x * off, y: ca.y + nrm.y * off }, sb = { x: cb.x + nrm.x * off, y: cb.y + nrm.y * off };
         const pa = clip(a, ca.x, ca.y, ca.x + (sb.x - sa.x), ca.y + (sb.y - sa.y));
         const pb = clip(b, cb.x, cb.y, cb.x + (sa.x - sb.x), cb.y + (sa.y - sb.y));
@@ -205,12 +205,12 @@
       function labelRel(r, x, y, col, anchor) {
         const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' }, gLabels);
         const lines = [r.name.toUpperCase()].concat(r.attrs.map((a) => '- ' + a.name + card(a) + (st.opts.showTypes && a.type ? ' : ' + a.type : '')));
-        const w = Math.max(...lines.map((t, i) => measure(t, i ? 15 : 14, !i))) + 12;
-        const h = lines.length * 18 + 6;
+        const w = Math.max(...lines.map((t, i) => measure(t, i ? 13 : 12, !i))) + 10;
+        const h = lines.length * 15 + 5;
         const x0 = anchor === 'middle' ? x - w / 2 : x;
-        el('rect', { x: x0, y: y - 13, width: w, height: h, rx: 5, fill: 'rgba(255,253,246,.92)', stroke: st.sel === r.id ? '#e4572e' : 'none' }, g);
+        el('rect', { x: x0, y: y - 11, width: w, height: h, rx: 5, fill: 'rgba(255,253,246,.92)', stroke: st.sel === r.id ? '#e4572e' : 'none' }, g);
         lines.forEach((t, i) => {
-          const tx = el('text', { x: x0 + 6, y: y + 2 + i * 18, 'font-size': i ? 15 : 13, 'font-family': FONT, fill: i ? '#3b4a5c' : col, 'font-weight': i ? 'normal' : 'bold', 'letter-spacing': i ? 0 : 0.5 }, g);
+          const tx = el('text', { x: x0 + 5, y: y + 1 + i * 15, 'font-size': i ? 13 : 12, 'font-family': FONT, fill: i ? '#3b4a5c' : col, 'font-weight': i ? 'normal' : 'bold', 'letter-spacing': i ? 0 : 0.5 }, g);
           tx.textContent = t;
           if (r.removed) tx.setAttribute('text-decoration', 'line-through');
           const ra = i ? r.attrs[i - 1] : null;
@@ -223,23 +223,23 @@
         const sel = st.sel === e.id;
         const g = el('g', { 'data-id': e.id, 'data-kind': 'entity', class: 'er-ent' + (sel ? ' sel' : '') + (e.removed ? ' removed' : ''), transform: `translate(${e.x},${e.y})` }, gBoxes);
         el('rect', { x: 0, y: 0, width: b.w, height: b.h, rx: 3, fill: '#fffef9', stroke: sel ? '#e4572e' : ink, 'stroke-width': sel ? 3 : 2, filter: 'url(#er-sh)' }, g);
-        const t = el('text', { x: b.w / 2, y: 21, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 'bold', 'font-family': FONT, fill: ink, 'letter-spacing': 0.6 }, g);
+        const t = el('text', { x: b.w / 2, y: 18, 'text-anchor': 'middle', 'font-size': FT, 'font-weight': 'bold', 'font-family': FONT, fill: ink, 'letter-spacing': 0.6 }, g);
         t.textContent = e.name.toUpperCase();
         if (b.lines.length) el('line', { x1: 0, y1: TITLE_H, x2: b.w, y2: TITLE_H, stroke: ink, 'stroke-width': 1.2 }, g);
         b.lines.forEach((l, i) => {
-          const y = TITLE_H + 18 + i * LH;
+          const y = TITLE_H + 15 + i * LH;
           const a = l.a;
           let fill = '#1d2a3a';
           if (a.isType || a.isTipo) fill = '#17a589'; else if (a.from) fill = '#2e86de'; else if (a.artificial) fill = '#8e44ad';
           if (a.derived) fill = '#d35400';
           if (a.removed || (l.parent && l.parent.removed)) fill = '#c0392b';
-          const tx = el('text', { x: PAD + l.indent * 16, y, 'font-size': 16, 'font-family': FONT, fill }, g);
+          const tx = el('text', { x: PAD + l.indent * 14, y, 'font-size': FS, 'font-family': FONT, fill }, g);
           tx.textContent = l.text;
           if (a.removed) tx.setAttribute('text-decoration', 'line-through');
           const id = a.ident || (l.parent && l.parent.ident);
           if (id) {
-            const nameStart = PAD + l.indent * 16 + measure(l.indent ? l.text.slice(0, 2) : '- ', 16);
-            const nw = measure(a.name, 16);
+            const nameStart = PAD + l.indent * 14 + measure(l.indent ? l.text.slice(0, 2) : '- ', FS);
+            const nw = measure(a.name, FS);
             el('line', { x1: nameStart, y1: y + 4, x2: nameStart + nw, y2: y + 4, stroke: IDCOL[id] || '#e4572e', 'stroke-width': 2.2 }, g);
             if (id > 1) { const k = el('text', { x: nameStart + nw + 2, y: y - 6, 'font-size': 10, fill: IDCOL[id] || '#e4572e', 'font-family': 'system-ui' }, g); k.textContent = id; }
           }
