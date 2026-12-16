@@ -1,0 +1,313 @@
+// Generates traces/traces.js with the sample trace in every language, with its complete reference solution.
+// Usage: node tools/build_traces.js
+const fs = require('fs');
+const path = require('path');
+const ERM = require('../js/model.js');
+
+let seq = 0;
+ERM.uid = (p = 'x') => p + 'S' + (++seq).toString(36);
+
+/* ===================================================================== */
+/* Language data                                                         */
+/* ===================================================================== */
+const D = {};
+
+D.it = {
+  id: 'educational-games-2023-it', title: 'Piattaforma di educational games', source: 'Adattata da Esame di Stato 2023 – Informatica (A038), prima parte',
+  text: `Una scuola vuole progettare una piattaforma web per la fruizione di educational games, ovvero videogiochi in ambito educativo, per migliorare l'apprendimento nelle varie materie.
+Gli utenti della piattaforma sono docenti oppure studenti: ogni utente appartiene a una sola delle due categorie. Di ogni utente si memorizzano lo username e l'email, entrambi univoci, la password, il nome, il cognome, la data di nascita e l'indirizzo di residenza, composto da via, numero civico, CAP e città. Dei docenti interessano anche uno o più recapiti telefonici. Degli alunni si registrano il codice fiscale, l'età e, solo per i minorenni, l'email di un genitore.
+Ciascun docente, una volta completata la registrazione, può creare una o più classi virtuali, ognuna identificata da un nome e da una materia di pertinenza (es. 3B, matematica). Per ogni classe si memorizzano anche la data di creazione e il codice iscrizione (link o QR-code) che il docente condivide con i propri studenti; il codice può essere rigenerato dal docente in qualsiasi momento. Per ogni classe si vuole conoscere il numero degli studenti iscritti.
+Nella piattaforma è presente il catalogo dei videogiochi didattici, classificati in base a un elenco di argomenti prestabiliti (es. triangoli, legge di Ohm, verismo), ognuno dei quali ha un nome e una breve descrizione. Per ogni videogioco sono presenti un codice, un titolo, una descrizione breve di massimo 160 caratteri, una descrizione estesa, il numero di monete virtuali che si possono raccogliere all'interno del gioco e fino a tre immagini. Alcuni giochi sono premium: per questi si memorizzano anche il costo annuale della licenza e la data di scadenza; gli altri giochi non hanno informazioni aggiuntive. Un videogioco può essere propedeutico ad altri videogiochi: ad esempio "Frazioni 1" va svolto prima di "Frazioni 2".
+Ciascun docente può selezionare uno o più videogiochi del catalogo per includerli in una propria classe virtuale; si memorizza la data in cui il gioco è stato inserito nella classe.
+Uno studente si iscrive alle classi cui è stato invitato tramite il relativo codice iscrizione e si memorizza la data di iscrizione. All'interno di ciascuna classe l'alunno trova i link ai videogiochi proposti dal docente. Svolgendo un videogioco, lo studente raccoglie sequenzialmente delle monete tramite quiz o attività da completare: una moneta è un riconoscimento assegnato al raggiungimento di un traguardo educativo. Per ogni moneta raccolta si registrano lo studente, il gioco, la classe in cui il gioco è stato svolto, il numero del traguardo raggiunto, la data e l'ora della raccolta.
+Gli studenti possono inoltre lasciare un feedback sui videogiochi, costituito da un punteggio da 1 a 5 e da un commento di massimo 160 caratteri.
+Attraverso il numero di monete raccolte da uno studente in ciascun videogioco di una classe si determina una classifica per ciascun gioco e una classifica generale comprensiva di tutti i giochi della classe, che il docente consulta per seguire l'andamento degli studenti.`,
+  operations: [
+    'Accesso alla piattaforma con username e password (operazione molto frequente).',
+    'Elenco in ordine alfabetico dei giochi classificati per uno specifico argomento.',
+    'Classifica degli studenti di una classe virtuale in base alle monete raccolte in un certo gioco.',
+    'Classifica generale degli studenti di una classe virtuale in base alle monete raccolte in tutti i giochi della classe.',
+    'Numero di classi in cui è utilizzato ciascun videogioco del catalogo.',
+    'Home del docente: elenco delle sue classi con il numero di studenti iscritti (eseguita moltissime volte al giorno).',
+    'Punteggio medio dei feedback ricevuti da ciascun videogioco.'
+  ],
+  terms: {
+    user: ['Utente', '', 'Persona registrata alla piattaforma: può essere un docente oppure uno studente.', ['utenti', 'utente']],
+    teacher: ['Docente', '', 'Utente che crea le classi virtuali e vi inserisce i videogiochi.', ['docenti', 'docente']],
+    student: ['Studente', 'alunno', 'Utente che si iscrive alle classi, svolge i videogiochi e raccoglie monete.', ['studenti', 'studente', 'alunni', 'alunno']],
+    vclass: ['Classe virtuale', 'classe', 'Gruppo di studenti creato da un docente per una materia (es. 3B matematica).', ['classi virtuali', 'classe virtuale', 'classi', 'classe']],
+    game: ['Videogioco', 'gioco, educational game, videogioco didattico', 'Gioco educativo presente nel catalogo della piattaforma.', ['educational games', 'videogiochi', 'videogioco', 'giochi', 'gioco']],
+    premium: ['Videogioco premium', 'premium', 'Videogioco a pagamento, con costo della licenza e scadenza.', ['premium']],
+    topic: ['Argomento', '', 'Tema prestabilito con cui sono classificati i videogiochi (es. legge di Ohm).', ['argomenti']],
+    coin: ['Moneta', 'riconoscimento', 'Riconoscimento raccolto da uno studente in un gioco di una classe al raggiungimento di un traguardo.', ['monete', 'moneta']],
+    feedback: ['Feedback', '', 'Giudizio di uno studente su un videogioco: punteggio 1–5 e commento.', ['feedback']],
+    ranking: ['Classifica', '', 'Ordinamento degli studenti per monete raccolte: si calcola, non si memorizza.', ['classifica']]
+  },
+  structured: {
+    user: ['Docente\nStudente', 'username (univoco)\nemail (univoca)\npassword\nnome\ncognome\ndata di nascita\nindirizzo (via, civico, CAP, città)', ''],
+    teacher: ['', 'recapiti telefonici (uno o più)', 'crea classi virtuali'],
+    student: ['', 'codice fiscale\netà\nemail del genitore (solo minorenni)', 'si iscrive alle classi virtuali (data iscrizione)\nraccoglie monete\nlascia feedback sui videogiochi (punteggio, commento)'],
+    vclass: ['', 'codice iscrizione\nnome\nmateria\ndata di creazione\nnumero di studenti iscritti', 'creata da un docente\ninclude videogiochi (data inserimento)\nha studenti iscritti\nmonete raccolte nella classe'],
+    game: ['Videogioco premium', 'codice\ntitolo\ndescrizione breve (max 160)\ndescrizione estesa\nnumero di monete\nimmagini (fino a tre)', 'classificato per argomenti\npropedeutico ad altri videogiochi\nincluso nelle classi\nmonete raccolte nel gioco'],
+    premium: ['', 'costo annuale della licenza\ndata di scadenza', ''],
+    topic: ['', 'nome\ndescrizione', 'classifica i videogiochi'],
+    coin: ['', 'numero del traguardo\ndata e ora della raccolta', "raccolta da uno studente\nin un videogioco\nnell'ambito di una classe"]
+  },
+  n: { // names in the schema
+    User: 'Utente', Teacher: 'Docente', Student: 'Studente', VClass: 'Classe virtuale', Coin: 'Moneta', Game: 'Videogioco', Premium: 'Videogioco premium', Topic: 'Argomento', Phone: 'Telefono', Image: 'Immagine',
+    username: 'username', email: 'email', password: 'password', first: 'nome', last: 'cognome', birth: 'data_nascita', address: 'indirizzo', street: 'via', number: 'civico', postcode: 'cap', city: 'citta',
+    phone: 'telefono', phoneNumber: 'numero', taxcode: 'codice_fiscale', age: 'eta', parentEmail: 'email_genitore',
+    code: 'codice_iscrizione', cname: 'nome', subject: 'materia', created: 'data_creazione', enrolled: 'numero_iscritti',
+    id: 'id', milestone: 'numero_traguardo', when: 'data_ora',
+    gcode: 'codice', title: 'titolo', short: 'descrizione_breve', long: 'descrizione_estesa', maxCoins: 'monete_max', image: 'immagine', imageFile: 'percorso_file',
+    licence: 'costo_licenza', expiry: 'data_scadenza', tname: 'nome', tdesc: 'descrizione',
+    creates: 'crea', enrolment: 'iscrizione', enrolDate: 'data_iscrizione', inclusion: 'inclusione', addedOn: 'data_inserimento', classification: 'classificazione', prerequisite: 'propedeuticita',
+    feedback: 'feedback', score: 'punteggio', comment: 'commento', collection: 'raccolta', earnedIn: 'ottenuta_in', playedIn: 'svolta_in', has: 'possiede', shows: 'mostra', type: 'tipo'
+  },
+  decisions: {
+    age: "Derivabile da data_nascita (attributo della stessa entità). Eliminato: l'età cambia ogni anno, la data di nascita è stabile.",
+    enrolled: "Derivabile contando le occorrenze di «iscrizione». Mantenuto: l'operazione «home del docente» lo usa moltissime volte, conviene non ricalcolarlo ogni volta (più memoria, meno tempo)."
+  },
+  notes: {
+    C1: 'Stesso colore per lo stesso concetto e per i suoi sinonimi (studente/alunno, gioco/videogioco/educational game). Docente e Studente sono classificazioni di Utente: stesso colore, sottolineatura diversa. Lo stesso per Videogioco premium rispetto a Videogioco. "Classifica" viene sottolineata perché è un termine della traccia, ma al passo 2 si scoprirà che non va memorizzata.',
+    C2: "Moneta è un'entità: lega tre concetti (studente, gioco, classe) e ha dati propri (traguardo, data e ora). È il caso della relazione N-aria trasformata in entità. Feedback è una relazione con attributi tra Studente e Videogioco. Classifica è un dato derivato: si ottiene contando le monete.",
+    C3: 'Rileggendo la traccia (3.1) ogni frase deve trovare posto in una voce: per esempio "il codice può essere rigenerato" servirà al passo L5 per scartare codice_iscrizione come chiave.',
+    C4: 'Utente → Docente, Studente è TOTALE (triangolo pieno): ogni utente appartiene a una delle due categorie. Videogioco → Videogioco premium è PARZIALE (triangolo vuoto): ci sono giochi che non sono premium.',
+    C5: "Indirizzo è composto (via, civico, cap, citta). Telefono (1,N) e immagine (0,3) sono multivalore. email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
+    C6: "Le monete collegano studente, gioco e classe: invece di una relazione ternaria si usa l'entità Moneta con tre relazioni binarie (1,1). Propedeuticità è una relazione ricorsiva su Videogioco. Iscrizione, inclusione e feedback hanno attributi propri.",
+    L1: "eta → eliminata (derivabile da data_nascita, valore non stabile). numero_iscritti → mantenuto per ottimizzare l'operazione più frequente (home del docente), a costo di più memoria e di doverlo aggiornare a ogni iscrizione.",
+    L2: "Utente: accorpamento del padre nei figli. Docente e Studente hanno relazioni diverse, quindi accorparli in Utente lo \"sporcherebbe\" con molti attributi nulli. La gerarchia è totale, quindi non si perdono occorrenze. Videogioco premium: accorpamento dei figli nel padre. Il figlio ha solo due attributi, che diventano opzionali (0,1), e si aggiunge \"tipo\". La gerarchia è parziale, quindi tipo può valere anche 'videogioco'.",
+    L3: 'Indirizzo viene separato in via, civico, cap e citta: le statistiche per città o CAP sono plausibili e sono campi con domini diversi.',
+    L4: "telefono (1,N) diventa l'entità Telefono collegata con \"possiede\" (Docente 1,N – Telefono 1,1). immagine (0,3) diventa l'entità Immagine collegata con \"mostra\" (Videogioco 0,3 – Immagine 1,1).",
+    L5: "Docente e Studente: username (usato dall'operazione di accesso, la più frequente); email e codice_fiscale restano UNIQUE. Classe virtuale: il codice iscrizione può essere rigenerato (valore non stabile nel tempo), quindi si introduce un ID. Immagine: il percorso del file può cambiare, quindi si usa un ID. Moneta aveva già un id artificiale."
+  }
+};
+
+D.en = {
+  id: 'educational-games-2023-en', title: 'Educational games platform', source: 'Adapted from the Italian State exam 2023 – Computer science (A038), part one',
+  text: `A school wants to design a web platform for playing educational games, that is video games used for learning, to improve learning in the various subjects.
+The users of the platform are either teachers or students: each user belongs to only one of the two categories. For each user the platform stores the username and the email, both unique, the password, the first name, the last name, the date of birth and the home address, made up of street, house number, postcode and city. For teachers one or more phone numbers are also needed. For pupils the platform records the tax code, the age and, only for minors, the email of a parent.
+Each teacher, once registered, can create one or more virtual classes, each identified by a name and a subject (e.g. 3B, mathematics). For each class the platform also stores the creation date and the enrolment code (link or QR code) that the teacher shares with their students; the teacher can regenerate the code at any time. For each class the number of enrolled students must be known.
+The platform contains the catalogue of educational video games, classified according to a list of predefined topics (e.g. triangles, Ohm's law, realism), each with a name and a short description. Each video game has a code, a title, a short description of at most 160 characters, a long description, the number of virtual coins that can be collected in the game and up to three images. Some games are premium: for these the annual licence cost and the expiry date are also stored; the other games have no additional information. A video game can be a prerequisite of other video games: for example "Fractions 1" must be played before "Fractions 2".
+Each teacher can select one or more video games from the catalogue to include them in one of their virtual classes; the date on which the game was added to the class is stored.
+A student enrols in the classes they have been invited to through the related enrolment code, and the enrolment date is stored. Inside each class the pupil finds the links to the video games proposed by the teacher. By playing a video game, the student collects coins one after another through quizzes or activities to complete: a coin is an award given when an educational milestone is reached. For each coin collected the platform records the student, the game, the class in which the game was played, the number of the milestone reached, and the date and time of collection.
+Students can also leave feedback on the video games, made of a score from 1 to 5 and a comment of at most 160 characters.
+From the number of coins collected by a student in each video game of a class, the platform works out a ranking for each game and an overall ranking covering all the games of the class, which the teacher checks to follow the students' progress.`,
+  operations: [
+    'Log in to the platform with username and password (very frequent operation).',
+    'Alphabetical list of the games classified under a given topic.',
+    'Ranking of the students of a virtual class by the coins collected in a given game.',
+    'Overall ranking of the students of a virtual class by the coins collected in all the games of the class.',
+    'Number of classes in which each video game of the catalogue is used.',
+    "Teacher's home page: list of their classes with the number of enrolled students (run very many times a day).",
+    'Average feedback score received by each video game.'
+  ],
+  terms: {
+    user: ['User', '', 'Person registered on the platform: either a teacher or a student.', ['users', 'user']],
+    teacher: ['Teacher', '', 'User who creates the virtual classes and adds video games to them.', ['teachers', 'teacher']],
+    student: ['Student', 'pupil', 'User who enrols in classes, plays the video games and collects coins.', ['students', 'student', 'pupils', 'pupil']],
+    vclass: ['Virtual class', 'class', 'Group of students created by a teacher for a subject (e.g. 3B mathematics).', ['virtual classes', 'virtual class', 'classes', 'class']],
+    game: ['Video game', 'game, educational game', 'Educational game in the catalogue of the platform.', ['educational games', 'video games', 'video game', 'games', 'game']],
+    premium: ['Premium video game', 'premium', 'Paid video game, with licence cost and expiry date.', ['premium']],
+    topic: ['Topic', '', "Predefined theme used to classify the video games (e.g. Ohm's law).", ['topics']],
+    coin: ['Coin', 'award', 'Award collected by a student in a game of a class when a milestone is reached.', ['coins', 'coin']],
+    feedback: ['Feedback', '', "A student's opinion on a video game: score 1–5 and comment.", ['feedback']],
+    ranking: ['Ranking', '', 'Order of the students by coins collected: it is computed, not stored.', ['ranking']]
+  },
+  structured: {
+    user: ['Teacher\nStudent', 'username (unique)\nemail (unique)\npassword\nfirst name\nlast name\ndate of birth\naddress (street, house number, postcode, city)', ''],
+    teacher: ['', 'phone numbers (one or more)', 'creates virtual classes'],
+    student: ['', 'tax code\nage\nparent email (minors only)', 'enrols in virtual classes (enrolment date)\ncollects coins\nleaves feedback on video games (score, comment)'],
+    vclass: ['', 'enrolment code\nname\nsubject\ncreation date\nnumber of enrolled students', 'created by a teacher\nincludes video games (date added)\nhas enrolled students\ncoins collected in the class'],
+    game: ['Premium video game', 'code\ntitle\nshort description (max 160)\nlong description\nnumber of coins\nimages (up to three)', 'classified by topics\nprerequisite of other video games\nincluded in classes\ncoins collected in the game'],
+    premium: ['', 'annual licence cost\nexpiry date', ''],
+    topic: ['', 'name\ndescription', 'classifies the video games'],
+    coin: ['', 'milestone number\ndate and time of collection', 'collected by a student\nin a video game\nwithin a class']
+  },
+  n: {
+    User: 'User', Teacher: 'Teacher', Student: 'Student', VClass: 'Virtual class', Coin: 'Coin', Game: 'Video game', Premium: 'Premium video game', Topic: 'Topic', Phone: 'Phone', Image: 'Image',
+    username: 'username', email: 'email', password: 'password', first: 'first_name', last: 'last_name', birth: 'birth_date', address: 'address', street: 'street', number: 'house_number', postcode: 'postcode', city: 'city',
+    phone: 'phone', phoneNumber: 'number', taxcode: 'tax_code', age: 'age', parentEmail: 'parent_email',
+    code: 'enrolment_code', cname: 'name', subject: 'subject', created: 'creation_date', enrolled: 'enrolled_count',
+    id: 'id', milestone: 'milestone_number', when: 'collected_at',
+    gcode: 'code', title: 'title', short: 'short_description', long: 'long_description', maxCoins: 'max_coins', image: 'image', imageFile: 'file_path',
+    licence: 'licence_cost', expiry: 'expiry_date', tname: 'name', tdesc: 'description',
+    creates: 'creates', enrolment: 'enrolment', enrolDate: 'enrolment_date', inclusion: 'inclusion', addedOn: 'added_on', classification: 'classification', prerequisite: 'prerequisite',
+    feedback: 'feedback', score: 'score', comment: 'comment', collection: 'collection', earnedIn: 'earned_in', playedIn: 'played_in', has: 'has', shows: 'shows', type: 'type'
+  },
+  decisions: {
+    age: 'Derivable from birth_date (attribute of the same entity). Removed: the age changes every year, the date of birth is stable.',
+    enrolled: "Derivable by counting the occurrences of «enrolment». Kept: the «teacher's home page» operation uses it very many times, so it is better not to recompute it every time (more memory, less time)."
+  },
+  notes: {
+    C1: 'Same colour for the same concept and its synonyms (student/pupil, game/video game/educational game). Teacher and Student are classifications of User: same colour, different underline. The same holds for Premium video game with respect to Video game. "Ranking" is underlined because it is a term of the trace, but step 2 shows that it is not stored.',
+    C2: 'Coin is an entity: it links three concepts (student, game, class) and has its own data (milestone, date and time). It is the case of the N-ary relationship turned into an entity. Feedback is a relationship with attributes between Student and Video game. Ranking is derived data: it is obtained by counting the coins.',
+    C3: 'Reading the trace again (3.1), every sentence must find a place in an item: for example "the teacher can regenerate the code" will be used in step L5 to rule out enrolment_code as a key.',
+    C4: 'User → Teacher, Student is TOTAL (filled triangle): every user belongs to one of the two categories. Video game → Premium video game is PARTIAL (empty triangle): some games are not premium.',
+    C5: 'Address is composite (street, house_number, postcode, city). Phone (1,N) and image (0,3) are multivalued. parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.',
+    C6: 'Coins link student, game and class: instead of a ternary relationship the Coin entity is used, with three binary relationships (1,1). Prerequisite is a recursive relationship on Video game. Enrolment, inclusion and feedback have their own attributes.',
+    L1: "age → removed (derivable from birth_date, a value that is not stable). enrolled_count → kept to optimise the most frequent operation (teacher's home page), at the cost of more memory and of updating it at every enrolment.",
+    L2: 'User: parent merged into the children. Teacher and Student have different relationships, so merging them into User would "dirty" it with many null attributes. The hierarchy is total, so no occurrence is lost. Premium video game: children merged into the parent. The child has only two attributes, which become optional (0,1), and "type" is added. The hierarchy is partial, so type can also be \'video_game\'.',
+    L3: 'Address is split into street, house_number, postcode and city: statistics by city or postcode are plausible and the fields have different domains.',
+    L4: 'phone (1,N) becomes the Phone entity linked by "has" (Teacher 1,N – Phone 1,1). image (0,3) becomes the Image entity linked by "shows" (Video game 0,3 – Image 1,1).',
+    L5: 'Teacher and Student: username (used by the login operation, the most frequent one); email and tax_code stay UNIQUE. Virtual class: the enrolment code can be regenerated (a value that is not stable over time), so an ID is added. Image: the file path can change, so an ID is used. Coin already had an artificial id.'
+  }
+};
+
+/* ===================================================================== */
+/* Builder                                                               */
+/* ===================================================================== */
+function build(lang) {
+  const L = D[lang], n = L.n;
+  ERM.names.type = n.type; ERM.names.id = n.id;
+  const W = ERM.emptyWork(L.id);
+  const C = ERM.COLORS;
+  const look = {
+    user: [C[0], 'solid', null, 'entity'], teacher: [C[0], 'dashed', 'user', 'entity'], student: [C[0], 'wavy', 'user', 'entity'],
+    vclass: [C[1], 'solid', null, 'entity'], game: [C[2], 'solid', null, 'entity'], premium: [C[2], 'dashed', 'game', 'entity'],
+    topic: [C[3], 'solid', null, 'entity'], coin: [C[4], 'solid', null, 'entity'], feedback: [C[5], 'solid', null, 'relationship'], ranking: [C[7], 'solid', null, 'derived']
+  };
+  const links = { user: ['teacher', 'student'], teacher: ['vclass', 'game'], student: ['vclass', 'coin', 'feedback'], vclass: ['teacher', 'student', 'game'], game: ['topic', 'vclass', 'coin'], premium: ['game'], topic: ['game'], coin: ['student', 'game', 'vclass'], feedback: ['student', 'game'], ranking: ['student', 'coin', 'vclass'] };
+  const words = {};
+  Object.entries(L.terms).forEach(([k, [name, synonyms, description, ws]]) => {
+    const [color, style, parent, kind] = look[k];
+    W.terms.push({ id: 't_' + k, name, color, style, parent: parent ? 't_' + parent : null, description, synonyms, links: links[k].map((x) => 't_' + x), kind });
+    words[k] = ws;
+  });
+  // underlines: every occurrence of the words of each term (longest first)
+  const TEXT = L.text;
+  const taken = new Array(TEXT.length).fill(false);
+  const all = [];
+  Object.entries(words).forEach(([k, ws]) => ws.forEach((w) => all.push({ w, k })));
+  all.sort((a, b) => b.w.length - a.w.length);
+  all.forEach(({ w, k }) => {
+    const re = new RegExp('(?<![\\p{L}])' + w.replace(/ /g, '\\s+') + '(?![\\p{L}])', 'giu');
+    let m;
+    while ((m = re.exec(TEXT))) {
+      const s = m.index, e = s + m[0].length;
+      let free = true; for (let i = s; i < e; i++) if (taken[i]) free = false;
+      if (!free) continue;
+      for (let i = s; i < e; i++) taken[i] = true;
+      W.highlights.push({ id: ERM.uid('h'), start: s, end: e, term: 't_' + k });
+    }
+  });
+  W.highlights.sort((a, b) => a.start - b.start);
+  Object.entries(L.structured).forEach(([k, [classifications, data, lk]]) => { W.structured['t_' + k] = { classifications, data, links: lk }; });
+  ERM.sentences(TEXT).forEach((s, i) => { W.coverage[i] = true; });
+
+  // conceptual schema
+  const m = W.conceptual;
+  const A = ERM.newAttr;
+  const ent = (name, x, y, attrs) => { const e = ERM.newEntity(name, x, y); e.attrs = attrs; m.entities.push(e); return e; };
+  const user = ent(n.User, 260, 20, [
+    A(n.username, { type: 'VARCHAR(30)', ident: 1 }),
+    A(n.email, { type: 'VARCHAR(100)', ident: 2, constraint: "LIKE '%@%'" }),
+    A(n.password, { type: 'VARCHAR(255)' }),
+    A(n.first, { type: 'VARCHAR(50)' }),
+    A(n.last, { type: 'VARCHAR(50)' }),
+    A(n.birth, { type: 'DATE' }),
+    A(n.address, { type: '', sub: [A(n.street, { type: 'VARCHAR(100)' }), A(n.number, { type: 'VARCHAR(10)' }), A(n.postcode, { type: 'CHAR(5)', constraint: "GLOB '[0-9][0-9][0-9][0-9][0-9]'" }), A(n.city, { type: 'VARCHAR(50)' })] })
+  ]);
+  const teacher = ent(n.Teacher, 60, 370, [A(n.phone, { type: 'VARCHAR(15)', max: 'N' })]);
+  const student = ent(n.Student, 400, 370, [
+    A(n.taxcode, { type: 'CHAR(16)', ident: 3 }),
+    A(n.age, { type: 'INT', constraint: 'BETWEEN 10 AND 25' }),
+    A(n.parentEmail, { type: 'VARCHAR(100)', min: 0 })
+  ]);
+  const vclass = ent(n.VClass, 40, 620, [
+    A(n.code, { type: 'VARCHAR(20)', ident: 1 }),
+    A(n.cname, { type: 'VARCHAR(20)' }),
+    A(n.subject, { type: 'VARCHAR(50)' }),
+    A(n.created, { type: 'DATE' }),
+    A(n.enrolled, { type: 'INT', constraint: '>= 0' })
+  ]);
+  const coin = ent(n.Coin, 290, 780, [
+    A(n.id, { type: 'INT', ident: 1, constraint: 'AUTO_INCREMENT' }),
+    A(n.milestone, { type: 'INT', constraint: '> 0' }),
+    A(n.when, { type: 'DATETIME' })
+  ]);
+  const game = ent(n.Game, 840, 460, [
+    A(n.gcode, { type: 'VARCHAR(10)', ident: 1 }),
+    A(n.title, { type: 'VARCHAR(100)' }),
+    A(n.short, { type: 'VARCHAR(160)' }),
+    A(n.long, { type: 'TEXT' }),
+    A(n.maxCoins, { type: 'INT', constraint: '> 0' }),
+    A(n.image, { type: 'VARCHAR(255)', min: 0, max: '3' })
+  ]);
+  const premium = ent(n.Premium, 850, 760, [
+    A(n.licence, { type: 'DECIMAL(8,2)', constraint: '>= 0' }),
+    A(n.expiry, { type: 'DATE' })
+  ]);
+  const topic = ent(n.Topic, 1180, 480, [
+    A(n.tname, { type: 'VARCHAR(50)', ident: 1 }),
+    A(n.tdesc, { type: 'VARCHAR(255)', min: 0 })
+  ]);
+  m.generalizations.push({ id: ERM.uid('g'), parent: user.id, children: [teacher.id, student.id], total: true });
+  m.generalizations.push({ id: ERM.uid('g'), parent: game.id, children: [premium.id], total: false });
+  const rel = (name, a, amin, amax, b, bmin, bmax, attrs = []) => {
+    const r = ERM.newRel(name, a.id, b.id);
+    r.ends[0].min = amin; r.ends[0].max = amax; r.ends[1].min = bmin; r.ends[1].max = bmax; r.attrs = attrs;
+    m.relationships.push(r); return r;
+  };
+  rel(n.creates, teacher, 0, 'N', vclass, 1, '1');
+  rel(n.enrolment, student, 0, 'N', vclass, 0, 'N', [A(n.enrolDate, { type: 'DATE' })]);
+  rel(n.inclusion, vclass, 0, 'N', game, 0, 'N', [A(n.addedOn, { type: 'DATE' })]);
+  rel(n.classification, game, 1, 'N', topic, 0, 'N');
+  rel(n.prerequisite, game, 0, 'N', game, 0, 'N');
+  rel(n.feedback, student, 0, 'N', game, 0, 'N', [A(n.score, { type: 'INT', constraint: 'BETWEEN 1 AND 5' }), A(n.comment, { type: 'VARCHAR(160)', min: 0 })]);
+  rel(n.collection, student, 0, 'N', coin, 1, '1');
+  rel(n.earnedIn, coin, 1, '1', game, 0, 'N');
+  rel(n.playedIn, coin, 1, '1', vclass, 0, 'N');
+
+  // logical design
+  const byName = (mm, x) => mm.entities.find((e) => e.name === x);
+  const attrOf = (e, x) => e.attrs.find((a) => a.name === x);
+  {
+    const st = ERM.logicalState(W, 'L1'); const mm = st.model;
+    const age = attrOf(byName(mm, n.Student), n.age); age.derived = true; age.removed = true;
+    const en = attrOf(byName(mm, n.VClass), n.enrolled); en.derived = true; en.removed = false;
+    st.decisions = { [age.id]: L.decisions.age, [en.id]: L.decisions.enrolled };
+  }
+  {
+    const st = ERM.logicalState(W, 'L2'); const mm = st.model;
+    const gU = mm.generalizations.find((g) => byName(mm, n.User).id === g.parent);
+    const gV = mm.generalizations.find((g) => byName(mm, n.Game).id === g.parent);
+    st.decisions = { [gU.id]: { s: 'parent-into-children', label: `${n.User} → ${n.Teacher}, ${n.Student}` }, [gV.id]: { s: 'children-into-parent', label: `${n.Game} → ${n.Premium}` } };
+    ERM.parentIntoChildren(mm, gU.id);
+    ERM.childrenIntoParent(mm, gV.id);
+    Object.assign(byName(mm, n.Teacher), { x: 40, y: 150 });
+    Object.assign(byName(mm, n.Student), { x: 400, y: 260 });
+  }
+  {
+    const st = ERM.logicalState(W, 'L3'); const mm = st.model; st.decisions = {};
+    [n.Teacher, n.Student].forEach((x) => {
+      const a = attrOf(byName(mm, x), n.address);
+      st.decisions[a.id] = { s: 'split', label: `${x}.${n.address} (${n.street}, ${n.number}, ${n.postcode}, ${n.city})` };
+      ERM.compositeSplit(mm, a.id, '');
+    });
+  }
+  {
+    const st = ERM.logicalState(W, 'L4'); const mm = st.model;
+    const tel = attrOf(byName(mm, n.Teacher), n.phone);
+    const img = attrOf(byName(mm, n.Game), n.image);
+    st.decisions = { [tel.id]: { s: n.Phone, label: `${n.Teacher}.${n.phone} (1,N)` }, [img.id]: { s: n.Image, label: `${n.Game}.${n.image} (0,3)` } };
+    ERM.multiToEntity(mm, tel.id, n.Phone, n.has);
+    ERM.multiToEntity(mm, img.id, n.Image, n.shows);
+    const ti = byName(mm, n.Phone); ti.x = 300; ti.y = 30; ti.attrs[0].name = n.phoneNumber;
+    const ii = byName(mm, n.Image); ii.x = 1180; ii.y = 740; ii.attrs[0].name = n.imageFile;
+  }
+  {
+    const st = ERM.logicalState(W, 'L5'); const mm = st.model; st.decisions = {};
+    const pick = (x, c) => { const e = byName(mm, x); st.decisions[e.id] = { s: String(c), label: x }; ERM.choosePK(mm, e.id, c); };
+    pick(n.Teacher, 1); pick(n.Student, 1); pick(n.VClass, 'ID'); pick(n.Game, 1);
+    pick(n.Topic, 1); pick(n.Coin, 1); pick(n.Phone, 1); pick(n.Image, 'ID');
+  }
+  W.notes = L.notes;
+  return { id: L.id, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-16', solution: W };
+}
+
+const traces = ['en', 'it'].map(build);
+fs.writeFileSync(path.join(__dirname, '..', 'traces', 'traces.js'),
+  '/* Traces published in EntiRelaTrail. Generated by tools/build_traces.js; it can be replaced by the file downloaded from the teacher area. */\nwindow.ERT_TRACES = ' + JSON.stringify(traces, null, 1) + ';\n');
+traces.forEach((x) => console.log(x.lang, x.solution.highlights.length, 'underlines;', x.solution.conceptual.entities.length, 'entities;',
+  'L5 keys:', x.solution.logical.L5.model.entities.map((e) => e.name + '(' + e.attrs.filter((a) => a.ident === 1).map((a) => a.name) + ')').join(' ')));

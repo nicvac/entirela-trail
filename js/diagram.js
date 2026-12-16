@@ -1,0 +1,289 @@
+/* EntiRelaTrail — graphical E-R schema editor (SVG, crow's foot notation as in the slides). */
+(function () {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const FONT = '"Patrick Hand", "Comic Neue", "Segoe Print", system-ui, sans-serif';
+  const LH = 20, PAD = 10, TITLE_H = 30;
+  const IDCOL = ['', '#e4572e', '#2e86de', '#17a589', '#8e44ad', '#d4a017', '#c0392b'];
+  let ctx;
+  const measure = (t, size = 16, bold = false) => {
+    if (!ctx) ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = `${bold ? 'bold ' : ''}${size}px ${FONT}`;
+    return ctx.measureText(t).width;
+  };
+  const el = (tag, attrs = {}, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const card = (a) => (String(a.min) === '1' && String(a.max) === '1') ? '' : ` (${a.min},${a.max})`;
+
+  function attrLines(attrs, o) {
+    const lines = [];
+    attrs.forEach((a) => {
+      let t = '- ' + a.name + card(a);
+      if (o.showTypes && a.type && !(a.sub || []).length) t += ' : ' + a.type;
+      if (a.unique) t += ' [U]';
+      lines.push({ a, text: t, indent: 0 });
+      (a.sub || []).forEach((s, i) => {
+        let st = (i === a.sub.length - 1 ? '└ ' : '├ ') + s.name + card(s);
+        if (o.showTypes && s.type) st += ' : ' + s.type;
+        lines.push({ a: s, text: st, indent: 1, parent: a });
+      });
+    });
+    return lines;
+  }
+  function boxSize(e, o) {
+    const lines = attrLines(e.attrs, o);
+    let w = measure(e.name.toUpperCase(), 17, true) + 2 * PAD;
+    lines.forEach((l) => { w = Math.max(w, measure(l.text, 16) + 2 * PAD + l.indent * 16); });
+    w = Math.max(120, Math.ceil(w));
+    const h = TITLE_H + Math.max(1, lines.length) * LH + (lines.length ? 8 : 0);
+    return { w, h, lines };
+  }
+  function clip(b, cx, cy, tx, ty) { // point on the border of box b towards (tx,ty)
+    const dx = tx - cx, dy = ty - cy;
+    if (!dx && !dy) return { x: cx, y: cy };
+    const sx = dx ? (b.w / 2) / Math.abs(dx) : Infinity, sy = dy ? (b.h / 2) / Math.abs(dy) : Infinity;
+    const s = Math.min(sx, sy);
+    return { x: cx + dx * s, y: cy + dy * s };
+  }
+  function drawEnd(g, P, u, min, max, color) {
+    const n = { x: -u.y, y: u.x };
+    const at = (d, k = 0) => ({ x: P.x + u.x * d + n.x * k, y: P.y + u.y * d + n.y * k });
+    const line = (a, b) => el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: color, 'stroke-width': 2 }, g);
+    const many = String(max) !== '1';
+    if (many) {
+      const q = at(16);
+      line(q, at(0, 9)); line(q, at(0, -9)); line(q, at(0));
+      if (String(max) !== 'N') { const t = at(14, 14); el('text', { x: t.x, y: t.y + 5, 'font-size': 13, fill: color, 'font-family': FONT, 'text-anchor': 'middle' }, g).textContent = max; }
+    } else line(at(9, 8), at(9, -8));
+    const d = many ? 26 : 22;
+    if (String(min) === '0') el('circle', { cx: at(d).x, cy: at(d).y, r: 5, fill: '#fff', stroke: color, 'stroke-width': 2 }, g);
+    else line(at(d - 2, 8), at(d - 2, -8));
+  }
+
+  function create(container, opts = {}) {
+    const st = { model: null, view: null, sel: null, opts: Object.assign({ editable: true, showTypes: false, showRemoved: true }, opts) };
+    container.classList.add('er-wrap');
+    const svg = el('svg', { class: 'er-svg', tabindex: 0 });
+    container.innerHTML = '';
+    container.appendChild(svg);
+    const tools = document.createElement('div');
+    tools.className = 'er-tools';
+    tools.innerHTML = `<button type="button" data-z="in" title="${t('er.zoomIn')}">+</button><button type="button" data-z="out" title="${t('er.zoomOut')}">−</button><button type="button" data-z="fit" title="${t('er.fit')}">⤢</button><label title="${t('er.showTypesTitle')}"><input type="checkbox" data-z="types"> ${t('er.types')}</label>`;
+    container.appendChild(tools);
+    tools.addEventListener('click', (ev) => {
+      const z = ev.target.getAttribute('data-z');
+      if (z === 'in') zoom(0.8); else if (z === 'out') zoom(1.25); else if (z === 'fit') fit();
+    });
+    tools.querySelector('[data-z=types]').addEventListener('change', (ev) => { st.opts.showTypes = ev.target.checked; render(); });
+
+    function zoom(f, cx, cy) {
+      const v = st.view; if (!v) return;
+      cx = cx === undefined ? v.x + v.w / 2 : cx; cy = cy === undefined ? v.y + v.h / 2 : cy;
+      st.view = { x: cx - (cx - v.x) * f, y: cy - (cy - v.y) * f, w: v.w * f, h: v.h * f };
+      applyView();
+    }
+    function applyView() { const v = st.view; svg.setAttribute('viewBox', `${v.x} ${v.y} ${v.w} ${v.h}`); }
+    function bounds() {
+      const m = st.model; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      (m ? m.entities : []).forEach((e) => { const b = boxSize(e, st.opts); x0 = Math.min(x0, e.x); y0 = Math.min(y0, e.y); x1 = Math.max(x1, e.x + b.w + 110); y1 = Math.max(y1, e.y + b.h + 40); });
+      if (x0 === Infinity) return { x: 0, y: 0, w: 900, h: 500 };
+      return { x: x0 - 40, y: y0 - 40, w: Math.max(400, x1 - x0 + 80), h: Math.max(300, y1 - y0 + 80) };
+    }
+    function fit() {
+      const b = bounds();
+      const r = container.clientWidth / Math.max(1, container.clientHeight);
+      if (b.w / b.h < r) { const nw = b.h * r; b.x -= (nw - b.w) / 2; b.w = nw; } else { const nh = b.w / r; b.y -= (nh - b.h) / 2; b.h = nh; }
+      st.view = b; applyView();
+    }
+    const toSvg = (ev) => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+    svg.addEventListener('wheel', (ev) => { ev.preventDefault(); const p = toSvg(ev); zoom(ev.deltaY > 0 ? 1.1 : 0.9, p.x, p.y); }, { passive: false });
+
+    let drag = null;
+    svg.addEventListener('pointerdown', (ev) => {
+      const hit = ev.target.closest('[data-id]');
+      const p = toSvg(ev);
+      if (hit) {
+        const id = hit.getAttribute('data-id'), kind = hit.getAttribute('data-kind');
+        const ent = kind === 'entity' ? st.model.entities.find((e) => e.id === id) : null;
+        drag = { id, kind, ent, sx: p.x, sy: p.y, ox: ent ? ent.x : 0, oy: ent ? ent.y : 0, moved: false };
+      } else drag = { pan: true, sx: ev.clientX, sy: ev.clientY, v: Object.assign({}, st.view), moved: false };
+      svg.setPointerCapture(ev.pointerId);
+    });
+    svg.addEventListener('pointermove', (ev) => {
+      if (!drag) return;
+      if (drag.pan) {
+        const k = st.view.w / svg.clientWidth;
+        const dx = (ev.clientX - drag.sx) * k, dy = (ev.clientY - drag.sy) * k;
+        if (Math.abs(dx) + Math.abs(dy) > 2) drag.moved = true;
+        st.view = Object.assign({}, drag.v, { x: drag.v.x - dx, y: drag.v.y - dy }); applyView();
+      } else if (drag.ent && st.opts.editable !== false) {
+        const p = toSvg(ev);
+        const dx = p.x - drag.sx, dy = p.y - drag.sy;
+        if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+        if (drag.moved) { drag.ent.x = Math.round(drag.ox + dx); drag.ent.y = Math.round(drag.oy + dy); render(); }
+      }
+    });
+    svg.addEventListener('pointerup', () => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (d.pan) { if (!d.moved) { st.sel = null; render(); st.opts.onSelect && st.opts.onSelect(null); } return; }
+      if (d.moved) { st.opts.onChange && st.opts.onChange('move'); return; }
+      st.sel = d.id; render();
+      st.opts.onSelect && st.opts.onSelect({ kind: d.kind, id: d.id });
+    });
+
+    function render() {
+      const m = st.model; svg.innerHTML = '';
+      if (!st.view) fit(); else applyView();
+      if (!m) return;
+      el('defs', {}, svg).innerHTML = '<filter id="er-sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".12"/></filter>';
+      const boxes = {};
+      m.entities.forEach((e) => { boxes[e.id] = Object.assign(boxSize(e, st.opts), { x: e.x, y: e.y }); });
+      const gLines = el('g', {}, svg), gBoxes = el('g', {}, svg), gLabels = el('g', {}, svg);
+      const ink = '#1d2a3a';
+      // hierarchies
+      m.generalizations.forEach((g) => {
+        const pb = boxes[g.parent]; if (!pb) return;
+        const kids = g.children.map((c) => boxes[c]).filter(Boolean); if (!kids.length) return;
+        const ax = pb.x + pb.w / 2, ay = pb.y + pb.h;
+        const top = Math.min(...kids.map((k) => k.y));
+        const gg = el('g', { 'data-id': g.id, 'data-kind': 'gen', class: 'er-gen' + (st.sel === g.id ? ' sel' : '') }, gLines);
+        const col = st.sel === g.id ? '#e4572e' : ink;
+        el('polygon', { points: `${ax},${ay} ${ax - 11},${ay + 16} ${ax + 11},${ay + 16}`, fill: g.total ? col : '#fff', stroke: col, 'stroke-width': 2 }, gg);
+        if (top > ay + 40) {
+          const bus = Math.max(ay + 30, top - 24);
+          el('line', { x1: ax, y1: ay + 16, x2: ax, y2: bus, stroke: col, 'stroke-width': 2 }, gg);
+          const xs = kids.map((k) => k.x + k.w / 2).concat([ax]);
+          el('line', { x1: Math.min(...xs), y1: bus, x2: Math.max(...xs), y2: bus, stroke: col, 'stroke-width': 2 }, gg);
+          kids.forEach((k) => el('line', { x1: k.x + k.w / 2, y1: bus, x2: k.x + k.w / 2, y2: k.y, stroke: col, 'stroke-width': 2 }, gg));
+        } else kids.forEach((k) => el('line', { x1: ax, y1: ay + 16, x2: k.x + k.w / 2, y2: k.y, stroke: col, 'stroke-width': 2 }, gg));
+        el('rect', { x: ax - 14, y: ay - 2, width: 28, height: 22, fill: 'transparent' }, gg);
+      });
+      // relationships
+      const pairCount = {};
+      m.relationships.forEach((r) => {
+        const [a, b] = r.ends.map((e) => boxes[e.entity]);
+        if (!a || !b) return;
+        const key = [r.ends[0].entity, r.ends[1].entity].sort().join('|');
+        const idx = pairCount[key] = (pairCount[key] || 0) + 1;
+        const sel = st.sel === r.id; const col = sel ? '#e4572e' : (r.removed ? '#c0392b' : ink);
+        const gr = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rel' + (sel ? ' sel' : '') + (r.removed ? ' removed' : '') }, gLines);
+        let lx, ly;
+        if (a === b) {
+          // recursive relationship: a loop over the top-right corner
+          const k = idx - 1;
+          const A = { x: a.x + a.w - 26 - k * 30, y: a.y }, B = { x: a.x + a.w, y: a.y + 24 + k * 22 };
+          const top = a.y - 48 - k * 24, right = a.x + a.w + 48 + k * 24;
+          el('path', { d: `M${A.x},${A.y} V${top} H${right} V${B.y} H${B.x}`, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-dasharray': r.removed ? '6 5' : null }, gr);
+          el('path', { d: `M${A.x},${A.y} V${top} H${right} V${B.y} H${B.x}`, fill: 'none', stroke: 'transparent', 'stroke-width': 14 }, gr);
+          drawEnd(gr, A, { x: 0, y: -1 }, r.ends[1].min, r.ends[1].max, col);
+          drawEnd(gr, B, { x: 1, y: 0 }, r.ends[0].min, r.ends[0].max, col);
+          labelRel(r, right + 6, top + 4, col, 'start');
+          return;
+        }
+        const ca = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, cb = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+        const len = Math.hypot(cb.x - ca.x, cb.y - ca.y) || 1;
+        const nrm = { x: -(cb.y - ca.y) / len, y: (cb.x - ca.x) / len };
+        const sign = [r.ends[0].entity, r.ends[1].entity].sort()[0] === r.ends[0].entity ? 1 : -1;
+        const off = (idx - 1) * 26 * (idx % 2 ? 1 : -1) * sign;
+        const sa = { x: ca.x + nrm.x * off, y: ca.y + nrm.y * off }, sb = { x: cb.x + nrm.x * off, y: cb.y + nrm.y * off };
+        const pa = clip(a, ca.x, ca.y, ca.x + (sb.x - sa.x), ca.y + (sb.y - sa.y));
+        const pb = clip(b, cb.x, cb.y, cb.x + (sa.x - sb.x), cb.y + (sa.y - sb.y));
+        pa.x += nrm.x * off; pa.y += nrm.y * off; pb.x += nrm.x * off; pb.y += nrm.y * off;
+        el('line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: col, 'stroke-width': 2, 'stroke-dasharray': r.removed ? '6 5' : null }, gr);
+        el('line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: 'transparent', 'stroke-width': 14 }, gr);
+        const u = { x: (pb.x - pa.x) / len, y: (pb.y - pa.y) / len }; const ul = Math.hypot(u.x, u.y) || 1; u.x /= ul; u.y /= ul;
+        // next to an entity we draw the participation of the OTHER entity
+        drawEnd(gr, pa, u, r.ends[1].min, r.ends[1].max, col);
+        drawEnd(gr, pb, { x: -u.x, y: -u.y }, r.ends[0].min, r.ends[0].max, col);
+        labelRel(r, (pa.x + pb.x) / 2, (pa.y + pb.y) / 2, col, 'middle');
+      });
+      function labelRel(r, x, y, col, anchor) {
+        const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' }, gLabels);
+        const lines = [r.name.toUpperCase()].concat(r.attrs.map((a) => '- ' + a.name + card(a) + (st.opts.showTypes && a.type ? ' : ' + a.type : '')));
+        const w = Math.max(...lines.map((t, i) => measure(t, i ? 15 : 14, !i))) + 12;
+        const h = lines.length * 18 + 6;
+        const x0 = anchor === 'middle' ? x - w / 2 : x;
+        el('rect', { x: x0, y: y - 13, width: w, height: h, rx: 5, fill: 'rgba(255,253,246,.92)', stroke: st.sel === r.id ? '#e4572e' : 'none' }, g);
+        lines.forEach((t, i) => {
+          const tx = el('text', { x: x0 + 6, y: y + 2 + i * 18, 'font-size': i ? 15 : 13, 'font-family': FONT, fill: i ? '#3b4a5c' : col, 'font-weight': i ? 'normal' : 'bold', 'letter-spacing': i ? 0 : 0.5 }, g);
+          tx.textContent = t;
+          if (r.removed) tx.setAttribute('text-decoration', 'line-through');
+          const ra = i ? r.attrs[i - 1] : null;
+          if (ra && ra.removed) { tx.setAttribute('text-decoration', 'line-through'); tx.setAttribute('fill', '#c0392b'); }
+        });
+      }
+      // entities
+      m.entities.forEach((e) => {
+        const b = boxes[e.id];
+        const sel = st.sel === e.id;
+        const g = el('g', { 'data-id': e.id, 'data-kind': 'entity', class: 'er-ent' + (sel ? ' sel' : '') + (e.removed ? ' removed' : ''), transform: `translate(${e.x},${e.y})` }, gBoxes);
+        el('rect', { x: 0, y: 0, width: b.w, height: b.h, rx: 3, fill: '#fffef9', stroke: sel ? '#e4572e' : ink, 'stroke-width': sel ? 3 : 2, filter: 'url(#er-sh)' }, g);
+        const t = el('text', { x: b.w / 2, y: 21, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 'bold', 'font-family': FONT, fill: ink, 'letter-spacing': 0.6 }, g);
+        t.textContent = e.name.toUpperCase();
+        if (b.lines.length) el('line', { x1: 0, y1: TITLE_H, x2: b.w, y2: TITLE_H, stroke: ink, 'stroke-width': 1.2 }, g);
+        b.lines.forEach((l, i) => {
+          const y = TITLE_H + 18 + i * LH;
+          const a = l.a;
+          let fill = '#1d2a3a';
+          if (a.isType || a.isTipo) fill = '#17a589'; else if (a.from) fill = '#2e86de'; else if (a.artificial) fill = '#8e44ad';
+          if (a.derived) fill = '#d35400';
+          if (a.removed || (l.parent && l.parent.removed)) fill = '#c0392b';
+          const tx = el('text', { x: PAD + l.indent * 16, y, 'font-size': 16, 'font-family': FONT, fill }, g);
+          tx.textContent = l.text;
+          if (a.removed) tx.setAttribute('text-decoration', 'line-through');
+          const id = a.ident || (l.parent && l.parent.ident);
+          if (id) {
+            const nameStart = PAD + l.indent * 16 + measure(l.indent ? l.text.slice(0, 2) : '- ', 16);
+            const nw = measure(a.name, 16);
+            el('line', { x1: nameStart, y1: y + 4, x2: nameStart + nw, y2: y + 4, stroke: IDCOL[id] || '#e4572e', 'stroke-width': 2.2 }, g);
+            if (id > 1) { const k = el('text', { x: nameStart + nw + 2, y: y - 6, 'font-size': 10, fill: IDCOL[id] || '#e4572e', 'font-family': 'system-ui' }, g); k.textContent = id; }
+          }
+          if (a.derived) { const k = el('text', { x: b.w - 8, y, 'font-size': 12, 'text-anchor': 'end', fill: '#d35400', 'font-family': 'system-ui' }, g); k.textContent = a.removed ? '✕' : '≡'; }
+        });
+      });
+    }
+    // JPEG image of the whole schema, with the hand-written font embedded (for PDFs)
+    function toPNG(scale = 2) {
+      return new Promise((resolve) => {
+        const b = bounds();
+        const clone = svg.cloneNode(true);
+        clone.setAttribute('xmlns', NS);
+        clone.setAttribute('viewBox', `${b.x} ${b.y} ${b.w} ${b.h}`);
+        clone.setAttribute('width', b.w); clone.setAttribute('height', b.h);
+        const style = document.createElementNS(NS, 'style');
+        style.textContent = window.ERT_FONT_WOFF2 ? `@font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,${window.ERT_FONT_WOFF2}) format("woff2");}` : '';
+        clone.insertBefore(style, clone.firstChild);
+        const bg = document.createElementNS(NS, 'rect');
+        Object.entries({ x: b.x, y: b.y, width: b.w, height: b.h, fill: '#ffffff' }).forEach(([k, v]) => bg.setAttribute(k, v));
+        clone.insertBefore(bg, style.nextSibling);
+        const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(clone));
+        const img = new Image();
+        img.onload = () => {
+          setTimeout(() => {
+            const c = document.createElement('canvas'); c.width = Math.round(b.w * scale); c.height = Math.round(b.h * scale);
+            const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+            resolve({ data: c.toDataURL('image/jpeg', 0.86), w: b.w, h: b.h });
+          }, 60);
+        };
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+    st.api = {
+      toPNG,
+      setModel(m, o = {}) { st.model = m; Object.assign(st.opts, o); render(); return st.api; },
+      render, fit: () => { fit(); render(); },
+      select(id) { st.sel = id; render(); },
+      get selected() { return st.sel; },
+      svg
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (st.model) render(); });
+    return st.api;
+  }
+  window.ERDiagram = { create, boxSize, measure };
+})();

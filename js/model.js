@@ -1,0 +1,231 @@
+/* EntiRelaTrail — data model and logical-design transformations.
+   Works in the browser (window.ERM) and in Node (module.exports). */
+(function (root) {
+  'use strict';
+  const ERM = {};
+
+  /* ---------- utilities ---------- */
+  ERM.uid = (p = 'x') => p + Math.random().toString(36).slice(2, 9);
+  ERM.clone = (o) => JSON.parse(JSON.stringify(o));
+  ERM.norm = (s) => (s || '').toString().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  // rough word stem: drops a final vowel or plural "s" (studenti/studente, students/student)
+  const stemWord = (w) => w.replace(/([^s])s$/, '$1').replace(/[aeiou]$/, '').replace(/h$/, '');
+  ERM.stem = (s) => ERM.norm(s).split(' ').filter(Boolean).map(stemWord).join(' ');
+  ERM.sameName = (a, b) => {
+    const sa = ERM.stem(a), sb = ERM.stem(b);
+    if (!sa || !sb) return false;
+    return sa === sb || sa.replace(/ /g, '') === sb.replace(/ /g, '');
+  };
+  // compatible attribute names: equal, or one is the suffix of the other (address_street ~ street)
+  ERM.attrMatch = (a, b) => {
+    if (ERM.sameName(a, b)) return true;
+    const sa = ERM.stem(a), sb = ERM.stem(b);
+    return (sa.length > 2 && sb.endsWith(' ' + sa)) || (sb.length > 2 && sa.endsWith(' ' + sb));
+  };
+  ERM.ident = (s) => ERM.norm((s || '').replace(/\(.*?\)/g, '')).split(' ').slice(0, 3).join('_');
+
+  // names the transformations create; the app sets them from the current language
+  ERM.names = { type: 'type', id: 'id' };
+
+  ERM.COLORS = ['#e4572e', '#2e86de', '#17a589', '#8e44ad', '#d4a017', '#c0392b', '#16a085', '#d35400', '#2c3e50', '#e84393', '#6d4c41', '#0097a7'];
+  ERM.STYLES = ['solid', 'dashed', 'wavy', 'double', 'dotted'];
+  ERM.KINDS = ['entity', 'relationship', 'attribute', 'derived'];
+  ERM.SQL_TYPES = ['INT', 'SMALLINT', 'DECIMAL(8,2)', 'CHAR(1)', 'CHAR(5)', 'CHAR(16)', 'VARCHAR(10)', 'VARCHAR(20)', 'VARCHAR(30)', 'VARCHAR(50)', 'VARCHAR(100)', 'VARCHAR(160)', 'VARCHAR(255)', 'TEXT', 'DATE', 'TIME', 'DATETIME', 'BOOLEAN'];
+
+  /* ---------- student work (also used for the reference solution) ---------- */
+  ERM.emptyModel = () => ({ entities: [], generalizations: [], relationships: [] });
+  ERM.emptyWork = (traceId) => ({
+    traceId, version: 2, updated: null,
+    highlights: [],       // {id,start,end,term}
+    terms: [],            // {id,name,color,style,parent,description,synonyms,links[],kind}
+    structured: {},       // termId -> {classifications,data,links}
+    coverage: {},         // sentence index -> true
+    conceptual: ERM.emptyModel(),
+    logical: {},          // L1..L5 -> {model, decisions}
+    notes: {},            // explanation per step (reference solutions)
+    done: {}
+  });
+  ERM.newAttr = (name, o = {}) => Object.assign({ id: ERM.uid('a'), name: name || 'attribute', type: 'VARCHAR(50)', constraint: '', min: 1, max: '1', ident: 0, sub: [] }, o);
+  ERM.newEntity = (name, x = 40, y = 40) => ({ id: ERM.uid('e'), name: name || 'Entity', x, y, attrs: [] });
+  ERM.newRel = (name, a, b) => ({ id: ERM.uid('r'), name: name || 'relationship', ends: [{ entity: a, min: 0, max: 'N' }, { entity: b, min: 0, max: 'N' }], attrs: [] });
+
+  ERM.card = (min, max) => `(${min},${max})`;
+  ERM.isMulti = (a) => a.max !== '1' && a.max !== 1;
+  ERM.entity = (m, id) => m.entities.find((e) => e.id === id);
+  ERM.owners = (m) => [...m.entities, ...m.relationships];
+  ERM.findAttr = (m, attrId) => {
+    for (const o of ERM.owners(m)) {
+      const i = o.attrs.findIndex((a) => a.id === attrId);
+      if (i >= 0) return { owner: o, list: o.attrs, idx: i, attr: o.attrs[i] };
+      for (const a of o.attrs) {
+        const j = (a.sub || []).findIndex((s) => s.id === attrId);
+        if (j >= 0) return { owner: o, list: a.sub, idx: j, attr: a.sub[j], parent: a };
+      }
+    }
+    return null;
+  };
+  ERM.removeEntity = (m, id) => {
+    m.entities = m.entities.filter((e) => e.id !== id);
+    m.relationships = m.relationships.filter((r) => !r.ends.some((e) => e.entity === id));
+    m.generalizations.forEach((g) => { g.children = g.children.filter((c) => c !== id); });
+    m.generalizations = m.generalizations.filter((g) => g.parent !== id && g.children.length);
+  };
+  // drops the items marked as removed (redundancy analysis)
+  ERM.purge = (m) => {
+    m = ERM.clone(m);
+    m.entities.filter((e) => e.removed).forEach((e) => ERM.removeEntity(m, e.id));
+    m.relationships = m.relationships.filter((r) => !r.removed);
+    ERM.owners(m).forEach((o) => {
+      o.attrs = o.attrs.filter((a) => !a.removed);
+      o.attrs.forEach((a) => { delete a.derived; a.sub = (a.sub || []).filter((s) => !s.removed); });
+      delete o.derived;
+    });
+    return m;
+  };
+  // renumbers the identifiers of an entity 1, 2, 3… in order of appearance
+  ERM.compactGroups = (ent) => {
+    const map = {}; let n = 0;
+    ent.attrs.forEach((a) => { if (a.ident && !map[a.ident]) map[a.ident] = ++n; });
+    ent.attrs.forEach((a) => { if (a.ident) a.ident = map[a.ident]; (a.sub || []).forEach((s) => { if (s.ident && map[s.ident]) s.ident = map[s.ident]; }); });
+    return ent;
+  };
+  ERM.identGroups = (ent) => {
+    const g = {};
+    ent.attrs.forEach((a) => { if (a.ident) (g[a.ident] = g[a.ident] || []).push(a); });
+    return g;
+  };
+
+  /* ---------- logical design transformations ---------- */
+  const maxGroup = (ent) => ent.attrs.reduce((m, a) => Math.max(m, a.ident || 0), 0);
+  const recloneAttr = (a) => { const c = ERM.clone(a); c.id = ERM.uid('a'); (c.sub || []).forEach((s) => { s.id = ERM.uid('a'); }); return c; };
+  const snake = (s) => ERM.norm(s).replace(/ /g, '_');
+
+  // L2 – children merged into the parent
+  ERM.childrenIntoParent = (m, genId) => {
+    const g = m.generalizations.find((x) => x.id === genId); if (!g) return m;
+    const parent = ERM.entity(m, g.parent);
+    const names = [];
+    g.children.forEach((cid) => {
+      const child = ERM.entity(m, cid); if (!child) return;
+      names.push(snake(child.name));
+      const base = maxGroup(parent);
+      child.attrs.forEach((a) => { const c = recloneAttr(a); c.min = 0; if (c.ident) c.ident += base; c.from = child.name; parent.attrs.push(c); });
+      m.relationships.forEach((r) => r.ends.forEach((e) => { if (e.entity === cid) { e.entity = parent.id; e.min = 0; } }));
+      m.generalizations.forEach((o) => { if (o.id !== g.id) { if (o.parent === cid) o.parent = parent.id; o.children = o.children.map((x) => (x === cid ? parent.id : x)); } });
+      m.entities = m.entities.filter((e) => e.id !== cid);
+    });
+    if (!g.total) names.push(snake(parent.name));
+    parent.attrs.push(ERM.newAttr(ERM.names.type, { type: 'VARCHAR(20)', constraint: 'IN (' + names.map((n) => `'${n}'`).join(', ') + ')', isType: true }));
+    ERM.compactGroups(parent);
+    m.generalizations = m.generalizations.filter((x) => x.id !== genId);
+    return m;
+  };
+  // L2 – parent merged into the children
+  ERM.parentIntoChildren = (m, genId) => {
+    const g = m.generalizations.find((x) => x.id === genId); if (!g) return m;
+    const parent = ERM.entity(m, g.parent);
+    const prels = m.relationships.filter((r) => r.ends.some((e) => e.entity === parent.id));
+    g.children.forEach((cid) => {
+      const child = ERM.entity(m, cid); if (!child) return;
+      const base = maxGroup(parent);
+      child.attrs.forEach((a) => { if (a.ident) a.ident += base; });
+      child.attrs = [...parent.attrs.map(recloneAttr), ...child.attrs];
+      prels.forEach((r) => {
+        const nr = ERM.clone(r); nr.id = ERM.uid('r');
+        nr.name = r.name + (g.children.length > 1 ? '_' + snake(child.name) : '');
+        nr.ends.forEach((e) => { if (e.entity === parent.id) e.entity = cid; });
+        nr.attrs.forEach((a) => { a.id = ERM.uid('a'); });
+        m.relationships.push(nr);
+      });
+      ERM.compactGroups(child);
+    });
+    m.relationships = m.relationships.filter((r) => !prels.includes(r));
+    m.generalizations = m.generalizations.filter((x) => x.id !== genId);
+    m.generalizations.forEach((o) => { if (o.parent === parent.id) o.parent = g.children[0]; o.children = o.children.filter((c) => c !== parent.id); });
+    m.entities = m.entities.filter((e) => e.id !== parent.id);
+    return m;
+  };
+  // L3 – composite attributes
+  ERM.compositeMerge = (m, attrId, name, type) => {
+    const f = ERM.findAttr(m, attrId); if (!f) return m;
+    f.attr.name = name || f.attr.name; f.attr.type = type || 'VARCHAR(255)'; f.attr.sub = []; f.attr.constraint = '';
+    return m;
+  };
+  ERM.compositeSplit = (m, attrId, prefix) => {
+    const f = ERM.findAttr(m, attrId); if (!f) return m;
+    const a = f.attr;
+    const p = prefix === undefined ? a.name + '_' : prefix;
+    const subs = (a.sub || []).map((s) => Object.assign(recloneAttr(s), { name: p + s.name, min: Math.min(a.min, s.min === undefined ? 1 : s.min), max: '1', ident: a.ident }));
+    f.list.splice(f.idx, 1, ...subs);
+    return m;
+  };
+  // L4 – multivalued attribute -> new entity + relationship
+  ERM.multiToEntity = (m, attrId, entName, relName) => {
+    const f = ERM.findAttr(m, attrId); if (!f) return m;
+    const a = f.attr, owner = f.owner;
+    const ne = ERM.newEntity(entName || a.name, (owner.x || 60) + 40, (owner.y || 60) + 260);
+    const na = recloneAttr(a); na.min = 1; na.max = '1'; na.ident = 1;
+    (na.sub || []).forEach((s) => { s.ident = 1; });
+    ne.attrs.push(na);
+    m.entities.push(ne);
+    const r = ERM.newRel(relName || 'has', owner.id, ne.id);
+    r.ends[0].min = a.min; r.ends[0].max = a.max === 1 ? '1' : String(a.max);
+    r.ends[1].min = 1; r.ends[1].max = '1';
+    m.relationships.push(r);
+    f.list.splice(f.idx, 1);
+    return m;
+  };
+  // L5 – choice of the primary identifier
+  ERM.choosePK = (m, entityId, choice) => {
+    const e = ERM.entity(m, entityId); if (!e) return m;
+    if (choice === 'ID') {
+      e.attrs.forEach((a) => { if (a.ident) { a.unique = a.ident; a.ident = 0; } });
+      e.attrs.unshift(ERM.newAttr(ERM.names.id, { type: 'INT', constraint: 'AUTO_INCREMENT', ident: 1, artificial: true }));
+    } else {
+      const g = Number(choice);
+      e.attrs.forEach((a) => {
+        if (a.ident === g) { a.ident = 1; delete a.unique; } else if (a.ident) { a.unique = a.ident; a.ident = 0; }
+      });
+    }
+    e.pkChosen = true;
+    return m;
+  };
+  // identifier checks (slides, step 5): returns {lvl, key, vars}
+  ERM.pkIssues = (e) => {
+    const out = [];
+    const groups = ERM.identGroups(e);
+    const keys = Object.keys(groups);
+    if (!keys.length) out.push({ lvl: 'miss', key: 'pk.none' });
+    if (keys.length > 1) out.push({ lvl: 'warn', key: 'pk.many', vars: { n: keys.length } });
+    keys.forEach((k) => {
+      const g = groups[k];
+      if (g.some((a) => a.min === 0 || a.min === '0')) out.push({ lvl: 'miss', key: 'pk.nullable', vars: { n: k, attrs: g.map((a) => a.name).join(', ') } });
+      if (g.length > 2) out.push({ lvl: 'warn', key: 'pk.long', vars: { n: k, count: g.length } });
+    });
+    return out;
+  };
+
+  /* ---------- steps ---------- */
+  ERM.LSTEPS = ['L1', 'L2', 'L3', 'L4', 'L5'];
+  ERM.prevLogicalModel = (work, step) => {
+    const i = ERM.LSTEPS.indexOf(step);
+    if (i <= 0) return ERM.clone(work.conceptual);
+    const prev = work.logical[ERM.LSTEPS[i - 1]];
+    const base = prev ? prev.model : ERM.prevLogicalModel(work, ERM.LSTEPS[i - 1]);
+    return ERM.purge(base);
+  };
+  ERM.logicalState = (work, step) => {
+    if (!work.logical[step]) work.logical[step] = { model: ERM.prevLogicalModel(work, step), decisions: {} };
+    return work.logical[step];
+  };
+  ERM.entityTerms = (work) => work.terms.filter((t) => t.kind === 'entity');
+  ERM.sentences = (text) => {
+    const out = []; const re = /[^.!?\n]+[.!?]*/g; let m;
+    while ((m = re.exec(text))) { if (m[0].trim().length > 2) out.push({ start: m.index, end: m.index + m[0].length, text: m[0] }); }
+    return out;
+  };
+
+  root.ERM = ERM;
+  if (typeof module !== 'undefined' && module.exports) module.exports = ERM;
+})(typeof window !== 'undefined' ? window : globalThis);
