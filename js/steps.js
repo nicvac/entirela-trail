@@ -691,10 +691,10 @@
     slides: [],
     render(el, ctx) {
       const w = ctx.work;
-      const list = STEPS.filter((s) => s.group).map((s) => h('li', (w.done[s.id] ? '✅ ' : '⬜ ') + `${s.num} – ${s.title}`));
-      const actions = [h('button.btn.primary.keep', { onclick: () => ctx.exportWork() }, '⇩ ' + t('end.export')), h('button.btn.keep', { onclick: () => ctx.print() }, '🖨 ' + t('end.print'))];
-      if (ctx.canSolve) actions.push(h('button.btn.green.keep', { onclick: () => ctx.fullSolution() }, '💡 ' + t('end.fullSolution')));
-      if (ctx.canReview) actions.push(h('button.btn.blue.keep', { onclick: () => ctx.aiReview(null) }, '🤖 ' + t('end.aiReview')));
+      const list = STEPS.filter((s) => s.group).map((s) => h('li', { style: { color: w.done[s.id] ? 'var(--ok)' : 'var(--muted)' } }, UI.icon(w.done[s.id] ? 'check' : 'circle'), ' ', h('span', { style: { color: 'var(--ink)' } }, `${s.num} – ${s.title}`)));
+      const actions = [h('button.btn.primary.keep', { onclick: () => ctx.exportWork() }, UI.icon('download'), t('end.export')), h('button.btn.keep', { onclick: () => ctx.print() }, UI.icon('print'), t('end.print'))];
+      if (ctx.canSolve) actions.push(h('button.btn.green.keep', { onclick: () => ctx.fullSolution() }, UI.icon('bulb'), t('end.fullSolution')));
+      if (ctx.canReview) actions.push(h('button.btn.blue.keep', { onclick: () => ctx.aiReview(null) }, UI.icon('ai'), t('end.aiReview')));
       el.append(h('div.card', h('h3', t('end.status')), h('ul', { style: { listStyle: 'none', paddingLeft: 0, lineHeight: 1.9 } }, list),
         h('div.row', { style: { marginTop: '10px' } }, actions),
         ctx.canReview ? h('p.small.muted', { style: { marginTop: '10px' } }, t('end.aiHelp')) : null));

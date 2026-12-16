@@ -22,7 +22,7 @@
   window.addEventListener('DOMContentLoaded', render);
 
   function languageButton() {
-    return h('button.btn.small', { onclick: languageDialog, title: t('ui.language') }, '🌐 ' + I18n.lang.toUpperCase());
+    return h('button.btn.small', { onclick: languageDialog, title: t('ui.language') }, UI.icon('globe'), I18n.lang.toUpperCase());
   }
   function languageDialog() {
     const list = h('div.list');
@@ -37,16 +37,24 @@
     };
     draw([]);
     const note = h('p.small.muted', t('ui.languagesLoading'));
-    const md = modal('🌐 ' + t('ui.language') + (I18n.lang === 'en' ? '' : ' · Language'), h('div', list, note), { narrow: true });
+    const md = modal([UI.icon('globe'), t('ui.language') + (I18n.lang === 'en' ? '' : ' · Language')], h('div', list, note), { narrow: true });
     I18n.remote().then((codes) => { draw(codes); note.textContent = t('ui.languagesHint'); }).catch(() => { note.textContent = t('ui.languagesOffline'); });
   }
   function topbar(extra = [], traceTitle = '') {
     const st = Store.student();
+    const logo = h('span', { html: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="9" width="12" height="14" rx="2.5" fill="#d9e9fb" stroke="#4e7cab" stroke-width="1.6"/><path d="M4.5 14.5h6M4.5 18h4" stroke="#4e7cab" stroke-width="1.4"/><path d="M13.5 16H18" stroke="var(--ink2)" stroke-width="1.6"/><path d="M24.5 9.5l6.5 6.5-6.5 6.5-6.5-6.5z" fill="#d9f1df" stroke="#47925b" stroke-width="1.6"/></svg>' });
     return h('div.topbar',
-      h('div.brand', { onclick: () => go(''), title: t('ui.home') }, h('span.logo', 'E-R'), APP),
+      h('div.brand', { onclick: () => go(''), title: t('ui.home') }, logo.firstChild, h('b', APP)),
       h('div.trace', traceTitle),
-      st.name ? h('div.who', `👤 ${st.name}${st.className ? ' · ' + st.className : ''}`) : null,
-      ...extra, languageButton());
+      st.name ? h('div.who', UI.icon('user'), `${st.name}${st.className ? ' · ' + st.className : ''}`) : null,
+      ...extra, languageButton(), themeButton());
+  }
+  function themeButton() {
+    const b = h('button.btn.small.theme', { type: 'button', title: t('ui.themeTitle'), 'aria-label': t('ui.themeTitle') });
+    const draw = () => { const dark = UI.theme.get() === 'dark'; b.innerHTML = ''; b.append(UI.icon(dark ? 'sun' : 'moon'), h('span.lbl', dark ? t('ui.themeLight') : t('ui.themeDark'))); };
+    b.addEventListener('click', () => { UI.theme.toggle(); draw(); });
+    draw();
+    return b;
   }
 
   /* ====================================================================== */
@@ -98,14 +106,14 @@
           const done = w ? work.filter((s) => w.done[s.id]).length : 0;
           return h('div.tcard',
             h('h3', x.title), h('div.small.muted', x.source || ''),
-            x.exam ? h('div', h('span.badge-s.exam', '📝 ' + t('exam.badge'))) : null,
+            x.exam ? h('div', h('span.badge-s.exam', UI.icon('exam'), t('exam.badge'))) : null,
             h('div.ex', x.text),
             h('div.meter', work.map((s) => h('i', { class: w && w.done[s.id] ? 'on' : '', title: s.title }))),
             h('div.small.muted', w ? t('home.progress', { done, n: work.length }) : t('home.notStarted')),
             h('div.row', h('button.btn.primary', { onclick: () => go(`t/${x.id}/${w ? lastStep(w) : 'INTRO'}`) }, w ? t('home.continue') : t('home.start')),
               w ? h('button.btn.small.ghost.danger', { onclick: () => UI.confirm(t('home.restartQ'), () => { Store.resetWork(x.id); render(); }) }, t('home.restart')) : null));
         })) : h('p.muted', t('home.noTraces')),
-        h('div.row', { style: { marginTop: '22px' } }, h('button.btn', { onclick: importWork }, '⇧ ' + t('home.resume')))));
+        h('div.row', { style: { marginTop: '22px' } }, h('button.btn', { onclick: importWork }, UI.icon('upload'), t('home.resume')))));
   }
   const lastStep = (w) => { const s = STEPS.filter((x) => x.group && w.done[x.id]).pop(); if (!s) return 'C1'; const i = STEPS.indexOf(s); return (STEPS[i + 1] || s).id; };
 
@@ -153,13 +161,13 @@
     };
 
     const extra = [];
-    if (mode === 'student') extra.push(h('button.btn.small', { onclick: () => exportWork(ctx) }, '⇩ ' + t('ui.export')), h('button.btn.small', { onclick: importWork }, '⇧ ' + t('ui.import')), h('button.btn.small', { onclick: ctx.print }, '🖨 ' + t('ui.print')));
-    if (mode === 'author') extra.push(h('button.btn.small', { onclick: () => { Store.saveTrace(trace); toast(t('admin.saved')); } }, '💾 ' + t('ui.save')), h('button.btn.small', { onclick: () => { Store.saveTrace(trace); App.author = null; go('admin'); } }, t('ui.exit')));
-    if (mode === 'review') extra.push(h('button.btn.small', { onclick: ctx.print }, '🖨 ' + t('ui.print')), h('button.btn.small', { onclick: () => { App.review = null; go('admin'); } }, t('ui.close')));
+    if (mode === 'student') extra.push(h('button.btn.small', { onclick: () => exportWork(ctx) }, UI.icon('download'), t('ui.export')), h('button.btn.small', { onclick: importWork }, UI.icon('upload'), t('ui.import')), h('button.btn.small', { onclick: ctx.print }, UI.icon('print'), t('ui.print')));
+    if (mode === 'author') extra.push(h('button.btn.small', { onclick: () => { Store.saveTrace(trace); toast(t('admin.saved')); } }, UI.icon('save'), t('ui.save')), h('button.btn.small', { onclick: () => { Store.saveTrace(trace); App.author = null; go('admin'); } }, t('ui.exit')));
+    if (mode === 'review') extra.push(h('button.btn.small', { onclick: ctx.print }, UI.icon('print'), t('ui.print')), h('button.btn.small', { onclick: () => { App.review = null; go('admin'); } }, t('ui.close')));
     root.appendChild(topbar(extra, trace.title));
-    if (mode === 'author') root.appendChild(h('div.author-banner', '✎ ' + t('author.banner')));
-    if (mode === 'review') root.appendChild(h('div.review-banner', '👁 ' + t('review.banner', { name: (App.reviewMeta && App.reviewMeta.name) || t('review.student'), className: (App.reviewMeta && App.reviewMeta.className) || '' })));
-    if (exam) root.appendChild(h('div.exam-banner', '📝 ' + t('exam.banner')));
+    if (mode === 'author') root.appendChild(h('div.author-banner', UI.icon('pencil'), t('author.banner')));
+    if (mode === 'review') root.appendChild(h('div.review-banner', UI.icon('eye'), t('review.banner', { name: (App.reviewMeta && App.reviewMeta.name) || t('review.student'), className: (App.reviewMeta && App.reviewMeta.className) || '' })));
+    if (exam) root.appendChild(h('div.exam-banner', UI.icon('exam'), t('exam.banner')));
 
     // side menu
     const side = h('nav.sidebar');
@@ -174,10 +182,10 @@
 
     // header
     const actions = h('div.actions');
-    if (stp.group && ctx.canSolve) actions.append(h('button.btn.green.keep', { onclick: () => showSolution(ctx, stp) }, '💡 ' + t('ui.solution')));
+    if (stp.group && ctx.canSolve) actions.append(h('button.btn.green.keep', { onclick: () => showSolution(ctx, stp) }, UI.icon('bulb'), t('ui.solution')));
     if (stp.group && ctx.canReview) {
       const ok = mode === 'review' || ctx.work.done[stp.id];
-      actions.append(h('button.btn.blue.keep', { disabled: !ok, title: ok ? t('ai.buttonTitle') : t('ai.needDone'), onclick: () => ctx.aiReview(stp.id) }, '🤖 ' + t('ai.button')));
+      actions.append(h('button.btn.blue.keep', { disabled: !ok, title: ok ? t('ai.buttonTitle') : t('ai.needDone'), onclick: () => ctx.aiReview(stp.id) }, UI.icon('ai'), t('ai.button')));
     }
     if (stp.group && !ctx.ro && !ctx.author) {
       actions.appendChild(h('button.btn' + (ctx.work.done[stp.id] ? '' : '.primary'), {
@@ -219,7 +227,7 @@
     const sc = { trace: ctx.trace, work: sol, ro: true, save() {}, uiPrefix: 'SOL_', rerender() {} };
     const note = (sol.notes || {})[stp.id];
     const area = h('fieldset.ro', { disabled: true });
-    modal('💡 ' + t('ui.solution') + ' – ' + stp.title, h('div',
+    modal([UI.icon('bulb'), t('ui.solution') + ' – ' + stp.title], h('div',
       h('div.warnbox', { style: { marginBottom: '12px' } }, t('sol.notUnique')),
       note ? h('div.solnote', h('b', t('sol.why') + ' '), note) : null, area));
     sc.rerender = () => { area.innerHTML = ''; stp.render(area, sc); };
@@ -282,10 +290,10 @@
         h('td.small', h('label.row', { title: t('admin.examTitle') }, h('input', { type: 'checkbox', checked: !!x.exam, onchange: setFlag('exam') }), t('admin.exam')),
           x.exam ? h('label.row', h('input', { type: 'checkbox', checked: !!x.examHideSlides, onchange: setFlag('examHideSlides') }), t('admin.examHideSlides')) : null),
         h('td', h('div.row',
-          h('button.btn.small', { disabled: !!x.solutionWithheld, title: x.solutionWithheld ? t('admin.withheldNote') : '', onclick: () => { App.author = null; go(`a/${x.id}/C1`); } }, '✎ ' + t('ui.solution')),
-          h('button.btn.small', { onclick: () => showLink(x), title: t('admin.linkTitle') }, '🔗 ' + t('admin.link')),
+          h('button.btn.small', { disabled: !!x.solutionWithheld, title: x.solutionWithheld ? t('admin.withheldNote') : '', onclick: () => { App.author = null; go(`a/${x.id}/C1`); } }, UI.icon('pencil'), t('ui.solution')),
+          h('button.btn.small', { onclick: () => showLink(x), title: t('admin.linkTitle') }, UI.icon('link'), t('admin.link')),
           h('button.btn.small', { onclick: () => traceForm(x) }, t('admin.text')),
-          h('button.btn.small', { onclick: () => download(`trace_${slug(x.title)}.json`, JSON.stringify(Object.assign({ type: 'entirelatrail-trace' }, strip(x)), null, 1)) }, '⇩ JSON'),
+          h('button.btn.small', { onclick: () => download(`trace_${slug(x.title)}.json`, JSON.stringify(Object.assign({ type: 'entirelatrail-trace' }, strip(x)), null, 1)) }, UI.icon('download'), 'JSON'),
           hidden ? h('button.btn.small', { onclick: () => { Store.unhide(x.id); if (x.published === false) { const c = strip(x); c.published = true; Store.saveTrace(c); } render(); } }, t('admin.show'))
             : h('button.btn.small', { onclick: () => { if (x.origin === 'published' && !x.overrides) Store.deleteTrace(x.id); else { const c = strip(x); c.published = false; Store.saveTrace(c); } render(); } }, t('admin.hide')),
           x.origin === 'local' ? h('button.btn.small.danger', { onclick: () => UI.confirm(x.overrides ? t('admin.restoreQ') : t('admin.deleteQ', { title: x.title }), () => { Store.deleteTrace(x.id); if (x.overrides) Store.unhide(x.id); render(); }) }, x.overrides ? t('admin.restore') : t('ui.delete')) : null)));
@@ -294,19 +302,19 @@
       h('div.row', { style: { marginBottom: '14px' } }, h('h1', { style: { fontSize: '38px' } }, t('home.teacherArea')), h('span.spacer'), h('button.btn.small', { onclick: () => { Store.setAdmin(false); render(); } }, t('ui.exit'))),
       h('div.card', h('div.row', h('h3', t('admin.traces')), h('span.spacer'),
         h('button.btn.primary', { onclick: () => traceForm(null) }, '+ ' + t('admin.newTrace')),
-        h('button.btn', { onclick: importTrace }, '⇧ ' + t('admin.importTrace'))),
+        h('button.btn', { onclick: importTrace }, UI.icon('upload'), t('admin.importTrace'))),
         h('table.grid', h('thead', h('tr', h('th', t('admin.colTrace')), h('th', t('admin.colLanguage')), h('th', t('admin.colOrigin')), h('th', t('admin.colSolution')), h('th', t('admin.colExam')), h('th', t('admin.colActions')))), tb)),
       h('div.card', h('h3', t('admin.examTitleCard')), h('div', { html: t('admin.examHelp') })),
       h('div.card', h('h3', t('admin.publishTitle')), h('p', { html: t('admin.publishHelp') }),
-        h('button.btn.blue', { onclick: () => download('traces.js', Store.exportLibraryJS(), 'text/javascript') }, '⇩ ' + t('admin.downloadTraces'))),
+        h('button.btn.blue', { onclick: () => download('traces.js', Store.exportLibraryJS(), 'text/javascript') }, UI.icon('download'), t('admin.downloadTraces'))),
       h('div.card', h('h3', t('admin.reviewTitle')), h('p', t('admin.reviewHelp')),
-        h('button.btn', { onclick: openReview }, '⇧ ' + t('admin.openWork'))),
+        h('button.btn', { onclick: openReview }, UI.icon('upload'), t('admin.openWork'))),
       h('div.card', h('h3', t('admin.passwordTitle')), h('p.small', { html: t('admin.passwordHelp') }), passwordTool()));
   }
   function showLink(x) {
     const url = traceLink(x);
     const inp = h('input', { value: url, readonly: true, style: { width: '100%' }, onclick: (e) => e.target.select() });
-    UI.modal('🔗 ' + t('admin.link') + ' – ' + x.title, h('div', h('p.small', t('admin.linkHelp')), inp), {
+    UI.modal([UI.icon('link'), t('admin.link') + ' – ' + x.title], h('div', h('p.small', t('admin.linkHelp')), inp), {
       narrow: true,
       actions: [h('button.btn.primary', { onclick: () => { try { navigator.clipboard.writeText(url).then(() => toast(t('admin.linkCopied')), () => inp.select()); } catch (e) { inp.select(); } } }, t('admin.copy'))]
     });
@@ -325,7 +333,7 @@
   }
   function passwordTool() {
     const a = h('input', { type: 'password', placeholder: t('admin.newPasswordPh') });
-    const out = h('pre', { style: { whiteSpace: 'pre-wrap', background: '#fff', padding: '8px', borderRadius: '8px', border: '1px solid var(--line)', display: 'none' } });
+    const out = h('pre', { style: { whiteSpace: 'pre-wrap', background: 'var(--paper)', padding: '8px', borderRadius: '8px', border: '1px solid var(--line)', display: 'none' } });
     return h('div', h('div.row', a, h('button.btn.small', { onclick: async () => { if (!a.value) return; out.style.display = 'block'; out.textContent = `adminPasswordSha256: '${await UI.sha256(a.value)}'`; } }, t('admin.generateLine'))), out);
   }
   function traceForm(x) {

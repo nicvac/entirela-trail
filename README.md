@@ -15,6 +15,9 @@ Database design step by step: a static web app (HTML + JavaScript, nothing to in
 Every step shows the slides (original images, in Italian), the task, the tool and:
 - **Solution** – the reference solution of the step; **Full solution** at the hand-in page.
 - **AI review** – available once the step is marked as completed: it creates a PDF with instructions for an AI chatbot (LLM), the student's work and the reference solution. The student uploads it to ChatGPT, Claude, Gemini… and gets a tutor-style review.
+- **Full screen** on the slides: ← → (or a swipe) to change slide, Esc to close.
+
+The **Light / Dark** button in the top bar switches the theme (the first time it follows the system setting; the choice is remembered). Printouts and exported images always use the light colours.
 
 ## Sample traces (Italian and English)
 | Order | Trace | Link name |
@@ -66,7 +69,7 @@ js/review.js           full solution, printable summary, AI-review PDF
 js/app.js              navigation, teacher area, export
 js/store.js            storage (to be replaced for Firebase)
 vendor/jspdf.umd.min.js  PDF library (MIT)
-fonts/, js/fontdata.js   Patrick Hand font (SIL OFL)
+fonts/, js/fontdata.js   Atkinson Hyperlegible and JetBrains Mono fonts (SIL OFL)
 tools/build_languages.js, tools/i18n_check.js, tools/build_traces.js (+ trace_summer.js, trace_sports.js)
 ```
 

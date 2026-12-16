@@ -193,8 +193,8 @@
   }
   function showFullSolution(ctx) {
     const sol = JSON.parse(JSON.stringify(ctx.trace.solution));
-    UI.modal('💡 ' + t('end.fullSolution'), h('div', h('div.warnbox', { style: { marginBottom: '12px' } }, t('sol.notUnique')), reportView(sol, ctx.trace, { notes: true })),
-      { actions: [h('button.btn', { onclick: () => printReport(sol, ctx.trace, t('end.fullSolution'), true) }, '🖨 ' + t('end.print'))] });
+    UI.modal([UI.icon('bulb'), t('end.fullSolution')], h('div', h('div.warnbox', { style: { marginBottom: '12px' } }, t('sol.notUnique')), reportView(sol, ctx.trace, { notes: true })),
+      { actions: [h('button.btn', { onclick: () => printReport(sol, ctx.trace, t('end.fullSolution'), true) }, UI.icon('print'), t('end.print'))] });
   }
   function printReport(work, trace, title, notes = false, who = null) {
     let pr = document.getElementById('print');

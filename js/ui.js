@@ -39,7 +39,7 @@
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     const m = h('div.modal', { onclick: (e) => { if (e.target === m) close(); } },
       h('div.box' + (narrow ? '.narrow' : ''),
-        h('div.mhead', h('h2', title), h('div.spacer'), ...actions, h('button.btn', { onclick: close }, t('ui.close') + ' ✕')),
+        h('div.mhead', h('h2', title), h('div.spacer'), ...actions, h('button.btn', { onclick: close }, t('ui.close'))),
         h('div.mbody', body)));
     document.body.appendChild(m);
     document.addEventListener('keydown', onKey);
@@ -73,31 +73,105 @@
   }
   function slug(s) { return (s || 'trace').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'trace'; }
 
-  // slide viewer: carousel + thumbnails + full screen
+  // line icons (as in FlowLab): UI.icon('book')
+  const ICONS = {
+    book: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5zM4 19.5A1.5 1.5 0 0 0 5.5 21H20v-3"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+    ai: '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
+    print: '<path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/>',
+    download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+    upload: '<path d="M12 16V5M7 10l5-5 5 5M5 20h14"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    pencil: '<path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/>',
+    save: '<path d="M5 3h11l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v5h7M8 21v-7h8v7"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    exam: '<path d="M9 4h6v3H9zM8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2M9 12h6M9 16h4"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    circle: '<circle cx="12" cy="12" r="8"/>'
+  };
+  function icon(name) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ico ico-' + name); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = ICONS[name] || '';
+    return s;
+  }
+
+  // light / dark theme: kept on <html data-theme>, remembered in localStorage (index.html applies it before drawing)
+  const THEME_KEY = 'entirelatrail:theme';
+  const theme = {
+    get: () => (document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'),
+    set(v) {
+      document.documentElement.setAttribute('data-theme', v);
+      try { localStorage.setItem(THEME_KEY, v); } catch (e) { /* private mode */ }
+    },
+    toggle() { theme.set(theme.get() === 'dark' ? 'light' : 'dark'); return theme.get(); }
+  };
+
+  // slide viewer: carousel + thumbnails + full screen with its own navigation
   function slideViewer(slides, { open = true } = {}) {
     let i = 0;
+    const capOf = (k) => (slides[k].key ? t(slides[k].key) : (slides[k].caption || ''));
     const img = h('img', { alt: '' });
     const cap = h('div.slidecap');
     const count = h('div.count');
     const thumbs = h('div.thumbs');
     const show = (k) => {
       i = (k + slides.length) % slides.length;
-      const c = slides[i].key ? t(slides[i].key) : (slides[i].caption || '');
+      const c = capOf(i);
       img.src = slides[i].src; img.alt = c || 'slide';
       cap.textContent = c;
       count.textContent = `${i + 1} / ${slides.length}`;
-      [...thumbs.children].forEach((t, j) => t.classList.toggle('on', j === i));
+      [...thumbs.children].forEach((x, j) => x.classList.toggle('on', j === i));
     };
     slides.forEach((s, k) => thumbs.appendChild(h('img', { src: s.src, alt: s.key ? t(s.key) : '', loading: 'lazy', onclick: () => show(k) })));
-    img.addEventListener('click', () => {
-      const lb = h('div.lightbox', { onclick: () => lb.remove() }, h('img', { src: slides[i].src }));
+    function fullScreen() {
+      const many = slides.length > 1;
+      const big = h('img', { alt: '' });
+      const bcap = h('div.cap'), bcnt = h('div.cnt');
+      const dots = h('div.dots');
+      const go = (k) => {
+        show(k);
+        big.src = slides[i].src; big.alt = capOf(i) || 'slide';
+        bcap.textContent = capOf(i); bcnt.textContent = `${i + 1} / ${slides.length}`;
+        [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i));
+      };
+      if (many) slides.forEach((s, k) => dots.appendChild(h('button', { type: 'button', title: `${k + 1}`, 'aria-label': `${k + 1} / ${slides.length}`, onclick: () => go(k) })));
+      const close = () => { lb.remove(); document.removeEventListener('keydown', onKey); };
+      const onKey = (e) => {
+        if (!lb.isConnected) { document.removeEventListener('keydown', onKey); return; }
+        if (e.key === 'Escape') close();
+        else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+        else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+      };
+      const stage = h('div.lbstage', big,
+        many ? h('button.lbnav.prev', { type: 'button', title: t('ui.previous'), 'aria-label': t('ui.previous'), onclick: () => go(i - 1) }, '‹') : null,
+        many ? h('button.lbnav.next', { type: 'button', title: t('ui.next'), 'aria-label': t('ui.next'), onclick: () => go(i + 1) }, '›') : null);
+      // swipe on touch screens
+      let sx = null;
+      stage.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+      stage.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(i + (e.clientX < sx ? 1 : -1)); sx = null; });
+      stage.addEventListener('click', (e) => { if (e.target === stage) close(); });
+      const lb = h('div.lightbox', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('slides.fullscreen') },
+        h('div.lbtop', bcap, bcnt, h('button.lbclose', { type: 'button', title: t('ui.close'), 'aria-label': t('ui.close'), onclick: close }, '×')),
+        stage,
+        h('div.lbbottom', dots, h('div.keys', many ? t('slides.fsKeys') : t('slides.fsClose'))));
       document.body.appendChild(lb);
-    });
+      document.addEventListener('keydown', onKey);
+      go(i);
+    }
+    img.addEventListener('click', fullScreen);
     const stage = h('div.slidestage', img,
-      slides.length > 1 ? h('button.nav.prev', { onclick: () => show(i - 1), title: t('ui.previous') }, '‹') : null,
-      slides.length > 1 ? h('button.nav.next', { onclick: () => show(i + 1), title: t('ui.next') }, '›') : null,
+      slides.length > 1 ? h('button.nav.prev', { type: 'button', onclick: () => show(i - 1), title: t('ui.previous') }, '‹') : null,
+      slides.length > 1 ? h('button.nav.next', { type: 'button', onclick: () => show(i + 1), title: t('ui.next') }, '›') : null,
+      h('button.full', { type: 'button', onclick: fullScreen, title: t('slides.fullscreen') }, icon('expand'), t('slides.fullscreen')),
       count);
-    const d = h('details.slides', { open }, h('summary', '📖 ' + t('slides.summary', { n: slides.length })),
+    const d = h('details.slides', { open }, h('summary', t('slides.summary', { n: slides.length })),
       h('div.slideview', stage, cap, slides.length > 1 ? thumbs : null));
     show(0);
     return d;
@@ -149,5 +223,5 @@
     return sha256js(utf8);
   }
 
-  window.UI = { h, esc, toast, modal, confirm: confirmBox, alert: alertBox, download, pickFile, slug, slideViewer, sha256 };
+  window.UI = { h, esc, toast, modal, confirm: confirmBox, alert: alertBox, download, pickFile, slug, slideViewer, sha256, icon, theme };
 })();

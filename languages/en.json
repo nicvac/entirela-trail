@@ -424,6 +424,12 @@
   "attr.colDomain": "Domain",
   "attr.colKey": "Key",
   "c1.color": "Colour",
-  "c1.colorFromParent": "Same colour as the parent term"
+  "c1.colorFromParent": "Same colour as the parent term",
+  "slides.fullscreen": "Full screen",
+  "slides.fsKeys": "← → or swipe to change slide · Esc to close",
+  "slides.fsClose": "Esc to close",
+  "ui.themeDark": "Dark",
+  "ui.themeLight": "Light",
+  "ui.themeTitle": "Switch between the light and the dark theme"
  }
 }

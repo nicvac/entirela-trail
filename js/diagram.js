@@ -2,9 +2,41 @@
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const FONT = '"Patrick Hand", "Comic Neue", "Segoe Print", system-ui, sans-serif';
-  const LH = 17, PAD = 8, TITLE_H = 25, FS = 14, FT = 15; // compact sizes: line height, padding, title bar, font sizes
+  const FONT = '"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif';
+  const LH = 17, PAD = 8, TITLE_H = 25, FS = 13, FT = 13; // compact sizes: line height, padding, title bar, font sizes
   const IDCOL = ['', '#e4572e', '#2e86de', '#17a589', '#8e44ad', '#d4a017', '#c0392b'];
+  // colours come from CSS variables (--d-*), so the schema follows the light/dark theme and printing;
+  // an exported image always uses the light values below
+  const LIGHT = { paper: '#fdfefe', ink: '#17222d', ink2: '#4c5b69', sel: '#0c6c80', label: 'rgba(253,254,254,.94)', type: '#13806a', from: '#2e6fb0', art: '#7b52ae', derived: '#b8540b', removed: '#c23a3a', tint: '.16' };
+  const CSS = (v) => `
+.d-box{fill:${v('paper')};stroke-width:1.8}
+.d-tint{fill-opacity:${v('tint')};stroke:none}
+.er-ent.sel .d-ring{stroke:${v('sel')};stroke-width:3;fill:none}
+.er-ent:not(.sel) .d-ring{display:none}
+.d-title{fill:${v('ink')}}
+.d-line{stroke:${v('ink')}}
+.d-txt{fill:${v('ink')}}
+.d-o{fill:${v('paper')};stroke:${v('ink')}}
+.d-tri{fill:${v('paper')};stroke:${v('ink')}}
+.d-tri.total{fill:${v('ink')}}
+.er-rel.sel .d-line,.er-gen.sel .d-line,.er-gen.sel .d-tri,.er-rel.sel .d-o{stroke:${v('sel')}}
+.er-rel.sel .d-txt,.er-gen.sel .d-tri.total,.er-rlabel.sel .d-ltitle{fill:${v('sel')}}
+.er-rel.removed .d-line,.er-rel.removed .d-o{stroke:${v('removed')}}
+.er-rel.removed .d-txt,.er-rlabel.removed .d-ltitle{fill:${v('removed')}}
+.d-lbg{fill:${v('label')};stroke:none}
+.er-rlabel.sel .d-lbg{stroke:${v('sel')}}
+.d-ltitle{fill:${v('ink')}}
+.d-ltxt{fill:${v('ink2')}}
+.d-a{fill:${v('ink')}}.d-a-type{fill:${v('type')}}.d-a-from{fill:${v('from')}}.d-a-art{fill:${v('art')}}.d-a-der{fill:${v('derived')}}.d-a-rem{fill:${v('removed')}}
+.er-svg text{font-family:${FONT}}`;
+  const TINTS = ['#e4572e', '#2e86de', '#17a589', '#8e44ad', '#d4a017', '#c0392b', '#16a085', '#d35400', '#e84393', '#6d4c41', '#0097a7'];
+  const tintOf = (name) => { let k = 0; for (const c of String(name || '').toLowerCase()) k = (k * 31 + c.charCodeAt(0)) >>> 0; return TINTS[k % TINTS.length]; };
+  function injectCSS() {
+    if (document.getElementById('er-style')) return;
+    const st = document.createElement('style'); st.id = 'er-style';
+    st.textContent = CSS((k) => `var(--d-${k})`);
+    document.head.appendChild(st);
+  }
   let ctx;
   const measure = (t, size = 16, bold = false) => {
     if (!ctx) ctx = document.createElement('canvas').getContext('2d');
@@ -52,20 +84,21 @@
   function drawEnd(g, P, u, min, max, color) {
     const n = { x: -u.y, y: u.x };
     const at = (d, k = 0) => ({ x: P.x + u.x * d + n.x * k, y: P.y + u.y * d + n.y * k });
-    const line = (a, b) => el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: color, 'stroke-width': 2 }, g);
+    const line = (a, b) => el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'd-line', 'stroke-width': 2 }, g);
     const many = String(max) !== '1';
     if (many) {
       const q = at(16);
       line(q, at(0, 9)); line(q, at(0, -9)); line(q, at(0));
-      if (String(max) !== 'N') { const t = at(14, 14); el('text', { x: t.x, y: t.y + 5, 'font-size': 13, fill: color, 'font-family': FONT, 'text-anchor': 'middle' }, g).textContent = max; }
+      if (String(max) !== 'N') { const t = at(14, 14); el('text', { x: t.x, y: t.y + 5, 'font-size': 12, class: 'd-txt', 'text-anchor': 'middle' }, g).textContent = max; }
     } else line(at(9, 8), at(9, -8));
     const d = many ? 26 : 22;
-    if (String(min) === '0') el('circle', { cx: at(d).x, cy: at(d).y, r: 5, fill: '#fff', stroke: color, 'stroke-width': 2 }, g);
+    if (String(min) === '0') el('circle', { cx: at(d).x, cy: at(d).y, r: 5, class: 'd-o', 'stroke-width': 2 }, g);
     else line(at(d - 2, 8), at(d - 2, -8));
   }
 
   function create(container, opts = {}) {
     const st = { model: null, view: null, sel: null, opts: Object.assign({ editable: true, showTypes: false, showRemoved: true }, opts) };
+    injectCSS();
     container.classList.add('er-wrap');
     const svg = el('svg', { class: 'er-svg', tabindex: 0 });
     container.innerHTML = '';
@@ -144,7 +177,6 @@
       const boxes = {};
       m.entities.forEach((e) => { boxes[e.id] = Object.assign(boxSize(e, st.opts), { x: e.x, y: e.y }); });
       const gLines = el('g', {}, svg), gBoxes = el('g', {}, svg), gLabels = el('g', {}, svg);
-      const ink = '#1d2a3a';
       // hierarchies
       m.generalizations.forEach((g) => {
         const pb = boxes[g.parent]; if (!pb) return;
@@ -152,15 +184,15 @@
         const ax = pb.x + pb.w / 2, ay = pb.y + pb.h;
         const top = Math.min(...kids.map((k) => k.y));
         const gg = el('g', { 'data-id': g.id, 'data-kind': 'gen', class: 'er-gen' + (st.sel === g.id ? ' sel' : '') }, gLines);
-        const col = st.sel === g.id ? '#e4572e' : ink;
-        el('polygon', { points: `${ax},${ay} ${ax - 11},${ay + 16} ${ax + 11},${ay + 16}`, fill: g.total ? col : '#fff', stroke: col, 'stroke-width': 2 }, gg);
+        const col = null;
+        el('polygon', { points: `${ax},${ay} ${ax - 11},${ay + 16} ${ax + 11},${ay + 16}`, class: 'd-tri' + (g.total ? ' total' : ''), 'stroke-width': 2 }, gg);
         if (top > ay + 40) {
           const bus = Math.max(ay + 30, top - 24);
-          el('line', { x1: ax, y1: ay + 16, x2: ax, y2: bus, stroke: col, 'stroke-width': 2 }, gg);
+          el('line', { x1: ax, y1: ay + 16, x2: ax, y2: bus, class: 'd-line', 'stroke-width': 2 }, gg);
           const xs = kids.map((k) => k.x + k.w / 2).concat([ax]);
-          el('line', { x1: Math.min(...xs), y1: bus, x2: Math.max(...xs), y2: bus, stroke: col, 'stroke-width': 2 }, gg);
-          kids.forEach((k) => el('line', { x1: k.x + k.w / 2, y1: bus, x2: k.x + k.w / 2, y2: k.y, stroke: col, 'stroke-width': 2 }, gg));
-        } else kids.forEach((k) => el('line', { x1: ax, y1: ay + 16, x2: k.x + k.w / 2, y2: k.y, stroke: col, 'stroke-width': 2 }, gg));
+          el('line', { x1: Math.min(...xs), y1: bus, x2: Math.max(...xs), y2: bus, class: 'd-line', 'stroke-width': 2 }, gg);
+          kids.forEach((k) => el('line', { x1: k.x + k.w / 2, y1: bus, x2: k.x + k.w / 2, y2: k.y, class: 'd-line', 'stroke-width': 2 }, gg));
+        } else kids.forEach((k) => el('line', { x1: ax, y1: ay + 16, x2: k.x + k.w / 2, y2: k.y, class: 'd-line', 'stroke-width': 2 }, gg));
         el('rect', { x: ax - 14, y: ay - 2, width: 28, height: 22, fill: 'transparent' }, gg);
       });
       // relationships
@@ -170,7 +202,7 @@
         if (!a || !b) return;
         const key = [r.ends[0].entity, r.ends[1].entity].sort().join('|');
         const idx = pairCount[key] = (pairCount[key] || 0) + 1;
-        const sel = st.sel === r.id; const col = sel ? '#e4572e' : (r.removed ? '#c0392b' : ink);
+        const sel = st.sel === r.id; const col = null;
         const gr = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rel' + (sel ? ' sel' : '') + (r.removed ? ' removed' : '') }, gLines);
         let lx, ly;
         if (a === b) {
@@ -178,7 +210,7 @@
           const k = idx - 1;
           const A = { x: a.x + a.w - 26 - k * 30, y: a.y }, B = { x: a.x + a.w, y: a.y + 24 + k * 22 };
           const top = a.y - 48 - k * 24, right = a.x + a.w + 48 + k * 24;
-          el('path', { d: `M${A.x},${A.y} V${top} H${right} V${B.y} H${B.x}`, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-dasharray': r.removed ? '6 5' : null }, gr);
+          el('path', { d: `M${A.x},${A.y} V${top} H${right} V${B.y} H${B.x}`, fill: 'none', class: 'd-line', 'stroke-width': 2, 'stroke-dasharray': r.removed ? '6 5' : null }, gr);
           el('path', { d: `M${A.x},${A.y} V${top} H${right} V${B.y} H${B.x}`, fill: 'none', stroke: 'transparent', 'stroke-width': 14 }, gr);
           drawEnd(gr, A, { x: 0, y: -1 }, r.ends[1].min, r.ends[1].max, col);
           drawEnd(gr, B, { x: 1, y: 0 }, r.ends[0].min, r.ends[0].max, col);
@@ -194,7 +226,7 @@
         const pa = clip(a, ca.x, ca.y, ca.x + (sb.x - sa.x), ca.y + (sb.y - sa.y));
         const pb = clip(b, cb.x, cb.y, cb.x + (sa.x - sb.x), cb.y + (sa.y - sb.y));
         pa.x += nrm.x * off; pa.y += nrm.y * off; pb.x += nrm.x * off; pb.y += nrm.y * off;
-        el('line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: col, 'stroke-width': 2, 'stroke-dasharray': r.removed ? '6 5' : null }, gr);
+        el('line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, class: 'd-line', 'stroke-width': 2, 'stroke-dasharray': r.removed ? '6 5' : null }, gr);
         el('line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: 'transparent', 'stroke-width': 14 }, gr);
         const u = { x: (pb.x - pa.x) / len, y: (pb.y - pa.y) / len }; const ul = Math.hypot(u.x, u.y) || 1; u.x /= ul; u.y /= ul;
         // next to an entity we draw the participation of the OTHER entity
@@ -203,18 +235,18 @@
         labelRel(r, (pa.x + pb.x) / 2, (pa.y + pb.y) / 2, col, 'middle');
       });
       function labelRel(r, x, y, col, anchor) {
-        const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' }, gLabels);
+        const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' + (st.sel === r.id ? ' sel' : '') + (r.removed ? ' removed' : '') }, gLabels);
         const lines = [r.name.toUpperCase()].concat(r.attrs.map((a) => '- ' + a.name + card(a) + (st.opts.showTypes && a.type ? ' : ' + a.type : '')));
         const w = Math.max(...lines.map((t, i) => measure(t, i ? 13 : 12, !i))) + 10;
         const h = lines.length * 15 + 5;
         const x0 = anchor === 'middle' ? x - w / 2 : x;
-        el('rect', { x: x0, y: y - 11, width: w, height: h, rx: 5, fill: 'rgba(255,253,246,.92)', stroke: st.sel === r.id ? '#e4572e' : 'none' }, g);
+        el('rect', { x: x0, y: y - 11, width: w, height: h, rx: 5, class: 'd-lbg' }, g);
         lines.forEach((t, i) => {
-          const tx = el('text', { x: x0 + 5, y: y + 1 + i * 15, 'font-size': i ? 13 : 12, 'font-family': FONT, fill: i ? '#3b4a5c' : col, 'font-weight': i ? 'normal' : 'bold', 'letter-spacing': i ? 0 : 0.5 }, g);
+          const tx = el('text', { x: x0 + 5, y: y + 1 + i * 15, 'font-size': i ? 12 : 11.5, class: i ? 'd-ltxt' : 'd-ltitle', 'font-weight': i ? 'normal' : 'bold', 'letter-spacing': i ? 0 : 0.5 }, g);
           tx.textContent = t;
           if (r.removed) tx.setAttribute('text-decoration', 'line-through');
           const ra = i ? r.attrs[i - 1] : null;
-          if (ra && ra.removed) { tx.setAttribute('text-decoration', 'line-through'); tx.setAttribute('fill', '#c0392b'); }
+          if (ra && ra.removed) { tx.setAttribute('text-decoration', 'line-through'); tx.setAttribute('class', 'd-a-rem'); }
         });
       }
       // entities
@@ -222,18 +254,21 @@
         const b = boxes[e.id];
         const sel = st.sel === e.id;
         const g = el('g', { 'data-id': e.id, 'data-kind': 'entity', class: 'er-ent' + (sel ? ' sel' : '') + (e.removed ? ' removed' : ''), transform: `translate(${e.x},${e.y})` }, gBoxes);
-        el('rect', { x: 0, y: 0, width: b.w, height: b.h, rx: 3, fill: '#fffef9', stroke: sel ? '#e4572e' : ink, 'stroke-width': sel ? 3 : 2, filter: 'url(#er-sh)' }, g);
-        const t = el('text', { x: b.w / 2, y: 18, 'text-anchor': 'middle', 'font-size': FT, 'font-weight': 'bold', 'font-family': FONT, fill: ink, 'letter-spacing': 0.6 }, g);
+        const tint = (st.opts.colorOf && st.opts.colorOf(e)) || tintOf(e.name);
+        el('rect', { x: -4, y: -4, width: b.w + 8, height: b.h + 8, rx: 7, class: 'd-ring' }, g);
+        el('rect', { x: 0, y: 0, width: b.w, height: b.h, rx: 5, class: 'd-box', stroke: tint, filter: 'url(#er-sh)' }, g);
+        el('rect', { x: 0, y: 0, width: b.w, height: b.h, rx: 5, class: 'd-tint', fill: tint }, g);
+        const t = el('text', { x: b.w / 2, y: 17, 'text-anchor': 'middle', 'font-size': FT, 'font-weight': 'bold', class: 'd-title', 'letter-spacing': 0.6 }, g);
         t.textContent = e.name.toUpperCase();
-        if (b.lines.length) el('line', { x1: 0, y1: TITLE_H, x2: b.w, y2: TITLE_H, stroke: ink, 'stroke-width': 1.2 }, g);
+        if (b.lines.length) el('line', { x1: 0, y1: TITLE_H, x2: b.w, y2: TITLE_H, stroke: tint, 'stroke-width': 1.2 }, g);
         b.lines.forEach((l, i) => {
           const y = TITLE_H + 15 + i * LH;
           const a = l.a;
-          let fill = '#1d2a3a';
-          if (a.isType || a.isTipo) fill = '#17a589'; else if (a.from) fill = '#2e86de'; else if (a.artificial) fill = '#8e44ad';
-          if (a.derived) fill = '#d35400';
-          if (a.removed || (l.parent && l.parent.removed)) fill = '#c0392b';
-          const tx = el('text', { x: PAD + l.indent * 14, y, 'font-size': FS, 'font-family': FONT, fill }, g);
+          let cls = 'd-a';
+          if (a.isType || a.isTipo) cls = 'd-a-type'; else if (a.from) cls = 'd-a-from'; else if (a.artificial) cls = 'd-a-art';
+          if (a.derived) cls = 'd-a-der';
+          if (a.removed || (l.parent && l.parent.removed)) cls = 'd-a-rem';
+          const tx = el('text', { x: PAD + l.indent * 14, y, 'font-size': FS, class: cls }, g);
           tx.textContent = l.text;
           if (a.removed) tx.setAttribute('text-decoration', 'line-through');
           const id = a.ident || (l.parent && l.parent.ident);
@@ -241,13 +276,13 @@
             const nameStart = PAD + l.indent * 14 + measure(l.indent ? l.text.slice(0, 2) : '- ', FS);
             const nw = measure(a.name, FS);
             el('line', { x1: nameStart, y1: y + 4, x2: nameStart + nw, y2: y + 4, stroke: IDCOL[id] || '#e4572e', 'stroke-width': 2.2 }, g);
-            if (id > 1) { const k = el('text', { x: nameStart + nw + 2, y: y - 6, 'font-size': 10, fill: IDCOL[id] || '#e4572e', 'font-family': 'system-ui' }, g); k.textContent = id; }
+            if (id > 1) { const k = el('text', { x: nameStart + nw + 2, y: y - 6, 'font-size': 10, fill: IDCOL[id] || '#e4572e' }, g); k.textContent = id; }
           }
-          if (a.derived) { const k = el('text', { x: b.w - 8, y, 'font-size': 12, 'text-anchor': 'end', fill: '#d35400', 'font-family': 'system-ui' }, g); k.textContent = a.removed ? '✕' : '≡'; }
+          if (a.derived) { const k = el('text', { x: b.w - 8, y, 'font-size': 12, 'text-anchor': 'end', class: 'd-a-der' }, g); k.textContent = a.removed ? '✕' : '≡'; }
         });
       });
     }
-    // JPEG image of the whole schema, with the hand-written font embedded (for PDFs)
+    // JPEG image of the whole schema in light colours, with the font embedded (for PDFs)
     function toPNG(scale = 2) {
       return new Promise((resolve) => {
         const b = bounds();
@@ -256,7 +291,10 @@
         clone.setAttribute('viewBox', `${b.x} ${b.y} ${b.w} ${b.h}`);
         clone.setAttribute('width', b.w); clone.setAttribute('height', b.h);
         const style = document.createElementNS(NS, 'style');
-        style.textContent = window.ERT_FONT_WOFF2 ? `@font-face{font-family:"Patrick Hand";src:url(data:font/woff2;base64,${window.ERT_FONT_WOFF2}) format("woff2");}` : '';
+        const F = window.ERT_FONTS || {};
+        style.textContent = (F.regular ? `@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;src:url(data:font/woff2;base64,${F.regular}) format("woff2");}` : '') +
+          (F.bold ? `@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;src:url(data:font/woff2;base64,${F.bold}) format("woff2");}` : '') +
+          CSS((k) => LIGHT[k]);
         clone.insertBefore(style, clone.firstChild);
         const bg = document.createElementNS(NS, 'rect');
         Object.entries({ x: b.x, y: b.y, width: b.w, height: b.h, fill: '#ffffff' }).forEach(([k, v]) => bg.setAttribute(k, v));

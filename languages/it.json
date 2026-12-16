@@ -424,6 +424,12 @@
   "attr.colDomain": "Dominio",
   "attr.colKey": "Chiave",
   "c1.color": "Colore",
-  "c1.colorFromParent": "Stesso colore del termine padre"
+  "c1.colorFromParent": "Stesso colore del termine padre",
+  "slides.fullscreen": "Schermo intero",
+  "slides.fsKeys": "← → o trascina per cambiare slide · Esc per chiudere",
+  "slides.fsClose": "Esc per chiudere",
+  "ui.themeDark": "Scuro",
+  "ui.themeLight": "Chiaro",
+  "ui.themeTitle": "Passa dal tema chiaro a quello scuro"
  }
 }
