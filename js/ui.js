@@ -13,7 +13,7 @@
       const v = attrs[k];
       if (v === undefined || v === null || v === false) continue;
       if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
-      else if (k === 'style' && typeof v === 'object') Object.assign(n.style, v);
+      else if (k === 'style' && typeof v === 'object') Object.entries(v).forEach(([p, x]) => { if (p.startsWith('--')) n.style.setProperty(p, x); else n.style[p] = x; });
       else if (k === 'html') n.innerHTML = v;
       else if (k === 'value') n.value = v;
       else if (k === 'checked' || k === 'disabled' || k === 'selected') n[k] = !!v;

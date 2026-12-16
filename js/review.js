@@ -79,7 +79,20 @@
       });
       const sent = ERM.sentences(trace.text);
       out.push(t('txt.coverage', { done: sent.filter((x, i) => w.coverage[i]).length, n: sent.length }));
-    } else if (id === 'C4' || id === 'C5' || id === 'C6') {
+    } else if (id === 'C5') {
+      ERSteps.attrData(w);
+      out.push(t('txt.attrCatalog') + ':');
+      ERSteps.orderedTerms(w).forEach((o) => {
+        const list = w.attrCatalog.filter((a) => a.owner === o.id);
+        if (!list.length) return;
+        out.push(`- ${o.name} (${ERSteps.kindLabel(o.kind)}): ` + list.map((a) => {
+          const forms = [...new Set(w.attrMarks.filter((m) => m.attr === a.id).map((m) => trace.text.slice(m.start, m.end).replace(/\s+/g, ' ')))];
+          return a.name + (forms.length ? ' [' + forms.map((f) => '"' + f + '"').join(', ') + ']' : ' [' + t('txt.added') + ']') + (a.synonyms ? ' {' + a.synonyms + '}' : '');
+        }).join('; '));
+      });
+      if (!w.attrCatalog.length) out.push(t('txt.none'));
+      out.push('', modelText(w.conceptual));
+    } else if (id === 'C4' || id === 'C6') {
       out.push(modelText(w.conceptual));
     } else if (ERM.LSTEPS.includes(id)) {
       const L = w.logical[id];
@@ -183,7 +196,11 @@
       return h('p', h('b', x.name), h('br'), `${t('c3.classifications')}: ${l(s.classifications)}`, h('br'), `${t('c3.data')}: ${l(s.data)}`, h('br'), `${t('c3.links')}: ${l(s.links)}`);
     }));
     const diag = (m) => { const box = h('div.rdiag'); setTimeout(() => { const d = ERDiagram.create(box, { editable: false }); d.setModel(m); d.fit(); }, 0); return box; };
-    ['C4', 'C5'].forEach((id) => { const n = notes && (work.notes || {})[id]; if (n) root.append(h('section.rsec', h('h2', `${stepById(id).num} – ${stepById(id).title}`), h('div.solnote', h('b', t('sol.why') + ' '), n))); });
+    const noteOnly = (id) => { const n = notes && (work.notes || {})[id]; if (n) root.append(h('section.rsec', h('h2', `${stepById(id).num} – ${stepById(id).title}`), h('div.solnote', h('b', t('sol.why') + ' '), n))); };
+    noteOnly('C4');
+    ERSteps.attrData(work);
+    if (work.attrCatalog.length) sec('C5', ERSteps.attrText(trace.text, work, {}), h('pre.rdec', stepText(work, trace, 'C5').split('\n\n')[0]));
+    else noteOnly('C5');
     sec('C6', diag(work.conceptual));
     ERM.LSTEPS.forEach((id) => {
       const L = work.logical[id]; if (!L) return;

@@ -23,7 +23,13 @@
     const sa = ERM.stem(a), sb = ERM.stem(b);
     return (sa.length > 2 && sb.endsWith(' ' + sa)) || (sb.length > 2 && sa.endsWith(' ' + sb));
   };
-  ERM.ident = (s) => ERM.norm((s || '').replace(/\(.*?\)/g, '')).split(' ').slice(0, 3).join('_');
+  // name of an attribute from words of the text: "data di nascita" -> data_nascita, "the date of birth" -> date_birth
+  const STOP = new Set(['di', 'del', 'dello', 'della', 'dei', 'degli', 'delle', 'da', 'dal', 'dalla', 'il', 'lo', 'la', 'i', 'gli', 'le', 'l', 'un', 'uno', 'una', 'e', 'ed', 'in', 'per', 'con', 'su', 'the', 'of', 'a', 'an', 'and', 'for', 'to', 'their', 'its']);
+  ERM.ident = (s) => {
+    const w = ERM.norm((s || '').replace(/\(.*?\)/g, '')).split(' ').filter(Boolean);
+    const k = w.filter((x) => !STOP.has(x));
+    return (k.length ? k : w).slice(0, 3).join('_');
+  };
 
   // names the transformations create; the app sets them from the current language
   ERM.names = { type: 'type', id: 'id' };
@@ -41,6 +47,8 @@
     terms: [],            // {id,name,color,style,parent,description,synonyms,links[],kind}
     structured: {},       // termId -> {classifications,data,links}
     coverage: {},         // sentence index -> true
+    attrCatalog: [],      // attributes found in the text (step 5): {id,name,owner: term id,synonyms}
+    attrMarks: [],        // passages of the text naming an attribute: {id,start,end,attr}
     conceptual: ERM.emptyModel(),
     logical: {},          // L1..L5 -> {model, decisions}
     notes: {},            // explanation per step (reference solutions)

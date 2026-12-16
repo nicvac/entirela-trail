@@ -223,6 +223,17 @@ window.ERT_TRACES = [
       "t_teacher"
      ],
      "kind": "entity"
+    },
+    {
+     "id": "t_pastAtt",
+     "name": "Past attendance",
+     "color": "#8e44ad",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
     }
    ],
    "structured": {
@@ -275,6 +286,274 @@ window.ERT_TRACES = [
     "4": true,
     "5": true
    },
+   "attrCatalog": [
+    {
+     "id": "cSht",
+     "name": "student_number",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cShv",
+     "name": "tax_code",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cShx",
+     "name": "surname",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cShz",
+     "name": "age",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSi1",
+     "name": "sex",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSi3",
+     "name": "class",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSi5",
+     "name": "section",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSi7",
+     "name": "phone",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSi9",
+     "name": "mark",
+     "owner": "t_pastAtt",
+     "synonyms": ""
+    },
+    {
+     "id": "cSib",
+     "name": "previous_school",
+     "owner": "t_extStudent",
+     "synonyms": ""
+    },
+    {
+     "id": "cSid",
+     "name": "code",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSif",
+     "name": "title",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSih",
+     "name": "class",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSij",
+     "name": "place",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSil",
+     "name": "start_date",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSin",
+     "name": "end_date",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSip",
+     "name": "participants_count",
+     "owner": "t_edition",
+     "synonyms": "number of participants"
+    },
+    {
+     "id": "cSir",
+     "name": "id",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSis",
+     "name": "surname",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSiu",
+     "name": "age",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSiw",
+     "name": "birthplace",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSiy",
+     "name": "phone_numbers",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSj0",
+     "name": "id",
+     "owner": "t_teacher",
+     "synonyms": ""
+    }
+   ],
+   "attrMarks": [
+    {
+     "id": "mShu",
+     "start": 288,
+     "end": 302,
+     "attr": "cSht"
+    },
+    {
+     "id": "mShw",
+     "start": 328,
+     "end": 336,
+     "attr": "cShv"
+    },
+    {
+     "id": "mShy",
+     "start": 342,
+     "end": 349,
+     "attr": "cShx"
+    },
+    {
+     "id": "mSi0",
+     "start": 355,
+     "end": 358,
+     "attr": "cShz"
+    },
+    {
+     "id": "mSi2",
+     "start": 364,
+     "end": 367,
+     "attr": "cSi1"
+    },
+    {
+     "id": "mSi4",
+     "start": 373,
+     "end": 378,
+     "attr": "cSi3"
+    },
+    {
+     "id": "mSi6",
+     "start": 383,
+     "end": 390,
+     "attr": "cSi5"
+    },
+    {
+     "id": "mSi8",
+     "start": 411,
+     "end": 423,
+     "attr": "cSi7"
+    },
+    {
+     "id": "mSia",
+     "start": 479,
+     "end": 489,
+     "attr": "cSi9"
+    },
+    {
+     "id": "mSic",
+     "start": 498,
+     "end": 519,
+     "attr": "cSib"
+    },
+    {
+     "id": "mSie",
+     "start": 540,
+     "end": 544,
+     "attr": "cSid"
+    },
+    {
+     "id": "mSig",
+     "start": 548,
+     "end": 553,
+     "attr": "cSif"
+    },
+    {
+     "id": "mSii",
+     "start": 557,
+     "end": 562,
+     "attr": "cSih"
+    },
+    {
+     "id": "mSik",
+     "start": 584,
+     "end": 589,
+     "attr": "cSij"
+    },
+    {
+     "id": "mSim",
+     "start": 661,
+     "end": 666,
+     "attr": "cSil"
+    },
+    {
+     "id": "mSio",
+     "start": 671,
+     "end": 680,
+     "attr": "cSin"
+    },
+    {
+     "id": "mSiq",
+     "start": 685,
+     "end": 708,
+     "attr": "cSip"
+    },
+    {
+     "id": "mSit",
+     "start": 746,
+     "end": 753,
+     "attr": "cSis"
+    },
+    {
+     "id": "mSiv",
+     "start": 759,
+     "end": 762,
+     "attr": "cSiu"
+    },
+    {
+     "id": "mSix",
+     "start": 771,
+     "end": 797,
+     "attr": "cSiw"
+    },
+    {
+     "id": "mSiz",
+     "start": 885,
+     "end": 898,
+     "attr": "cSiy"
+    }
+   ],
    "conceptual": {
     "entities": [
      {
@@ -2764,7 +3043,7 @@ window.ERT_TRACES = [
     "C2": "The four entities are Student, Course, Edition and Teacher. The classifications are child entities. Edition exists on its own: it has its own dates, participants and place.",
     "C3": "As in slide 3: classifications, data and links for each term, then read the trace again (3.1).",
     "C4": "As in slide 4: Student → recovering, external and Teacher → internal, external, both total.",
-    "C5": "As in the slide with the domains: tax_code CHAR(16), surname VARCHAR(20), age INT between 14 and 65, sex CHAR(1) M/F. Student has two identifiers (student_number, tax_code). phone_numbers is multivalued (1,N) and composite (prefix, number). Teacher has no natural identifier: artificial id. Edition also has an id.",
+    "C5": "In the text: the final mark is not data of the student but of their past attendance of a course, so it is an attribute of the Past attendance relationship (added to the glossary). The place belongs to the edition. The ids of Edition and Teacher are not in the trace: they are added attributes. As in the slide with the domains: tax_code CHAR(16), surname VARCHAR(20), age INT between 14 and 65, sex CHAR(1) M/F. Student has two identifiers (student_number, tax_code). phone_numbers is multivalued (1,N) and composite (prefix, number). Teacher has no natural identifier: artificial id. Edition also has an id.",
     "C6": "As in the conceptual schema of the slides: current and past attendance (with mark) between Student and Edition, current and past teaching between Teacher and Edition, offering between Course and Edition.",
     "L1": "As in the slides: age → birth_date in Student and Teacher; participants_count removed because it is obtained by counting.",
     "L2": "As in the slides: children merged into the parent for both hierarchies, with the type attribute; previous_school moves to Student as optional.",
@@ -2998,6 +3277,17 @@ window.ERT_TRACES = [
       "t_teacher"
      ],
      "kind": "entity"
+    },
+    {
+     "id": "t_pastAtt",
+     "name": "Partecipazione passata",
+     "color": "#8e44ad",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
     }
    ],
    "structured": {
@@ -3050,6 +3340,274 @@ window.ERT_TRACES = [
     "4": true,
     "5": true
    },
+   "attrCatalog": [
+    {
+     "id": "cSj1",
+     "name": "matricola",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSj3",
+     "name": "cf",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSj5",
+     "name": "cognome",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSj7",
+     "name": "eta",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSj9",
+     "name": "sesso",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjb",
+     "name": "classe",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjd",
+     "name": "sezione",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjf",
+     "name": "telefono",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjh",
+     "name": "voto",
+     "owner": "t_pastAtt",
+     "synonyms": "giudizio finale"
+    },
+    {
+     "id": "cSjj",
+     "name": "scuola_provenienza",
+     "owner": "t_extStudent",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjl",
+     "name": "codice",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjn",
+     "name": "titolo",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjp",
+     "name": "classe",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjr",
+     "name": "luogo",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjt",
+     "name": "data_inizio",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjv",
+     "name": "data_fine",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjx",
+     "name": "numero_partecipanti",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSjz",
+     "name": "id",
+     "owner": "t_edition",
+     "synonyms": ""
+    },
+    {
+     "id": "cSk0",
+     "name": "cognome",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSk2",
+     "name": "eta",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSk4",
+     "name": "luogo_nascita",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSk6",
+     "name": "recapiti_telefonici",
+     "owner": "t_teacher",
+     "synonyms": ""
+    },
+    {
+     "id": "cSk8",
+     "name": "id",
+     "owner": "t_teacher",
+     "synonyms": ""
+    }
+   ],
+   "attrMarks": [
+    {
+     "id": "mSj2",
+     "start": 316,
+     "end": 325,
+     "attr": "cSj1"
+    },
+    {
+     "id": "mSj4",
+     "start": 352,
+     "end": 366,
+     "attr": "cSj3"
+    },
+    {
+     "id": "mSj6",
+     "start": 371,
+     "end": 378,
+     "attr": "cSj5"
+    },
+    {
+     "id": "mSj8",
+     "start": 382,
+     "end": 385,
+     "attr": "cSj7"
+    },
+    {
+     "id": "mSja",
+     "start": 390,
+     "end": 395,
+     "attr": "cSj9"
+    },
+    {
+     "id": "mSjc",
+     "start": 400,
+     "end": 406,
+     "attr": "cSjb"
+    },
+    {
+     "id": "mSje",
+     "start": 412,
+     "end": 419,
+     "attr": "cSjd"
+    },
+    {
+     "id": "mSjg",
+     "start": 440,
+     "end": 458,
+     "attr": "cSjf"
+    },
+    {
+     "id": "mSji",
+     "start": 516,
+     "end": 531,
+     "attr": "cSjh"
+    },
+    {
+     "id": "mSjk",
+     "start": 537,
+     "end": 558,
+     "attr": "cSjj"
+    },
+    {
+     "id": "mSjm",
+     "start": 577,
+     "end": 583,
+     "attr": "cSjl"
+    },
+    {
+     "id": "mSjo",
+     "start": 588,
+     "end": 594,
+     "attr": "cSjn"
+    },
+    {
+     "id": "mSjq",
+     "start": 600,
+     "end": 606,
+     "attr": "cSjp"
+    },
+    {
+     "id": "mSjs",
+     "start": 635,
+     "end": 640,
+     "attr": "cSjr"
+    },
+    {
+     "id": "mSju",
+     "start": 693,
+     "end": 707,
+     "attr": "cSjt"
+    },
+    {
+     "id": "mSjw",
+     "start": 710,
+     "end": 714,
+     "attr": "cSjv"
+    },
+    {
+     "id": "mSjy",
+     "start": 717,
+     "end": 739,
+     "attr": "cSjx"
+    },
+    {
+     "id": "mSk1",
+     "start": 786,
+     "end": 793,
+     "attr": "cSk0"
+    },
+    {
+     "id": "mSk3",
+     "start": 797,
+     "end": 800,
+     "attr": "cSk2"
+    },
+    {
+     "id": "mSk5",
+     "start": 806,
+     "end": 826,
+     "attr": "cSk4"
+    },
+    {
+     "id": "mSk7",
+     "start": 913,
+     "end": 932,
+     "attr": "cSk6"
+    }
+   ],
    "conceptual": {
     "entities": [
      {
@@ -5539,7 +6097,7 @@ window.ERT_TRACES = [
     "C2": "Le quattro entità sono Studente, Corso, Edizione e Docente. Le classificazioni sono entità figlie. Edizione esiste a sé: ha date, partecipanti e luogo propri.",
     "C3": "Come nella slide 3: classificazioni, dati e collegamenti per ogni termine, poi si rilegge la traccia (3.1).",
     "C4": "Come nella slide 4: Studente → con debito, esterno e Docente → interno, esterno, entrambe totali.",
-    "C5": "Come nella slide con i domini: cf CHAR(16), cognome VARCHAR(20), eta INT tra 14 e 65, sesso CHAR(1) M/F. Studente ha due identificatori (matricola, cf). recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero). Docente non ha un identificatore naturale: id artificiale. Anche Edizione ha un id.",
+    "C5": "Nel testo: il giudizio finale non è un dato dello studente ma della sua partecipazione passata a un corso, quindi è un attributo della relazione Partecipazione passata (aggiunta al glossario); nello schema si chiama voto, «giudizio finale» è un sinonimo. Il luogo appartiene all'edizione. Gli id di Edizione e Docente non sono nella traccia: sono attributi aggiunti. Come nella slide con i domini: cf CHAR(16), cognome VARCHAR(20), eta INT tra 14 e 65, sesso CHAR(1) M/F. Studente ha due identificatori (matricola, cf). recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero). Docente non ha un identificatore naturale: id artificiale. Anche Edizione ha un id.",
     "C6": "Come nello schema concettuale delle slide: partecipazione corrente e passata (con voto) tra Studente ed Edizione, docenza corrente e passata tra Docente ed Edizione, erogazione tra Corso ed Edizione.",
     "L1": "Come nelle slide: età → data_nascita in Studente e Docente; numero_partecipanti eliminato perché si ottiene contando.",
     "L2": "Come nelle slide: figli nel padre per entrambe le gerarchie, con l'attributo tipo; scuola_provenienza passa a Studente come opzionale.",
@@ -5894,6 +6452,17 @@ window.ERT_TRACES = [
       "t_instructor"
      ],
      "kind": "relationship"
+    },
+    {
+     "id": "t_enrol",
+     "name": "Enrolment",
+     "color": "#16a085",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
     }
    ],
    "structured": {
@@ -5957,6 +6526,436 @@ window.ERT_TRACES = [
     "15": true,
     "16": true
    },
+   "attrCatalog": [
+    {
+     "id": "cSk9",
+     "name": "card_number",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkb",
+     "name": "tax_code",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkd",
+     "name": "first_name",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkf",
+     "name": "last_name",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkh",
+     "name": "birth_date",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkj",
+     "name": "age",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkl",
+     "name": "address",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkn",
+     "name": "street",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkp",
+     "name": "house_number",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkr",
+     "name": "postcode",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkt",
+     "name": "city",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkv",
+     "name": "email",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkx",
+     "name": "parent_name",
+     "owner": "t_minor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkz",
+     "name": "parent_phone",
+     "owner": "t_minor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSl1",
+     "name": "code",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSl3",
+     "name": "name",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSl5",
+     "name": "level",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSl7",
+     "name": "description",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSl9",
+     "name": "enrolment_date",
+     "owner": "t_enrol",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlb",
+     "name": "staff_number",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSld",
+     "name": "tax_code",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlf",
+     "name": "first_name",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlh",
+     "name": "last_name",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlj",
+     "name": "qualification",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSll",
+     "name": "hire_date",
+     "owner": "t_employee",
+     "synonyms": ""
+    },
+    {
+     "id": "cSln",
+     "name": "monthly_salary",
+     "owner": "t_employee",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlp",
+     "name": "vat_number",
+     "owner": "t_contractor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlr",
+     "name": "hourly_rate",
+     "owner": "t_contractor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlt",
+     "name": "number",
+     "owner": "t_room",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlv",
+     "name": "name",
+     "owner": "t_room",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlx",
+     "name": "capacity",
+     "owner": "t_room",
+     "synonyms": ""
+    },
+    {
+     "id": "cSlz",
+     "name": "starts_at",
+     "owner": "t_lesson",
+     "synonyms": "date and time"
+    },
+    {
+     "id": "cSm1",
+     "name": "free_places",
+     "owner": "t_lesson",
+     "synonyms": ""
+    },
+    {
+     "id": "cSm3",
+     "name": "id",
+     "owner": "t_lesson",
+     "synonyms": ""
+    },
+    {
+     "id": "cSm4",
+     "name": "booking_date",
+     "owner": "t_booking",
+     "synonyms": ""
+    },
+    {
+     "id": "cSm6",
+     "name": "turned_up",
+     "owner": "t_booking",
+     "synonyms": ""
+    }
+   ],
+   "attrMarks": [
+    {
+     "id": "mSka",
+     "start": 151,
+     "end": 162,
+     "attr": "cSk9"
+    },
+    {
+     "id": "mSkc",
+     "start": 209,
+     "end": 217,
+     "attr": "cSkb"
+    },
+    {
+     "id": "mSke",
+     "start": 223,
+     "end": 233,
+     "attr": "cSkd"
+    },
+    {
+     "id": "mSkg",
+     "start": 239,
+     "end": 248,
+     "attr": "cSkf"
+    },
+    {
+     "id": "mSki",
+     "start": 254,
+     "end": 267,
+     "attr": "cSkh"
+    },
+    {
+     "id": "mSkk",
+     "start": 273,
+     "end": 276,
+     "attr": "cSkj"
+    },
+    {
+     "id": "mSkm",
+     "start": 282,
+     "end": 289,
+     "attr": "cSkl"
+    },
+    {
+     "id": "mSko",
+     "start": 302,
+     "end": 308,
+     "attr": "cSkn"
+    },
+    {
+     "id": "mSkq",
+     "start": 310,
+     "end": 322,
+     "attr": "cSkp"
+    },
+    {
+     "id": "mSks",
+     "start": 324,
+     "end": 332,
+     "attr": "cSkr"
+    },
+    {
+     "id": "mSku",
+     "start": 337,
+     "end": 341,
+     "attr": "cSkt"
+    },
+    {
+     "id": "mSkw",
+     "start": 351,
+     "end": 356,
+     "attr": "cSkv"
+    },
+    {
+     "id": "mSky",
+     "start": 411,
+     "end": 415,
+     "attr": "cSkx"
+    },
+    {
+     "id": "mSl0",
+     "start": 420,
+     "end": 432,
+     "attr": "cSkz"
+    },
+    {
+     "id": "mSl2",
+     "start": 546,
+     "end": 550,
+     "attr": "cSl1"
+    },
+    {
+     "id": "mSl4",
+     "start": 554,
+     "end": 558,
+     "attr": "cSl3"
+    },
+    {
+     "id": "mSl6",
+     "start": 562,
+     "end": 567,
+     "attr": "cSl5"
+    },
+    {
+     "id": "mSl8",
+     "start": 611,
+     "end": 622,
+     "attr": "cSl7"
+    },
+    {
+     "id": "mSla",
+     "start": 671,
+     "end": 685,
+     "attr": "cSl9"
+    },
+    {
+     "id": "mSlc",
+     "start": 732,
+     "end": 744,
+     "attr": "cSlb"
+    },
+    {
+     "id": "mSle",
+     "start": 750,
+     "end": 758,
+     "attr": "cSld"
+    },
+    {
+     "id": "mSlg",
+     "start": 764,
+     "end": 774,
+     "attr": "cSlf"
+    },
+    {
+     "id": "mSli",
+     "start": 780,
+     "end": 789,
+     "attr": "cSlh"
+    },
+    {
+     "id": "mSlk",
+     "start": 806,
+     "end": 820,
+     "attr": "cSlj"
+    },
+    {
+     "id": "mSlm",
+     "start": 928,
+     "end": 937,
+     "attr": "cSll"
+    },
+    {
+     "id": "mSlo",
+     "start": 946,
+     "end": 960,
+     "attr": "cSln"
+    },
+    {
+     "id": "mSlq",
+     "start": 1011,
+     "end": 1021,
+     "attr": "cSlp"
+    },
+    {
+     "id": "mSls",
+     "start": 1030,
+     "end": 1041,
+     "attr": "cSlr"
+    },
+    {
+     "id": "mSlu",
+     "start": 1180,
+     "end": 1186,
+     "attr": "cSlt"
+    },
+    {
+     "id": "mSlw",
+     "start": 1190,
+     "end": 1194,
+     "attr": "cSlv"
+    },
+    {
+     "id": "mSly",
+     "start": 1201,
+     "end": 1217,
+     "attr": "cSlx"
+    },
+    {
+     "id": "mSm0",
+     "start": 1277,
+     "end": 1290,
+     "attr": "cSlz"
+    },
+    {
+     "id": "mSm5",
+     "start": 1419,
+     "end": 1435,
+     "attr": "cSm4"
+    },
+    {
+     "id": "mSm7",
+     "start": 1440,
+     "end": 1473,
+     "attr": "cSm6"
+    },
+    {
+     "id": "mSm2",
+     "start": 1495,
+     "end": 1522,
+     "attr": "cSm1"
+    }
+   ],
    "conceptual": {
     "entities": [
      {
@@ -9299,7 +10298,7 @@ window.ERT_TRACES = [
     "C2": "Lesson is an entity: it links three concepts (course, room, instructor) and has its own data (date and time). It is the case of the N-ary relationship turned into an entity. Booking is a relationship with attributes between Member and Lesson; tutor is a recursive relationship between instructors. Qualifications have no properties of their own: they are a (multivalued) attribute of Instructor.",
     "C3": "Every sentence must find a place in the structured text. The last sentence (requests to the candidate) holds no data: tick it as read.",
     "C4": "Instructor → Employee, External contractor is TOTAL: every instructor is one of the two types. Member → Minor member is PARTIAL: adult members are in no child.",
-    "C5": "Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.",
+    "C5": "In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is an attribute of Enrolment, added to the glossary. The booking date and «whether the member then turned up» (turned_up) are attributes of Booking. The parent's name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute. Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.",
     "C6": "Lesson is linked to Course, Room and Instructor by three binary relationships in which it takes part (1,1). Enrolment and booking have their own attributes. Tutoring is recursive: an instructor is the tutor of 0..N instructors, an instructor has at most one tutor (0,1).",
     "L1": "age → removed (derivable from birth_date). free_places → kept for operation b, very frequent; it must be updated at every booking.",
     "L2": "Both hierarchies: children merged into the parent. The children have few attributes and no relationships of their own; merging the parent into the children would duplicate the relationships teaches, tutoring, enrolment and booking. The attributes of the children become optional (0,1) and «type» is added. For Member the hierarchy is partial, so type can also be 'member'.",
@@ -9654,6 +10653,17 @@ window.ERT_TRACES = [
       "t_instructor"
      ],
      "kind": "relationship"
+    },
+    {
+     "id": "t_enrol",
+     "name": "Iscrizione",
+     "color": "#16a085",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
     }
    ],
    "structured": {
@@ -9717,6 +10727,436 @@ window.ERT_TRACES = [
     "15": true,
     "16": true
    },
+   "attrCatalog": [
+    {
+     "id": "cSm8",
+     "name": "numero_tessera",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSma",
+     "name": "codice_fiscale",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmc",
+     "name": "nome",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSme",
+     "name": "cognome",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmg",
+     "name": "data_nascita",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmi",
+     "name": "eta",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmk",
+     "name": "indirizzo",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmm",
+     "name": "via",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmo",
+     "name": "civico",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmq",
+     "name": "cap",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSms",
+     "name": "citta",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmu",
+     "name": "email",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmw",
+     "name": "nominativo_genitore",
+     "owner": "t_minor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmy",
+     "name": "telefono_genitore",
+     "owner": "t_minor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSn0",
+     "name": "codice",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSn2",
+     "name": "nome",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSn4",
+     "name": "livello",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSn6",
+     "name": "descrizione",
+     "owner": "t_course",
+     "synonyms": ""
+    },
+    {
+     "id": "cSn8",
+     "name": "data_iscrizione",
+     "owner": "t_enrol",
+     "synonyms": ""
+    },
+    {
+     "id": "cSna",
+     "name": "matricola",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSnc",
+     "name": "codice_fiscale",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSne",
+     "name": "nome",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSng",
+     "name": "cognome",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSni",
+     "name": "qualifica",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSnk",
+     "name": "data_assunzione",
+     "owner": "t_employee",
+     "synonyms": ""
+    },
+    {
+     "id": "cSnm",
+     "name": "stipendio_mensile",
+     "owner": "t_employee",
+     "synonyms": ""
+    },
+    {
+     "id": "cSno",
+     "name": "partita_iva",
+     "owner": "t_contractor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSnq",
+     "name": "tariffa_oraria",
+     "owner": "t_contractor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSns",
+     "name": "numero",
+     "owner": "t_room",
+     "synonyms": ""
+    },
+    {
+     "id": "cSnu",
+     "name": "nome",
+     "owner": "t_room",
+     "synonyms": ""
+    },
+    {
+     "id": "cSnw",
+     "name": "capienza",
+     "owner": "t_room",
+     "synonyms": ""
+    },
+    {
+     "id": "cSny",
+     "name": "data_ora",
+     "owner": "t_lesson",
+     "synonyms": ""
+    },
+    {
+     "id": "cSo0",
+     "name": "posti_liberi",
+     "owner": "t_lesson",
+     "synonyms": ""
+    },
+    {
+     "id": "cSo2",
+     "name": "id",
+     "owner": "t_lesson",
+     "synonyms": ""
+    },
+    {
+     "id": "cSo3",
+     "name": "data_prenotazione",
+     "owner": "t_booking",
+     "synonyms": ""
+    },
+    {
+     "id": "cSo5",
+     "name": "presente",
+     "owner": "t_booking",
+     "synonyms": ""
+    }
+   ],
+   "attrMarks": [
+    {
+     "id": "mSm9",
+     "start": 154,
+     "end": 171,
+     "attr": "cSm8"
+    },
+    {
+     "id": "mSmb",
+     "start": 211,
+     "end": 225,
+     "attr": "cSma"
+    },
+    {
+     "id": "mSmd",
+     "start": 230,
+     "end": 234,
+     "attr": "cSmc"
+    },
+    {
+     "id": "mSmf",
+     "start": 239,
+     "end": 246,
+     "attr": "cSme"
+    },
+    {
+     "id": "mSmh",
+     "start": 251,
+     "end": 266,
+     "attr": "cSmg"
+    },
+    {
+     "id": "mSmj",
+     "start": 270,
+     "end": 273,
+     "attr": "cSmi"
+    },
+    {
+     "id": "mSml",
+     "start": 277,
+     "end": 286,
+     "attr": "cSmk"
+    },
+    {
+     "id": "mSmn",
+     "start": 300,
+     "end": 303,
+     "attr": "cSmm"
+    },
+    {
+     "id": "mSmp",
+     "start": 305,
+     "end": 318,
+     "attr": "cSmo"
+    },
+    {
+     "id": "mSmr",
+     "start": 320,
+     "end": 323,
+     "attr": "cSmq"
+    },
+    {
+     "id": "mSmt",
+     "start": 326,
+     "end": 331,
+     "attr": "cSms"
+    },
+    {
+     "id": "mSmv",
+     "start": 337,
+     "end": 342,
+     "attr": "cSmu"
+    },
+    {
+     "id": "mSmx",
+     "start": 411,
+     "end": 421,
+     "attr": "cSmw"
+    },
+    {
+     "id": "mSmz",
+     "start": 427,
+     "end": 435,
+     "attr": "cSmy"
+    },
+    {
+     "id": "mSn1",
+     "start": 539,
+     "end": 545,
+     "attr": "cSn0"
+    },
+    {
+     "id": "mSn3",
+     "start": 550,
+     "end": 554,
+     "attr": "cSn2"
+    },
+    {
+     "id": "mSn5",
+     "start": 559,
+     "end": 566,
+     "attr": "cSn4"
+    },
+    {
+     "id": "mSn7",
+     "start": 603,
+     "end": 614,
+     "attr": "cSn6"
+    },
+    {
+     "id": "mSn9",
+     "start": 686,
+     "end": 704,
+     "attr": "cSn8"
+    },
+    {
+     "id": "mSnb",
+     "start": 747,
+     "end": 756,
+     "attr": "cSna"
+    },
+    {
+     "id": "mSnd",
+     "start": 761,
+     "end": 775,
+     "attr": "cSnc"
+    },
+    {
+     "id": "mSnf",
+     "start": 780,
+     "end": 784,
+     "attr": "cSne"
+    },
+    {
+     "id": "mSnh",
+     "start": 789,
+     "end": 796,
+     "attr": "cSng"
+    },
+    {
+     "id": "mSnj",
+     "start": 809,
+     "end": 819,
+     "attr": "cSni"
+    },
+    {
+     "id": "mSnl",
+     "start": 933,
+     "end": 951,
+     "attr": "cSnk"
+    },
+    {
+     "id": "mSnn",
+     "start": 957,
+     "end": 974,
+     "attr": "cSnm"
+    },
+    {
+     "id": "mSnp",
+     "start": 1031,
+     "end": 1042,
+     "attr": "cSno"
+    },
+    {
+     "id": "mSnr",
+     "start": 1048,
+     "end": 1062,
+     "attr": "cSnq"
+    },
+    {
+     "id": "mSnt",
+     "start": 1183,
+     "end": 1189,
+     "attr": "cSns"
+    },
+    {
+     "id": "mSnv",
+     "start": 1194,
+     "end": 1198,
+     "attr": "cSnu"
+    },
+    {
+     "id": "mSnx",
+     "start": 1205,
+     "end": 1221,
+     "attr": "cSnw"
+    },
+    {
+     "id": "mSnz",
+     "start": 1284,
+     "end": 1294,
+     "attr": "cSny"
+    },
+    {
+     "id": "mSo4",
+     "start": 1426,
+     "end": 1451,
+     "attr": "cSo3"
+    },
+    {
+     "id": "mSo6",
+     "start": 1454,
+     "end": 1485,
+     "attr": "cSo5"
+    },
+    {
+     "id": "mSo1",
+     "start": 1542,
+     "end": 1571,
+     "attr": "cSo0"
+    }
+   ],
    "conceptual": {
     "entities": [
      {
@@ -13059,7 +14499,7 @@ window.ERT_TRACES = [
     "C2": "Lezione è un'entità: lega tre concetti (corso, sala, istruttore) e ha dati propri (data e ora). È il caso della relazione N-aria trasformata in entità. Prenotazione è una relazione con attributi tra Iscritto e Lezione; tutor è una relazione ricorsiva tra istruttori. Le qualifiche non hanno proprietà proprie: sono un attributo (multivalore) di Istruttore.",
     "C3": "Ogni frase deve trovare posto nella traccia strutturata. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta.",
     "C4": "Istruttore → Dipendente, Collaboratore esterno è TOTALE: ogni istruttore è di uno dei due tipi. Iscritto → Iscritto minorenne è PARZIALE: gli iscritti maggiorenni non sono in nessun figlio.",
-    "C5": "Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
+    "C5": "Nel testo: la data di iscrizione non è un dato dell'iscritto né del corso ma della loro relazione: è un attributo di Iscrizione, aggiunta al glossario. La data della prenotazione e «se il socio si è poi presentato» (presente) sono attributi di Prenotazione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L'id di Lezione non è nella traccia: è un attributo aggiunto. Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Lezione si collega a Corso, Sala e Istruttore con tre relazioni binarie in cui partecipa (1,1). Iscrizione e prenotazione hanno attributi propri. Tutoraggio è ricorsiva: un istruttore fa da tutor a 0..N istruttori, un istruttore ha al massimo un tutor (0,1).",
     "L1": "eta → eliminata (derivabile da data_nascita). posti_liberi → mantenuto per l'operazione b, molto frequente; va aggiornato a ogni prenotazione.",
     "L2": "Entrambe le gerarchie: accorpamento dei figli nel padre. I figli hanno pochi attributi e nessuna relazione propria; accorpare il padre nei figli duplicherebbe le relazioni tiene, tutoraggio, iscrizione e prenotazione. Gli attributi dei figli diventano opzionali (0,1) e si aggiunge «tipo». Per Iscritto la gerarchia è parziale, quindi tipo può valere anche 'iscritto'.",
@@ -13604,6 +15044,28 @@ window.ERT_TRACES = [
       "t_vclass"
      ],
      "kind": "derived"
+    },
+    {
+     "id": "t_enrol",
+     "name": "Enrolment",
+     "color": "#16a085",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
+    },
+    {
+     "id": "t_incl",
+     "name": "Inclusion",
+     "color": "#2c3e50",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
     }
    ],
    "structured": {
@@ -13671,6 +15133,448 @@ window.ERT_TRACES = [
     "19": true,
     "20": true
    },
+   "attrCatalog": [
+    {
+     "id": "cSo7",
+     "name": "username",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSo9",
+     "name": "email",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSob",
+     "name": "password",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSod",
+     "name": "first_name",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSof",
+     "name": "last_name",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSoh",
+     "name": "birth_date",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSoj",
+     "name": "address",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSol",
+     "name": "street",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSon",
+     "name": "house_number",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSop",
+     "name": "postcode",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSor",
+     "name": "city",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSot",
+     "name": "phone",
+     "owner": "t_teacher",
+     "synonyms": "phone number"
+    },
+    {
+     "id": "cSov",
+     "name": "tax_code",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSox",
+     "name": "age",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSoz",
+     "name": "parent_email",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSp1",
+     "name": "name",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSp3",
+     "name": "subject",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSp5",
+     "name": "creation_date",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSp7",
+     "name": "enrolment_code",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSp9",
+     "name": "enrolled_count",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpb",
+     "name": "name",
+     "owner": "t_topic",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpd",
+     "name": "description",
+     "owner": "t_topic",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpf",
+     "name": "code",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSph",
+     "name": "title",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpj",
+     "name": "short_description",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpl",
+     "name": "long_description",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpn",
+     "name": "max_coins",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpp",
+     "name": "image",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpr",
+     "name": "licence_cost",
+     "owner": "t_premium",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpt",
+     "name": "expiry_date",
+     "owner": "t_premium",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpv",
+     "name": "added_on",
+     "owner": "t_incl",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpx",
+     "name": "enrolment_date",
+     "owner": "t_enrol",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpz",
+     "name": "milestone_number",
+     "owner": "t_coin",
+     "synonyms": ""
+    },
+    {
+     "id": "cSq1",
+     "name": "collected_at",
+     "owner": "t_coin",
+     "synonyms": "date and time"
+    },
+    {
+     "id": "cSq3",
+     "name": "id",
+     "owner": "t_coin",
+     "synonyms": ""
+    },
+    {
+     "id": "cSq4",
+     "name": "score",
+     "owner": "t_feedback",
+     "synonyms": ""
+    },
+    {
+     "id": "cSq6",
+     "name": "comment",
+     "owner": "t_feedback",
+     "synonyms": ""
+    }
+   ],
+   "attrMarks": [
+    {
+     "id": "mSo8",
+     "start": 305,
+     "end": 313,
+     "attr": "cSo7"
+    },
+    {
+     "id": "mSoa",
+     "start": 322,
+     "end": 327,
+     "attr": "cSo9"
+    },
+    {
+     "id": "mSoc",
+     "start": 346,
+     "end": 354,
+     "attr": "cSob"
+    },
+    {
+     "id": "mSoe",
+     "start": 360,
+     "end": 370,
+     "attr": "cSod"
+    },
+    {
+     "id": "mSog",
+     "start": 376,
+     "end": 385,
+     "attr": "cSof"
+    },
+    {
+     "id": "mSoi",
+     "start": 391,
+     "end": 404,
+     "attr": "cSoh"
+    },
+    {
+     "id": "mSok",
+     "start": 413,
+     "end": 425,
+     "attr": "cSoj"
+    },
+    {
+     "id": "mSom",
+     "start": 438,
+     "end": 444,
+     "attr": "cSol"
+    },
+    {
+     "id": "mSoo",
+     "start": 446,
+     "end": 458,
+     "attr": "cSon"
+    },
+    {
+     "id": "mSoq",
+     "start": 460,
+     "end": 468,
+     "attr": "cSop"
+    },
+    {
+     "id": "mSos",
+     "start": 473,
+     "end": 477,
+     "attr": "cSor"
+    },
+    {
+     "id": "mSou",
+     "start": 504,
+     "end": 517,
+     "attr": "cSot"
+    },
+    {
+     "id": "mSow",
+     "start": 571,
+     "end": 579,
+     "attr": "cSov"
+    },
+    {
+     "id": "mSoy",
+     "start": 585,
+     "end": 588,
+     "attr": "cSox"
+    },
+    {
+     "id": "mSp0",
+     "start": 615,
+     "end": 632,
+     "attr": "cSoz"
+    },
+    {
+     "id": "mSp2",
+     "start": 726,
+     "end": 730,
+     "attr": "cSp1"
+    },
+    {
+     "id": "mSp4",
+     "start": 737,
+     "end": 744,
+     "attr": "cSp3"
+    },
+    {
+     "id": "mSp6",
+     "start": 813,
+     "end": 826,
+     "attr": "cSp5"
+    },
+    {
+     "id": "mSp8",
+     "start": 835,
+     "end": 849,
+     "attr": "cSp7"
+    },
+    {
+     "id": "mSpa",
+     "start": 981,
+     "end": 1008,
+     "attr": "cSp9"
+    },
+    {
+     "id": "mSpc",
+     "start": 1190,
+     "end": 1194,
+     "attr": "cSpb"
+    },
+    {
+     "id": "mSpe",
+     "start": 1201,
+     "end": 1218,
+     "attr": "cSpd"
+    },
+    {
+     "id": "mSpg",
+     "start": 1242,
+     "end": 1246,
+     "attr": "cSpf"
+    },
+    {
+     "id": "mSpi",
+     "start": 1250,
+     "end": 1255,
+     "attr": "cSph"
+    },
+    {
+     "id": "mSpk",
+     "start": 1259,
+     "end": 1276,
+     "attr": "cSpj"
+    },
+    {
+     "id": "mSpm",
+     "start": 1306,
+     "end": 1322,
+     "attr": "cSpl"
+    },
+    {
+     "id": "mSpo",
+     "start": 1328,
+     "end": 1351,
+     "attr": "cSpn"
+    },
+    {
+     "id": "mSpq",
+     "start": 1402,
+     "end": 1408,
+     "attr": "cSpp"
+    },
+    {
+     "id": "mSps",
+     "start": 1448,
+     "end": 1467,
+     "attr": "cSpr"
+    },
+    {
+     "id": "mSpu",
+     "start": 1476,
+     "end": 1487,
+     "attr": "cSpt"
+    },
+    {
+     "id": "mSpw",
+     "start": 1793,
+     "end": 1838,
+     "attr": "cSpv"
+    },
+    {
+     "id": "mSpy",
+     "start": 1952,
+     "end": 1966,
+     "attr": "cSpx"
+    },
+    {
+     "id": "mSq0",
+     "start": 2358,
+     "end": 2389,
+     "attr": "cSpz"
+    },
+    {
+     "id": "mSq2",
+     "start": 2399,
+     "end": 2426,
+     "attr": "cSq1"
+    },
+    {
+     "id": "mSq5",
+     "start": 2491,
+     "end": 2496,
+     "attr": "cSq4"
+    },
+    {
+     "id": "mSq7",
+     "start": 2515,
+     "end": 2522,
+     "attr": "cSq6"
+    }
+   ],
    "conceptual": {
     "entities": [
      {
@@ -17849,7 +19753,7 @@ window.ERT_TRACES = [
     "C2": "Coin is an entity: it links three concepts (student, game, class) and has its own data (milestone, date and time). It is the case of the N-ary relationship turned into an entity. Feedback is a relationship with attributes between Student and Video game. Ranking is derived data: it is obtained by counting the coins.",
     "C3": "Reading the trace again (3.1), every sentence must find a place in an item: for example \"the teacher can regenerate the code\" will be used in step L5 to rule out enrolment_code as a key.",
     "C4": "User → Teacher, Student is TOTAL (filled triangle): every user belongs to one of the two categories. Video game → Premium video game is PARTIAL (empty triangle): some games are not premium.",
-    "C5": "Address is composite (street, house_number, postcode, city). Phone (1,N) and image (0,3) are multivalued. parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.",
+    "C5": "In the text: the date a game is added to a class and the date a student enrols in a class are attributes of the Inclusion and Enrolment relationships, added to the glossary; score and comment are attributes of the Feedback relationship. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute. Address is composite (street, house_number, postcode, city). Phone (1,N) and image (0,3) are multivalued. parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.",
     "C6": "Coins link student, game and class: instead of a ternary relationship the Coin entity is used, with three binary relationships (1,1). Prerequisite is a recursive relationship on Video game. Enrolment, inclusion and feedback have their own attributes.",
     "L1": "age → removed (derivable from birth_date, a value that is not stable). enrolled_count → kept to optimise the most frequent operation (teacher's home page), at the cost of more memory and of updating it at every enrolment.",
     "L2": "User: parent merged into the children. Teacher and Student have different relationships, so merging them into User would \"dirty\" it with many null attributes. The hierarchy is total, so no occurrence is lost. Premium video game: children merged into the parent. The child has only two attributes, which become optional (0,1), and \"type\" is added. The hierarchy is partial, so type can also be 'video_game'.",
@@ -18394,6 +20298,28 @@ window.ERT_TRACES = [
       "t_vclass"
      ],
      "kind": "derived"
+    },
+    {
+     "id": "t_enrol",
+     "name": "Iscrizione",
+     "color": "#16a085",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
+    },
+    {
+     "id": "t_incl",
+     "name": "Inclusione",
+     "color": "#2c3e50",
+     "style": "solid",
+     "parent": null,
+     "description": "",
+     "synonyms": "",
+     "links": [],
+     "kind": "relationship"
     }
    ],
    "structured": {
@@ -18461,6 +20387,448 @@ window.ERT_TRACES = [
     "19": true,
     "20": true
    },
+   "attrCatalog": [
+    {
+     "id": "cSq8",
+     "name": "username",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqa",
+     "name": "email",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqc",
+     "name": "password",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqe",
+     "name": "nome",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqg",
+     "name": "cognome",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqi",
+     "name": "data_nascita",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqk",
+     "name": "indirizzo",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqm",
+     "name": "via",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqo",
+     "name": "civico",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqq",
+     "name": "cap",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqs",
+     "name": "citta",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqu",
+     "name": "telefono",
+     "owner": "t_teacher",
+     "synonyms": "recapito telefonico"
+    },
+    {
+     "id": "cSqw",
+     "name": "codice_fiscale",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqy",
+     "name": "eta",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSr0",
+     "name": "email_genitore",
+     "owner": "t_student",
+     "synonyms": ""
+    },
+    {
+     "id": "cSr2",
+     "name": "nome",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSr4",
+     "name": "materia",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSr6",
+     "name": "data_creazione",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSr8",
+     "name": "codice_iscrizione",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSra",
+     "name": "numero_iscritti",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrc",
+     "name": "nome",
+     "owner": "t_topic",
+     "synonyms": ""
+    },
+    {
+     "id": "cSre",
+     "name": "descrizione",
+     "owner": "t_topic",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrg",
+     "name": "codice",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSri",
+     "name": "titolo",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrk",
+     "name": "descrizione_breve",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrm",
+     "name": "descrizione_estesa",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSro",
+     "name": "monete_max",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrq",
+     "name": "immagine",
+     "owner": "t_game",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrs",
+     "name": "costo_licenza",
+     "owner": "t_premium",
+     "synonyms": ""
+    },
+    {
+     "id": "cSru",
+     "name": "data_scadenza",
+     "owner": "t_premium",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrw",
+     "name": "data_inserimento",
+     "owner": "t_incl",
+     "synonyms": ""
+    },
+    {
+     "id": "cSry",
+     "name": "data_iscrizione",
+     "owner": "t_enrol",
+     "synonyms": ""
+    },
+    {
+     "id": "cSs0",
+     "name": "numero_traguardo",
+     "owner": "t_coin",
+     "synonyms": ""
+    },
+    {
+     "id": "cSs2",
+     "name": "data_ora",
+     "owner": "t_coin",
+     "synonyms": ""
+    },
+    {
+     "id": "cSs4",
+     "name": "id",
+     "owner": "t_coin",
+     "synonyms": ""
+    },
+    {
+     "id": "cSs5",
+     "name": "punteggio",
+     "owner": "t_feedback",
+     "synonyms": ""
+    },
+    {
+     "id": "cSs7",
+     "name": "commento",
+     "owner": "t_feedback",
+     "synonyms": ""
+    }
+   ],
+   "attrMarks": [
+    {
+     "id": "mSq9",
+     "start": 326,
+     "end": 334,
+     "attr": "cSq8"
+    },
+    {
+     "id": "mSqb",
+     "start": 339,
+     "end": 344,
+     "attr": "cSqa"
+    },
+    {
+     "id": "mSqd",
+     "start": 367,
+     "end": 375,
+     "attr": "cSqc"
+    },
+    {
+     "id": "mSqf",
+     "start": 380,
+     "end": 384,
+     "attr": "cSqe"
+    },
+    {
+     "id": "mSqh",
+     "start": 389,
+     "end": 396,
+     "attr": "cSqg"
+    },
+    {
+     "id": "mSqj",
+     "start": 401,
+     "end": 416,
+     "attr": "cSqi"
+    },
+    {
+     "id": "mSql",
+     "start": 421,
+     "end": 443,
+     "attr": "cSqk"
+    },
+    {
+     "id": "mSqn",
+     "start": 457,
+     "end": 460,
+     "attr": "cSqm"
+    },
+    {
+     "id": "mSqp",
+     "start": 462,
+     "end": 475,
+     "attr": "cSqo"
+    },
+    {
+     "id": "mSqr",
+     "start": 477,
+     "end": 480,
+     "attr": "cSqq"
+    },
+    {
+     "id": "mSqt",
+     "start": 483,
+     "end": 488,
+     "attr": "cSqs"
+    },
+    {
+     "id": "mSqv",
+     "start": 530,
+     "end": 549,
+     "attr": "cSqu"
+    },
+    {
+     "id": "mSqx",
+     "start": 581,
+     "end": 595,
+     "attr": "cSqw"
+    },
+    {
+     "id": "mSqz",
+     "start": 599,
+     "end": 602,
+     "attr": "cSqy"
+    },
+    {
+     "id": "mSr1",
+     "start": 630,
+     "end": 650,
+     "attr": "cSr0"
+    },
+    {
+     "id": "mSr3",
+     "start": 772,
+     "end": 776,
+     "attr": "cSr2"
+    },
+    {
+     "id": "mSr5",
+     "start": 786,
+     "end": 807,
+     "attr": "cSr4"
+    },
+    {
+     "id": "mSr7",
+     "start": 870,
+     "end": 887,
+     "attr": "cSr6"
+    },
+    {
+     "id": "mSr9",
+     "start": 893,
+     "end": 910,
+     "attr": "cSr8"
+    },
+    {
+     "id": "mSrb",
+     "start": 1080,
+     "end": 1110,
+     "attr": "cSra"
+    },
+    {
+     "id": "mSrd",
+     "start": 1302,
+     "end": 1306,
+     "attr": "cSrc"
+    },
+    {
+     "id": "mSrf",
+     "start": 1313,
+     "end": 1330,
+     "attr": "cSre"
+    },
+    {
+     "id": "mSrh",
+     "start": 1369,
+     "end": 1375,
+     "attr": "cSrg"
+    },
+    {
+     "id": "mSrj",
+     "start": 1380,
+     "end": 1386,
+     "attr": "cSri"
+    },
+    {
+     "id": "mSrl",
+     "start": 1392,
+     "end": 1409,
+     "attr": "cSrk"
+    },
+    {
+     "id": "mSrn",
+     "start": 1440,
+     "end": 1458,
+     "attr": "cSrm"
+    },
+    {
+     "id": "mSrp",
+     "start": 1463,
+     "end": 1488,
+     "attr": "cSro"
+    },
+    {
+     "id": "mSrr",
+     "start": 1551,
+     "end": 1559,
+     "attr": "cSrq"
+    },
+    {
+     "id": "mSrt",
+     "start": 1624,
+     "end": 1651,
+     "attr": "cSrs"
+    },
+    {
+     "id": "mSrv",
+     "start": 1657,
+     "end": 1673,
+     "attr": "cSru"
+    },
+    {
+     "id": "mSrx",
+     "start": 1974,
+     "end": 2011,
+     "attr": "cSrw"
+    },
+    {
+     "id": "mSrz",
+     "start": 2139,
+     "end": 2157,
+     "attr": "cSry"
+    },
+    {
+     "id": "mSs1",
+     "start": 2557,
+     "end": 2587,
+     "attr": "cSs0"
+    },
+    {
+     "id": "mSs3",
+     "start": 2592,
+     "end": 2604,
+     "attr": "cSs2"
+    },
+    {
+     "id": "mSs6",
+     "start": 2705,
+     "end": 2714,
+     "attr": "cSs5"
+    },
+    {
+     "id": "mSs8",
+     "start": 2732,
+     "end": 2740,
+     "attr": "cSs7"
+    }
+   ],
    "conceptual": {
     "entities": [
      {
@@ -22639,7 +25007,7 @@ window.ERT_TRACES = [
     "C2": "Moneta è un'entità: lega tre concetti (studente, gioco, classe) e ha dati propri (traguardo, data e ora). È il caso della relazione N-aria trasformata in entità. Feedback è una relazione con attributi tra Studente e Videogioco. Classifica è un dato derivato: si ottiene contando le monete.",
     "C3": "Rileggendo la traccia (3.1) ogni frase deve trovare posto in una voce: per esempio \"il codice può essere rigenerato\" servirà al passo L5 per scartare codice_iscrizione come chiave.",
     "C4": "Utente → Docente, Studente è TOTALE (triangolo pieno): ogni utente appartiene a una delle due categorie. Videogioco → Videogioco premium è PARZIALE (triangolo vuoto): ci sono giochi che non sono premium.",
-    "C5": "Indirizzo è composto (via, civico, cap, citta). Telefono (1,N) e immagine (0,3) sono multivalore. email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
+    "C5": "Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe sono attributi delle relazioni Inclusione e Iscrizione, aggiunte al glossario; punteggio e commento sono attributi della relazione Feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo aggiunto. Indirizzo è composto (via, civico, cap, citta). Telefono (1,N) e immagine (0,3) sono multivalore. email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Le monete collegano studente, gioco e classe: invece di una relazione ternaria si usa l'entità Moneta con tre relazioni binarie (1,1). Propedeuticità è una relazione ricorsiva su Videogioco. Iscrizione, inclusione e feedback hanno attributi propri.",
     "L1": "eta → eliminata (derivabile da data_nascita, valore non stabile). numero_iscritti → mantenuto per ottimizzare l'operazione più frequente (home del docente), a costo di più memoria e di doverlo aggiornare a ogni iscrizione.",
     "L2": "Utente: accorpamento del padre nei figli. Docente e Studente hanno relazioni diverse, quindi accorparli in Utente lo \"sporcherebbe\" con molti attributi nulli. La gerarchia è totale, quindi non si perdono occorrenze. Videogioco premium: accorpamento dei figli nel padre. Il figlio ha solo due attributi, che diventano opzionali (0,1), e si aggiunge \"tipo\". La gerarchia è parziale, quindi tipo può valere anche 'videogioco'.",

@@ -8,7 +8,7 @@ Database design step by step: a static web app (HTML + JavaScript, nothing to in
 | | 2 Entities | classification of the terms (entity / relationship / attribute / derived data) |
 | | 3 Structured text | classifications, data, links + 3.1 coverage check sentence by sentence |
 | | 4 Hierarchies | E-R editor: entities, total/partial hierarchies |
-| | 5 Attributes | domain (SQL type + constraint), cardinality, composite attributes, identifiers |
+| | 5 Attributes | 5.1 attributes in the text: passages marked with the colour of their entity or relationship, synonyms, attributes not in the trace · 5.2 in the schema: domain (SQL type + constraint), cardinality, composite attributes, identifiers |
 | | 6 Relationships | binary/recursive relationships with attributes, cardinalities (crow's foot), N-ary relationship → entity |
 | Logical | L1–L5 | redundancies, removing hierarchies, composite attributes, multivalued attributes, choice of identifiers |
 

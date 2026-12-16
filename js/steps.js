@@ -128,6 +128,188 @@
     work.terms.forEach((x) => { if (x.parent === id) x.parent = null; x.links = (x.links || []).filter((l) => l !== id); });
     work.terms = work.terms.filter((x) => x.id !== id);
     delete work.structured[id];
+    (work.attrCatalog || []).filter((a) => a.owner === id).forEach((a) => deleteAttrTerm(work, a.id));
+  }
+
+  /* ---------- attributes found in the text (step 5): catalogue + marks ---------- */
+  // work.attrCatalog: {id, name, owner (term id of an entity or relationship), synonyms}
+  // work.attrMarks:   {id, start, end, attr}  — text passages that name an attribute
+  function attrData(w) { w.attrCatalog = w.attrCatalog || []; w.attrMarks = w.attrMarks || []; return w; }
+  const ownerTerms = (w) => orderedTerms(w).filter((x) => x.kind === 'entity' || x.kind === 'relationship');
+  const attrsOf = (w, ownerId) => attrData(w).attrCatalog.filter((a) => a.owner === ownerId);
+  const markForms = (w, text, a) => [...new Set(attrData(w).attrMarks.filter((m) => m.attr === a.id).map((m) => text.slice(m.start, m.end).replace(/\s+/g, ' ')))];
+  // catalogue attributes of the glossary term with the same name as an entity or relationship of the schema
+  function catalogFor(w, name) {
+    const terms = attrData(w) && w.terms.filter((x) => (x.kind === 'entity' || x.kind === 'relationship') && ERM.sameName(x.name, name));
+    return w.attrCatalog.filter((a) => terms.some((x) => x.id === a.owner));
+  }
+  function newAttrTerm(w, name, owner) {
+    const a = { id: ERM.uid('c'), name: ERM.ident(name) || name, owner, synonyms: '' };
+    attrData(w).attrCatalog.push(a); return a;
+  }
+  function deleteAttrTerm(w, id) {
+    w.attrCatalog = w.attrCatalog.filter((a) => a.id !== id);
+    w.attrMarks = w.attrMarks.filter((m) => m.attr !== id);
+  }
+  // b becomes a synonym of a: its passages move to a, its name joins a's synonyms
+  function mergeAttrTerms(w, aId, bId) {
+    const a = w.attrCatalog.find((x) => x.id === aId), b = w.attrCatalog.find((x) => x.id === bId);
+    if (!a || !b || a === b) return;
+    w.attrMarks.forEach((m) => { if (m.attr === b.id) m.attr = a.id; });
+    const syn = [a.synonyms, b.name, b.synonyms].map((x) => (x || '').trim()).filter(Boolean);
+    a.synonyms = [...new Set(syn.join(', ').split(/\s*[,;]\s*/).filter(Boolean))].join(', ');
+    w.attrCatalog = w.attrCatalog.filter((x) => x !== b);
+  }
+  function newRelTerm(w, name) {
+    const x = newTerm(w, name, null); x.kind = 'relationship'; return x;
+  }
+
+  // the trace with two layers: glossary terms (plain underline) and attribute passages (colour of their entity/relationship)
+  function attrText(text, w, { editable, onChange } = {}) {
+    attrData(w);
+    const box = h('div.htext.attrtext');
+    const termAt = new Array(text.length).fill(null), markAt = new Array(text.length).fill(null);
+    w.highlights.forEach((x) => { for (let i = x.start; i < x.end; i++) termAt[i] = x; });
+    w.attrMarks.forEach((x) => { for (let i = x.start; i < x.end; i++) markAt[i] = x; });
+    let i = 0;
+    while (i < text.length) {
+      let j = i + 1;
+      while (j < text.length && termAt[j] === termAt[i] && markAt[j] === markAt[i]) j++;
+      const mk = markAt[i], tm = termAt[i];
+      if (mk) {
+        const a = w.attrCatalog.find((x) => x.id === mk.attr), o = a && termById(w, a.owner);
+        box.appendChild(h('span.am', { 'data-start': i, 'data-m': mk.id, class: 's-' + (o ? o.style : 'solid'), title: a ? `${o ? o.name + '.' : ''}${a.name}` : '', style: { '--c': o ? o.color : 'var(--muted)' } }, text.slice(i, j)));
+      } else if (tm) {
+        const x = termById(w, tm.term);
+        box.appendChild(h('span.tm', { 'data-start': i, class: 's-' + (x ? x.style : 'solid'), title: x ? x.name : '', style: { '--c': x ? x.color : 'var(--muted)' } }, text.slice(i, j)));
+      } else box.appendChild(h('span', { 'data-start': i }, text.slice(i, j)));
+      i = j;
+    }
+    if (!editable) return box;
+    const offsetOf = (node, off) => {
+      const elx = node.nodeType === 3 ? node.parentElement : node;
+      const sp = elx.closest('[data-start]');
+      if (!sp || !box.contains(sp)) return null;
+      if (node.nodeType !== 3) return +sp.dataset.start + (off ? sp.textContent.length : 0);
+      return +sp.dataset.start + off;
+    };
+    const onUp = () => setTimeout(() => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+      const rg = sel.getRangeAt(0);
+      if (!box.contains(rg.commonAncestorContainer)) return;
+      let st = offsetOf(rg.startContainer, rg.startOffset), en = offsetOf(rg.endContainer, rg.endOffset);
+      if (st === null || en === null) return;
+      if (st > en) [st, en] = [en, st];
+      while (st < en && /\s|[.,;:()"'«»]/.test(text[st])) st++;
+      while (en > st && /\s|[.,;:()"'«»]/.test(text[en - 1])) en--;
+      if (en - st < 2) return;
+      attrPopover(rg.getBoundingClientRect(), text.slice(st, en), null, (attrId) => {
+        w.attrMarks = w.attrMarks.filter((x) => x.end <= st || x.start >= en);
+        w.attrMarks.push({ id: ERM.uid('m'), start: st, end: en, attr: attrId });
+        sel.removeAllRanges(); onChange();
+      });
+    }, 10);
+    box.addEventListener('mouseup', onUp);
+    box.addEventListener('touchend', onUp);
+    box.addEventListener('click', (ev) => {
+      const sp = ev.target.closest('.am'); if (!sp) return;
+      const sel = window.getSelection(); if (sel && !sel.isCollapsed) return;
+      const mk = w.attrMarks.find((x) => x.id === sp.dataset.m); if (!mk) return;
+      attrPopover(sp.getBoundingClientRect(), text.slice(mk.start, mk.end), mk, (attrId) => {
+        if (attrId === '__remove') w.attrMarks = w.attrMarks.filter((x) => x !== mk); else mk.attr = attrId;
+        onChange();
+      });
+    });
+
+    // 1) which entity or relationship? 2) which attribute (an existing one = same attribute, a synonym)
+    function attrPopover(rect, sample, mark, done) {
+      closePop();
+      const cur = mark ? w.attrCatalog.find((x) => x.id === mark.attr) : null;
+      let owner = cur ? cur.owner : null;
+      const pop = h('div.pop.attrpop');
+      pop.style.left = Math.min(window.innerWidth - 340, Math.max(8, rect.left + window.scrollX)) + 'px';
+      pop.style.top = (rect.bottom + window.scrollY + 8) + 'px';
+      const body = h('div');
+      pop.append(h('h5', t('c5.markWhat', { text: sample })), body);
+      const draw = () => {
+        body.innerHTML = '';
+        const owners = ownerTerms(w);
+        body.append(h('div.small.muted', t('c5.markOwner')),
+          owners.length ? h('div.chips', owners.map((x) => h('span.chip' + (x.id === owner ? '.on' : ''), { onclick: () => { owner = x.id; draw(); } },
+            h('span', { class: 'uline s-' + x.style, style: ulStyle(x) }, (x.parent ? '↳ ' : '') + x.name), h('span.kind', x.kind === 'relationship' ? t('c5.rel') : t('c5.ent')))))
+            : h('div.warnbox', t('c5.noOwners')));
+        const relIn = h('input', { type: 'text', placeholder: t('c5.newRelPh') });
+        const addRel = () => { const v = relIn.value.trim(); if (!v) return; owner = newRelTerm(w, v).id; draw(); };
+        relIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') addRel(); });
+        body.append(h('div.row', { style: { marginTop: '5px' } }, relIn, h('button.btn.small', { onclick: addRel, title: t('c5.newRelTitle') }, '+ ' + t('c5.rel'))));
+        if (!owner) return;
+        const o = termById(w, owner);
+        const same = attrsOf(w, owner);
+        body.append(h('div.sep'), h('div.small.muted', t('c5.markAttr', { name: o.name })));
+        if (same.length) body.append(h('div.chips', same.map((a) => h('span.chip' + (cur && cur.id === a.id ? '.on' : ''), { onclick: () => { closePop(); done(a.id); }, title: t('c5.sameAttr') }, a.name))));
+        const nameIn = h('input', { type: 'text', value: ERM.ident(sample), placeholder: t('attr.name') });
+        const create = () => { const v = nameIn.value.trim(); if (!v) return; const a = newAttrTerm(w, v, owner); closePop(); done(a.id); };
+        nameIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') create(); });
+        body.append(h('div.row', { style: { marginTop: '6px' } }, nameIn, h('button.btn.small.primary', { onclick: create }, t('c5.newAttr'))));
+        if (mark) body.append(h('div', { style: { marginTop: '8px' } }, h('button.btn.small.danger', { onclick: () => { closePop(); done('__remove'); } }, t('c1.removeHighlight'))));
+      };
+      draw();
+      document.body.appendChild(pop);
+      setTimeout(() => document.addEventListener('mousedown', outside), 0);
+      function outside(ev) { if (!pop.contains(ev.target)) closePop(); }
+      pop._off = () => document.removeEventListener('mousedown', outside);
+    }
+    return box;
+  }
+
+  // catalogue of the attributes, grouped by entity / relationship
+  function attrCatalogView(w, text, { ro, changed, save }) {
+    attrData(w);
+    const wrap = h('div.acat');
+    const owners = ownerTerms(w);
+    const ownerSel = (val, onPick) => h('select', { onchange: (e) => onPick(e.target.value), title: t('c5.owner') },
+      val ? null : h('option', { value: '' }, t('c5.ownerPh')),
+      owners.map((x) => h('option', { value: x.id, selected: x.id === val }, (x.parent ? '↳ ' : '') + x.name)));
+    const groups = owners.filter((x) => attrsOf(w, x.id).length);
+    if (!groups.length) wrap.appendChild(h('p.muted.small', t('c5.catalogEmpty')));
+    groups.forEach((o) => {
+      wrap.appendChild(h('div.agroup', h('span', { class: 'uline s-' + o.style, style: ulStyle(o) }, o.name), h('span.kind', o.kind === 'relationship' ? t('c5.rel') : t('c5.ent'))));
+      attrsOf(w, o.id).forEach((a) => {
+        const n = w.attrMarks.filter((m) => m.attr === a.id).length;
+        const forms = markForms(w, text, a).filter((f) => !ERM.attrMatch(ERM.ident(f), a.name) && !(a.synonyms || '').split(/[,;]/).some((x) => x.trim() && ERM.sameName(x, f)));
+        const others = w.attrCatalog.filter((x) => x !== a);
+        const synRow = h('div.asyn' + (a.synonyms || forms.length ? '' : '.hidden'),
+          h('input', { value: a.synonyms || '', placeholder: t('c5.synonymsPh'), oninput: (e) => { a.synonyms = e.target.value; save(); } }),
+          forms.length ? h('div.suggest', forms.map((f) => h('span.chip', { title: t('c1.addSynonym'), onclick: () => { a.synonyms = (a.synonyms ? a.synonyms + ', ' : '') + f; changed(); } }, '+ ' + f))) : null);
+        wrap.appendChild(h('div.arow',
+          h('input.name', { value: a.name, title: a.name, oninput: (e) => { a.name = e.target.value; save(); } }),
+          n ? h('span.cnt', { title: t('c5.inText', { forms: markForms(w, text, a).join(', ') }) }, n + '×') : h('span.badge-s.extra', { title: t('c5.extraTitle') }, t('c5.extra')),
+          ownerSel(a.owner, (v) => { a.owner = v; changed(); }),
+          h('select.merge', { title: t('c5.mergeTitle'), onchange: (e) => { const v = e.target.value; if (!v) return; const to = w.attrCatalog.find((x) => x.id === v); UI.confirm(t('c5.mergeQ', { a: a.name, b: to.name }), () => { mergeAttrTerms(w, v, a.id); changed(); }, {}); e.target.value = ''; } },
+            h('option', { value: '' }, '≈'), others.map((x) => h('option', { value: x.id }, `${t('c5.synonymOf')} ${(termById(w, x.owner) || {}).name || '?'}.${x.name}`))),
+          h('button.iconbtn', { title: t('c5.synonymsTitle'), onclick: () => synRow.classList.toggle('hidden') }, '…'),
+          h('button.iconbtn.danger', { title: t('ui.delete'), onclick: () => { deleteAttrTerm(w, a.id); changed(); } }, '✕')), synRow);
+      });
+    });
+    if (!ro) {
+      const nm = h('input', { placeholder: t('c5.extraNamePh') });
+      let own = '';
+      const os = ownerSel('', (v) => { own = v; });
+      const add = () => { const v = nm.value.trim(); if (!v || !own) { UI.toast(t('c5.extraNeed')); return; } newAttrTerm(w, v, own); changed(); };
+      nm.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
+      wrap.appendChild(h('div.aadd', h('div.small.muted', t('c5.extraHelp')), h('div.row', nm, os, h('button.btn.small', { onclick: add }, '+'))));
+    }
+    return wrap;
+  }
+  // chips that copy catalogue attributes into an entity or relationship of the schema
+  function catalogChips(w, owner, api) {
+    const cat = catalogFor(w, owner.name);
+    if (!cat.length) return null;
+    const have = (a) => owner.attrs.some((x) => ERM.attrMatch(x.name, a.name) || (a.synonyms || '').split(/[,;]/).some((s) => s.trim() && ERM.attrMatch(x.name, ERM.ident(s))));
+    return h('div.card', h('h3', t('c5.fromText')), h('div.small.muted', t('c5.clickToAddText')),
+      h('div.suggest', { style: { marginTop: '5px' } }, cat.map((a) => h('span.chip' + (have(a) ? '.on' : ''), { title: a.synonyms ? t('c5.synonymsShort', { s: a.synonyms }) : '', onclick: () => { if (!have(a)) { owner.attrs.push(ERM.newAttr(a.name)); api.refresh(); } } }, a.name))),
+      cat.length > 1 && !cat.every(have) ? h('button.btn.small', { style: { marginTop: '6px' }, onclick: () => { cat.filter((a) => !have(a)).forEach((a) => owner.attrs.push(ERM.newAttr(a.name))); api.refresh(); } }, t('c5.addAll')) : null);
   }
 
   // attribute editor (entities, relationships, sub-attributes): one compact row per attribute
@@ -417,17 +599,41 @@
     id: 'C5', group: 'conceptual', num: '5',
     slides: [S('s08.jpg'), S('s09.jpg'), S('s10.jpg')],
     render(el, ctx) {
-      const w = ctx.work, m = w.conceptual;
+      const w = attrData(ctx.work), m = w.conceptual;
+      // 5.1 attributes in the text
+      const k5 = (ctx.uiPrefix || '') + 'C5text';
+      const textBox = h('div');
+      let er = null;
+      const drawText = () => {
+        textBox.innerHTML = '';
+        textBox.append(h('div.c1grid',
+          h('div', ctx.ro ? null : h('div.tip', { style: { marginBottom: '8px' } }, t('c5.textTip')),
+            attrText(ctx.trace.text, w, { editable: !ctx.ro, onChange: changed }),
+            h('div.legendbar', h('span', h('span.am', { style: { '--c': 'var(--accent)' } }, t('c5.legendAttr'))), h('span', h('span.tm', { style: { '--c': 'var(--muted)' } }, t('c5.legendTerm'))))),
+          h('div.card', h('h3', t('c5.catalog')), attrCatalogView(w, ctx.trace.text, { ro: ctx.ro, changed, save: ctx.save }))));
+        if (ctx.ro) textBox.querySelectorAll('.acat input,.acat select,.acat button').forEach((n) => { n.disabled = true; });
+      };
+      const changed = () => { ctx.save(); drawText(); if (er) er.drawPanel(); };
+      ui[k5] = ui[k5] || { open: true };
+      const det = h('details.card.c5text', { open: ui[k5].open, ontoggle: () => { ui[k5].open = det.open; } }, h('summary', h('h3', t('c5.textTitle'))), textBox);
+      el.appendChild(det);
+      drawText();
+      // 5.2 attributes in the schema
+      el.appendChild(h('h3.c5sub', t('c5.schemaTitle')));
       if (!m.entities.length) { el.appendChild(h('div.warnbox', t('er.emptySchema'))); return; }
-      erLayout(el, ctx, m, {
+      er = erLayout(el, ctx, m, {
         stepId: 'C5', panel(p, api) {
           const sel = api.sel && api.sel.kind === 'entity' ? ERM.entity(m, api.sel.id) : null;
           p.appendChild(h('div.card', entitySelect(m, sel, (id) => api.setSel(id ? { kind: 'entity', id } : null))));
           if (!sel) { p.appendChild(h('div.tip', t('c5.pick'))); return; }
-          const data = lines(structuredFor(w, sel.name).data);
-          const have = (d) => sel.attrs.some((a) => ERM.attrMatch(a.name, ERM.ident(d)));
-          if (data.length) p.appendChild(h('div.card', h('h3', t('c5.fromStructured')), h('div.small.muted', t('c5.clickToAdd')),
-            h('div.suggest', { style: { marginTop: '5px' } }, data.map((d) => h('span.chip' + (have(d) ? '.on' : ''), { onclick: () => { if (!have(d)) { sel.attrs.push(ERM.newAttr(ERM.ident(d))); api.refresh(); } } }, d)))));
+          const chips = catalogChips(w, sel, api);
+          if (chips) p.appendChild(chips);
+          else {
+            const data = lines(structuredFor(w, sel.name).data);
+            const have = (d) => sel.attrs.some((a) => ERM.attrMatch(a.name, ERM.ident(d)));
+            if (data.length) p.appendChild(h('div.card', h('h3', t('c5.fromStructured')), h('div.small.muted', t('c5.clickToAdd')),
+              h('div.suggest', { style: { marginTop: '5px' } }, data.map((d) => h('span.chip' + (have(d) ? '.on' : ''), { onclick: () => { if (!have(d)) { sel.attrs.push(ERM.newAttr(ERM.ident(d))); api.refresh(); } } }, d)))));
+          }
           p.appendChild(h('div.card', h('h3', t('c5.attributesOf', { name: sel.name })), attrEditor(sel.attrs, { onStruct: api.refresh, onEdit: api.edited, ro: ctx.ro })));
         }
       });
@@ -450,8 +656,10 @@
       h('div', { style: { margin: '10px 0 6px' } }, endRow(0)), endRow(1),
       h('div', { style: { marginTop: '8px' } }, relSentence(m, r)),
       h('div.small.muted', { style: { marginTop: '6px' } }, t('rel.howToRead')),
-      h('h3', { style: { marginTop: '12px', fontSize: '18px' } }, t('rel.attributes')),
+      h('h3', { style: { marginTop: '12px' } }, t('rel.attributes')),
       attrEditor(r.attrs, { onStruct: api.refresh, onEdit: api.edited, allowSub: false, ro: ctx.ro })));
+    const chips = catalogChips(attrData(ctx.work), r, api);
+    if (chips) p.appendChild(chips);
   }
   step({
     id: 'C6', group: 'conceptual', num: '6',
@@ -701,5 +909,5 @@
     }
   });
 
-  window.ERSteps = { STEPS, highlightText, orderedTerms, termLabel, relSentence, kindLabel, ui };
+  window.ERSteps = { STEPS, highlightText, attrText, attrData, orderedTerms, termLabel, relSentence, kindLabel, ui };
 })();
