@@ -67,6 +67,7 @@
     const r = route();
     root.innerHTML = '';
     UI.slideWin.hide(); // the step page shows it again with its slides
+    closeSolution(); // and the solution, if it was open
     if (r[0] === 't' && r[1]) return stepPage('student', r[1], r[2] || 'INTRO');
     if (r[0] === 'a' && r[1]) { if (!Store.isAdmin()) return go('admin'); return stepPage('author', r[1], r[2] || 'C1'); }
     if (r[0] === 'r') { if (!App.review) return go('admin'); return stepPage('review', App.review.traceId, r[1] || 'INTRO'); }
@@ -234,20 +235,33 @@
     main.appendChild(h('div.footer-nav',
       i > 0 ? h('button.btn', { onclick: () => go(link(STEPS[i - 1].id)) }, '← ' + STEPS[i - 1].title) : h('span'),
       i < STEPS.length - 1 ? h('button.btn', { onclick: () => go(link(STEPS[i + 1].id)) }, STEPS[i + 1].title + ' →') : h('span')));
+    // the solution window, if open, shows the solution of this step
+    if (solOpen && stp.group && ctx.canSolve) showSolution(ctx, stp);
     window.scrollTo(0, 0);
   }
 
   /* ---------------------------- solution of one step ---------------------------- */
+  // the solution of the step in a floating window (as the slides): it stays open beside the student's work
+  // and follows the steps, so the two can be compared quickly
+  let solOpen = false, solFw = null;
+  function closeSolution() { if (solFw) { solFw.close(); solFw = null; } }
   function showSolution(ctx, stp) {
+    solOpen = true;
     const sol = JSON.parse(JSON.stringify(ctx.trace.solution));
     const sc = { trace: ctx.trace, work: sol, ro: true, save() {}, uiPrefix: 'SOL_', rerender() {} };
     const note = (sol.notes || {})[stp.id];
     const area = h('fieldset.ro', { disabled: true });
-    modal([UI.icon('bulb'), t('ui.solution') + ' – ' + stp.title], h('div',
-      h('div.warnbox', { style: { marginBottom: '12px' } }, t('sol.notUnique')),
-      note ? h('div.solnote', h('b', t('sol.why') + ' '), note) : null, area));
+    const title = `${t('ui.solution')} · ${/^[A-Za-z0-9]+$/.test(stp.num) ? stp.num + ' – ' : ''}${stp.title}`;
+    solFw = UI.floatWin('solution', {
+      title, iconName: 'bulb', className: 'solwin', label: t('ui.solution'),
+      body: h('div.sol-body', h('div.warnbox', { style: { marginBottom: '8px' } }, t('sol.notUnique')),
+        note ? h('div.solnote', h('b', t('sol.why') + ' '), note) : null, area),
+      buttons: [h('button.iconbtn', { type: 'button', title: t('sol.close'), 'aria-label': t('sol.close'), onclick: () => { solOpen = false; closeSolution(); } }, '✕')],
+      size: (W, H) => { const w = Math.min(920, Math.max(380, Math.round(W * 0.5))); return { w, h: Math.max(320, H - 150), x: Math.max(8, W - w - 16), y: 110 }; }
+    });
     sc.rerender = () => { area.innerHTML = ''; stp.render(area, sc); };
     stp.render(area, sc);
+    solFw.restore();
   }
 
   /* ---------------------------- export / import ---------------------------- */

@@ -191,144 +191,172 @@
     return d;
   }
 
-  // slides in a floating window (as the detached panels of FlowLab): it stays on screen while the student works,
-  // it can be moved, resized from every edge, reduced to its title bar, shown full screen and put back in the page
-  const slideWin = (() => {
-    const KEY = 'entirelatrail:slidewin';
+  // floating window (as the detached panels of FlowLab): moved by the title bar, resized from every edge and corner,
+  // reduced to the title bar and restored; it may go past the left, right and bottom edges of the page, but a piece
+  // of its title bar always stays visible. Position and size are remembered under its key.
+  const wins = {};
+  let zTop = 45;
+  function floatWin(key, { title = '', iconName = null, buttons = [], body, className = '', label = '', onDblTitle = null, size } = {}) {
+    const KEY = 'entirelatrail:win:' + key;
     let g = {};
     try { g = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { g = {}; }
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) { /* private mode */ } };
-    let win = null, cur = null, i = 0, els = null;
-    const capOf = (k) => (cur.slides[k].key ? t(cur.slides[k].key) : (cur.slides[k].caption || ''));
-    // the window may go past the left, right and bottom edges of the page: a piece of its title bar
-    // (at least KEEP px to grab, all its height) always stays visible to drag it back; it never goes above the top
+    const W0 = window.innerWidth, H0 = window.innerHeight;
+    if (!g.w) { const d = size ? size(W0, H0) : {}; Object.assign(g, { w: 520, h: 420, x: W0 - 540, y: 120 }, d); }
+    const titleEl = h('span.fwin-title', title);
+    const minBtn = h('button.iconbtn', { type: 'button' });
+    const head = h('div.fwin-head', iconName ? icon(iconName) : null, titleEl, h('span.fwin-extra'), h('span.grow'), ...buttons, minBtn);
+    const bodyEl = h('div.fwin-body', body);
+    const grips = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((ed) => h('div.grip.g-' + ed, { 'data-ed': ed }));
+    const win = h('div.fwin' + (className ? '.' + className : ''), { role: 'dialog', 'aria-label': label || title, tabindex: '-1' }, head, bodyEl, ...grips);
     const KEEP = 80;
     const clamp = () => {
-      if (!win) return;
-      const W = window.innerWidth, H = window.innerHeight;
-      const head = win.querySelector('.fwin-head'), hh = head ? head.offsetHeight : 36;
+      const W = window.innerWidth, H = window.innerHeight, hh = head.offsetHeight || 36;
       if (win.offsetWidth > W) win.style.width = W + 'px';
       if (!g.min && win.offsetHeight > H) win.style.height = H + 'px';
       // past the left edge the visible piece is the right end of the title bar: the buttons plus KEEP px to grab it
-      const btn = head && head.querySelector('button');
+      const btn = head.querySelector('button');
       const tools = btn ? head.getBoundingClientRect().right - btn.getBoundingClientRect().left : 0;
       win.style.left = Math.max(KEEP + tools - win.offsetWidth, Math.min(win.offsetLeft, W - KEEP)) + 'px';
       win.style.top = Math.max(0, Math.min(win.offsetTop, H - hh)) + 'px';
     };
-    const keep = () => {
-      if (!win) return;
-      g.x = win.offsetLeft; g.y = win.offsetTop; g.w = win.offsetWidth;
-      if (!g.min) g.h = win.offsetHeight;
-      save();
+    const keep = () => { g.x = win.offsetLeft; g.y = win.offsetTop; g.w = win.offsetWidth; if (!g.min) g.h = win.offsetHeight; save(); };
+    const setMin = (min) => {
+      g.min = min; save();
+      win.classList.toggle('min', min);
+      minBtn.innerHTML = ''; minBtn.append(icon(min ? 'restore' : 'min'));
+      minBtn.title = min ? t('slides.restore') : t('slides.minimize');
+      minBtn.setAttribute('aria-label', minBtn.title);
+      minBtn.setAttribute('aria-expanded', String(!min));
+      win.style.height = min ? '' : g.h + 'px';
+      clamp();
     };
+    minBtn.addEventListener('click', () => setMin(!g.min));
+    const raise = () => { win.style.zIndex = ++zTop; };
+    document.body.appendChild(win);
+    Object.assign(win.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' });
+    setMin(!!g.min); raise();
+    head.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      e.preventDefault(); head.setPointerCapture(e.pointerId);
+      const sx = e.clientX, sy = e.clientY, ox = win.offsetLeft, oy = win.offsetTop;
+      win.classList.add('moving');
+      const mv = (ev) => { win.style.left = ox + ev.clientX - sx + 'px'; win.style.top = oy + ev.clientY - sy + 'px'; clamp(); };
+      const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); head.removeEventListener('pointercancel', up); win.classList.remove('moving'); keep(); };
+      head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up); head.addEventListener('pointercancel', up);
+    });
+    if (onDblTitle) head.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) onDblTitle(); });
+    grips.forEach((gr) => gr.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      const ed = gr.dataset.ed;
+      if (g.min && !/[ew]/.test(ed)) return;
+      e.preventDefault(); e.stopPropagation(); gr.setPointerCapture(e.pointerId); raise();
+      const d = { sx: e.clientX, sy: e.clientY, x: win.offsetLeft, y: win.offsetTop, w: win.offsetWidth, h: win.offsetHeight };
+      const MW = 260, MH = 200;
+      document.body.classList.add('resizing');
+      const mv = (ev) => {
+        const dx = ev.clientX - d.sx, dy = ev.clientY - d.sy, st = win.style;
+        if (ed.includes('e')) st.width = Math.max(MW, d.w + dx) + 'px';
+        if (ed.includes('w')) { const w = Math.max(MW, d.w - dx); st.width = w + 'px'; st.left = d.x + d.w - w + 'px'; }
+        if (!g.min && ed.includes('s')) st.height = Math.max(MH, d.h + dy) + 'px';
+        if (!g.min && ed.includes('n')) { const hh = Math.max(MH, Math.min(d.h - dy, d.y + d.h)); st.height = hh + 'px'; st.top = d.y + d.h - hh + 'px'; }
+      };
+      const up = () => { gr.removeEventListener('pointermove', mv); gr.removeEventListener('pointerup', up); gr.removeEventListener('pointercancel', up); document.body.classList.remove('resizing'); clamp(); keep(); };
+      gr.addEventListener('pointermove', mv); gr.addEventListener('pointerup', up); gr.addEventListener('pointercancel', up);
+    }));
+    win.addEventListener('pointerdown', () => { raise(); if (!win.contains(document.activeElement)) win.focus({ preventScroll: true }); }, true);
+    if (window.ResizeObserver) { let tm = null; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => { if (win.isConnected && !document.body.classList.contains('resizing')) keep(); }, 250); }).observe(win); }
+    const onResize = () => { if (!win.isConnected) { window.removeEventListener('resize', onResize); return; } clamp(); };
+    window.addEventListener('resize', onResize);
+    const api = {
+      el: win, head, body: bodyEl,
+      setTitle(x) { titleEl.textContent = x; titleEl.title = x; },
+      setExtra(x) { const ex = head.querySelector('.fwin-extra'); ex.innerHTML = ''; if (x != null) ex.append(x); },
+      setBody(x) { bodyEl.innerHTML = ''; bodyEl.append(x); },
+      restore() { if (g.min) setMin(false); raise(); win.focus({ preventScroll: true }); },
+      isMin: () => !!g.min,
+      close() { win.remove(); delete wins[key]; }
+    };
+    api.setTitle(title);
+    if (wins[key]) wins[key].close();
+    wins[key] = api;
+    return api;
+  }
+
+  // the slides of the step in a floating window, kept while the student moves between the steps
+  const slideWin = (() => {
+    const KEY = 'entirelatrail:slidewin';
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+    // geometry of the first versions -> the generic window
+    if (st.w && !localStorage.getItem('entirelatrail:win:slides')) { try { localStorage.setItem('entirelatrail:win:slides', JSON.stringify({ x: st.x, y: st.y, w: st.w, h: st.h, min: st.min })); } catch (e) { /* */ } }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ float: !!st.float })); } catch (e) { /* private mode */ } };
+    let fw = null, cur = null, i = 0, els = null;
+    const capOf = (k) => (cur.slides[k].key ? t(cur.slides[k].key) : (cur.slides[k].caption || ''));
     const go = (k) => {
-      if (!cur) return;
+      if (!cur || !els) return;
       i = (k + cur.slides.length) % cur.slides.length;
       const c = capOf(i);
       els.img.src = cur.slides[i].src; els.img.alt = c || 'slide';
-      if (els.scroll) els.scroll.scrollTop = 0;
+      els.scroll.scrollTop = 0;
       els.cap.textContent = c; els.cap.title = c;
       els.count.textContent = `${i + 1} / ${cur.slides.length}`;
       [...els.thumbs.children].forEach((x, j) => x.classList.toggle('on', j === i));
       cur.i = i;
     };
-    const setMin = (min) => {
-      g.min = min; save();
-      win.classList.toggle('min', min);
-      els.minBtn.innerHTML = ''; els.minBtn.append(icon(min ? 'restore' : 'min'));
-      els.minBtn.title = min ? t('slides.restore') : t('slides.minimize');
-      els.minBtn.setAttribute('aria-expanded', String(!min));
-      win.style.height = min ? '' : (g.h || 420) + 'px';
-      clamp();
-    };
     function build() {
-      els = { img: h('img', { alt: '' }), cap: h('div.sw-cap'), count: h('span.sw-count'), thumbs: h('div.thumbs'), title: h('span.fwin-title') };
-      els.minBtn = h('button.iconbtn', { type: 'button', onclick: () => setMin(!g.min) });
+      els = { img: h('img', { alt: '' }), cap: h('div.sw-cap'), count: h('span.sw-count'), thumbs: h('div.thumbs') };
       const many = cur.slides.length > 1;
       cur.slides.forEach((s, k) => els.thumbs.appendChild(h('img', { src: s.src, alt: s.key ? t(s.key) : '', loading: 'lazy', onclick: () => go(k) })));
-      const head = h('div.fwin-head',
-        icon('slides'), els.title, els.count, h('span.grow'),
-        cur.onDownload ? h('button.iconbtn', { type: 'button', title: t('slides.download'), 'aria-label': t('slides.download'), onclick: (e) => cur.onDownload(e.currentTarget) }, icon('download')) : null,
-        h('button.iconbtn', { type: 'button', title: t('slides.fullscreen'), 'aria-label': t('slides.fullscreen'), onclick: () => lightbox(cur.slides, i, go) }, icon('expand')),
-        els.minBtn,
-        h('button.iconbtn', { type: 'button', title: t('slides.dockTitle'), 'aria-label': t('slides.dockTitle'), onclick: () => api.dock() }, icon('dock')));
       // the slide takes the width of the window (page width); if it is taller than the window it scrolls
       els.scroll = h('div.sw-scroll', els.img);
       const stage = h('div.sw-stage', els.scroll,
         many ? h('button.nav.prev', { type: 'button', onclick: () => go(i - 1), title: t('ui.previous'), 'aria-label': t('ui.previous') }, '‹') : null,
         many ? h('button.nav.next', { type: 'button', onclick: () => go(i + 1), title: t('ui.next'), 'aria-label': t('ui.next') }, '›') : null);
       els.img.addEventListener('dblclick', () => lightbox(cur.slides, i, go));
-      const body = h('div.fwin-body', stage, els.cap, many ? els.thumbs : null);
-      const grips = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((ed) => h('div.grip.g-' + ed, { 'data-ed': ed }));
-      win = h('div.fwin.slidewin', { role: 'dialog', 'aria-label': t('slides.winLabel'), tabindex: '-1' }, head, body, ...grips);
-      document.body.appendChild(win);
-      Object.assign(win.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: (g.h || 420) + 'px' });
-      setMin(!!g.min);
-      // move by the title bar (double click: back in the page)
-      head.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 || e.target.closest('button')) return;
-        e.preventDefault(); head.setPointerCapture(e.pointerId);
-        const sx = e.clientX, sy = e.clientY, ox = win.offsetLeft, oy = win.offsetTop;
-        win.classList.add('moving');
-        const mv = (ev) => { win.style.left = ox + ev.clientX - sx + 'px'; win.style.top = oy + ev.clientY - sy + 'px'; clamp(); };
-        const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); head.removeEventListener('pointercancel', up); win.classList.remove('moving'); keep(); };
-        head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up); head.addEventListener('pointercancel', up);
+      const W = window.innerWidth, H = window.innerHeight;
+      fw = floatWin('slides', {
+        title: cur.title, iconName: 'slides', className: 'slidewin', label: t('slides.winLabel'),
+        body: h('div.sw-body', stage, els.cap, many ? els.thumbs : null),
+        buttons: [
+          cur.onDownload ? h('button.iconbtn', { type: 'button', title: t('slides.download'), 'aria-label': t('slides.download'), onclick: (e) => cur.onDownload(e.currentTarget) }, icon('download')) : null,
+          h('button.iconbtn', { type: 'button', title: t('slides.fullscreen'), 'aria-label': t('slides.fullscreen'), onclick: () => lightbox(cur.slides, i, go) }, icon('expand')),
+          h('button.iconbtn', { type: 'button', title: t('slides.dockTitle'), 'aria-label': t('slides.dockTitle'), onclick: () => api.dock() }, icon('dock'))].filter(Boolean),
+        onDblTitle: () => api.dock(),
+        size: () => { const w = Math.min(560, Math.max(320, Math.round(W * 0.38))); const hh = Math.min(H - 80, Math.round(w * 0.62) + 110); return { w, h: hh, x: W - w - 16, y: Math.min(120, Math.max(8, H - hh - 8)) }; }
       });
-      head.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) api.dock(); });
-      // resize from every edge and corner (a window reduced to its title bar only in width)
-      grips.forEach((gr) => gr.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0) return;
-        const ed = gr.dataset.ed;
-        if (g.min && /[ns]/.test(ed) && !/[ew]/.test(ed)) return;
-        e.preventDefault(); e.stopPropagation(); gr.setPointerCapture(e.pointerId);
-        const d = { sx: e.clientX, sy: e.clientY, x: win.offsetLeft, y: win.offsetTop, w: win.offsetWidth, h: win.offsetHeight };
-        const MW = 260, MH = 200;
-        document.body.classList.add('resizing');
-        const mv = (ev) => {
-          const dx = ev.clientX - d.sx, dy = ev.clientY - d.sy, st = win.style;
-          if (ed.includes('e')) st.width = Math.max(MW, d.w + dx) + 'px';
-          if (ed.includes('w')) { const w = Math.max(MW, Math.min(d.w - dx, d.x + d.w)); st.width = w + 'px'; st.left = d.x + d.w - w + 'px'; }
-          if (!g.min && ed.includes('s')) st.height = Math.max(MH, d.h + dy) + 'px';
-          if (!g.min && ed.includes('n')) { const hh = Math.max(MH, Math.min(d.h - dy, d.y + d.h)); st.height = hh + 'px'; st.top = d.y + d.h - hh + 'px'; }
-        };
-        const up = () => { gr.removeEventListener('pointermove', mv); gr.removeEventListener('pointerup', up); gr.removeEventListener('pointercancel', up); document.body.classList.remove('resizing'); clamp(); keep(); };
-        gr.addEventListener('pointermove', mv); gr.addEventListener('pointerup', up); gr.addEventListener('pointercancel', up);
-      }));
+      fw.setExtra(els.count);
       // arrows change slide while the window has the focus
-      win.addEventListener('keydown', (e) => {
+      fw.el.addEventListener('keydown', (e) => {
         if (e.target.closest('input, textarea, select')) return;
         if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(i + 1); }
         else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
       });
-      win.addEventListener('pointerdown', () => { if (!win.contains(document.activeElement)) win.focus({ preventScroll: true }); });
-      if (window.ResizeObserver) { let tm = null; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => { if (win && win.isConnected && !document.body.classList.contains('resizing')) keep(); }, 250); }).observe(win); }
     }
-    window.addEventListener('resize', () => { clamp(); });
     const same = (a, b) => a && b && a.length === b.length && a.every((x, k) => x.src === b[k].src);
     const api = {
-      isFloat: () => !!g.float,
+      isFloat: () => !!st.float,
       onDock: null,
       // shows the slides of a step in the window (keeps the slide shown when the step does not change)
       show(slides, title, onDownload) {
         const keepI = cur && same(cur.slides, slides) ? (cur.i || 0) : 0;
-        if (win && !(cur && same(cur.slides, slides))) { win.remove(); win = null; }
+        if (fw && !(cur && same(cur.slides, slides))) api.hide();
         cur = { slides, title, onDownload, i: keepI };
-        if (!win) build();
-        els.title.textContent = title; els.title.title = title;
+        if (!fw || !fw.el.isConnected) build();
+        fw.setTitle(title);
         go(keepI);
       },
       detach(slides, title, onDownload, start = 0) {
-        const W = window.innerWidth, H = window.innerHeight;
-        if (!g.w) { g.w = Math.min(560, Math.max(320, Math.round(W * 0.38))); g.h = Math.min(H - 80, Math.round(g.w * 0.62) + 110); g.x = W - g.w - 16; g.y = Math.min(120, Math.max(8, H - g.h - 8)); }
-        g.float = true; g.min = false; save();
+        st.float = true; save();
         api.hide();
+        cur = null;
         api.show(slides, title, onDownload);
         go(start);
-        win.focus({ preventScroll: true });
+        fw.restore();
       },
-      dock() { g.float = false; save(); api.hide(); if (api.onDock) api.onDock(); },
-      restore() { if (win && g.min) setMin(false); if (win) win.focus({ preventScroll: true }); },
-      hide() { if (win) { win.remove(); win = null; } }
+      dock() { st.float = false; save(); api.hide(); if (api.onDock) api.onDock(); },
+      restore() { if (fw) fw.restore(); },
+      hide() { if (fw) { fw.close(); fw = null; } }
     };
     return api;
   })();
@@ -379,5 +407,5 @@
     return sha256js(utf8);
   }
 
-  window.UI = { h, esc, toast, modal, confirm: confirmBox, alert: alertBox, download, pickFile, slug, slideViewer, slideWin, lightbox, sha256, icon, theme };
+  window.UI = { h, esc, toast, modal, confirm: confirmBox, alert: alertBox, download, pickFile, slug, slideViewer, slideWin, floatWin, lightbox, sha256, icon, theme };
 })();

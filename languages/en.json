@@ -492,6 +492,7 @@
   "slides.floating": "The slides of this step ({n}) are in their own window: move it by the title, resize it from the edges.",
   "slides.show": "Show",
   "slides.showTitle": "Restore the window of the slides if it is reduced",
-  "slides.winLabel": "Slides window"
+  "slides.winLabel": "Slides window",
+  "sol.close": "Close the solution"
  }
 }

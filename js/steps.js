@@ -445,6 +445,12 @@
       const w = ctx.work;
       const draw = () => { el.innerHTML = ''; build(); };
       const changed = () => { ctx.save(); draw(); };
+      // a term being renamed: the glossary, the links and the menus show the new name at once (without losing the focus)
+      const renamed = (x) => {
+        el.querySelectorAll(`[data-tn="${x.id}"]`).forEach((n) => { n.innerHTML = ''; n.append(termLabel(x)); });
+        el.querySelectorAll(`[data-tc="${x.id}"]`).forEach((n) => { n.textContent = x.name; });
+        el.querySelectorAll(`option[value="${x.id}"]`).forEach((n) => { n.textContent = '↳ ' + x.name; });
+      };
       function build() {
         const legend = h('div.legend');
         orderedTerms(w).forEach((x) => {
@@ -455,7 +461,7 @@
           legend.appendChild(h('div.term' + (x.parent ? '.child' : ''),
             h('div.top',
               h('span.sample', { class: 's-' + x.style, style: ulStyle(x) }, 'Abc'),
-              h('input', { value: x.name, oninput: (e) => { x.name = e.target.value; ctx.save(); } }),
+              h('input', { value: x.name, oninput: (e) => { x.name = e.target.value; ctx.save(); renamed(x); }, onchange: () => changed() }),
               h('span.cnt', { title: t('c1.highlightsCount') }, n + '×'),
               dot,
               h('select', { onchange: (e) => { x.style = e.target.value; changed(); }, title: t('c1.underlineStyle') }, ERM.STYLES.map((st) => h('option', { value: st, selected: st === x.style }, t('style.' + st)))),
@@ -478,13 +484,13 @@
           const forms = [...new Set(w.highlights.filter((y) => y.term === x.id || kids.some((k) => k.id === y.term)).map((y) => ctx.trace.text.slice(y.start, y.end).toLowerCase()))]
             .filter((f) => !ERM.sameName(f, x.name) && !(x.synonyms || '').split(/[,;]/).some((s) => s.trim() && ERM.sameName(s, f)));
           tb.appendChild(h('tr',
-            h('td.tname', termLabel(x)),
+            h('td.tname', { 'data-tn': x.id }, termLabel(x)),
             h('td', h('textarea', { rows: 2, value: x.description || '', placeholder: t('c1.descriptionPh'), oninput: (e) => { x.description = e.target.value; ctx.save(); } })),
             h('td', h('input', { value: x.synonyms || '', placeholder: t('c1.synonymsPh'), oninput: (e) => { x.synonyms = e.target.value; ctx.save(); } }),
               forms.length ? h('div.suggest', { style: { marginTop: '4px' } }, forms.map((f) => h('span.chip', { title: t('c1.addSynonym'), onclick: () => { x.synonyms = (x.synonyms ? x.synonyms + ', ' : '') + f; changed(); } }, '+ ' + f))) : null),
             h('td', h('div.suggest', w.terms.filter((y) => y.id !== x.id && !y.parent).map((y) => {
               const on = (x.links || []).includes(y.id);
-              return h('span.chip' + (on ? '.on' : ''), { onclick: () => { x.links = on ? x.links.filter((l) => l !== y.id) : [...(x.links || []), y.id]; changed(); } }, y.name);
+              return h('span.chip' + (on ? '.on' : ''), { 'data-tc': y.id, onclick: () => { x.links = on ? x.links.filter((l) => l !== y.id) : [...(x.links || []), y.id]; changed(); } }, y.name);
             })))));
         });
         el.appendChild(h('div.card', { style: { marginTop: '16px' } }, h('h3', t('c1.glossary')),

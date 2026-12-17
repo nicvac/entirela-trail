@@ -492,6 +492,7 @@
   "slides.floating": "Le slide di questo passo ({n}) sono nella finestra a parte: spostala dal titolo, ridimensionala dai bordi.",
   "slides.show": "Mostra",
   "slides.showTitle": "Ripristina la finestra delle slide se è ridotta",
-  "slides.winLabel": "Finestra delle slide"
+  "slides.winLabel": "Finestra delle slide",
+  "sol.close": "Chiudi la soluzione"
  }
 }
