@@ -113,7 +113,7 @@
   };
 
   // slide viewer: carousel + thumbnails + full screen with its own navigation
-  function slideViewer(slides, { open = true } = {}) {
+  function slideViewer(slides, { open = true, onDownload = null } = {}) {
     let i = 0;
     const capOf = (k) => (slides[k].key ? t(slides[k].key) : (slides[k].caption || ''));
     const img = h('img', { alt: '' });
@@ -172,7 +172,8 @@
       h('button.full', { type: 'button', onclick: fullScreen, title: t('slides.fullscreen') }, icon('expand'), t('slides.fullscreen')),
       count);
     const d = h('details.slides', { open }, h('summary', t('slides.summary', { n: slides.length })),
-      h('div.slideview', stage, cap, slides.length > 1 ? thumbs : null));
+      h('div.slideview', stage, cap, slides.length > 1 || onDownload ? h('div.slidefoot', slides.length > 1 ? thumbs : h('span'),
+        onDownload ? h('button.btn.small.ghost', { type: 'button', title: t('slides.download'), onclick: (e) => onDownload(e.currentTarget) }, icon('download'), t('slides.downloadShort')) : null) : null));
     show(0);
     return d;
   }

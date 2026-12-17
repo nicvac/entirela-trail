@@ -16,6 +16,7 @@ Every step shows the slides (original images, in Italian), the task, the tool an
 - **Solution** – the reference solution of the step; **Full solution** at the hand-in page.
 - **AI review** – available once the step is marked as completed: it creates a PDF with instructions for an AI chatbot (LLM), the student's work and the reference solution. The student uploads it to ChatGPT, Claude, Gemini… and gets a tutor-style review.
 - **Full screen** on the slides: ← → (or a swipe) to change slide, Esc to close.
+- **Slides PDF**: from the start page (or under the slides of any step) students download one PDF with all the slides, step by step, and for each step the explanation of what to do. It is not offered while a class test hides the slides.
 
 The **Light / Dark** button in the top bar switches the theme (the first time it follows the system setting; the choice is remembered). Printouts and exported images always use the light colours.
 

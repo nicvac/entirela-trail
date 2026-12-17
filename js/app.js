@@ -93,12 +93,15 @@
     const classIn = h('input', { value: st.className, placeholder: t('home.classPh'), style: { width: '150px' }, oninput: save });
     const traces = Store.studentTraces(I18n.lang).sort(byOrder);
     const work = STEPS.filter((s) => s.group);
+    // during a class test with hidden slides the slides cannot be downloaded either
+    const slidesHidden = Store.studentTraces(I18n.lang).some((x) => x.exam && x.examHideSlides);
     root.append(topbar([h('button.btn.small', { onclick: () => go('admin') }, t('home.teacherArea'))]),
       h('div.home',
         h('div.hero',
           h('div', h('h1', { html: t('home.title') }),
             h('p', t('home.intro')),
-            h('div.card', h('div.row', h('b', t('home.who')), nameIn, classIn), h('div.small.muted', { style: { marginTop: '4px' } }, t('home.whoNote')))),
+            h('div.card', h('div.row', h('b', t('home.who')), nameIn, classIn), h('div.small.muted', { style: { marginTop: '4px' } }, t('home.whoNote'))),
+            slidesHidden ? null : h('div.row', { style: { marginTop: '10px' } }, h('button.btn', { onclick: (e) => ERReview.downloadSlides(e.currentTarget), title: t('slides.downloadTitle') }, UI.icon('download'), t('slides.download')))),
           h('img', { src: 'slides/s14.jpg', alt: t('home.imageAlt') })),
         h('h2', { style: { fontSize: '30px', margin: '10px 0 12px' } }, t('home.chooseTrace')),
         traces.length ? h('div.tcards', traces.map((x) => {
@@ -200,7 +203,7 @@
     // theory (slides) and task side by side; both can be folded into a thin bar
     const showSlides = stp.slides && stp.slides.length && !hideSlides;
     const taskBox = stp.task ? h('details.card.task', { open: true }, h('summary', h('h3', ctx.author ? t('author.taskTitle') : t('ui.yourTurn'))), h('div', { html: stp.task })) : null;
-    if (showSlides || taskBox) main.appendChild(h('div.introrow' + (showSlides && taskBox ? '' : '.single'), showSlides ? UI.slideViewer(stp.slides, { open: !ctx.work.done[stp.id] }) : null, taskBox));
+    if (showSlides || taskBox) main.appendChild(h('div.introrow' + (showSlides && taskBox ? '' : '.single'), showSlides ? UI.slideViewer(stp.slides, { open: !ctx.work.done[stp.id], onDownload: (b) => ERReview.downloadSlides(b) }) : null, taskBox));
     if (ctx.author && stp.group) {
       main.appendChild(h('div.card', { style: { marginBottom: '16px', borderLeft: '5px solid var(--green)' } }, h('h3', t('author.notesTitle')),
         h('textarea', { rows: 3, value: (ctx.work.notes || {})[stp.id] || '', placeholder: t('author.notesPh'), oninput: (e) => { ctx.work.notes = ctx.work.notes || {}; ctx.work.notes[stp.id] = e.target.value; ctx.save(); } })));

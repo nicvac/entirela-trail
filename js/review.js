@@ -117,7 +117,7 @@
 
   /* ---------------- PDF for the AI review ---------------- */
   function latin1(s) {
-    const map = { '→': '->', '←': '<-', '—': '-', '–': '-', '≡': '=', '✓': 'OK', '✕': 'x', '…': '...', '“': '"', '”': '"', '‘': "'", '’': "'", '•': '-', '├': '|-', '└': '`-', '▲': '^', '△': '^', '⊕': '+', '≤': '<=', '≥': '>=' };
+    const map = { '→': '->', '←': '<-', '—': '-', '–': '-', '≡': '=', '✓': 'OK', '✕': 'x', '…': '...', '“': '"', '”': '"', '‘': "'", '’': "'", '•': '-', '├': '|-', '└': '`-', '▲': '^', '△': '^', '⊕': '+', '≈': '~', '★': '*', '≤': '<=', '≥': '>=' };
     return String(s).replace(/[^\x00-\xFF]/g, (c) => (c in map ? map[c] : '?'));
   }
   async function aiReviewPDF(ctx, stepIds) {
@@ -176,6 +176,108 @@
     doc.save(name);
   }
 
+  /* ---------------- all the slides with the explanations of the steps (PDF) ---------------- */
+  // HTML of a task -> lines of plain text (numbered and bulleted lists kept)
+  function htmlLines(html) {
+    const box = document.createElement('div'); box.innerHTML = html;
+    const out = []; let cur = '';
+    const flush = () => { if (cur.trim()) out.push({ text: cur.replace(/\s+/g, ' ').trim(), prefix: '' }); cur = ''; };
+    box.childNodes.forEach((n) => {
+      const tag = n.nodeType === 1 ? n.tagName : '';
+      if (tag === 'OL' || tag === 'UL') { flush(); [...n.children].forEach((li, k) => out.push({ text: li.textContent.replace(/\s+/g, ' ').trim(), prefix: tag === 'OL' ? `${k + 1}.` : '-' })); }
+      else if (tag === 'P' || tag === 'DIV' || tag === 'BR') { flush(); cur = n.textContent; flush(); }
+      else cur += n.textContent;
+    });
+    flush();
+    return out.filter((o) => o.text);
+  }
+  function imageData(src) {
+    return fetch(src).then((r) => { if (!r.ok) throw new Error(src + ': ' + r.status); return r.blob(); })
+      .then((b) => new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = ko; fr.readAsDataURL(b); }))
+      .then((data) => new Promise((ok, ko) => { const im = new Image(); im.onload = () => ok({ data, w: im.naturalWidth, h: im.naturalHeight }); im.onerror = () => ko(new Error(src)); im.src = data; }));
+  }
+  async function slidesPDF() {
+    if (!window.jspdf) { UI.alert(t('ai.noPdfLib')); return; }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'landscape', compress: true });
+    const W = 297, H = 210, M = 14, TW = W - 2 * M;
+    const INK = [23, 34, 45], MUTED = [90, 104, 117], ACCENT = [12, 108, 128];
+    const font = (size, bold, color = INK) => { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor(...color); };
+    const lh = (size) => size * 0.43;
+    const steps = ERSteps.STEPS.filter((s) => s.slides && s.slides.length);
+    const seen = new Set();
+    const plan = steps.map((s) => ({ s, slides: s.slides.filter((x) => !seen.has(x.src) && seen.add(x.src)) }));
+    const images = {};
+    for (const p of plan) for (const sl of p.slides) images[sl.src] = await imageData(sl.src);
+    const numOf = (s) => (/^[A-Za-z0-9]+$/.test(s.num || '') ? s.num + ' – ' : '');
+    const stepLabel = (s) => (s.group ? `${t('group.' + s.group)} · ` : '') + numOf(s) + s.title;
+
+    // cover with the contents (page numbers filled in at the end)
+    font(26, true); doc.text('EntiRelaTrail', M, 34);
+    font(16, false, ACCENT); doc.text(latin1(t('slides.pdfTitle')), M, 44);
+    font(10.5, false, MUTED); doc.text(doc.splitTextToSize(latin1(t('slides.pdfSubtitle')), TW), M, 54);
+    font(12, true); doc.text(latin1(t('slides.pdfContents')), M, 74);
+    const tocY = 82, tocRow = 6.6;
+    const tocPage = {};
+
+    for (const p of plan) {
+      const s = p.s;
+      // the step: what to do
+      doc.addPage(); tocPage[s.id] = doc.getNumberOfPages();
+      let y = 24;
+      font(9, true, MUTED); doc.text(latin1(s.group ? t('group.' + s.group).toUpperCase() : ''), M, y - 8);
+      font(22, true); doc.text(latin1(numOf(s) + s.title), M, y + 2);
+      doc.setDrawColor(...ACCENT); doc.setLineWidth(0.8); doc.line(M, y + 6, M + 50, y + 6);
+      y += 16;
+      font(12, true, ACCENT); doc.text(latin1(t('slides.pdfWhat')), M, y); y += 7;
+      htmlLines(s.task).forEach((o) => {
+        font(10.5, false);
+        const ind = o.prefix ? 7 : 0;
+        const parts = doc.splitTextToSize(latin1(o.text), TW - ind);
+        if (y + parts.length * lh(10.5) > H - 16) { doc.addPage(); y = 20; }
+        if (o.prefix) { font(10.5, true, ACCENT); doc.text(latin1(o.prefix), M, y); font(10.5, false); }
+        parts.forEach((line) => { doc.text(line, M + ind, y); y += lh(10.5) + 0.6; });
+        y += 2;
+      });
+      y += 3;
+      if (y < H - 30) {
+        font(10, true, MUTED); doc.text(latin1(t('slides.pdfList', { n: p.slides.length })), M, y); y += 6;
+        p.slides.forEach((sl, k) => { font(10, false, MUTED); const parts = doc.splitTextToSize(latin1(`${k + 1}. ${t(sl.key)}`), TW); if (y + parts.length * 5 < H - 14) { doc.text(parts, M + 2, y); y += parts.length * 4.6 + 0.8; } });
+      }
+      // one slide per page, with its caption
+      p.slides.forEach((sl, k) => {
+        doc.addPage();
+        font(9, false, MUTED); doc.text(latin1(`${stepLabel(s)}  ·  ${t('slides.pdfSlide', { i: k + 1, n: p.slides.length })}`), M, 11);
+        const im = images[sl.src];
+        const capH = 16, top = 15, maxW = TW, maxH = H - top - capH - 8;
+        let iw = maxW, ih = (im.h / im.w) * iw;
+        if (ih > maxH) { ih = maxH; iw = (im.w / im.h) * ih; }
+        const x = (W - iw) / 2;
+        doc.setDrawColor(207, 216, 225); doc.setLineWidth(0.3); doc.rect(x - 0.5, top - 0.5, iw + 1, ih + 1);
+        doc.addImage(im.data, 'JPEG', x, top, iw, ih, sl.src, 'FAST');
+        font(11.5, true); doc.text(doc.splitTextToSize(latin1(t(sl.key)), TW), W / 2, top + ih + 8, { align: 'center' });
+      });
+    }
+    // contents and page numbers
+    doc.setPage(1);
+    plan.forEach((p, k) => {
+      const y = tocY + k * tocRow;
+      font(11, false); doc.text(latin1(stepLabel(p.s)), M + 2, y);
+      font(10, false, MUTED); doc.text(String(tocPage[p.s.id]), W - M, y, { align: 'right' });
+      doc.setDrawColor(225, 231, 237); doc.setLineWidth(0.2); doc.line(M + 2, y + 2, W - M, y + 2);
+      doc.link(M, y - 4.5, TW, tocRow, { pageNumber: tocPage[p.s.id] });
+    });
+    const n = doc.getNumberOfPages();
+    for (let i = 2; i <= n; i++) { doc.setPage(i); font(8, false, MUTED); doc.text(`EntiRelaTrail · ${i} / ${n}`, W - M, H - 7, { align: 'right' }); }
+    doc.save(`EntiRelaTrail_slides_${I18n.lang}.pdf`);
+  }
+  function downloadSlides(btn) {
+    if (btn) btn.disabled = true;
+    UI.toast(t('slides.pdfPreparing'));
+    return slidesPDF().catch((e) => { console.error(e); UI.alert(t('slides.pdfError', { message: e.message })); })
+      .finally(() => { if (btn) btn.disabled = false; });
+  }
+
   /* ---------------- report view: full solution and printable summary ---------------- */
   function reportView(work, trace, { notes = false, title } = {}) {
     const root = h('div.report');
@@ -225,5 +327,5 @@
     setTimeout(() => { pr.style.cssText = ''; window.print(); }, 500);
   }
 
-  window.ERReview = { aiReviewPDF, showFullSolution, printReport, stepText, modelText, CONCEPTUAL, steps };
+  window.ERReview = { aiReviewPDF, showFullSolution, printReport, stepText, modelText, downloadSlides, CONCEPTUAL, steps };
 })();

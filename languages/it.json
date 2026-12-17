@@ -466,6 +466,17 @@
   "c5.synonymsShort": "sinonimi: {s}",
   "c5.addAll": "Aggiungi tutti",
   "txt.attrCatalog": "Attributi individuati nel testo (proprietario: attributo [passaggi nel testo] {sinonimi})",
-  "txt.added": "aggiunto, non nella traccia"
+  "txt.added": "aggiunto, non nella traccia",
+  "slides.download": "Scarica tutte le slide con le spiegazioni (PDF)",
+  "slides.downloadShort": "Scarica tutte (PDF)",
+  "slides.downloadTitle": "Un PDF con tutte le slide del corso, passo per passo, e per ogni passo la spiegazione di cosa fare",
+  "slides.pdfTitle": "Slide e spiegazioni dei passi",
+  "slides.pdfSubtitle": "Progettazione concettuale e logica di una base di dati, passo per passo. Per ogni passo: la spiegazione di cosa fare e le slide originali del corso (esempio dei corsi estivi di recupero), una per pagina con la sua didascalia.",
+  "slides.pdfContents": "Indice",
+  "slides.pdfWhat": "Cosa fare",
+  "slides.pdfList": "Slide di questo passo ({n}):",
+  "slides.pdfSlide": "slide {i} di {n}",
+  "slides.pdfPreparing": "Preparo il PDF delle slide…",
+  "slides.pdfError": "Non riesco a creare il PDF delle slide ({message}). Se hai aperto l'app come file dal computer, usa la versione online."
  }
 }

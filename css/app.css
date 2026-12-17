@@ -163,6 +163,8 @@ details.task:not([open]) > summary::after { content: " ▸"; }
 .slidestage .full { left: 8px; border: 0; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
 .slidestage .full .ico { width: 13px; height: 13px; vertical-align: 0; }
 .slidecap { font-size: 13px; color: var(--ink2); text-align: center; }
+.slidefoot { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.slidefoot .thumbs { flex: 1; min-width: 0; }
 .thumbs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px; }
 .thumbs img { height: 38px; border: 2px solid transparent; border-radius: 5px; cursor: pointer; background: #fff; opacity: .7; }
 .thumbs img.on { border-color: var(--accent); opacity: 1; }

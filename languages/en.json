@@ -466,6 +466,17 @@
   "c5.synonymsShort": "synonyms: {s}",
   "c5.addAll": "Add all",
   "txt.attrCatalog": "Attributes found in the text (owner: attribute [passages in the text] {synonyms})",
-  "txt.added": "added, not in the trace"
+  "txt.added": "added, not in the trace",
+  "slides.download": "Download all the slides with the explanations (PDF)",
+  "slides.downloadShort": "Download all (PDF)",
+  "slides.downloadTitle": "A PDF with all the slides of the course, step by step, and for each step the explanation of what to do",
+  "slides.pdfTitle": "Slides and explanations of the steps",
+  "slides.pdfSubtitle": "Conceptual and logical design of a database, step by step. For each step: the explanation of what to do and the original slides of the course (summer recovery courses example), one per page with its caption.",
+  "slides.pdfContents": "Contents",
+  "slides.pdfWhat": "What to do",
+  "slides.pdfList": "Slides of this step ({n}):",
+  "slides.pdfSlide": "slide {i} of {n}",
+  "slides.pdfPreparing": "Preparing the PDF of the slides…",
+  "slides.pdfError": "Cannot create the PDF of the slides ({message}). If you opened the app as a file from your computer, use the online version."
  }
 }
