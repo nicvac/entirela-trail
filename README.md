@@ -4,7 +4,7 @@ Database design step by step: a static web app (HTML + JavaScript, nothing to in
 
 | Phase | Step | Tool |
 |---|---|---|
-| Conceptual | 1 Glossary | colour underlining (same colour = same term, different underline = specialisation), glossary with synonyms and links |
+| Conceptual | 1 Glossary | colour underlining (one colour per main term, same colour with a wavy underline = classification), glossary of the main terms with description, synonyms (classifications included) and links |
 | | 2 Entities | classification of the terms (entity / relationship / attribute / derived data) |
 | | 3 Structured text | classifications, data, links + 3.1 coverage check sentence by sentence |
 | | 4 Hierarchies | E-R editor: entities, total/partial hierarchies |
