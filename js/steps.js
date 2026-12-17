@@ -11,6 +11,21 @@
   const termById = (w, id) => w.terms.find((x) => x.id === id);
   const cssStyle = (s) => s || 'solid';
   const ulStyle = (x) => ({ textDecorationColor: x.color, textDecorationStyle: cssStyle(x.style) });
+  // text boxes that grow with their text, so that all of it can be read (in the solution too)
+  const fitsByCss = window.CSS && CSS.supports && CSS.supports('field-sizing', 'content');
+  const fit = (ta) => { if (fitsByCss || !ta.isConnected) return; ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; };
+  function grow(ta) {
+    ta.classList.add('autogrow');
+    ta.addEventListener('input', () => fit(ta));
+    requestAnimationFrame(() => fit(ta));
+    return ta;
+  }
+  // a list on one logical line (synonyms): it wraps to show everything, Enter does not add a new line
+  const oneLine = (ta) => {
+    ta.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ta.blur(); } });
+    ta.addEventListener('input', () => { if (/\n/.test(ta.value)) { ta.value = ta.value.replace(/\s*\n+\s*/g, ', '); ta.dispatchEvent(new Event('input')); } });
+    return grow(ta);
+  };
   const termLabel = (x, tag = 'span') => h(tag + '.uline', { class: 's-' + x.style, style: ulStyle(x) }, x.name);
   const kindLabel = (k) => (k ? t('kind.' + k) : t('kind.none'));
 
@@ -306,7 +321,7 @@
         const forms = markForms(w, text, a).filter((f) => !ERM.attrMatch(ERM.ident(f), a.name) && !(a.synonyms || '').split(/[,;]/).some((x) => x.trim() && ERM.sameName(x, f)));
         const others = w.attrCatalog.filter((x) => x !== a);
         const synRow = h('div.asyn' + (a.synonyms || forms.length ? '' : '.hidden'),
-          h('input', { value: a.synonyms || '', placeholder: t('c5.synonymsPh'), oninput: (e) => { a.synonyms = e.target.value; save(); } }),
+          oneLine(h('textarea', { rows: 1, value: a.synonyms || '', placeholder: t('c5.synonymsPh'), oninput: (e) => { a.synonyms = e.target.value; save(); } })),
           forms.length ? h('div.suggest', forms.map((f) => h('span.chip', { title: t('c1.addSynonym'), onclick: () => { a.synonyms = (a.synonyms ? a.synonyms + ', ' : '') + f; changed(); } }, '+ ' + f))) : null);
         wrap.appendChild(h('div.arow',
           h('input.name', { value: a.name, title: a.name, oninput: (e) => { a.name = e.target.value; save(); } }),
@@ -485,9 +500,9 @@
             .filter((f) => !ERM.sameName(f, x.name) && !(x.synonyms || '').split(/[,;]/).some((s) => s.trim() && ERM.sameName(s, f)));
           tb.appendChild(h('tr',
             h('td.tname', { 'data-tn': x.id }, termLabel(x)),
-            h('td', h('textarea', { rows: 2, value: x.description || '', placeholder: t('c1.descriptionPh'), oninput: (e) => { x.description = e.target.value; ctx.save(); } })),
-            h('td', h('input', { value: x.synonyms || '', placeholder: t('c1.synonymsPh'), oninput: (e) => { x.synonyms = e.target.value; ctx.save(); } }),
-              forms.length ? h('div.suggest', { style: { marginTop: '4px' } }, forms.map((f) => h('span.chip', { title: t('c1.addSynonym'), onclick: () => { x.synonyms = (x.synonyms ? x.synonyms + ', ' : '') + f; changed(); } }, '+ ' + f))) : null),
+            h('td', grow(h('textarea', { rows: 2, value: x.description || '', placeholder: t('c1.descriptionPh'), oninput: (e) => { x.description = e.target.value; ctx.save(); } }))),
+            h('td', oneLine(h('textarea', { rows: 1, value: x.synonyms || '', placeholder: t('c1.synonymsPh'), oninput: (e) => { x.synonyms = e.target.value; ctx.save(); } })),
+              forms.length && !ctx.ro ? h('div.suggest', { style: { marginTop: '4px' } }, forms.map((f) => h('span.chip', { title: t('c1.addSynonym'), onclick: () => { x.synonyms = (x.synonyms ? x.synonyms + ', ' : '') + f; changed(); } }, '+ ' + f))) : null),
             h('td', h('div.suggest', w.terms.filter((y) => y.id !== x.id && !y.parent).map((y) => {
               const on = (x.links || []).includes(y.id);
               return h('span.chip' + (on ? '.on' : ''), { 'data-tc': y.id, onclick: () => { x.links = on ? x.links.filter((l) => l !== y.id) : [...(x.links || []), y.id]; changed(); } }, y.name);

@@ -279,7 +279,7 @@ h3.c5sub { font-size: 15px; margin: 4px 0 6px; }
 .arow select.merge { padding: 2px 0; text-align: center; }
 .badge-s.extra { background: var(--ai-soft); color: var(--ai); font-size: 10px; text-align: center; padding: 1px 4px; }
 .asyn { margin: 0 0 4px 12px; display: flex; flex-direction: column; gap: 3px; }
-.asyn input { font-size: 12px; padding: 2px 6px; }
+.asyn input, .asyn textarea { font-size: 12px; padding: 2px 6px; min-height: 24px; }
 .aadd { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
 .aadd .row { flex-wrap: nowrap; margin-top: 4px; }
 .aadd input { flex: 1; min-width: 0; }
@@ -308,6 +308,7 @@ table.grid td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical
 table.grid tr:last-child td { border-bottom: 0; }
 table.grid td.tname { font-size: 14px; font-weight: 700; white-space: nowrap; }
 table.grid textarea { min-height: 30px; }
+textarea.autogrow { field-sizing: content; resize: none; overflow: hidden; min-height: 30px; }
 .uline { text-decoration-line: underline; text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
 .radios { display: flex; flex-wrap: wrap; gap: 4px; }
 .radios label { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px 1px 4px; cursor: pointer; font-size: 12px; background: var(--paper); }
