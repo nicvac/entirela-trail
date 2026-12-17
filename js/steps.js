@@ -128,26 +128,25 @@
     work.terms = work.terms.filter((x) => x.id !== id);
     delete work.structured[id];
     (work.attrCatalog || []).filter((a) => a.owner === id).forEach((a) => deleteAttrTerm(work, a.id));
-    (work.attrRels || []).filter((r) => r.a === id || r.b === id).forEach((r) => {
-      work.attrCatalog.filter((a) => a.owner === r.id).forEach((a) => deleteAttrTerm(work, a.id));
-      work.attrRels = work.attrRels.filter((x) => x !== r);
-    });
   }
 
   /* ---------- attributes found in the text (step 5): catalogue + marks ---------- */
   // work.attrCatalog: {id, name, owner (term id of an entity or relationship), synonyms}
   // work.attrMarks:   {id, start, end, attr}  — text passages that name an attribute
-  // work.attrRels:    {id, name, a, b (term ids), color} — links between two entities that have attributes of their own
-  //                   (e.g. the mark of the editions attended): they are not glossary terms, the relationship is drawn in step 6
-  function attrData(w) { w.attrCatalog = w.attrCatalog || []; w.attrMarks = w.attrMarks || []; w.attrRels = w.attrRels || []; return w; }
-  const entityOwners = (w) => orderedTerms(w).filter((x) => x.kind === 'entity' || x.kind === 'relationship');
-  // owners of attributes: entities (and relationship terms, if any) of the glossary, then the links with attributes
-  const ownerTerms = (w) => entityOwners(w).concat(attrData(w).attrRels.map((r) => relOwner(w, r)));
-  function relOwner(w, r) {
-    const a = termById(w, r.a), b = termById(w, r.b);
-    return { id: r.id, name: r.name, color: r.color, style: 'solid', parent: null, kind: 'relationship', isRel: true, between: `${a ? a.name : '?'} – ${b ? b.name : '?'}` };
+  // an attribute of a relationship has the owner REL: "to be assigned to a relationship" (the relationships are found in step 6)
+  const REL = '__rel';
+  function attrData(w) {
+    w.attrCatalog = w.attrCatalog || []; w.attrMarks = w.attrMarks || [];
+    // older works: links between two entities -> attributes to be assigned to a relationship
+    if (w.attrRels && w.attrRels.length) { const ids = w.attrRels.map((r) => r.id); w.attrCatalog.forEach((a) => { if (ids.includes(a.owner)) a.owner = REL; }); }
+    delete w.attrRels;
+    return w;
   }
-  const ownerById = (w, id) => termById(w, id) || (() => { const r = attrData(w).attrRels.find((x) => x.id === id); return r ? relOwner(w, r) : null; })();
+  const entityOwners = (w) => orderedTerms(w).filter((x) => x.kind === 'entity' || x.kind === 'relationship');
+  const relPending = () => ({ id: REL, name: t('c5.relPending'), color: '#7a8691', style: 'dotted', parent: null, kind: 'relationship', isRel: true });
+  // owners of attributes: entities (and relationship terms, if any) of the glossary, then "to be assigned to a relationship"
+  const ownerTerms = (w) => entityOwners(w).concat([relPending()]);
+  const ownerById = (w, id) => (id === REL ? relPending() : termById(w, id));
   const attrsOf = (w, ownerId) => attrData(w).attrCatalog.filter((a) => a.owner === ownerId);
   const markForms = (w, text, a) => [...new Set(attrData(w).attrMarks.filter((m) => m.attr === a.id).map((m) => text.slice(m.start, m.end).replace(/\s+/g, ' ')))];
   // the glossary term of an entity of the schema (two child entities may have the same name, e.g. Esterno: the parent decides)
@@ -167,15 +166,16 @@
     const x = termOfEntity(w, m, e);
     return x ? w.attrCatalog.filter((a) => a.owner === x.id) : [];
   }
-  // catalogue attributes of a relationship of the schema: those of the links between the same two entities
+  // attributes to be assigned to a relationship (and those of a relationship term with the same name, if any)
   function catalogForRel(w, m, r) {
     attrData(w);
-    const ea = ERM.entity(m, r.ends[0].entity), eb = ERM.entity(m, r.ends[r.ends.length - 1].entity);
-    if (!ea || !eb) return [];
-    const ta = termOfEntity(w, m, ea), tb = termOfEntity(w, m, eb);
-    const rels = w.attrRels.filter((x) => ERM.sameName(x.name, r.name) || (ta && tb && ((x.a === ta.id && x.b === tb.id) || (x.a === tb.id && x.b === ta.id))));
     const terms = w.terms.filter((x) => x.kind === 'relationship' && ERM.sameName(x.name, r.name));
-    return w.attrCatalog.filter((a) => rels.some((x) => x.id === a.owner) || terms.some((x) => x.id === a.owner));
+    return w.attrCatalog.filter((a) => a.owner === REL || terms.some((x) => x.id === a.owner));
+  }
+  // the relationships of the schema that hold an attribute of the catalogue (by name or synonym)
+  function relsHolding(m, a) {
+    const names = [a.name].concat((a.synonyms || '').split(/[,;]/).map((x) => ERM.ident(x)).filter(Boolean));
+    return m.relationships.filter((r) => r.attrs.some((x) => names.some((nm) => ERM.attrMatch(x.name, nm))));
   }
   function newAttrTerm(w, name, owner) {
     const a = { id: ERM.uid('c'), name: ERM.ident(name) || name, owner, synonyms: '' };
@@ -194,13 +194,6 @@
     a.synonyms = [...new Set(syn.join(', ').split(/\s*[,;]\s*/).filter(Boolean))].join(', ');
     w.attrCatalog = w.attrCatalog.filter((x) => x !== b);
   }
-  function newAttrRel(w, name, a, b) {
-    const used = w.terms.filter((x) => !x.parent).map((x) => x.color).concat(attrData(w).attrRels.map((x) => x.color));
-    const color = ERM.COLORS.slice().reverse().find((c) => !used.includes(c)) || ERM.COLORS[ERM.COLORS.length - 1];
-    const r = { id: ERM.uid('r'), name: name.trim(), a, b, color };
-    w.attrRels.push(r); return r;
-  }
-
   // the trace with two layers: glossary terms (plain underline) and attribute passages (colour of their entity/relationship)
   function attrText(text, w, { editable, onChange } = {}) {
     attrData(w);
@@ -274,19 +267,8 @@
         const owners = ownerTerms(w);
         body.append(h('div.small.muted', t('c5.markOwner')),
           owners.length ? h('div.chips', owners.map((x) => h('span.chip' + (x.id === owner ? '.on' : ''), { onclick: () => { owner = x.id; draw(); } },
-            h('span', { class: 'uline s-' + x.style, style: ulStyle(x) }, (x.parent ? '↳ ' : '') + x.name), h('span.kind', x.isRel ? x.between : (x.kind === 'relationship' ? t('c5.rel') : t('c5.ent'))))))
+            h('span', { class: 'uline s-' + x.style, style: ulStyle(x) }, (x.parent ? '↳ ' : '') + x.name), x.isRel ? null : h('span.kind', x.kind === 'relationship' ? t('c5.rel') : t('c5.ent')))))
             : h('div.warnbox', t('c5.noOwners')));
-        // a link between two entities with data of its own (it is not a glossary term)
-        const ents = entityOwners(w).filter((x) => x.kind === 'entity');
-        if (ents.length) {
-          const relIn = h('input', { type: 'text', placeholder: t('c5.newRelPh') });
-          const sa = h('select', { title: t('c5.relA') }, ents.map((x) => h('option', { value: x.id }, x.name)));
-          const sb = h('select', { title: t('c5.relB') }, ents.map((x, i) => h('option', { value: x.id, selected: i === 1 }, x.name)));
-          const addRel = () => { const v = relIn.value.trim(); if (!v) { relIn.focus(); return; } owner = newAttrRel(w, v, sa.value, sb.value).id; draw(); };
-          relIn.addEventListener('keydown', (e) => { if (e.key === 'Enter') addRel(); });
-          body.append(h('details.newrel', h('summary.small', t('c5.newRelTitle')),
-            h('div.row', { style: { marginTop: '5px' } }, relIn), h('div.row', { style: { marginTop: '4px' } }, sa, '–', sb, h('button.btn.small', { onclick: addRel }, '+'))));
-        }
         if (!owner) return;
         const o = ownerById(w, owner);
         const same = attrsOf(w, owner);
@@ -314,12 +296,11 @@
     const owners = ownerTerms(w);
     const ownerSel = (val, onPick) => h('select', { onchange: (e) => onPick(e.target.value), title: t('c5.owner') },
       val ? null : h('option', { value: '' }, t('c5.ownerPh')),
-      owners.map((x) => h('option', { value: x.id, selected: x.id === val }, (x.parent ? '↳ ' : '') + x.name + (x.isRel ? ` (${x.between})` : ''))));
+      owners.map((x) => h('option', { value: x.id, selected: x.id === val }, (x.parent ? '↳ ' : '') + x.name)));
     const groups = owners.filter((x) => attrsOf(w, x.id).length);
     if (!groups.length) wrap.appendChild(h('p.muted.small', t('c5.catalogEmpty')));
     groups.forEach((o) => {
-      wrap.appendChild(h('div.agroup', h('span', { class: 'uline s-' + o.style, style: ulStyle(o) }, o.name), h('span.kind', o.isRel ? `${t('c5.rel')} ${o.between}` : (o.kind === 'relationship' ? t('c5.rel') : t('c5.ent'))),
-        o.isRel && !ro ? h('button.iconbtn.danger', { title: t('c5.deleteRel'), onclick: () => { attrsOf(w, o.id).forEach((a) => deleteAttrTerm(w, a.id)); w.attrRels = w.attrRels.filter((x) => x.id !== o.id); changed(); } }, '✕') : null));
+      wrap.appendChild(h('div.agroup', h('span', { class: 'uline s-' + o.style, style: ulStyle(o) }, o.name), o.isRel ? h('span.kind', t('c5.relPendingHint')) : h('span.kind', o.kind === 'relationship' ? t('c5.rel') : t('c5.ent'))));
       attrsOf(w, o.id).forEach((a) => {
         const n = w.attrMarks.filter((m) => m.attr === a.id).length;
         const forms = markForms(w, text, a).filter((f) => !ERM.attrMatch(ERM.ident(f), a.name) && !(a.synonyms || '').split(/[,;]/).some((x) => x.trim() && ERM.sameName(x, f)));
@@ -720,10 +701,29 @@
     id: 'C6', group: 'conceptual', num: '6',
     slides: [S('s11.jpg'), S('s12.jpg'), S('s13.jpg'), S('s14.jpg')],
     render(el, ctx) {
-      const w = ctx.work, m = w.conceptual;
+      const w = attrData(ctx.work), m = w.conceptual;
       if (!m.entities.length) { el.appendChild(h('div.warnbox', t('er.emptySchema'))); return; }
+      // reminder: the attributes found in step 5.1 that belong to relationships
+      const pendingBox = h('div');
+      const drawPending = () => {
+        pendingBox.innerHTML = '';
+        const list = w.attrCatalog.filter((a) => a.owner === REL);
+        if (!list.length) return;
+        const left = list.filter((a) => !relsHolding(m, a).length).length;
+        pendingBox.appendChild(h('div.' + (left ? 'warnbox' : 'tip') + '.pending',
+          h('b', left ? t('c6.pendingTitle', { n: left }) : t('c6.pendingDone')), ' ', h('span', t('c6.pendingTip')),
+          h('ul', list.map((a) => {
+            const rs = relsHolding(m, a);
+            const forms = markForms(w, ctx.trace.text, a);
+            return h('li', h('b', a.name), forms.length ? h('span.muted', ` («${forms.join('», «')}»)`) : null, ' ',
+              rs.length ? h('span.okmark', '✓ ' + rs.map((r) => r.name).join(', ')) : h('span.todo', t('c6.pendingTodo')));
+          }))));
+      };
+      el.appendChild(pendingBox);
+      drawPending();
       erLayout(el, ctx, m, {
         stepId: 'C6', panel(p, api) {
+          drawPending();
           const s = api.sel;
           const rl = h('div.list', m.relationships.map((r) => h('div.listitem' + (s && s.id === r.id ? '.on' : ''), { onclick: () => api.setSel({ kind: 'rel', id: r.id }) },
             h('span.nm', r.name), h('span.small.muted', r.ends.map((e) => (ERM.entity(m, e.entity) || {}).name + ' ' + ERM.card(e.min, e.max)).join(' — ')))));
@@ -964,5 +964,5 @@
     }
   });
 
-  window.ERSteps = { STEPS, highlightText, attrText, attrData, colorOf, orderedTerms, termLabel, relSentence, kindLabel, ui };
+  window.ERSteps = { STEPS, highlightText, attrText, attrData, colorOf, REL, orderedTerms, termLabel, relSentence, kindLabel, ui };
 })();

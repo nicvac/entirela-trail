@@ -47,6 +47,12 @@ window.ERT_TRACES = [
      "term": "t_student"
     },
     {
+     "id": "hSg",
+     "start": 163,
+     "end": 169,
+     "term": "t_student"
+    },
+    {
      "id": "hS1",
      "start": 174,
      "end": 198,
@@ -89,7 +95,7 @@ window.ERT_TRACES = [
      "term": "t_teacher"
     },
     {
-     "id": "hSg",
+     "id": "hSh",
      "start": 815,
      "end": 821,
      "term": "t_course"
@@ -245,139 +251,139 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cShh",
+     "id": "cShj",
      "name": "student_number",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShj",
+     "id": "cShl",
      "name": "tax_code",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShl",
-     "name": "surname",
-     "owner": "t_student",
-     "synonyms": ""
-    },
-    {
      "id": "cShn",
-     "name": "age",
+     "name": "surname",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cShp",
-     "name": "sex",
+     "name": "age",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cShr",
-     "name": "class",
+     "name": "sex",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cSht",
-     "name": "section",
+     "name": "class",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cShv",
-     "name": "phone",
+     "name": "section",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cShx",
-     "name": "mark",
-     "owner": "r_pastAtt",
+     "name": "phone",
+     "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cShz",
+     "name": "mark",
+     "owner": "__rel",
+     "synonyms": ""
+    },
+    {
+     "id": "cSi1",
      "name": "previous_school",
      "owner": "t_extStudent",
      "synonyms": ""
     },
     {
-     "id": "cSi1",
+     "id": "cSi3",
      "name": "code",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSi3",
+     "id": "cSi5",
      "name": "title",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSi5",
+     "id": "cSi7",
      "name": "class",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSi7",
+     "id": "cSi9",
      "name": "place",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSi9",
+     "id": "cSib",
      "name": "start_date",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSib",
+     "id": "cSid",
      "name": "end_date",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSid",
+     "id": "cSif",
      "name": "participants_count",
      "owner": "t_edition",
      "synonyms": "number of participants"
     },
     {
-     "id": "cSif",
+     "id": "cSih",
      "name": "id",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSig",
+     "id": "cSii",
      "name": "surname",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSii",
+     "id": "cSik",
      "name": "age",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSik",
+     "id": "cSim",
      "name": "place_of_birth",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSim",
+     "id": "cSio",
      "name": "phone_numbers",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSio",
+     "id": "cSiq",
      "name": "id",
      "owner": "t_teacher",
      "synonyms": ""
@@ -385,144 +391,144 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mShi",
+     "id": "mShk",
      "start": 288,
      "end": 302,
-     "attr": "cShh"
-    },
-    {
-     "id": "mShk",
-     "start": 328,
-     "end": 336,
      "attr": "cShj"
     },
     {
      "id": "mShm",
-     "start": 342,
-     "end": 349,
+     "start": 328,
+     "end": 336,
      "attr": "cShl"
     },
     {
      "id": "mSho",
-     "start": 355,
-     "end": 358,
+     "start": 342,
+     "end": 349,
      "attr": "cShn"
     },
     {
      "id": "mShq",
-     "start": 364,
-     "end": 367,
+     "start": 355,
+     "end": 358,
      "attr": "cShp"
     },
     {
      "id": "mShs",
-     "start": 373,
-     "end": 378,
+     "start": 364,
+     "end": 367,
      "attr": "cShr"
     },
     {
      "id": "mShu",
-     "start": 383,
-     "end": 390,
+     "start": 373,
+     "end": 378,
      "attr": "cSht"
     },
     {
      "id": "mShw",
-     "start": 411,
-     "end": 423,
+     "start": 383,
+     "end": 390,
      "attr": "cShv"
     },
     {
      "id": "mShy",
-     "start": 479,
-     "end": 489,
+     "start": 411,
+     "end": 423,
      "attr": "cShx"
     },
     {
      "id": "mSi0",
-     "start": 498,
-     "end": 519,
+     "start": 479,
+     "end": 489,
      "attr": "cShz"
     },
     {
      "id": "mSi2",
-     "start": 540,
-     "end": 544,
+     "start": 498,
+     "end": 519,
      "attr": "cSi1"
     },
     {
      "id": "mSi4",
-     "start": 548,
-     "end": 553,
+     "start": 540,
+     "end": 544,
      "attr": "cSi3"
     },
     {
      "id": "mSi6",
-     "start": 557,
-     "end": 562,
+     "start": 548,
+     "end": 553,
      "attr": "cSi5"
     },
     {
      "id": "mSi8",
-     "start": 584,
-     "end": 589,
+     "start": 557,
+     "end": 562,
      "attr": "cSi7"
     },
     {
      "id": "mSia",
-     "start": 661,
-     "end": 666,
+     "start": 584,
+     "end": 589,
      "attr": "cSi9"
     },
     {
      "id": "mSic",
-     "start": 671,
-     "end": 680,
+     "start": 661,
+     "end": 666,
      "attr": "cSib"
     },
     {
      "id": "mSie",
-     "start": 685,
-     "end": 708,
+     "start": 671,
+     "end": 680,
      "attr": "cSid"
     },
     {
-     "id": "mSih",
-     "start": 746,
-     "end": 753,
-     "attr": "cSig"
+     "id": "mSig",
+     "start": 685,
+     "end": 708,
+     "attr": "cSif"
     },
     {
      "id": "mSij",
-     "start": 759,
-     "end": 762,
+     "start": 746,
+     "end": 753,
      "attr": "cSii"
     },
     {
      "id": "mSil",
-     "start": 771,
-     "end": 797,
+     "start": 759,
+     "end": 762,
      "attr": "cSik"
     },
     {
      "id": "mSin",
+     "start": 771,
+     "end": 797,
+     "attr": "cSim"
+    },
+    {
+     "id": "mSip",
      "start": 885,
      "end": 898,
-     "attr": "cSim"
+     "attr": "cSio"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eSp",
+      "id": "eSq",
       "name": "Student",
       "x": 30,
       "y": 30,
       "attrs": [
        {
-        "id": "aSh",
+        "id": "aSi",
         "name": "student_number",
-        "type": "",
+        "type": "VARCHAR(10)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -530,7 +536,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSi",
+        "id": "aSj",
         "name": "tax_code",
         "type": "CHAR(16)",
         "constraint": "",
@@ -540,7 +546,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSj",
+        "id": "aSk",
         "name": "surname",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -550,7 +556,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSk",
+        "id": "aSl",
         "name": "age",
         "type": "INT",
         "constraint": "BETWEEN 14 AND 65",
@@ -560,7 +566,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSl",
+        "id": "aSm",
         "name": "sex",
         "type": "CHAR(1)",
         "constraint": "IN ('m','f')",
@@ -570,20 +576,10 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSm",
-        "name": "class",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
         "id": "aSn",
-        "name": "section",
-        "type": "",
-        "constraint": "",
+        "name": "class",
+        "type": "INT",
+        "constraint": "BETWEEN 1 AND 5",
         "min": 1,
         "max": "1",
         "ident": 0,
@@ -591,8 +587,18 @@ window.ERT_TRACES = [
        },
        {
         "id": "aSo",
+        "name": "section",
+        "type": "CHAR(1)",
+        "constraint": "",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aSp",
         "name": "phone",
-        "type": "",
+        "type": "VARCHAR(15)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -602,7 +608,7 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSq",
+      "id": "eSr",
       "name": "With_debt",
       "x": 0,
       "y": 330,
@@ -610,15 +616,15 @@ window.ERT_TRACES = [
       "hint": "Student"
      },
      {
-      "id": "eSs",
+      "id": "eSt",
       "name": "External",
       "x": 170,
       "y": 330,
       "attrs": [
        {
-        "id": "aSr",
+        "id": "aSs",
         "name": "previous_school",
-        "type": "",
+        "type": "VARCHAR(50)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -629,13 +635,13 @@ window.ERT_TRACES = [
       "hint": "Student"
      },
      {
-      "id": "eSy",
+      "id": "eSz",
       "name": "Edition",
       "x": 400,
       "y": 30,
       "attrs": [
        {
-        "id": "aSt",
+        "id": "aSu",
         "name": "start_date",
         "type": "DATE",
         "constraint": "",
@@ -645,19 +651,9 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSu",
-        "name": "end_date",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
         "id": "aSv",
-        "name": "participants_count",
-        "type": "",
+        "name": "end_date",
+        "type": "DATE",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -666,9 +662,9 @@ window.ERT_TRACES = [
        },
        {
         "id": "aSw",
-        "name": "place",
-        "type": "",
-        "constraint": "",
+        "name": "participants_count",
+        "type": "INT",
+        "constraint": ">= 0",
         "min": 1,
         "max": "1",
         "ident": 0,
@@ -676,9 +672,19 @@ window.ERT_TRACES = [
        },
        {
         "id": "aSx",
-        "name": "id",
-        "type": "",
+        "name": "place",
+        "type": "VARCHAR(50)",
         "constraint": "",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aSy",
+        "name": "id",
+        "type": "INT",
+        "constraint": "AUTO_INCREMENT",
         "min": 1,
         "max": "1",
         "ident": 1,
@@ -687,15 +693,15 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS12",
+      "id": "eS13",
       "name": "Course",
       "x": 410,
       "y": 360,
       "attrs": [
        {
-        "id": "aSz",
+        "id": "aS10",
         "name": "code",
-        "type": "",
+        "type": "VARCHAR(10)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -703,9 +709,9 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS10",
+        "id": "aS11",
         "name": "title",
-        "type": "",
+        "type": "VARCHAR(50)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -713,10 +719,10 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS11",
+        "id": "aS12",
         "name": "class",
-        "type": "",
-        "constraint": "",
+        "type": "INT",
+        "constraint": "BETWEEN 1 AND 5",
         "min": 1,
         "max": "1",
         "ident": 0,
@@ -725,25 +731,15 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS1a",
+      "id": "eS1b",
       "name": "Teacher",
       "x": 760,
       "y": 30,
       "attrs": [
        {
-        "id": "aS13",
-        "name": "surname",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
         "id": "aS14",
-        "name": "age",
-        "type": "",
+        "name": "surname",
+        "type": "VARCHAR(20)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -752,8 +748,18 @@ window.ERT_TRACES = [
        },
        {
         "id": "aS15",
+        "name": "age",
+        "type": "INT",
+        "constraint": "BETWEEN 18 AND 70",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aS16",
         "name": "place_of_birth",
-        "type": "",
+        "type": "VARCHAR(50)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -761,7 +767,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS18",
+        "id": "aS19",
         "name": "phone_numbers",
         "type": "",
         "constraint": "",
@@ -770,9 +776,9 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aS16",
+          "id": "aS17",
           "name": "prefix",
-          "type": "",
+          "type": "VARCHAR(5)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -780,9 +786,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS17",
+          "id": "aS18",
           "name": "number",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -792,10 +798,10 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "aS19",
+        "id": "aS1a",
         "name": "id",
-        "type": "",
-        "constraint": "",
+        "type": "INT",
+        "constraint": "AUTO_INCREMENT",
         "min": 1,
         "max": "1",
         "ident": 1,
@@ -804,7 +810,7 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS1b",
+      "id": "eS1c",
       "name": "Internal",
       "x": 700,
       "y": 330,
@@ -812,7 +818,7 @@ window.ERT_TRACES = [
       "hint": "Teacher"
      },
      {
-      "id": "eS1c",
+      "id": "eS1d",
       "name": "External",
       "x": 880,
       "y": 330,
@@ -822,36 +828,36 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gS1d",
-      "parent": "eSp",
+      "id": "gS1e",
+      "parent": "eSq",
       "children": [
-       "eSq",
-       "eSs"
+       "eSr",
+       "eSt"
       ],
       "total": true
      },
      {
-      "id": "gS1e",
-      "parent": "eS1a",
+      "id": "gS1f",
+      "parent": "eS1b",
       "children": [
-       "eS1b",
-       "eS1c"
+       "eS1c",
+       "eS1d"
       ],
       "total": true
      }
     ],
     "relationships": [
      {
-      "id": "rS1f",
+      "id": "rS1g",
       "name": "current_attendance",
       "ends": [
        {
-        "entity": "eSp",
+        "entity": "eSq",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSy",
+        "entity": "eSz",
         "min": 0,
         "max": "N"
        }
@@ -859,26 +865,26 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS1h",
+      "id": "rS1i",
       "name": "past_attendance",
       "ends": [
        {
-        "entity": "eSp",
+        "entity": "eSq",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSy",
+        "entity": "eSz",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS1g",
+        "id": "aS1h",
         "name": "mark",
-        "type": "",
-        "constraint": "",
+        "type": "INT",
+        "constraint": "BETWEEN 1 AND 10",
         "min": 1,
         "max": "1",
         "ident": 0,
@@ -887,33 +893,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS1i",
+      "id": "rS1j",
       "name": "current_teaching",
       "ends": [
        {
-        "entity": "eS1a",
+        "entity": "eS1b",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSy",
-        "min": 1,
-        "max": "N"
-       }
-      ],
-      "attrs": []
-     },
-     {
-      "id": "rS1j",
-      "name": "past_teaching",
-      "ends": [
-       {
-        "entity": "eS1a",
-        "min": 0,
-        "max": "N"
-       },
-       {
-        "entity": "eSy",
+        "entity": "eSz",
         "min": 1,
         "max": "N"
        }
@@ -922,15 +911,32 @@ window.ERT_TRACES = [
      },
      {
       "id": "rS1k",
-      "name": "offering",
+      "name": "past_teaching",
       "ends": [
        {
-        "entity": "eS12",
+        "entity": "eS1b",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSy",
+        "entity": "eSz",
+        "min": 1,
+        "max": "N"
+       }
+      ],
+      "attrs": []
+     },
+     {
+      "id": "rS1l",
+      "name": "offering",
+      "ends": [
+       {
+        "entity": "eS13",
+        "min": 0,
+        "max": "N"
+       },
+       {
+        "entity": "eSz",
         "min": 1,
         "max": "1"
        }
@@ -944,15 +950,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSp",
+        "id": "eSq",
         "name": "Student",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aSh",
+          "id": "aSi",
           "name": "student_number",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -960,7 +966,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSi",
+          "id": "aSj",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -970,7 +976,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSj",
+          "id": "aSk",
           "name": "surname",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -980,7 +986,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSk",
+          "id": "aSl",
           "name": "age",
           "type": "INT",
           "constraint": "BETWEEN 14 AND 65",
@@ -992,9 +998,9 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aS1l",
+          "id": "aS1m",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1002,7 +1008,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSl",
+          "id": "aSm",
           "name": "sex",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -1012,20 +1018,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSm",
-          "name": "class",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aSn",
-          "name": "section",
-          "type": "",
-          "constraint": "",
+          "name": "class",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1033,8 +1029,18 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSo",
+          "name": "section",
+          "type": "CHAR(1)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSp",
           "name": "phone",
-          "type": "",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1044,7 +1050,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSq",
+        "id": "eSr",
         "name": "With_debt",
         "x": 0,
         "y": 330,
@@ -1052,15 +1058,15 @@ window.ERT_TRACES = [
         "hint": "Student"
        },
        {
-        "id": "eSs",
+        "id": "eSt",
         "name": "External",
         "x": 170,
         "y": 330,
         "attrs": [
          {
-          "id": "aSr",
+          "id": "aSs",
           "name": "previous_school",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1071,13 +1077,13 @@ window.ERT_TRACES = [
         "hint": "Student"
        },
        {
-        "id": "eSy",
+        "id": "eSz",
         "name": "Edition",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aSt",
+          "id": "aSu",
           "name": "start_date",
           "type": "DATE",
           "constraint": "",
@@ -1087,9 +1093,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSu",
+          "id": "aSv",
           "name": "end_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1097,10 +1103,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSv",
+          "id": "aSw",
           "name": "participants_count",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": ">= 0",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1109,9 +1115,9 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aSw",
+          "id": "aSx",
           "name": "place",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1119,10 +1125,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSx",
+          "id": "aSy",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -1131,15 +1137,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS12",
+        "id": "eS13",
         "name": "Course",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aSz",
+          "id": "aS10",
           "name": "code",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1147,9 +1153,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS10",
+          "id": "aS11",
           "name": "title",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1157,10 +1163,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS11",
+          "id": "aS12",
           "name": "class",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1169,37 +1175,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS1a",
+        "id": "eS1b",
         "name": "Teacher",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS13",
-          "name": "surname",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS14",
-          "name": "age",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": [],
-          "derived": true,
-          "removed": true
-         },
-         {
-          "id": "aS1m",
-          "name": "birth_date",
-          "type": "",
+          "name": "surname",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1208,8 +1192,20 @@ window.ERT_TRACES = [
          },
          {
           "id": "aS15",
-          "name": "place_of_birth",
-          "type": "",
+          "name": "age",
+          "type": "INT",
+          "constraint": "BETWEEN 18 AND 70",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": [],
+          "derived": true,
+          "removed": true
+         },
+         {
+          "id": "aS1n",
+          "name": "birth_date",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1217,7 +1213,17 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS18",
+          "id": "aS16",
+          "name": "place_of_birth",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS19",
           "name": "phone_numbers",
           "type": "",
           "constraint": "",
@@ -1226,9 +1232,9 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS16",
+            "id": "aS17",
             "name": "prefix",
-            "type": "",
+            "type": "VARCHAR(5)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -1236,9 +1242,9 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS17",
+            "id": "aS18",
             "name": "number",
-            "type": "",
+            "type": "VARCHAR(10)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -1248,10 +1254,10 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS19",
+          "id": "aS1a",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -1260,7 +1266,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS1b",
+        "id": "eS1c",
         "name": "Internal",
         "x": 700,
         "y": 330,
@@ -1268,7 +1274,7 @@ window.ERT_TRACES = [
         "hint": "Teacher"
        },
        {
-        "id": "eS1c",
+        "id": "eS1d",
         "name": "External",
         "x": 880,
         "y": 330,
@@ -1278,36 +1284,36 @@ window.ERT_TRACES = [
       ],
       "generalizations": [
        {
-        "id": "gS1d",
-        "parent": "eSp",
+        "id": "gS1e",
+        "parent": "eSq",
         "children": [
-         "eSq",
-         "eSs"
+         "eSr",
+         "eSt"
         ],
         "total": true
        },
        {
-        "id": "gS1e",
-        "parent": "eS1a",
+        "id": "gS1f",
+        "parent": "eS1b",
         "children": [
-         "eS1b",
-         "eS1c"
+         "eS1c",
+         "eS1d"
         ],
         "total": true
        }
       ],
       "relationships": [
        {
-        "id": "rS1f",
+        "id": "rS1g",
         "name": "current_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
@@ -1315,26 +1321,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS1h",
+        "id": "rS1i",
         "name": "past_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS1g",
+          "id": "aS1h",
           "name": "mark",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1343,33 +1349,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS1i",
+        "id": "rS1j",
         "name": "current_teaching",
         "ends": [
          {
-          "entity": "eS1a",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
-          "min": 1,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS1j",
-        "name": "past_teaching",
-        "ends": [
-         {
-          "entity": "eS1a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 1,
           "max": "N"
          }
@@ -1378,15 +1367,32 @@ window.ERT_TRACES = [
        },
        {
         "id": "rS1k",
-        "name": "offering",
+        "name": "past_teaching",
         "ends": [
          {
-          "entity": "eS12",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
+          "min": 1,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS1l",
+        "name": "offering",
+        "ends": [
+         {
+          "entity": "eS13",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eSz",
           "min": 1,
           "max": "1"
          }
@@ -1396,24 +1402,24 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aSk": "Unstable attribute: it is replaced by the stable attribute birth_date.",
-      "aS14": "Unstable attribute: it is replaced by the stable attribute birth_date.",
-      "aSv": "Derivable by counting the occurrences (the attendances). Removed."
+      "aSl": "Unstable attribute: it is replaced by the stable attribute birth_date.",
+      "aS15": "Unstable attribute: it is replaced by the stable attribute birth_date.",
+      "aSw": "Derivable by counting the occurrences (the attendances). Removed."
      }
     },
     "L2": {
      "model": {
       "entities": [
        {
-        "id": "eSp",
+        "id": "eSq",
         "name": "Student",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aSh",
+          "id": "aSi",
           "name": "student_number",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1421,7 +1427,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSi",
+          "id": "aSj",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -1431,7 +1437,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSj",
+          "id": "aSk",
           "name": "surname",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -1441,9 +1447,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1l",
+          "id": "aS1m",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1451,7 +1457,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSl",
+          "id": "aSm",
           "name": "sex",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -1461,20 +1467,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSm",
-          "name": "class",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aSn",
-          "name": "section",
-          "type": "",
-          "constraint": "",
+          "name": "class",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1482,8 +1478,8 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSo",
-          "name": "phone",
-          "type": "",
+          "name": "section",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1491,9 +1487,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1n",
+          "id": "aSp",
+          "name": "phone",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS1o",
           "name": "previous_school",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -1502,7 +1508,7 @@ window.ERT_TRACES = [
           "from": "External"
          },
          {
-          "id": "aS1o",
+          "id": "aS1p",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('with_debt', 'external')",
@@ -1515,13 +1521,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSy",
+        "id": "eSz",
         "name": "Edition",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aSt",
+          "id": "aSu",
           "name": "start_date",
           "type": "DATE",
           "constraint": "",
@@ -1531,19 +1537,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSu",
+          "id": "aSv",
           "name": "end_date",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSw",
-          "name": "place",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1552,9 +1548,19 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSx",
-          "name": "id",
-          "type": "",
+          "name": "place",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSy",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -1563,15 +1569,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS12",
+        "id": "eS13",
         "name": "Course",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aSz",
+          "id": "aS10",
           "name": "code",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1579,9 +1585,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS10",
+          "id": "aS11",
           "name": "title",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1589,10 +1595,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS11",
+          "id": "aS12",
           "name": "class",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1601,15 +1607,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS1a",
+        "id": "eS1b",
         "name": "Teacher",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS13",
+          "id": "aS14",
           "name": "surname",
-          "type": "",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1617,9 +1623,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1m",
+          "id": "aS1n",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1627,9 +1633,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS15",
+          "id": "aS16",
           "name": "place_of_birth",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1637,7 +1643,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS18",
+          "id": "aS19",
           "name": "phone_numbers",
           "type": "",
           "constraint": "",
@@ -1646,9 +1652,9 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS16",
+            "id": "aS17",
             "name": "prefix",
-            "type": "",
+            "type": "VARCHAR(5)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -1656,9 +1662,9 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS17",
+            "id": "aS18",
             "name": "number",
-            "type": "",
+            "type": "VARCHAR(10)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -1668,17 +1674,17 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS19",
+          "id": "aS1a",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS1p",
+          "id": "aS1q",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('internal', 'external')",
@@ -1694,16 +1700,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS1f",
+        "id": "rS1g",
         "name": "current_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
@@ -1711,26 +1717,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS1h",
+        "id": "rS1i",
         "name": "past_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS1g",
+          "id": "aS1h",
           "name": "mark",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1739,33 +1745,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS1i",
+        "id": "rS1j",
         "name": "current_teaching",
         "ends": [
          {
-          "entity": "eS1a",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
-          "min": 1,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS1j",
-        "name": "past_teaching",
-        "ends": [
-         {
-          "entity": "eS1a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 1,
           "max": "N"
          }
@@ -1774,15 +1763,32 @@ window.ERT_TRACES = [
        },
        {
         "id": "rS1k",
-        "name": "offering",
+        "name": "past_teaching",
         "ends": [
          {
-          "entity": "eS12",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
+          "min": 1,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS1l",
+        "name": "offering",
+        "ends": [
+         {
+          "entity": "eS13",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eSz",
           "min": 1,
           "max": "1"
          }
@@ -1792,11 +1798,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "gS1d": {
+      "gS1e": {
        "s": "children-into-parent",
        "label": "Student → With_debt, External"
       },
-      "gS1e": {
+      "gS1f": {
        "s": "children-into-parent",
        "label": "Teacher → Internal, External"
       }
@@ -1806,15 +1812,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSp",
+        "id": "eSq",
         "name": "Student",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aSh",
+          "id": "aSi",
           "name": "student_number",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1822,7 +1828,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSi",
+          "id": "aSj",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -1832,7 +1838,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSj",
+          "id": "aSk",
           "name": "surname",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -1842,9 +1848,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1l",
+          "id": "aS1m",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1852,7 +1858,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSl",
+          "id": "aSm",
           "name": "sex",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -1862,20 +1868,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSm",
-          "name": "class",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aSn",
-          "name": "section",
-          "type": "",
-          "constraint": "",
+          "name": "class",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -1883,8 +1879,8 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSo",
-          "name": "phone",
-          "type": "",
+          "name": "section",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1892,9 +1888,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1n",
+          "id": "aSp",
+          "name": "phone",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS1o",
           "name": "previous_school",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -1903,7 +1909,7 @@ window.ERT_TRACES = [
           "from": "External"
          },
          {
-          "id": "aS1o",
+          "id": "aS1p",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('with_debt', 'external')",
@@ -1916,13 +1922,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSy",
+        "id": "eSz",
         "name": "Edition",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aSt",
+          "id": "aSu",
           "name": "start_date",
           "type": "DATE",
           "constraint": "",
@@ -1932,19 +1938,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSu",
+          "id": "aSv",
           "name": "end_date",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSw",
-          "name": "place",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1953,9 +1949,19 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSx",
-          "name": "id",
-          "type": "",
+          "name": "place",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSy",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -1964,15 +1970,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS12",
+        "id": "eS13",
         "name": "Course",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aSz",
+          "id": "aS10",
           "name": "code",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1980,9 +1986,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS10",
+          "id": "aS11",
           "name": "title",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -1990,10 +1996,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS11",
+          "id": "aS12",
           "name": "class",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2002,15 +2008,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS1a",
+        "id": "eS1b",
         "name": "Teacher",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS13",
+          "id": "aS14",
           "name": "surname",
-          "type": "",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2018,9 +2024,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1m",
+          "id": "aS1n",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2028,9 +2034,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS15",
+          "id": "aS16",
           "name": "place_of_birth",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2038,9 +2044,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS18",
+          "id": "aS19",
           "name": "phone",
-          "type": "VARCHAR(255)",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "N",
@@ -2048,17 +2054,17 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS19",
+          "id": "aS1a",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS1p",
+          "id": "aS1q",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('internal', 'external')",
@@ -2074,16 +2080,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS1f",
+        "id": "rS1g",
         "name": "current_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
@@ -2091,26 +2097,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS1h",
+        "id": "rS1i",
         "name": "past_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS1g",
+          "id": "aS1h",
           "name": "mark",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2119,33 +2125,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS1i",
+        "id": "rS1j",
         "name": "current_teaching",
         "ends": [
          {
-          "entity": "eS1a",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
-          "min": 1,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS1j",
-        "name": "past_teaching",
-        "ends": [
-         {
-          "entity": "eS1a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 1,
           "max": "N"
          }
@@ -2154,15 +2143,32 @@ window.ERT_TRACES = [
        },
        {
         "id": "rS1k",
-        "name": "offering",
+        "name": "past_teaching",
         "ends": [
          {
-          "entity": "eS12",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
+          "min": 1,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS1l",
+        "name": "offering",
+        "ends": [
+         {
+          "entity": "eS13",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eSz",
           "min": 1,
           "max": "1"
          }
@@ -2172,7 +2178,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS18": {
+      "aS19": {
        "s": "merge",
        "label": "Teacher.phone_numbers (prefix, number)"
       }
@@ -2182,15 +2188,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSp",
+        "id": "eSq",
         "name": "Student",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aSh",
+          "id": "aSi",
           "name": "student_number",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2198,7 +2204,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSi",
+          "id": "aSj",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -2208,7 +2214,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSj",
+          "id": "aSk",
           "name": "surname",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -2218,9 +2224,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1l",
+          "id": "aS1m",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2228,7 +2234,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSl",
+          "id": "aSm",
           "name": "sex",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -2238,20 +2244,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSm",
-          "name": "class",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aSn",
-          "name": "section",
-          "type": "",
-          "constraint": "",
+          "name": "class",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2259,8 +2255,8 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSo",
-          "name": "phone",
-          "type": "",
+          "name": "section",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2268,9 +2264,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1n",
+          "id": "aSp",
+          "name": "phone",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS1o",
           "name": "previous_school",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -2279,7 +2285,7 @@ window.ERT_TRACES = [
           "from": "External"
          },
          {
-          "id": "aS1o",
+          "id": "aS1p",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('with_debt', 'external')",
@@ -2292,13 +2298,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSy",
+        "id": "eSz",
         "name": "Edition",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aSt",
+          "id": "aSu",
           "name": "start_date",
           "type": "DATE",
           "constraint": "",
@@ -2308,19 +2314,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSu",
+          "id": "aSv",
           "name": "end_date",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSw",
-          "name": "place",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2329,9 +2325,19 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSx",
-          "name": "id",
-          "type": "",
+          "name": "place",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSy",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -2340,15 +2346,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS12",
+        "id": "eS13",
         "name": "Course",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aSz",
+          "id": "aS10",
           "name": "code",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2356,9 +2362,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS10",
+          "id": "aS11",
           "name": "title",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2366,10 +2372,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS11",
+          "id": "aS12",
           "name": "class",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2378,15 +2384,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS1a",
+        "id": "eS1b",
         "name": "Teacher",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS13",
+          "id": "aS14",
           "name": "surname",
-          "type": "",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2394,9 +2400,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1m",
+          "id": "aS1n",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2404,9 +2410,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS15",
+          "id": "aS16",
           "name": "place_of_birth",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2414,17 +2420,17 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS19",
+          "id": "aS1a",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS1p",
+          "id": "aS1q",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('internal', 'external')",
@@ -2437,15 +2443,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS1q",
+        "id": "eS1r",
         "name": "Phone",
         "x": 790,
         "y": 380,
         "attrs": [
          {
-          "id": "aS1r",
+          "id": "aS1s",
           "name": "number",
-          "type": "VARCHAR(255)",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2458,16 +2464,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS1f",
+        "id": "rS1g",
         "name": "current_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
@@ -2475,26 +2481,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS1h",
+        "id": "rS1i",
         "name": "past_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS1g",
+          "id": "aS1h",
           "name": "mark",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2503,33 +2509,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS1i",
+        "id": "rS1j",
         "name": "current_teaching",
         "ends": [
          {
-          "entity": "eS1a",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
-          "min": 1,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS1j",
-        "name": "past_teaching",
-        "ends": [
-         {
-          "entity": "eS1a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 1,
           "max": "N"
          }
@@ -2538,15 +2527,32 @@ window.ERT_TRACES = [
        },
        {
         "id": "rS1k",
-        "name": "offering",
+        "name": "past_teaching",
         "ends": [
          {
-          "entity": "eS12",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
+          "min": 1,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS1l",
+        "name": "offering",
+        "ends": [
+         {
+          "entity": "eS13",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eSz",
           "min": 1,
           "max": "1"
          }
@@ -2554,16 +2560,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS1s",
+        "id": "rS1t",
         "name": "has",
         "ends": [
          {
-          "entity": "eS1a",
+          "entity": "eS1b",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS1q",
+          "entity": "eS1r",
           "min": 1,
           "max": "1"
          }
@@ -2573,7 +2579,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS18": {
+      "aS19": {
        "s": "Phone",
        "label": "Teacher.phone (1,N)"
       }
@@ -2583,15 +2589,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSp",
+        "id": "eSq",
         "name": "Student",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aSh",
+          "id": "aSi",
           "name": "student_number",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2599,7 +2605,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSi",
+          "id": "aSj",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -2610,7 +2616,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aSj",
+          "id": "aSk",
           "name": "surname",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -2620,9 +2626,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1l",
+          "id": "aS1m",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2630,7 +2636,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSl",
+          "id": "aSm",
           "name": "sex",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -2640,20 +2646,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSm",
-          "name": "class",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aSn",
-          "name": "section",
-          "type": "",
-          "constraint": "",
+          "name": "class",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2661,8 +2657,8 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSo",
-          "name": "phone",
-          "type": "",
+          "name": "section",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2670,9 +2666,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1n",
+          "id": "aSp",
+          "name": "phone",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS1o",
           "name": "previous_school",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -2681,7 +2687,7 @@ window.ERT_TRACES = [
           "from": "External"
          },
          {
-          "id": "aS1o",
+          "id": "aS1p",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('with_debt', 'external')",
@@ -2695,13 +2701,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSy",
+        "id": "eSz",
         "name": "Edition",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aSt",
+          "id": "aSu",
           "name": "start_date",
           "type": "DATE",
           "constraint": "",
@@ -2711,19 +2717,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSu",
+          "id": "aSv",
           "name": "end_date",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSw",
-          "name": "place",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2732,9 +2728,19 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSx",
-          "name": "id",
-          "type": "",
+          "name": "place",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSy",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -2744,15 +2750,15 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS12",
+        "id": "eS13",
         "name": "Course",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aSz",
+          "id": "aS10",
           "name": "code",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2760,9 +2766,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS10",
+          "id": "aS11",
           "name": "title",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2770,10 +2776,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS11",
+          "id": "aS12",
           "name": "class",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2783,15 +2789,15 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS1a",
+        "id": "eS1b",
         "name": "Teacher",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS13",
+          "id": "aS14",
           "name": "surname",
-          "type": "",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2799,9 +2805,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS1m",
+          "id": "aS1n",
           "name": "birth_date",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2809,9 +2815,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS15",
+          "id": "aS16",
           "name": "place_of_birth",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2819,17 +2825,17 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS19",
+          "id": "aS1a",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS1p",
+          "id": "aS1q",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('internal', 'external')",
@@ -2843,15 +2849,15 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS1q",
+        "id": "eS1r",
         "name": "Phone",
         "x": 790,
         "y": 380,
         "attrs": [
          {
-          "id": "aS1r",
+          "id": "aS1s",
           "name": "number",
-          "type": "VARCHAR(255)",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -2865,16 +2871,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS1f",
+        "id": "rS1g",
         "name": "current_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
@@ -2882,26 +2888,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS1h",
+        "id": "rS1i",
         "name": "past_attendance",
         "ends": [
          {
-          "entity": "eSp",
+          "entity": "eSq",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS1g",
+          "id": "aS1h",
           "name": "mark",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -2910,33 +2916,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS1i",
+        "id": "rS1j",
         "name": "current_teaching",
         "ends": [
          {
-          "entity": "eS1a",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
-          "min": 1,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS1j",
-        "name": "past_teaching",
-        "ends": [
-         {
-          "entity": "eS1a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eSy",
+          "entity": "eSz",
           "min": 1,
           "max": "N"
          }
@@ -2945,15 +2934,32 @@ window.ERT_TRACES = [
        },
        {
         "id": "rS1k",
-        "name": "offering",
+        "name": "past_teaching",
         "ends": [
          {
-          "entity": "eS12",
+          "entity": "eS1b",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSy",
+          "entity": "eSz",
+          "min": 1,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS1l",
+        "name": "offering",
+        "ends": [
+         {
+          "entity": "eS13",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eSz",
           "min": 1,
           "max": "1"
          }
@@ -2961,16 +2967,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS1s",
+        "id": "rS1t",
         "name": "has",
         "ends": [
          {
-          "entity": "eS1a",
+          "entity": "eS1b",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS1q",
+          "entity": "eS1r",
           "min": 1,
           "max": "1"
          }
@@ -2980,23 +2986,23 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "eSp": {
+      "eSq": {
        "s": "1",
        "label": "Student"
       },
-      "eSy": {
+      "eSz": {
        "s": "1",
        "label": "Edition"
       },
-      "eS12": {
+      "eS13": {
        "s": "1",
        "label": "Course"
       },
-      "eS1a": {
+      "eS1b": {
        "s": "1",
        "label": "Teacher"
       },
-      "eS1q": {
+      "eS1r": {
        "s": "1",
        "label": "Phone"
       }
@@ -3004,11 +3010,11 @@ window.ERT_TRACES = [
     }
    },
    "notes": {
-    "C1": "As in slide 1: four main terms, each with a colour: Student (green), Course (red), Edition (blue), Teacher (yellow). The classifications have the same colour and a different symbol (wavy underline): «have failed that subject» and «external» for Student, «employees» and «external collaborators» for Teacher. Only the main terms stay in the glossary: the words of the classifications are among the synonyms.",
+    "C1": "As in slide 1: four main terms, each with a colour: Student (green, also the synonyms participants and pupils), Course (red), Edition (blue), Teacher (yellow). The classifications have the same colour and a different symbol (wavy underline): «have failed that subject» and «external» for Student, «employees» and «external collaborators» for Teacher. Only the main terms stay in the glossary: the words of the classifications are among the synonyms.",
     "C2": "The entities are the main terms Student, Course, Edition and Teacher, plus their classifications (With_debt, External; Internal, External). Edition exists independently of the other concepts and has a list of properties. Name and phone instead depend on other concepts: they are attributes.",
     "C3": "As in slide 3: for each term of the glossary classifications, data (secondary terms) and links, then read the original trace again (3.1). «School they come from» is data of the external students only; «final mark» is data of the link with the editions attended.",
     "C4": "As in slide 4: Student → With_debt, External and Teacher → Internal, External; both hierarchies are total (filled triangle).",
-    "C5": "In the text: the final mark is not data of the student but of their past attendance of a course, so it is an attribute of the Past attendance relationship (added to the glossary). The place belongs to the edition. The ids of Edition and Teacher are not in the trace: they are added attributes. In the text: the final mark is the mark of the link «attended» between Student and Edition (slide 5); the place belongs to the edition; the ids of Edition and Teacher are artificial attributes, not in the trace. In the schema, as in the slides: Student has two identifiers (student_number, tax_code); phone_numbers is multivalued (1,N) and composite (prefix, number); Edition and Teacher have the artificial attribute id. Domains of the slides: tax_code CHAR(16), surname VARCHAR(20), age INT in [14,65], sex CHAR(1) in {m,f}, start_date DATE.",
+    "C5": "In the text: the final mark is not data of the student but of their past attendance of a course, so it is an attribute of the Past attendance relationship (added to the glossary). The place belongs to the edition. The ids of Edition and Teacher are not in the trace: they are added attributes. In the text: the final mark is the mark of the editions attended, that is an attribute to assign to a relationship: in step 6 it becomes the attribute mark of past_attendance; the place belongs to the edition; the ids of Edition and Teacher are artificial attributes, not in the trace. In the schema, as in the slides: Student has two identifiers (student_number, tax_code); phone_numbers is multivalued (1,N) and composite (prefix, number); Edition and Teacher have the artificial attribute id. Domains: those of the slides (tax_code CHAR(16), surname VARCHAR(20), age INT in [14,65], sex CHAR(1) in {m,f}, start_date DATE) and, for the other attributes, the most suitable types (e.g. class INT between 1 and 5, id INT AUTO_INCREMENT).",
     "C6": "As in the conceptual schema of the slides: current attendance and past attendance (with mark) between Student and Edition, current teaching and past teaching between Teacher and Edition, offering between Course and Edition.",
     "L1": "As in the slides: age → birth_date in Student and Teacher (unstable attribute replaced by a stable one); participants_count removed because it is obtained by counting the attendances.",
     "L2": "As in the slides: children merged into the parent for both hierarchies; previous_school moves to Student and type ∈ {with_debt, external} is added to Student, type ∈ {internal, external} to Teacher.",
@@ -3016,16 +3022,7 @@ window.ERT_TRACES = [
     "L4": "As in the slides: phone (1,N) becomes the Phone entity linked to Teacher by «has» (Teacher 1,N – Phone 1,1).",
     "L5": "As in the slides: Student has two identifiers and student_number is chosen; Edition and Teacher use id, Course code, Phone number."
    },
-   "done": {},
-   "attrRels": [
-    {
-     "id": "r_pastAtt",
-     "name": "attended",
-     "a": "t_student",
-     "b": "t_edition",
-     "color": "#0097a7"
-    }
-   ]
+   "done": {}
   }
  },
  {
@@ -3045,97 +3042,103 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hS24",
+     "id": "hS26",
      "start": 43,
      "end": 48,
      "term": "t_course"
     },
     {
-     "id": "hS1v",
+     "id": "hS1w",
      "start": 110,
      "end": 122,
      "term": "t_student"
     },
     {
-     "id": "hS25",
+     "id": "hS27",
      "start": 126,
      "end": 131,
      "term": "t_course"
     },
     {
-     "id": "hS22",
+     "id": "hS23",
      "start": 138,
      "end": 145,
      "term": "t_teacher"
     },
     {
-     "id": "hS1w",
+     "id": "hS1x",
      "start": 149,
      "end": 161,
      "term": "t_student"
     },
     {
-     "id": "hS1t",
+     "id": "hS25",
+     "start": 167,
+     "end": 173,
+     "term": "t_student"
+    },
+    {
+     "id": "hS1u",
      "start": 178,
      "end": 199,
      "term": "t_debt"
     },
     {
-     "id": "hS1z",
+     "id": "hS20",
      "start": 226,
      "end": 234,
      "term": "t_student"
     },
     {
-     "id": "hS21",
+     "id": "hS22",
      "start": 235,
      "end": 242,
      "term": "t_extStudent"
     },
     {
-     "id": "hS26",
+     "id": "hS28",
      "start": 462,
      "end": 467,
      "term": "t_course"
     },
     {
-     "id": "hS27",
+     "id": "hS29",
      "start": 562,
      "end": 567,
      "term": "t_course"
     },
     {
-     "id": "hS20",
+     "id": "hS21",
      "start": 680,
      "end": 688,
      "term": "t_edition"
     },
     {
-     "id": "hS1x",
+     "id": "hS1y",
      "start": 757,
      "end": 767,
      "term": "t_teacher"
     },
     {
-     "id": "hS28",
+     "id": "hS2a",
      "start": 840,
      "end": 845,
      "term": "t_course"
     },
     {
-     "id": "hS23",
+     "id": "hS24",
      "start": 936,
      "end": 943,
      "term": "t_teacher"
     },
     {
-     "id": "hS1y",
+     "id": "hS1z",
      "start": 959,
      "end": 969,
      "term": "t_internal"
     },
     {
-     "id": "hS1u",
+     "id": "hS1v",
      "start": 998,
      "end": 1019,
      "term": "t_external"
@@ -3273,139 +3276,139 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cSip",
+     "id": "cSir",
      "name": "matricola",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSir",
+     "id": "cSit",
      "name": "cf",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSit",
-     "name": "cognome",
-     "owner": "t_student",
-     "synonyms": ""
-    },
-    {
      "id": "cSiv",
-     "name": "eta",
+     "name": "cognome",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cSix",
-     "name": "sesso",
+     "name": "eta",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cSiz",
-     "name": "classe",
+     "name": "sesso",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cSj1",
-     "name": "sezione",
+     "name": "classe",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cSj3",
-     "name": "telefono",
+     "name": "sezione",
      "owner": "t_student",
      "synonyms": ""
     },
     {
      "id": "cSj5",
-     "name": "voto",
-     "owner": "r_pastAtt",
-     "synonyms": "giudizio finale"
+     "name": "telefono",
+     "owner": "t_student",
+     "synonyms": ""
     },
     {
      "id": "cSj7",
+     "name": "voto",
+     "owner": "__rel",
+     "synonyms": "giudizio finale"
+    },
+    {
+     "id": "cSj9",
      "name": "scuola_prov",
      "owner": "t_extStudent",
      "synonyms": ""
     },
     {
-     "id": "cSj9",
+     "id": "cSjb",
      "name": "codice",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSjb",
+     "id": "cSjd",
      "name": "titolo",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSjd",
+     "id": "cSjf",
      "name": "classe",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSjf",
+     "id": "cSjh",
      "name": "luogo",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSjh",
+     "id": "cSjj",
      "name": "data_inizio",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSjj",
+     "id": "cSjl",
      "name": "data_fine",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSjl",
+     "id": "cSjn",
      "name": "numero_partecipanti",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSjn",
+     "id": "cSjp",
      "name": "id",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSjo",
+     "id": "cSjq",
      "name": "cognome",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSjq",
+     "id": "cSjs",
      "name": "eta",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSjs",
+     "id": "cSju",
      "name": "luogo_di_nascita",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSju",
+     "id": "cSjw",
      "name": "recapiti_telefonici",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSjw",
+     "id": "cSjy",
      "name": "id",
      "owner": "t_teacher",
      "synonyms": ""
@@ -3413,144 +3416,144 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mSiq",
+     "id": "mSis",
      "start": 316,
      "end": 325,
-     "attr": "cSip"
-    },
-    {
-     "id": "mSis",
-     "start": 352,
-     "end": 366,
      "attr": "cSir"
     },
     {
      "id": "mSiu",
-     "start": 371,
-     "end": 378,
+     "start": 352,
+     "end": 366,
      "attr": "cSit"
     },
     {
      "id": "mSiw",
-     "start": 382,
-     "end": 385,
+     "start": 371,
+     "end": 378,
      "attr": "cSiv"
     },
     {
      "id": "mSiy",
-     "start": 390,
-     "end": 395,
+     "start": 382,
+     "end": 385,
      "attr": "cSix"
     },
     {
      "id": "mSj0",
-     "start": 400,
-     "end": 406,
+     "start": 390,
+     "end": 395,
      "attr": "cSiz"
     },
     {
      "id": "mSj2",
-     "start": 412,
-     "end": 419,
+     "start": 400,
+     "end": 406,
      "attr": "cSj1"
     },
     {
      "id": "mSj4",
-     "start": 440,
-     "end": 458,
+     "start": 412,
+     "end": 419,
      "attr": "cSj3"
     },
     {
      "id": "mSj6",
-     "start": 516,
-     "end": 531,
+     "start": 440,
+     "end": 458,
      "attr": "cSj5"
     },
     {
      "id": "mSj8",
-     "start": 537,
-     "end": 558,
+     "start": 516,
+     "end": 531,
      "attr": "cSj7"
     },
     {
      "id": "mSja",
-     "start": 577,
-     "end": 583,
+     "start": 537,
+     "end": 558,
      "attr": "cSj9"
     },
     {
      "id": "mSjc",
-     "start": 588,
-     "end": 594,
+     "start": 577,
+     "end": 583,
      "attr": "cSjb"
     },
     {
      "id": "mSje",
-     "start": 600,
-     "end": 606,
+     "start": 588,
+     "end": 594,
      "attr": "cSjd"
     },
     {
      "id": "mSjg",
-     "start": 635,
-     "end": 640,
+     "start": 600,
+     "end": 606,
      "attr": "cSjf"
     },
     {
      "id": "mSji",
-     "start": 693,
-     "end": 707,
+     "start": 635,
+     "end": 640,
      "attr": "cSjh"
     },
     {
      "id": "mSjk",
-     "start": 710,
-     "end": 714,
+     "start": 693,
+     "end": 707,
      "attr": "cSjj"
     },
     {
      "id": "mSjm",
-     "start": 717,
-     "end": 739,
+     "start": 710,
+     "end": 714,
      "attr": "cSjl"
     },
     {
-     "id": "mSjp",
-     "start": 786,
-     "end": 793,
-     "attr": "cSjo"
+     "id": "mSjo",
+     "start": 717,
+     "end": 739,
+     "attr": "cSjn"
     },
     {
      "id": "mSjr",
-     "start": 797,
-     "end": 800,
+     "start": 786,
+     "end": 793,
      "attr": "cSjq"
     },
     {
      "id": "mSjt",
-     "start": 806,
-     "end": 826,
+     "start": 797,
+     "end": 800,
      "attr": "cSjs"
     },
     {
      "id": "mSjv",
+     "start": 806,
+     "end": 826,
+     "attr": "cSju"
+    },
+    {
+     "id": "mSjx",
      "start": 913,
      "end": 932,
-     "attr": "cSju"
+     "attr": "cSjw"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eS2h",
+      "id": "eS2j",
       "name": "Studente",
       "x": 30,
       "y": 30,
       "attrs": [
        {
-        "id": "aS29",
+        "id": "aS2b",
         "name": "matricola",
-        "type": "",
+        "type": "VARCHAR(10)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -3558,7 +3561,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2a",
+        "id": "aS2c",
         "name": "cf",
         "type": "CHAR(16)",
         "constraint": "",
@@ -3568,7 +3571,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2b",
+        "id": "aS2d",
         "name": "cognome",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -3578,7 +3581,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2c",
+        "id": "aS2e",
         "name": "eta",
         "type": "INT",
         "constraint": "BETWEEN 14 AND 65",
@@ -3588,7 +3591,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2d",
+        "id": "aS2f",
         "name": "sesso",
         "type": "CHAR(1)",
         "constraint": "IN ('m','f')",
@@ -3598,29 +3601,29 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2e",
-        "name": "classe",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
-        "id": "aS2f",
-        "name": "sezione",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
         "id": "aS2g",
+        "name": "classe",
+        "type": "INT",
+        "constraint": "BETWEEN 1 AND 5",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aS2h",
+        "name": "sezione",
+        "type": "CHAR(1)",
+        "constraint": "",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aS2i",
         "name": "telefono",
-        "type": "",
+        "type": "VARCHAR(15)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -3630,7 +3633,7 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS2i",
+      "id": "eS2k",
       "name": "Con_debito",
       "x": 0,
       "y": 330,
@@ -3638,15 +3641,15 @@ window.ERT_TRACES = [
       "hint": "Studente"
      },
      {
-      "id": "eS2k",
+      "id": "eS2m",
       "name": "Esterno",
       "x": 170,
       "y": 330,
       "attrs": [
        {
-        "id": "aS2j",
+        "id": "aS2l",
         "name": "scuola_prov",
-        "type": "",
+        "type": "VARCHAR(50)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -3657,13 +3660,13 @@ window.ERT_TRACES = [
       "hint": "Studente"
      },
      {
-      "id": "eS2q",
+      "id": "eS2s",
       "name": "Edizione",
       "x": 400,
       "y": 30,
       "attrs": [
        {
-        "id": "aS2l",
+        "id": "aS2n",
         "name": "data_inizio",
         "type": "DATE",
         "constraint": "",
@@ -3673,29 +3676,9 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2m",
-        "name": "data_fine",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
-        "id": "aS2n",
-        "name": "numero_partecipanti",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
         "id": "aS2o",
-        "name": "luogo",
-        "type": "",
+        "name": "data_fine",
+        "type": "DATE",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -3704,9 +3687,29 @@ window.ERT_TRACES = [
        },
        {
         "id": "aS2p",
-        "name": "id",
-        "type": "",
+        "name": "numero_partecipanti",
+        "type": "INT",
+        "constraint": ">= 0",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aS2q",
+        "name": "luogo",
+        "type": "VARCHAR(50)",
         "constraint": "",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aS2r",
+        "name": "id",
+        "type": "INT",
+        "constraint": "AUTO_INCREMENT",
         "min": 1,
         "max": "1",
         "ident": 1,
@@ -3715,15 +3718,15 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS2u",
+      "id": "eS2w",
       "name": "Corso",
       "x": 410,
       "y": 360,
       "attrs": [
        {
-        "id": "aS2r",
+        "id": "aS2t",
         "name": "codice",
-        "type": "",
+        "type": "VARCHAR(10)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -3731,9 +3734,9 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2s",
+        "id": "aS2u",
         "name": "titolo",
-        "type": "",
+        "type": "VARCHAR(50)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -3741,10 +3744,10 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS2t",
+        "id": "aS2v",
         "name": "classe",
-        "type": "",
-        "constraint": "",
+        "type": "INT",
+        "constraint": "BETWEEN 1 AND 5",
         "min": 1,
         "max": "1",
         "ident": 0,
@@ -3753,35 +3756,15 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS32",
+      "id": "eS34",
       "name": "Docente",
       "x": 760,
       "y": 30,
       "attrs": [
        {
-        "id": "aS2v",
-        "name": "cognome",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
-        "id": "aS2w",
-        "name": "eta",
-        "type": "",
-        "constraint": "",
-        "min": 1,
-        "max": "1",
-        "ident": 0,
-        "sub": []
-       },
-       {
         "id": "aS2x",
-        "name": "luogo_di_nascita",
-        "type": "",
+        "name": "cognome",
+        "type": "VARCHAR(20)",
         "constraint": "",
         "min": 1,
         "max": "1",
@@ -3789,7 +3772,27 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS30",
+        "id": "aS2y",
+        "name": "eta",
+        "type": "INT",
+        "constraint": "BETWEEN 18 AND 70",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aS2z",
+        "name": "luogo_di_nascita",
+        "type": "VARCHAR(50)",
+        "constraint": "",
+        "min": 1,
+        "max": "1",
+        "ident": 0,
+        "sub": []
+       },
+       {
+        "id": "aS32",
         "name": "recapiti_telefonici",
         "type": "",
         "constraint": "",
@@ -3798,9 +3801,9 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aS2y",
+          "id": "aS30",
           "name": "prefisso",
-          "type": "",
+          "type": "VARCHAR(5)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -3808,9 +3811,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2z",
+          "id": "aS31",
           "name": "numero",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -3820,10 +3823,10 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "aS31",
+        "id": "aS33",
         "name": "id",
-        "type": "",
-        "constraint": "",
+        "type": "INT",
+        "constraint": "AUTO_INCREMENT",
         "min": 1,
         "max": "1",
         "ident": 1,
@@ -3832,7 +3835,7 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS33",
+      "id": "eS35",
       "name": "Interno",
       "x": 700,
       "y": 330,
@@ -3840,7 +3843,7 @@ window.ERT_TRACES = [
       "hint": "Docente"
      },
      {
-      "id": "eS34",
+      "id": "eS36",
       "name": "Esterno",
       "x": 880,
       "y": 330,
@@ -3850,36 +3853,36 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gS35",
-      "parent": "eS2h",
+      "id": "gS37",
+      "parent": "eS2j",
       "children": [
-       "eS2i",
-       "eS2k"
+       "eS2k",
+       "eS2m"
       ],
       "total": true
      },
      {
-      "id": "gS36",
-      "parent": "eS32",
+      "id": "gS38",
+      "parent": "eS34",
       "children": [
-       "eS33",
-       "eS34"
+       "eS35",
+       "eS36"
       ],
       "total": true
      }
     ],
     "relationships": [
      {
-      "id": "rS37",
+      "id": "rS39",
       "name": "partecipazione_corrente",
       "ends": [
        {
-        "entity": "eS2h",
+        "entity": "eS2j",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS2q",
+        "entity": "eS2s",
         "min": 0,
         "max": "N"
        }
@@ -3887,26 +3890,26 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS39",
+      "id": "rS3b",
       "name": "partecipazione_passata",
       "ends": [
        {
-        "entity": "eS2h",
+        "entity": "eS2j",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS2q",
+        "entity": "eS2s",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS38",
+        "id": "aS3a",
         "name": "voto",
-        "type": "",
-        "constraint": "",
+        "type": "INT",
+        "constraint": "BETWEEN 1 AND 10",
         "min": 1,
         "max": "1",
         "ident": 0,
@@ -3915,16 +3918,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS3a",
+      "id": "rS3c",
       "name": "docenza_corrente",
       "ends": [
        {
-        "entity": "eS32",
+        "entity": "eS34",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS2q",
+        "entity": "eS2s",
         "min": 1,
         "max": "N"
        }
@@ -3932,16 +3935,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS3b",
+      "id": "rS3d",
       "name": "docenza_passata",
       "ends": [
        {
-        "entity": "eS32",
+        "entity": "eS34",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS2q",
+        "entity": "eS2s",
         "min": 1,
         "max": "N"
        }
@@ -3949,16 +3952,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS3c",
+      "id": "rS3e",
       "name": "erogazione",
       "ends": [
        {
-        "entity": "eS2u",
+        "entity": "eS2w",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS2q",
+        "entity": "eS2s",
         "min": 1,
         "max": "1"
        }
@@ -3972,15 +3975,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS2h",
+        "id": "eS2j",
         "name": "Studente",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS29",
+          "id": "aS2b",
           "name": "matricola",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -3988,7 +3991,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2a",
+          "id": "aS2c",
           "name": "cf",
           "type": "CHAR(16)",
           "constraint": "",
@@ -3998,7 +4001,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2b",
+          "id": "aS2d",
           "name": "cognome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -4008,7 +4011,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2c",
+          "id": "aS2e",
           "name": "eta",
           "type": "INT",
           "constraint": "BETWEEN 14 AND 65",
@@ -4020,9 +4023,9 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aS3d",
+          "id": "aS3f",
           "name": "data_nascita",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4030,7 +4033,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2d",
+          "id": "aS2f",
           "name": "sesso",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -4040,29 +4043,29 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2e",
-          "name": "classe",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2f",
-          "name": "sezione",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2g",
+          "name": "classe",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2h",
+          "name": "sezione",
+          "type": "CHAR(1)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2i",
           "name": "telefono",
-          "type": "",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4072,7 +4075,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS2i",
+        "id": "eS2k",
         "name": "Con_debito",
         "x": 0,
         "y": 330,
@@ -4080,15 +4083,15 @@ window.ERT_TRACES = [
         "hint": "Studente"
        },
        {
-        "id": "eS2k",
+        "id": "eS2m",
         "name": "Esterno",
         "x": 170,
         "y": 330,
         "attrs": [
          {
-          "id": "aS2j",
+          "id": "aS2l",
           "name": "scuola_prov",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4099,13 +4102,13 @@ window.ERT_TRACES = [
         "hint": "Studente"
        },
        {
-        "id": "eS2q",
+        "id": "eS2s",
         "name": "Edizione",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2l",
+          "id": "aS2n",
           "name": "data_inizio",
           "type": "DATE",
           "constraint": "",
@@ -4115,31 +4118,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2m",
-          "name": "data_fine",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2n",
-          "name": "numero_partecipanti",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": [],
-          "derived": true,
-          "removed": true
-         },
-         {
           "id": "aS2o",
-          "name": "luogo",
-          "type": "",
+          "name": "data_fine",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4148,75 +4129,9 @@ window.ERT_TRACES = [
          },
          {
           "id": "aS2p",
-          "name": "id",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 1,
-          "sub": []
-         }
-        ]
-       },
-       {
-        "id": "eS2u",
-        "name": "Corso",
-        "x": 410,
-        "y": 360,
-        "attrs": [
-         {
-          "id": "aS2r",
-          "name": "codice",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 1,
-          "sub": []
-         },
-         {
-          "id": "aS2s",
-          "name": "titolo",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2t",
-          "name": "classe",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         }
-        ]
-       },
-       {
-        "id": "eS32",
-        "name": "Docente",
-        "x": 760,
-        "y": 30,
-        "attrs": [
-         {
-          "id": "aS2v",
-          "name": "cognome",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2w",
-          "name": "eta",
-          "type": "",
-          "constraint": "",
+          "name": "numero_partecipanti",
+          "type": "INT",
+          "constraint": ">= 0",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -4225,19 +4140,75 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aS3e",
-          "name": "data_nascita",
-          "type": "",
+          "id": "aS2q",
+          "name": "luogo",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
           "ident": 0,
           "sub": []
          },
+         {
+          "id": "aS2r",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
+          "min": 1,
+          "max": "1",
+          "ident": 1,
+          "sub": []
+         }
+        ]
+       },
+       {
+        "id": "eS2w",
+        "name": "Corso",
+        "x": 410,
+        "y": 360,
+        "attrs": [
+         {
+          "id": "aS2t",
+          "name": "codice",
+          "type": "VARCHAR(10)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 1,
+          "sub": []
+         },
+         {
+          "id": "aS2u",
+          "name": "titolo",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2v",
+          "name": "classe",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         }
+        ]
+       },
+       {
+        "id": "eS34",
+        "name": "Docente",
+        "x": 760,
+        "y": 30,
+        "attrs": [
          {
           "id": "aS2x",
-          "name": "luogo_di_nascita",
-          "type": "",
+          "name": "cognome",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4245,7 +4216,39 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS30",
+          "id": "aS2y",
+          "name": "eta",
+          "type": "INT",
+          "constraint": "BETWEEN 18 AND 70",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": [],
+          "derived": true,
+          "removed": true
+         },
+         {
+          "id": "aS3g",
+          "name": "data_nascita",
+          "type": "DATE",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2z",
+          "name": "luogo_di_nascita",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS32",
           "name": "recapiti_telefonici",
           "type": "",
           "constraint": "",
@@ -4254,9 +4257,9 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS2y",
+            "id": "aS30",
             "name": "prefisso",
-            "type": "",
+            "type": "VARCHAR(5)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -4264,9 +4267,9 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS2z",
+            "id": "aS31",
             "name": "numero",
-            "type": "",
+            "type": "VARCHAR(10)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -4276,10 +4279,10 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS31",
+          "id": "aS33",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -4288,7 +4291,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS33",
+        "id": "eS35",
         "name": "Interno",
         "x": 700,
         "y": 330,
@@ -4296,7 +4299,7 @@ window.ERT_TRACES = [
         "hint": "Docente"
        },
        {
-        "id": "eS34",
+        "id": "eS36",
         "name": "Esterno",
         "x": 880,
         "y": 330,
@@ -4306,36 +4309,36 @@ window.ERT_TRACES = [
       ],
       "generalizations": [
        {
-        "id": "gS35",
-        "parent": "eS2h",
+        "id": "gS37",
+        "parent": "eS2j",
         "children": [
-         "eS2i",
-         "eS2k"
+         "eS2k",
+         "eS2m"
         ],
         "total": true
        },
        {
-        "id": "gS36",
-        "parent": "eS32",
+        "id": "gS38",
+        "parent": "eS34",
         "children": [
-         "eS33",
-         "eS34"
+         "eS35",
+         "eS36"
         ],
         "total": true
        }
       ],
       "relationships": [
        {
-        "id": "rS37",
+        "id": "rS39",
         "name": "partecipazione_corrente",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
@@ -4343,26 +4346,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS39",
+        "id": "rS3b",
         "name": "partecipazione_passata",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS38",
+          "id": "aS3a",
           "name": "voto",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -4371,16 +4374,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS3a",
+        "id": "rS3c",
         "name": "docenza_corrente",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -4388,16 +4391,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3b",
+        "id": "rS3d",
         "name": "docenza_passata",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -4405,16 +4408,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3c",
+        "id": "rS3e",
         "name": "erogazione",
         "ends": [
          {
-          "entity": "eS2u",
+          "entity": "eS2w",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "1"
          }
@@ -4424,24 +4427,24 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS2c": "Attributo «instabile»: si rimpiazza con l'attributo «stabile» data_nascita.",
-      "aS2w": "Attributo «instabile»: si rimpiazza con l'attributo «stabile» data_nascita.",
-      "aS2n": "Derivabile da operazioni di conteggio delle occorrenze (le partecipazioni). Eliminato."
+      "aS2e": "Attributo «instabile»: si rimpiazza con l'attributo «stabile» data_nascita.",
+      "aS2y": "Attributo «instabile»: si rimpiazza con l'attributo «stabile» data_nascita.",
+      "aS2p": "Derivabile da operazioni di conteggio delle occorrenze (le partecipazioni). Eliminato."
      }
     },
     "L2": {
      "model": {
       "entities": [
        {
-        "id": "eS2h",
+        "id": "eS2j",
         "name": "Studente",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS29",
+          "id": "aS2b",
           "name": "matricola",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4449,7 +4452,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2a",
+          "id": "aS2c",
           "name": "cf",
           "type": "CHAR(16)",
           "constraint": "",
@@ -4459,7 +4462,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2b",
+          "id": "aS2d",
           "name": "cognome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -4469,9 +4472,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3d",
+          "id": "aS3f",
           "name": "data_nascita",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4479,7 +4482,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2d",
+          "id": "aS2f",
           "name": "sesso",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -4489,29 +4492,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2e",
-          "name": "classe",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2f",
-          "name": "sezione",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2g",
-          "name": "telefono",
-          "type": "",
+          "name": "classe",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2h",
+          "name": "sezione",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4519,9 +4512,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3f",
+          "id": "aS2i",
+          "name": "telefono",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS3h",
           "name": "scuola_prov",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -4530,7 +4533,7 @@ window.ERT_TRACES = [
           "from": "Esterno"
          },
          {
-          "id": "aS3g",
+          "id": "aS3i",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('con_debito', 'esterno')",
@@ -4543,13 +4546,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS2q",
+        "id": "eS2s",
         "name": "Edizione",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2l",
+          "id": "aS2n",
           "name": "data_inizio",
           "type": "DATE",
           "constraint": "",
@@ -4559,19 +4562,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2m",
-          "name": "data_fine",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2o",
-          "name": "luogo",
-          "type": "",
+          "name": "data_fine",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4579,10 +4572,20 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2p",
-          "name": "id",
-          "type": "",
+          "id": "aS2q",
+          "name": "luogo",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2r",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -4591,15 +4594,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS2u",
+        "id": "eS2w",
         "name": "Corso",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aS2r",
+          "id": "aS2t",
           "name": "codice",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4607,9 +4610,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2s",
+          "id": "aS2u",
           "name": "titolo",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4617,10 +4620,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2t",
+          "id": "aS2v",
           "name": "classe",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -4629,35 +4632,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS32",
+        "id": "eS34",
         "name": "Docente",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2v",
-          "name": "cognome",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS3e",
-          "name": "data_nascita",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2x",
-          "name": "luogo_di_nascita",
-          "type": "",
+          "name": "cognome",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4665,7 +4648,27 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS30",
+          "id": "aS3g",
+          "name": "data_nascita",
+          "type": "DATE",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2z",
+          "name": "luogo_di_nascita",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS32",
           "name": "recapiti_telefonici",
           "type": "",
           "constraint": "",
@@ -4674,9 +4677,9 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS2y",
+            "id": "aS30",
             "name": "prefisso",
-            "type": "",
+            "type": "VARCHAR(5)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -4684,9 +4687,9 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS2z",
+            "id": "aS31",
             "name": "numero",
-            "type": "",
+            "type": "VARCHAR(10)",
             "constraint": "",
             "min": 1,
             "max": "1",
@@ -4696,17 +4699,17 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS31",
+          "id": "aS33",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS3h",
+          "id": "aS3j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('interno', 'esterno')",
@@ -4722,16 +4725,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS37",
+        "id": "rS39",
         "name": "partecipazione_corrente",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
@@ -4739,26 +4742,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS39",
+        "id": "rS3b",
         "name": "partecipazione_passata",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS38",
+          "id": "aS3a",
           "name": "voto",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -4767,16 +4770,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS3a",
+        "id": "rS3c",
         "name": "docenza_corrente",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -4784,16 +4787,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3b",
+        "id": "rS3d",
         "name": "docenza_passata",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -4801,16 +4804,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3c",
+        "id": "rS3e",
         "name": "erogazione",
         "ends": [
          {
-          "entity": "eS2u",
+          "entity": "eS2w",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "1"
          }
@@ -4820,11 +4823,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "gS35": {
+      "gS37": {
        "s": "children-into-parent",
        "label": "Studente → Con_debito, Esterno"
       },
-      "gS36": {
+      "gS38": {
        "s": "children-into-parent",
        "label": "Docente → Interno, Esterno"
       }
@@ -4834,15 +4837,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS2h",
+        "id": "eS2j",
         "name": "Studente",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS29",
+          "id": "aS2b",
           "name": "matricola",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4850,7 +4853,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2a",
+          "id": "aS2c",
           "name": "cf",
           "type": "CHAR(16)",
           "constraint": "",
@@ -4860,7 +4863,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2b",
+          "id": "aS2d",
           "name": "cognome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -4870,9 +4873,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3d",
+          "id": "aS3f",
           "name": "data_nascita",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4880,7 +4883,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2d",
+          "id": "aS2f",
           "name": "sesso",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -4890,29 +4893,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2e",
-          "name": "classe",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2f",
-          "name": "sezione",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2g",
-          "name": "telefono",
-          "type": "",
+          "name": "classe",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2h",
+          "name": "sezione",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4920,9 +4913,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3f",
+          "id": "aS2i",
+          "name": "telefono",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS3h",
           "name": "scuola_prov",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -4931,7 +4934,7 @@ window.ERT_TRACES = [
           "from": "Esterno"
          },
          {
-          "id": "aS3g",
+          "id": "aS3i",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('con_debito', 'esterno')",
@@ -4944,13 +4947,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS2q",
+        "id": "eS2s",
         "name": "Edizione",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2l",
+          "id": "aS2n",
           "name": "data_inizio",
           "type": "DATE",
           "constraint": "",
@@ -4960,19 +4963,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2m",
-          "name": "data_fine",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2o",
-          "name": "luogo",
-          "type": "",
+          "name": "data_fine",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -4980,10 +4973,20 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2p",
-          "name": "id",
-          "type": "",
+          "id": "aS2q",
+          "name": "luogo",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2r",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -4992,15 +4995,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS2u",
+        "id": "eS2w",
         "name": "Corso",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aS2r",
+          "id": "aS2t",
           "name": "codice",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5008,9 +5011,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2s",
+          "id": "aS2u",
           "name": "titolo",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5018,10 +5021,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2t",
+          "id": "aS2v",
           "name": "classe",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -5030,35 +5033,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS32",
+        "id": "eS34",
         "name": "Docente",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2v",
-          "name": "cognome",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS3e",
-          "name": "data_nascita",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2x",
-          "name": "luogo_di_nascita",
-          "type": "",
+          "name": "cognome",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5066,9 +5049,29 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS30",
+          "id": "aS3g",
+          "name": "data_nascita",
+          "type": "DATE",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2z",
+          "name": "luogo_di_nascita",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS32",
           "name": "telefono",
-          "type": "VARCHAR(255)",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "N",
@@ -5076,17 +5079,17 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS31",
+          "id": "aS33",
           "name": "id",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS3h",
+          "id": "aS3j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('interno', 'esterno')",
@@ -5102,16 +5105,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS37",
+        "id": "rS39",
         "name": "partecipazione_corrente",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
@@ -5119,26 +5122,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS39",
+        "id": "rS3b",
         "name": "partecipazione_passata",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS38",
+          "id": "aS3a",
           "name": "voto",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -5147,16 +5150,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS3a",
+        "id": "rS3c",
         "name": "docenza_corrente",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -5164,16 +5167,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3b",
+        "id": "rS3d",
         "name": "docenza_passata",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -5181,16 +5184,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3c",
+        "id": "rS3e",
         "name": "erogazione",
         "ends": [
          {
-          "entity": "eS2u",
+          "entity": "eS2w",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "1"
          }
@@ -5200,7 +5203,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS30": {
+      "aS32": {
        "s": "merge",
        "label": "Docente.recapiti_telefonici (prefisso, numero)"
       }
@@ -5210,15 +5213,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS2h",
+        "id": "eS2j",
         "name": "Studente",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS29",
+          "id": "aS2b",
           "name": "matricola",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5226,7 +5229,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2a",
+          "id": "aS2c",
           "name": "cf",
           "type": "CHAR(16)",
           "constraint": "",
@@ -5236,7 +5239,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2b",
+          "id": "aS2d",
           "name": "cognome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -5246,9 +5249,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3d",
+          "id": "aS3f",
           "name": "data_nascita",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5256,7 +5259,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2d",
+          "id": "aS2f",
           "name": "sesso",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -5266,29 +5269,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2e",
-          "name": "classe",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2f",
-          "name": "sezione",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2g",
-          "name": "telefono",
-          "type": "",
+          "name": "classe",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2h",
+          "name": "sezione",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5296,9 +5289,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3f",
+          "id": "aS2i",
+          "name": "telefono",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS3h",
           "name": "scuola_prov",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -5307,7 +5310,7 @@ window.ERT_TRACES = [
           "from": "Esterno"
          },
          {
-          "id": "aS3g",
+          "id": "aS3i",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('con_debito', 'esterno')",
@@ -5320,13 +5323,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS2q",
+        "id": "eS2s",
         "name": "Edizione",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2l",
+          "id": "aS2n",
           "name": "data_inizio",
           "type": "DATE",
           "constraint": "",
@@ -5336,19 +5339,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2m",
-          "name": "data_fine",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2o",
-          "name": "luogo",
-          "type": "",
+          "name": "data_fine",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5356,10 +5349,20 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2p",
-          "name": "id",
-          "type": "",
+          "id": "aS2q",
+          "name": "luogo",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2r",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -5368,15 +5371,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS2u",
+        "id": "eS2w",
         "name": "Corso",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aS2r",
+          "id": "aS2t",
           "name": "codice",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5384,9 +5387,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2s",
+          "id": "aS2u",
           "name": "titolo",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5394,10 +5397,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2t",
+          "id": "aS2v",
           "name": "classe",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -5406,35 +5409,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS32",
+        "id": "eS34",
         "name": "Docente",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2v",
-          "name": "cognome",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS3e",
-          "name": "data_nascita",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2x",
-          "name": "luogo_di_nascita",
-          "type": "",
+          "name": "cognome",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5442,17 +5425,37 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS31",
-          "name": "id",
-          "type": "",
+          "id": "aS3g",
+          "name": "data_nascita",
+          "type": "DATE",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2z",
+          "name": "luogo_di_nascita",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS33",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS3h",
+          "id": "aS3j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('interno', 'esterno')",
@@ -5465,15 +5468,15 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS3i",
+        "id": "eS3k",
         "name": "Telefono",
         "x": 790,
         "y": 380,
         "attrs": [
          {
-          "id": "aS3j",
+          "id": "aS3l",
           "name": "numero",
-          "type": "VARCHAR(255)",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5486,16 +5489,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS37",
+        "id": "rS39",
         "name": "partecipazione_corrente",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
@@ -5503,26 +5506,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS39",
+        "id": "rS3b",
         "name": "partecipazione_passata",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS38",
+          "id": "aS3a",
           "name": "voto",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -5531,16 +5534,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS3a",
+        "id": "rS3c",
         "name": "docenza_corrente",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -5548,16 +5551,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3b",
+        "id": "rS3d",
         "name": "docenza_passata",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -5565,16 +5568,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3c",
+        "id": "rS3e",
         "name": "erogazione",
         "ends": [
          {
-          "entity": "eS2u",
+          "entity": "eS2w",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "1"
          }
@@ -5582,16 +5585,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3k",
+        "id": "rS3m",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS3i",
+          "entity": "eS3k",
           "min": 1,
           "max": "1"
          }
@@ -5601,7 +5604,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS30": {
+      "aS32": {
        "s": "Telefono",
        "label": "Docente.telefono (1,N)"
       }
@@ -5611,15 +5614,15 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS2h",
+        "id": "eS2j",
         "name": "Studente",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS29",
+          "id": "aS2b",
           "name": "matricola",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5627,7 +5630,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2a",
+          "id": "aS2c",
           "name": "cf",
           "type": "CHAR(16)",
           "constraint": "",
@@ -5638,7 +5641,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aS2b",
+          "id": "aS2d",
           "name": "cognome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -5648,9 +5651,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3d",
+          "id": "aS3f",
           "name": "data_nascita",
-          "type": "",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5658,7 +5661,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2d",
+          "id": "aS2f",
           "name": "sesso",
           "type": "CHAR(1)",
           "constraint": "IN ('m','f')",
@@ -5668,29 +5671,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2e",
-          "name": "classe",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS2f",
-          "name": "sezione",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2g",
-          "name": "telefono",
-          "type": "",
+          "name": "classe",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2h",
+          "name": "sezione",
+          "type": "CHAR(1)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5698,9 +5691,19 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS3f",
+          "id": "aS2i",
+          "name": "telefono",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS3h",
           "name": "scuola_prov",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 0,
           "max": "1",
@@ -5709,7 +5712,7 @@ window.ERT_TRACES = [
           "from": "Esterno"
          },
          {
-          "id": "aS3g",
+          "id": "aS3i",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('con_debito', 'esterno')",
@@ -5723,13 +5726,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS2q",
+        "id": "eS2s",
         "name": "Edizione",
         "x": 400,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2l",
+          "id": "aS2n",
           "name": "data_inizio",
           "type": "DATE",
           "constraint": "",
@@ -5739,19 +5742,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2m",
-          "name": "data_fine",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2o",
-          "name": "luogo",
-          "type": "",
+          "name": "data_fine",
+          "type": "DATE",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5759,10 +5752,20 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2p",
-          "name": "id",
-          "type": "",
+          "id": "aS2q",
+          "name": "luogo",
+          "type": "VARCHAR(50)",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2r",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
@@ -5772,15 +5775,15 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS2u",
+        "id": "eS2w",
         "name": "Corso",
         "x": 410,
         "y": 360,
         "attrs": [
          {
-          "id": "aS2r",
+          "id": "aS2t",
           "name": "codice",
-          "type": "",
+          "type": "VARCHAR(10)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5788,9 +5791,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2s",
+          "id": "aS2u",
           "name": "titolo",
-          "type": "",
+          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5798,10 +5801,10 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS2t",
+          "id": "aS2v",
           "name": "classe",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 5",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -5811,35 +5814,15 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS32",
+        "id": "eS34",
         "name": "Docente",
         "x": 760,
         "y": 30,
         "attrs": [
          {
-          "id": "aS2v",
-          "name": "cognome",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aS3e",
-          "name": "data_nascita",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
           "id": "aS2x",
-          "name": "luogo_di_nascita",
-          "type": "",
+          "name": "cognome",
+          "type": "VARCHAR(20)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5847,17 +5830,37 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS31",
-          "name": "id",
-          "type": "",
+          "id": "aS3g",
+          "name": "data_nascita",
+          "type": "DATE",
           "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS2z",
+          "name": "luogo_di_nascita",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aS33",
+          "name": "id",
+          "type": "INT",
+          "constraint": "AUTO_INCREMENT",
           "min": 1,
           "max": "1",
           "ident": 1,
           "sub": []
          },
          {
-          "id": "aS3h",
+          "id": "aS3j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('interno', 'esterno')",
@@ -5871,15 +5874,15 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS3i",
+        "id": "eS3k",
         "name": "Telefono",
         "x": 790,
         "y": 380,
         "attrs": [
          {
-          "id": "aS3j",
+          "id": "aS3l",
           "name": "numero",
-          "type": "VARCHAR(255)",
+          "type": "VARCHAR(15)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -5893,16 +5896,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS37",
+        "id": "rS39",
         "name": "partecipazione_corrente",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
@@ -5910,26 +5913,26 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS39",
+        "id": "rS3b",
         "name": "partecipazione_passata",
         "ends": [
          {
-          "entity": "eS2h",
+          "entity": "eS2j",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS38",
+          "id": "aS3a",
           "name": "voto",
-          "type": "",
-          "constraint": "",
+          "type": "INT",
+          "constraint": "BETWEEN 1 AND 10",
           "min": 1,
           "max": "1",
           "ident": 0,
@@ -5938,16 +5941,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS3a",
+        "id": "rS3c",
         "name": "docenza_corrente",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -5955,16 +5958,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3b",
+        "id": "rS3d",
         "name": "docenza_passata",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "N"
          }
@@ -5972,16 +5975,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3c",
+        "id": "rS3e",
         "name": "erogazione",
         "ends": [
          {
-          "entity": "eS2u",
+          "entity": "eS2w",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS2q",
+          "entity": "eS2s",
           "min": 1,
           "max": "1"
          }
@@ -5989,16 +5992,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS3k",
+        "id": "rS3m",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eS32",
+          "entity": "eS34",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS3i",
+          "entity": "eS3k",
           "min": 1,
           "max": "1"
          }
@@ -6008,23 +6011,23 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "eS2h": {
+      "eS2j": {
        "s": "1",
        "label": "Studente"
       },
-      "eS2q": {
+      "eS2s": {
        "s": "1",
        "label": "Edizione"
       },
-      "eS2u": {
+      "eS2w": {
        "s": "1",
        "label": "Corso"
       },
-      "eS32": {
+      "eS34": {
        "s": "1",
        "label": "Docente"
       },
-      "eS3i": {
+      "eS3k": {
        "s": "1",
        "label": "Telefono"
       }
@@ -6032,11 +6035,11 @@ window.ERT_TRACES = [
     }
    },
    "notes": {
-    "C1": "Come nella slide 1: quattro termini principali, ognuno con un colore: Studente (verde), Corso (rosso), Edizione (blu), Docente (giallo). Le classificazioni hanno lo stesso colore e un simbolo diverso (sottolineatura ondulata): «hanno avuto il debito» ed «esterni» per Studente, «dipendenti» e «collaboratori esterni» per Docente. Nel glossario restano solo i termini principali: le parole delle classificazioni sono tra i sinonimi.",
+    "C1": "Come nella slide 1: quattro termini principali, ognuno con un colore: Studente (verde, anche i sinonimi partecipanti e alunni), Corso (rosso), Edizione (blu), Docente (giallo). Le classificazioni hanno lo stesso colore e un simbolo diverso (sottolineatura ondulata): «hanno avuto il debito» ed «esterni» per Studente, «dipendenti» e «collaboratori esterni» per Docente. Nel glossario restano solo i termini principali: le parole delle classificazioni sono tra i sinonimi.",
     "C2": "Le entità sono i termini principali Studente, Corso, Edizione e Docente, più le loro classificazioni (Con_debito, Esterno; Interno, Esterno). Edizione esiste indipendentemente dagli altri concetti e ha un elenco di proprietà. Nome e telefono invece dipendono da altri concetti: sono attributi.",
     "C3": "Come nella slide 3: per ogni termine del glossario classificazioni, dati (termini secondari) e collegamenti, poi si rilegge la traccia originale (3.1). «Scuola di provenienza» è un dato dei soli studenti esterni; «voto finale» è un dato del collegamento con le edizioni frequentate.",
     "C4": "Come nella slide 4: Studente → Con_debito, Esterno e Docente → Interno, Esterno; entrambe le gerarchie sono totali (triangolo pieno).",
-    "C5": "Nel testo: il giudizio finale non è un dato dello studente ma della sua partecipazione passata a un corso, quindi è un attributo della relazione Partecipazione passata (aggiunta al glossario); nello schema si chiama voto, «giudizio finale» è un sinonimo. Il luogo appartiene all'edizione. Gli id di Edizione e Docente non sono nella traccia: sono attributi aggiunti. Nel testo: il giudizio finale è il voto del collegamento «ha_frequentato» tra Studente ed Edizione (slide 5); il luogo appartiene all'edizione; gli id di Edizione e Docente sono attributi artificiali, non presenti nella traccia. Nello schema, come nelle slide: Studente ha due identificatori (matricola, cf); recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero); Edizione e Docente hanno l'attributo artificiale id. Domini delle slide: cf CHAR(16), cognome VARCHAR(20), eta INT in [14,65], sesso CHAR(1) in {m,f}, data_inizio DATE.",
+    "C5": "Nel testo: il giudizio finale non è un dato dello studente ma della sua partecipazione passata a un corso, quindi è un attributo della relazione Partecipazione passata (aggiunta al glossario); nello schema si chiama voto, «giudizio finale» è un sinonimo. Il luogo appartiene all'edizione. Gli id di Edizione e Docente non sono nella traccia: sono attributi aggiunti. Nel testo: il giudizio finale è il voto delle edizioni frequentate, cioè un attributo da assegnare a una relazione: nel passo 6 diventa l'attributo voto di partecipazione_passata; il luogo appartiene all'edizione; gli id di Edizione e Docente sono attributi artificiali, non presenti nella traccia. Nello schema, come nelle slide: Studente ha due identificatori (matricola, cf); recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero); Edizione e Docente hanno l'attributo artificiale id. Domini: quelli delle slide (cf CHAR(16), cognome VARCHAR(20), eta INT in [14,65], sesso CHAR(1) in {m,f}, data_inizio DATE) e, per gli altri attributi, i tipi più adatti (es. classe INT tra 1 e 5, id INT AUTO_INCREMENT).",
     "C6": "Come nello schema concettuale delle slide: partecipazione corrente e partecipazione passata (con voto) tra Studente ed Edizione, docenza corrente e docenza passata tra Docente ed Edizione, erogazione tra Corso ed Edizione.",
     "L1": "Come nelle slide: eta → data_nascita in Studente e Docente (attributo instabile rimpiazzato da uno stabile); numero_partecipanti eliminato perché si ottiene contando le partecipazioni.",
     "L2": "Come nelle slide: accorpamento dei figli nel padre per entrambe le gerarchie; scuola_prov passa a Studente e si aggiunge tipo ∈ {con_debito, esterno} per Studente e tipo ∈ {interno, esterno} per Docente.",
@@ -6044,16 +6047,7 @@ window.ERT_TRACES = [
     "L4": "Come nelle slide: telefono (1,N) diventa l'entità Telefono collegata a Docente con «possiede» (Docente 1,N – Telefono 1,1).",
     "L5": "Come nelle slide: Studente ha due identificatori e si sceglie matricola; Edizione e Docente usano id, Corso codice, Telefono numero."
    },
-   "done": {},
-   "attrRels": [
-    {
-     "id": "r_pastAtt",
-     "name": "ha_frequentato",
-     "a": "t_student",
-     "b": "t_edition",
-     "color": "#0097a7"
-    }
-   ]
+   "done": {}
   }
  },
  {
@@ -6079,163 +6073,163 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hS3x",
+     "id": "hS3z",
      "start": 60,
      "end": 67,
      "term": "t_course"
     },
     {
-     "id": "hS41",
+     "id": "hS43",
      "start": 92,
      "end": 99,
      "term": "t_lesson"
     },
     {
-     "id": "hS3t",
+     "id": "hS3v",
      "start": 105,
      "end": 112,
      "term": "t_member"
     },
     {
-     "id": "hS43",
+     "id": "hS45",
      "start": 173,
      "end": 179,
      "term": "t_member"
     },
     {
-     "id": "hS3u",
+     "id": "hS3w",
      "start": 384,
      "end": 391,
      "term": "t_member"
     },
     {
-     "id": "hS45",
+     "id": "hS47",
      "start": 400,
      "end": 406,
      "term": "t_minor"
     },
     {
-     "id": "hS3y",
+     "id": "hS40",
      "start": 490,
      "end": 497,
      "term": "t_course"
     },
     {
-     "id": "hS3v",
+     "id": "hS3x",
      "start": 624,
      "end": 631,
      "term": "t_member"
     },
     {
-     "id": "hS3z",
+     "id": "hS41",
      "start": 645,
      "end": 652,
      "term": "t_course"
     },
     {
-     "id": "hS46",
+     "id": "hS48",
      "start": 695,
      "end": 701,
      "term": "t_course"
     },
     {
-     "id": "hS3m",
+     "id": "hS3o",
      "start": 713,
      "end": 724,
      "term": "t_instructor"
     },
     {
-     "id": "hS3o",
+     "id": "hS3q",
      "start": 836,
      "end": 846,
      "term": "t_instructor"
     },
     {
-     "id": "hS3n",
+     "id": "hS3p",
      "start": 867,
      "end": 878,
      "term": "t_instructor"
     },
     {
-     "id": "hS3s",
+     "id": "hS3u",
      "start": 890,
      "end": 899,
      "term": "t_employee"
     },
     {
-     "id": "hS3l",
+     "id": "hS3n",
      "start": 976,
      "end": 996,
      "term": "t_contractor"
     },
     {
-     "id": "hS3p",
+     "id": "hS3r",
      "start": 1073,
      "end": 1083,
      "term": "t_instructor"
     },
     {
-     "id": "hS3q",
+     "id": "hS3s",
      "start": 1115,
      "end": 1125,
      "term": "t_instructor"
     },
     {
-     "id": "hS4a",
+     "id": "hS4c",
      "start": 1153,
      "end": 1158,
      "term": "t_room"
     },
     {
-     "id": "hS48",
+     "id": "hS4a",
      "start": 1224,
      "end": 1230,
      "term": "t_lesson"
     },
     {
-     "id": "hS47",
+     "id": "hS49",
      "start": 1236,
      "end": 1242,
      "term": "t_course"
     },
     {
-     "id": "hS4b",
+     "id": "hS4d",
      "start": 1260,
      "end": 1264,
      "term": "t_room"
     },
     {
-     "id": "hS3r",
+     "id": "hS3t",
      "start": 1312,
      "end": 1322,
      "term": "t_instructor"
     },
     {
-     "id": "hS3w",
+     "id": "hS3y",
      "start": 1324,
      "end": 1331,
      "term": "t_member"
     },
     {
-     "id": "hS42",
+     "id": "hS44",
      "start": 1341,
      "end": 1348,
      "term": "t_lesson"
     },
     {
-     "id": "hS40",
+     "id": "hS42",
      "start": 1356,
      "end": 1363,
      "term": "t_course"
     },
     {
-     "id": "hS44",
+     "id": "hS46",
      "start": 1452,
      "end": 1458,
      "term": "t_member"
     },
     {
-     "id": "hS49",
+     "id": "hS4b",
      "start": 1484,
      "end": 1490,
      "term": "t_lesson"
@@ -6394,444 +6388,444 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cSjx",
+     "id": "cSjz",
      "name": "card_number",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSjz",
-     "name": "tax_code",
-     "owner": "t_member",
-     "synonyms": ""
-    },
-    {
      "id": "cSk1",
-     "name": "first_name",
+     "name": "tax_code",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSk3",
-     "name": "last_name",
+     "name": "first_name",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSk5",
-     "name": "birth_date",
+     "name": "last_name",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSk7",
-     "name": "age",
+     "name": "birth_date",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSk9",
-     "name": "address",
+     "name": "age",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSkb",
-     "name": "street",
+     "name": "address",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSkd",
-     "name": "house_number",
+     "name": "street",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSkf",
-     "name": "postcode",
+     "name": "house_number",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSkh",
-     "name": "city",
+     "name": "postcode",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSkj",
-     "name": "email",
+     "name": "city",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSkl",
+     "name": "email",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSkn",
      "name": "parent_name",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSkn",
+     "id": "cSkp",
      "name": "parent_phone",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSkp",
+     "id": "cSkr",
      "name": "code",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSkr",
-     "name": "name",
-     "owner": "t_course",
-     "synonyms": ""
-    },
-    {
      "id": "cSkt",
-     "name": "level",
+     "name": "name",
      "owner": "t_course",
      "synonyms": ""
     },
     {
      "id": "cSkv",
-     "name": "description",
+     "name": "level",
      "owner": "t_course",
      "synonyms": ""
     },
     {
      "id": "cSkx",
-     "name": "enrolment_date",
-     "owner": "r_enrol",
+     "name": "description",
+     "owner": "t_course",
      "synonyms": ""
     },
     {
      "id": "cSkz",
+     "name": "enrolment_date",
+     "owner": "__rel",
+     "synonyms": ""
+    },
+    {
+     "id": "cSl1",
      "name": "staff_number",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSl1",
+     "id": "cSl3",
      "name": "tax_code",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSl3",
+     "id": "cSl5",
      "name": "first_name",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSl5",
+     "id": "cSl7",
      "name": "last_name",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSl7",
+     "id": "cSl9",
      "name": "qualification",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSl9",
+     "id": "cSlb",
      "name": "hire_date",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSlb",
+     "id": "cSld",
      "name": "monthly_salary",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSld",
+     "id": "cSlf",
      "name": "vat_number",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSlf",
+     "id": "cSlh",
      "name": "hourly_rate",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSlh",
+     "id": "cSlj",
      "name": "number",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSlj",
+     "id": "cSll",
      "name": "name",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSll",
+     "id": "cSln",
      "name": "capacity",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSln",
+     "id": "cSlp",
      "name": "starts_at",
      "owner": "t_lesson",
      "synonyms": "date and time"
     },
     {
-     "id": "cSlp",
+     "id": "cSlr",
      "name": "free_places",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSlr",
+     "id": "cSlt",
      "name": "id",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSls",
+     "id": "cSlu",
      "name": "booking_date",
-     "owner": "r_booking",
+     "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSlu",
+     "id": "cSlw",
      "name": "turned_up",
-     "owner": "r_booking",
+     "owner": "__rel",
      "synonyms": ""
     }
    ],
    "attrMarks": [
     {
-     "id": "mSjy",
+     "id": "mSk0",
      "start": 151,
      "end": 162,
-     "attr": "cSjx"
-    },
-    {
-     "id": "mSk0",
-     "start": 209,
-     "end": 217,
      "attr": "cSjz"
     },
     {
      "id": "mSk2",
-     "start": 223,
-     "end": 233,
+     "start": 209,
+     "end": 217,
      "attr": "cSk1"
     },
     {
      "id": "mSk4",
-     "start": 239,
-     "end": 248,
+     "start": 223,
+     "end": 233,
      "attr": "cSk3"
     },
     {
      "id": "mSk6",
-     "start": 254,
-     "end": 267,
+     "start": 239,
+     "end": 248,
      "attr": "cSk5"
     },
     {
      "id": "mSk8",
-     "start": 273,
-     "end": 276,
+     "start": 254,
+     "end": 267,
      "attr": "cSk7"
     },
     {
      "id": "mSka",
-     "start": 282,
-     "end": 289,
+     "start": 273,
+     "end": 276,
      "attr": "cSk9"
     },
     {
      "id": "mSkc",
-     "start": 302,
-     "end": 308,
+     "start": 282,
+     "end": 289,
      "attr": "cSkb"
     },
     {
      "id": "mSke",
-     "start": 310,
-     "end": 322,
+     "start": 302,
+     "end": 308,
      "attr": "cSkd"
     },
     {
      "id": "mSkg",
-     "start": 324,
-     "end": 332,
+     "start": 310,
+     "end": 322,
      "attr": "cSkf"
     },
     {
      "id": "mSki",
-     "start": 337,
-     "end": 341,
+     "start": 324,
+     "end": 332,
      "attr": "cSkh"
     },
     {
      "id": "mSkk",
-     "start": 351,
-     "end": 356,
+     "start": 337,
+     "end": 341,
      "attr": "cSkj"
     },
     {
      "id": "mSkm",
-     "start": 411,
-     "end": 415,
+     "start": 351,
+     "end": 356,
      "attr": "cSkl"
     },
     {
      "id": "mSko",
-     "start": 420,
-     "end": 432,
+     "start": 411,
+     "end": 415,
      "attr": "cSkn"
     },
     {
      "id": "mSkq",
-     "start": 546,
-     "end": 550,
+     "start": 420,
+     "end": 432,
      "attr": "cSkp"
     },
     {
      "id": "mSks",
-     "start": 554,
-     "end": 558,
+     "start": 546,
+     "end": 550,
      "attr": "cSkr"
     },
     {
      "id": "mSku",
-     "start": 562,
-     "end": 567,
+     "start": 554,
+     "end": 558,
      "attr": "cSkt"
     },
     {
      "id": "mSkw",
-     "start": 611,
-     "end": 622,
+     "start": 562,
+     "end": 567,
      "attr": "cSkv"
     },
     {
      "id": "mSky",
-     "start": 671,
-     "end": 685,
+     "start": 611,
+     "end": 622,
      "attr": "cSkx"
     },
     {
      "id": "mSl0",
-     "start": 732,
-     "end": 744,
+     "start": 671,
+     "end": 685,
      "attr": "cSkz"
     },
     {
      "id": "mSl2",
-     "start": 750,
-     "end": 758,
+     "start": 732,
+     "end": 744,
      "attr": "cSl1"
     },
     {
      "id": "mSl4",
-     "start": 764,
-     "end": 774,
+     "start": 750,
+     "end": 758,
      "attr": "cSl3"
     },
     {
      "id": "mSl6",
-     "start": 780,
-     "end": 789,
+     "start": 764,
+     "end": 774,
      "attr": "cSl5"
     },
     {
      "id": "mSl8",
-     "start": 806,
-     "end": 820,
+     "start": 780,
+     "end": 789,
      "attr": "cSl7"
     },
     {
      "id": "mSla",
-     "start": 928,
-     "end": 937,
+     "start": 806,
+     "end": 820,
      "attr": "cSl9"
     },
     {
      "id": "mSlc",
-     "start": 946,
-     "end": 960,
+     "start": 928,
+     "end": 937,
      "attr": "cSlb"
     },
     {
      "id": "mSle",
-     "start": 1011,
-     "end": 1021,
+     "start": 946,
+     "end": 960,
      "attr": "cSld"
     },
     {
      "id": "mSlg",
-     "start": 1030,
-     "end": 1041,
+     "start": 1011,
+     "end": 1021,
      "attr": "cSlf"
     },
     {
      "id": "mSli",
-     "start": 1180,
-     "end": 1186,
+     "start": 1030,
+     "end": 1041,
      "attr": "cSlh"
     },
     {
      "id": "mSlk",
-     "start": 1190,
-     "end": 1194,
+     "start": 1180,
+     "end": 1186,
      "attr": "cSlj"
     },
     {
      "id": "mSlm",
-     "start": 1201,
-     "end": 1217,
+     "start": 1190,
+     "end": 1194,
      "attr": "cSll"
     },
     {
      "id": "mSlo",
-     "start": 1277,
-     "end": 1290,
+     "start": 1201,
+     "end": 1217,
      "attr": "cSln"
     },
     {
-     "id": "mSlt",
-     "start": 1419,
-     "end": 1435,
-     "attr": "cSls"
+     "id": "mSlq",
+     "start": 1277,
+     "end": 1290,
+     "attr": "cSlp"
     },
     {
      "id": "mSlv",
-     "start": 1440,
-     "end": 1473,
+     "start": 1419,
+     "end": 1435,
      "attr": "cSlu"
     },
     {
-     "id": "mSlq",
+     "id": "mSlx",
+     "start": 1440,
+     "end": 1473,
+     "attr": "cSlw"
+    },
+    {
+     "id": "mSls",
      "start": 1495,
      "end": 1522,
-     "attr": "cSlp"
+     "attr": "cSlr"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eS4o",
+      "id": "eS4q",
       "name": "Member",
       "x": 30,
       "y": 30,
       "attrs": [
        {
-        "id": "aS4c",
+        "id": "aS4e",
         "name": "card_number",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -6841,7 +6835,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4d",
+        "id": "aS4f",
         "name": "tax_code",
         "type": "CHAR(16)",
         "constraint": "",
@@ -6851,7 +6845,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4e",
+        "id": "aS4g",
         "name": "first_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -6861,7 +6855,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4f",
+        "id": "aS4h",
         "name": "last_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -6871,7 +6865,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4g",
+        "id": "aS4i",
         "name": "birth_date",
         "type": "DATE",
         "constraint": "",
@@ -6881,7 +6875,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4h",
+        "id": "aS4j",
         "name": "age",
         "type": "INT",
         "constraint": "BETWEEN 6 AND 110",
@@ -6891,7 +6885,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4m",
+        "id": "aS4o",
         "name": "address",
         "type": "",
         "constraint": "",
@@ -6900,7 +6894,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aS4i",
+          "id": "aS4k",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -6910,7 +6904,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4j",
+          "id": "aS4l",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -6920,7 +6914,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4k",
+          "id": "aS4m",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "",
@@ -6930,7 +6924,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4l",
+          "id": "aS4n",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -6942,7 +6936,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "aS4n",
+        "id": "aS4p",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -6954,13 +6948,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS4r",
+      "id": "eS4t",
       "name": "Minor",
       "x": 40,
       "y": 420,
       "attrs": [
        {
-        "id": "aS4p",
+        "id": "aS4r",
         "name": "parent_name",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -6970,7 +6964,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4q",
+        "id": "aS4s",
         "name": "parent_phone",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -6982,13 +6976,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS4w",
+      "id": "eS4y",
       "name": "Course",
       "x": 430,
       "y": 40,
       "attrs": [
        {
-        "id": "aS4s",
+        "id": "aS4u",
         "name": "code",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -6998,7 +6992,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4t",
+        "id": "aS4v",
         "name": "name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -7008,7 +7002,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4u",
+        "id": "aS4w",
         "name": "level",
         "type": "VARCHAR(12)",
         "constraint": "IN ('beginner','intermediate','advanced')",
@@ -7018,7 +7012,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4v",
+        "id": "aS4x",
         "name": "description",
         "type": "TEXT",
         "constraint": "",
@@ -7030,13 +7024,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS50",
+      "id": "eS52",
       "name": "Lesson",
       "x": 440,
       "y": 330,
       "attrs": [
        {
-        "id": "aS4x",
+        "id": "aS4z",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -7046,7 +7040,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4y",
+        "id": "aS50",
         "name": "starts_at",
         "type": "DATETIME",
         "constraint": "",
@@ -7056,7 +7050,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4z",
+        "id": "aS51",
         "name": "free_places",
         "type": "INT",
         "constraint": ">= 0",
@@ -7068,13 +7062,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS54",
+      "id": "eS56",
       "name": "Room",
       "x": 450,
       "y": 580,
       "attrs": [
        {
-        "id": "aS51",
+        "id": "aS53",
         "name": "number",
         "type": "SMALLINT",
         "constraint": "",
@@ -7084,7 +7078,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS52",
+        "id": "aS54",
         "name": "name",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -7094,7 +7088,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS53",
+        "id": "aS55",
         "name": "capacity",
         "type": "INT",
         "constraint": "> 0",
@@ -7106,13 +7100,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5a",
+      "id": "eS5c",
       "name": "Instructor",
       "x": 820,
       "y": 40,
       "attrs": [
        {
-        "id": "aS55",
+        "id": "aS57",
         "name": "staff_number",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -7122,7 +7116,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS56",
+        "id": "aS58",
         "name": "tax_code",
         "type": "CHAR(16)",
         "constraint": "",
@@ -7132,7 +7126,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS57",
+        "id": "aS59",
         "name": "first_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -7142,7 +7136,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS58",
+        "id": "aS5a",
         "name": "last_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -7152,7 +7146,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS59",
+        "id": "aS5b",
         "name": "qualification",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -7164,13 +7158,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5d",
+      "id": "eS5f",
       "name": "Employee",
       "x": 760,
       "y": 360,
       "attrs": [
        {
-        "id": "aS5b",
+        "id": "aS5d",
         "name": "hire_date",
         "type": "DATE",
         "constraint": "",
@@ -7180,7 +7174,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5c",
+        "id": "aS5e",
         "name": "monthly_salary",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -7192,13 +7186,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5g",
+      "id": "eS5i",
       "name": "External contractor",
       "x": 990,
       "y": 360,
       "attrs": [
        {
-        "id": "aS5e",
+        "id": "aS5g",
         "name": "vat_number",
         "type": "CHAR(11)",
         "constraint": "",
@@ -7208,7 +7202,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5f",
+        "id": "aS5h",
         "name": "hourly_rate",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -7222,42 +7216,42 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gS5h",
-      "parent": "eS4o",
+      "id": "gS5j",
+      "parent": "eS4q",
       "children": [
-       "eS4r"
+       "eS4t"
       ],
       "total": false
      },
      {
-      "id": "gS5i",
-      "parent": "eS5a",
+      "id": "gS5k",
+      "parent": "eS5c",
       "children": [
-       "eS5d",
-       "eS5g"
+       "eS5f",
+       "eS5i"
       ],
       "total": true
      }
     ],
     "relationships": [
      {
-      "id": "rS5k",
+      "id": "rS5m",
       "name": "enrolment",
       "ends": [
        {
-        "entity": "eS4o",
+        "entity": "eS4q",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS4w",
+        "entity": "eS4y",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS5j",
+        "id": "aS5l",
         "name": "enrolment_date",
         "type": "DATE",
         "constraint": "",
@@ -7269,23 +7263,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS5n",
+      "id": "rS5p",
       "name": "booking",
       "ends": [
        {
-        "entity": "eS4o",
+        "entity": "eS4q",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS50",
+        "entity": "eS52",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS5l",
+        "id": "aS5n",
         "name": "booking_date",
         "type": "DATE",
         "constraint": "",
@@ -7295,7 +7289,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5m",
+        "id": "aS5o",
         "name": "turned_up",
         "type": "BOOLEAN",
         "constraint": "",
@@ -7307,67 +7301,67 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS5o",
+      "id": "rS5q",
       "name": "scheduling",
       "ends": [
        {
-        "entity": "eS50",
+        "entity": "eS52",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eS4w",
+        "entity": "eS4y",
         "min": 0,
         "max": "N"
-       }
-      ],
-      "attrs": []
-     },
-     {
-      "id": "rS5p",
-      "name": "location",
-      "ends": [
-       {
-        "entity": "eS50",
-        "min": 1,
-        "max": "1"
-       },
-       {
-        "entity": "eS54",
-        "min": 0,
-        "max": "N"
-       }
-      ],
-      "attrs": []
-     },
-     {
-      "id": "rS5q",
-      "name": "teaching",
-      "ends": [
-       {
-        "entity": "eS5a",
-        "min": 0,
-        "max": "N"
-       },
-       {
-        "entity": "eS50",
-        "min": 1,
-        "max": "1"
        }
       ],
       "attrs": []
      },
      {
       "id": "rS5r",
-      "name": "tutoring",
+      "name": "location",
       "ends": [
        {
-        "entity": "eS5a",
+        "entity": "eS52",
+        "min": 1,
+        "max": "1"
+       },
+       {
+        "entity": "eS56",
+        "min": 0,
+        "max": "N"
+       }
+      ],
+      "attrs": []
+     },
+     {
+      "id": "rS5s",
+      "name": "teaching",
+      "ends": [
+       {
+        "entity": "eS5c",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS5a",
+        "entity": "eS52",
+        "min": 1,
+        "max": "1"
+       }
+      ],
+      "attrs": []
+     },
+     {
+      "id": "rS5t",
+      "name": "tutoring",
+      "ends": [
+       {
+        "entity": "eS5c",
+        "min": 0,
+        "max": "N"
+       },
+       {
+        "entity": "eS5c",
         "min": 0,
         "max": "1"
        }
@@ -7381,13 +7375,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS4o",
+        "id": "eS4q",
         "name": "Member",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS4c",
+          "id": "aS4e",
           "name": "card_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -7397,7 +7391,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4d",
+          "id": "aS4f",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -7407,7 +7401,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4e",
+          "id": "aS4g",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7417,7 +7411,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4f",
+          "id": "aS4h",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7427,7 +7421,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4g",
+          "id": "aS4i",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -7437,7 +7431,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4h",
+          "id": "aS4j",
           "name": "age",
           "type": "INT",
           "constraint": "BETWEEN 6 AND 110",
@@ -7449,7 +7443,7 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aS4m",
+          "id": "aS4o",
           "name": "address",
           "type": "",
           "constraint": "",
@@ -7458,7 +7452,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS4i",
+            "id": "aS4k",
             "name": "street",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -7468,7 +7462,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS4j",
+            "id": "aS4l",
             "name": "house_number",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -7478,7 +7472,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS4k",
+            "id": "aS4m",
             "name": "postcode",
             "type": "CHAR(5)",
             "constraint": "",
@@ -7488,7 +7482,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS4l",
+            "id": "aS4n",
             "name": "city",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -7500,7 +7494,7 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS4n",
+          "id": "aS4p",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -7512,13 +7506,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS4r",
+        "id": "eS4t",
         "name": "Minor",
         "x": 40,
         "y": 420,
         "attrs": [
          {
-          "id": "aS4p",
+          "id": "aS4r",
           "name": "parent_name",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -7528,7 +7522,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4q",
+          "id": "aS4s",
           "name": "parent_phone",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -7540,13 +7534,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS4w",
+        "id": "eS4y",
         "name": "Course",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS4s",
+          "id": "aS4u",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -7556,7 +7550,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4t",
+          "id": "aS4v",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7566,7 +7560,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4u",
+          "id": "aS4w",
           "name": "level",
           "type": "VARCHAR(12)",
           "constraint": "IN ('beginner','intermediate','advanced')",
@@ -7576,7 +7570,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4v",
+          "id": "aS4x",
           "name": "description",
           "type": "TEXT",
           "constraint": "",
@@ -7588,13 +7582,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS50",
+        "id": "eS52",
         "name": "Lesson",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS4x",
+          "id": "aS4z",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -7604,7 +7598,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4y",
+          "id": "aS50",
           "name": "starts_at",
           "type": "DATETIME",
           "constraint": "",
@@ -7614,7 +7608,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4z",
+          "id": "aS51",
           "name": "free_places",
           "type": "INT",
           "constraint": ">= 0",
@@ -7628,13 +7622,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS54",
+        "id": "eS56",
         "name": "Room",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS51",
+          "id": "aS53",
           "name": "number",
           "type": "SMALLINT",
           "constraint": "",
@@ -7644,7 +7638,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS52",
+          "id": "aS54",
           "name": "name",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -7654,7 +7648,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS53",
+          "id": "aS55",
           "name": "capacity",
           "type": "INT",
           "constraint": "> 0",
@@ -7666,13 +7660,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS5a",
+        "id": "eS5c",
         "name": "Instructor",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS55",
+          "id": "aS57",
           "name": "staff_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -7682,7 +7676,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS56",
+          "id": "aS58",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -7692,7 +7686,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS57",
+          "id": "aS59",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7702,7 +7696,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS58",
+          "id": "aS5a",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7712,7 +7706,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS59",
+          "id": "aS5b",
           "name": "qualification",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7724,13 +7718,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS5d",
+        "id": "eS5f",
         "name": "Employee",
         "x": 760,
         "y": 360,
         "attrs": [
          {
-          "id": "aS5b",
+          "id": "aS5d",
           "name": "hire_date",
           "type": "DATE",
           "constraint": "",
@@ -7740,7 +7734,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5c",
+          "id": "aS5e",
           "name": "monthly_salary",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -7752,13 +7746,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS5g",
+        "id": "eS5i",
         "name": "External contractor",
         "x": 990,
         "y": 360,
         "attrs": [
          {
-          "id": "aS5e",
+          "id": "aS5g",
           "name": "vat_number",
           "type": "CHAR(11)",
           "constraint": "",
@@ -7768,7 +7762,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5f",
+          "id": "aS5h",
           "name": "hourly_rate",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -7782,42 +7776,42 @@ window.ERT_TRACES = [
       ],
       "generalizations": [
        {
-        "id": "gS5h",
-        "parent": "eS4o",
+        "id": "gS5j",
+        "parent": "eS4q",
         "children": [
-         "eS4r"
+         "eS4t"
         ],
         "total": false
        },
        {
-        "id": "gS5i",
-        "parent": "eS5a",
+        "id": "gS5k",
+        "parent": "eS5c",
         "children": [
-         "eS5d",
-         "eS5g"
+         "eS5f",
+         "eS5i"
         ],
         "total": true
        }
       ],
       "relationships": [
        {
-        "id": "rS5k",
+        "id": "rS5m",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5j",
+          "id": "aS5l",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -7829,23 +7823,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5n",
+        "id": "rS5p",
         "name": "booking",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5l",
+          "id": "aS5n",
           "name": "booking_date",
           "type": "DATE",
           "constraint": "",
@@ -7855,7 +7849,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5m",
+          "id": "aS5o",
           "name": "turned_up",
           "type": "BOOLEAN",
           "constraint": "",
@@ -7867,67 +7861,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5o",
+        "id": "rS5q",
         "name": "scheduling",
         "ends": [
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5p",
-        "name": "location",
-        "ends": [
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS54",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5q",
-        "name": "teaching",
-        "ends": [
-         {
-          "entity": "eS5a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS5r",
-        "name": "tutoring",
+        "name": "location",
         "ends": [
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS56",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5s",
+        "name": "teaching",
+        "ends": [
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5t",
+        "name": "tutoring",
+        "ends": [
+         {
+          "entity": "eS5c",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "1"
          }
@@ -7937,21 +7931,21 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS4h": "Derivable from birth_date (same entity). Removed: the age changes every year.",
-      "aS4z": "Derivable: room capacity minus the number of bookings of the lesson. Kept: operation b runs at every booking, so it is better not to recompute it (more memory, less time)."
+      "aS4j": "Derivable from birth_date (same entity). Removed: the age changes every year.",
+      "aS51": "Derivable: room capacity minus the number of bookings of the lesson. Kept: operation b runs at every booking, so it is better not to recompute it (more memory, less time)."
      }
     },
     "L2": {
      "model": {
       "entities": [
        {
-        "id": "eS4o",
+        "id": "eS4q",
         "name": "Member",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS4c",
+          "id": "aS4e",
           "name": "card_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -7961,7 +7955,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4d",
+          "id": "aS4f",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -7971,7 +7965,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4e",
+          "id": "aS4g",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7981,7 +7975,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4f",
+          "id": "aS4h",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -7991,7 +7985,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4g",
+          "id": "aS4i",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -8001,7 +7995,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4m",
+          "id": "aS4o",
           "name": "address",
           "type": "",
           "constraint": "",
@@ -8010,7 +8004,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS4i",
+            "id": "aS4k",
             "name": "street",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -8020,7 +8014,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS4j",
+            "id": "aS4l",
             "name": "house_number",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -8030,7 +8024,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS4k",
+            "id": "aS4m",
             "name": "postcode",
             "type": "CHAR(5)",
             "constraint": "",
@@ -8040,7 +8034,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS4l",
+            "id": "aS4n",
             "name": "city",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -8052,7 +8046,7 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS4n",
+          "id": "aS4p",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -8062,7 +8056,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5s",
+          "id": "aS5u",
           "name": "parent_name",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -8073,7 +8067,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5t",
+          "id": "aS5v",
           "name": "parent_phone",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -8084,7 +8078,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5u",
+          "id": "aS5w",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minor', 'member')",
@@ -8097,13 +8091,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS4w",
+        "id": "eS4y",
         "name": "Course",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS4s",
+          "id": "aS4u",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -8113,7 +8107,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4t",
+          "id": "aS4v",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8123,7 +8117,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4u",
+          "id": "aS4w",
           "name": "level",
           "type": "VARCHAR(12)",
           "constraint": "IN ('beginner','intermediate','advanced')",
@@ -8133,7 +8127,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4v",
+          "id": "aS4x",
           "name": "description",
           "type": "TEXT",
           "constraint": "",
@@ -8145,13 +8139,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS50",
+        "id": "eS52",
         "name": "Lesson",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS4x",
+          "id": "aS4z",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -8161,7 +8155,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4y",
+          "id": "aS50",
           "name": "starts_at",
           "type": "DATETIME",
           "constraint": "",
@@ -8171,7 +8165,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4z",
+          "id": "aS51",
           "name": "free_places",
           "type": "INT",
           "constraint": ">= 0",
@@ -8184,13 +8178,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS54",
+        "id": "eS56",
         "name": "Room",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS51",
+          "id": "aS53",
           "name": "number",
           "type": "SMALLINT",
           "constraint": "",
@@ -8200,7 +8194,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS52",
+          "id": "aS54",
           "name": "name",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -8210,7 +8204,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS53",
+          "id": "aS55",
           "name": "capacity",
           "type": "INT",
           "constraint": "> 0",
@@ -8222,13 +8216,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS5a",
+        "id": "eS5c",
         "name": "Instructor",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS55",
+          "id": "aS57",
           "name": "staff_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -8238,7 +8232,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS56",
+          "id": "aS58",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -8248,7 +8242,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS57",
+          "id": "aS59",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8258,7 +8252,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS58",
+          "id": "aS5a",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8268,7 +8262,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS59",
+          "id": "aS5b",
           "name": "qualification",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8278,7 +8272,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5v",
+          "id": "aS5x",
           "name": "hire_date",
           "type": "DATE",
           "constraint": "",
@@ -8289,7 +8283,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5w",
+          "id": "aS5y",
           "name": "monthly_salary",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -8300,7 +8294,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5x",
+          "id": "aS5z",
           "name": "vat_number",
           "type": "CHAR(11)",
           "constraint": "",
@@ -8311,7 +8305,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5y",
+          "id": "aS60",
           "name": "hourly_rate",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -8322,7 +8316,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5z",
+          "id": "aS61",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('employee', 'external_contractor')",
@@ -8338,23 +8332,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS5k",
+        "id": "rS5m",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5j",
+          "id": "aS5l",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -8366,23 +8360,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5n",
+        "id": "rS5p",
         "name": "booking",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5l",
+          "id": "aS5n",
           "name": "booking_date",
           "type": "DATE",
           "constraint": "",
@@ -8392,7 +8386,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5m",
+          "id": "aS5o",
           "name": "turned_up",
           "type": "BOOLEAN",
           "constraint": "",
@@ -8404,67 +8398,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5o",
+        "id": "rS5q",
         "name": "scheduling",
         "ends": [
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5p",
-        "name": "location",
-        "ends": [
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS54",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5q",
-        "name": "teaching",
-        "ends": [
-         {
-          "entity": "eS5a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS5r",
-        "name": "tutoring",
+        "name": "location",
         "ends": [
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS56",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5s",
+        "name": "teaching",
+        "ends": [
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5t",
+        "name": "tutoring",
+        "ends": [
+         {
+          "entity": "eS5c",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "1"
          }
@@ -8474,11 +8468,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "gS5h": {
+      "gS5j": {
        "s": "children-into-parent",
        "label": "Member → Minor"
       },
-      "gS5i": {
+      "gS5k": {
        "s": "children-into-parent",
        "label": "Instructor → Employee, External contractor"
       }
@@ -8488,13 +8482,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS4o",
+        "id": "eS4q",
         "name": "Member",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS4c",
+          "id": "aS4e",
           "name": "card_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -8504,7 +8498,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4d",
+          "id": "aS4f",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -8514,7 +8508,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4e",
+          "id": "aS4g",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8524,7 +8518,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4f",
+          "id": "aS4h",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8534,7 +8528,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4g",
+          "id": "aS4i",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -8544,7 +8538,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS60",
+          "id": "aS62",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -8554,7 +8548,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS61",
+          "id": "aS63",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -8564,7 +8558,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS62",
+          "id": "aS64",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "",
@@ -8574,7 +8568,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS63",
+          "id": "aS65",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8584,7 +8578,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4n",
+          "id": "aS4p",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -8594,7 +8588,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5s",
+          "id": "aS5u",
           "name": "parent_name",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -8605,7 +8599,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5t",
+          "id": "aS5v",
           "name": "parent_phone",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -8616,7 +8610,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5u",
+          "id": "aS5w",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minor', 'member')",
@@ -8629,13 +8623,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS4w",
+        "id": "eS4y",
         "name": "Course",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS4s",
+          "id": "aS4u",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -8645,7 +8639,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4t",
+          "id": "aS4v",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8655,7 +8649,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4u",
+          "id": "aS4w",
           "name": "level",
           "type": "VARCHAR(12)",
           "constraint": "IN ('beginner','intermediate','advanced')",
@@ -8665,7 +8659,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4v",
+          "id": "aS4x",
           "name": "description",
           "type": "TEXT",
           "constraint": "",
@@ -8677,13 +8671,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS50",
+        "id": "eS52",
         "name": "Lesson",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS4x",
+          "id": "aS4z",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -8693,7 +8687,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4y",
+          "id": "aS50",
           "name": "starts_at",
           "type": "DATETIME",
           "constraint": "",
@@ -8703,7 +8697,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4z",
+          "id": "aS51",
           "name": "free_places",
           "type": "INT",
           "constraint": ">= 0",
@@ -8716,13 +8710,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS54",
+        "id": "eS56",
         "name": "Room",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS51",
+          "id": "aS53",
           "name": "number",
           "type": "SMALLINT",
           "constraint": "",
@@ -8732,7 +8726,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS52",
+          "id": "aS54",
           "name": "name",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -8742,7 +8736,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS53",
+          "id": "aS55",
           "name": "capacity",
           "type": "INT",
           "constraint": "> 0",
@@ -8754,13 +8748,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS5a",
+        "id": "eS5c",
         "name": "Instructor",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS55",
+          "id": "aS57",
           "name": "staff_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -8770,7 +8764,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS56",
+          "id": "aS58",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -8780,7 +8774,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS57",
+          "id": "aS59",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8790,7 +8784,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS58",
+          "id": "aS5a",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8800,7 +8794,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS59",
+          "id": "aS5b",
           "name": "qualification",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8810,7 +8804,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5v",
+          "id": "aS5x",
           "name": "hire_date",
           "type": "DATE",
           "constraint": "",
@@ -8821,7 +8815,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5w",
+          "id": "aS5y",
           "name": "monthly_salary",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -8832,7 +8826,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5x",
+          "id": "aS5z",
           "name": "vat_number",
           "type": "CHAR(11)",
           "constraint": "",
@@ -8843,7 +8837,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5y",
+          "id": "aS60",
           "name": "hourly_rate",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -8854,7 +8848,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5z",
+          "id": "aS61",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('employee', 'external_contractor')",
@@ -8870,23 +8864,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS5k",
+        "id": "rS5m",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5j",
+          "id": "aS5l",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -8898,23 +8892,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5n",
+        "id": "rS5p",
         "name": "booking",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5l",
+          "id": "aS5n",
           "name": "booking_date",
           "type": "DATE",
           "constraint": "",
@@ -8924,7 +8918,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5m",
+          "id": "aS5o",
           "name": "turned_up",
           "type": "BOOLEAN",
           "constraint": "",
@@ -8936,67 +8930,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5o",
+        "id": "rS5q",
         "name": "scheduling",
         "ends": [
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5p",
-        "name": "location",
-        "ends": [
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS54",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5q",
-        "name": "teaching",
-        "ends": [
-         {
-          "entity": "eS5a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS5r",
-        "name": "tutoring",
+        "name": "location",
         "ends": [
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS56",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5s",
+        "name": "teaching",
+        "ends": [
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5t",
+        "name": "tutoring",
+        "ends": [
+         {
+          "entity": "eS5c",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "1"
          }
@@ -9006,7 +9000,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS4m": {
+      "aS4o": {
        "s": "split",
        "label": "Member.address (street, house_number, postcode, city)"
       }
@@ -9016,13 +9010,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS4o",
+        "id": "eS4q",
         "name": "Member",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS4c",
+          "id": "aS4e",
           "name": "card_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9032,7 +9026,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4d",
+          "id": "aS4f",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -9042,7 +9036,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4e",
+          "id": "aS4g",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9052,7 +9046,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4f",
+          "id": "aS4h",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9062,7 +9056,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4g",
+          "id": "aS4i",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -9072,7 +9066,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS60",
+          "id": "aS62",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -9082,7 +9076,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS61",
+          "id": "aS63",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9092,7 +9086,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS62",
+          "id": "aS64",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "",
@@ -9102,7 +9096,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS63",
+          "id": "aS65",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9112,7 +9106,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4n",
+          "id": "aS4p",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -9122,7 +9116,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5s",
+          "id": "aS5u",
           "name": "parent_name",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -9133,7 +9127,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5t",
+          "id": "aS5v",
           "name": "parent_phone",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -9144,7 +9138,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5u",
+          "id": "aS5w",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minor', 'member')",
@@ -9157,13 +9151,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS4w",
+        "id": "eS4y",
         "name": "Course",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS4s",
+          "id": "aS4u",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9173,7 +9167,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4t",
+          "id": "aS4v",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9183,7 +9177,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4u",
+          "id": "aS4w",
           "name": "level",
           "type": "VARCHAR(12)",
           "constraint": "IN ('beginner','intermediate','advanced')",
@@ -9193,7 +9187,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4v",
+          "id": "aS4x",
           "name": "description",
           "type": "TEXT",
           "constraint": "",
@@ -9205,13 +9199,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS50",
+        "id": "eS52",
         "name": "Lesson",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS4x",
+          "id": "aS4z",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -9221,7 +9215,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4y",
+          "id": "aS50",
           "name": "starts_at",
           "type": "DATETIME",
           "constraint": "",
@@ -9231,7 +9225,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4z",
+          "id": "aS51",
           "name": "free_places",
           "type": "INT",
           "constraint": ">= 0",
@@ -9244,13 +9238,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS54",
+        "id": "eS56",
         "name": "Room",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS51",
+          "id": "aS53",
           "name": "number",
           "type": "SMALLINT",
           "constraint": "",
@@ -9260,7 +9254,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS52",
+          "id": "aS54",
           "name": "name",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -9270,7 +9264,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS53",
+          "id": "aS55",
           "name": "capacity",
           "type": "INT",
           "constraint": "> 0",
@@ -9282,13 +9276,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS5a",
+        "id": "eS5c",
         "name": "Instructor",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS55",
+          "id": "aS57",
           "name": "staff_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9298,7 +9292,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS56",
+          "id": "aS58",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -9308,7 +9302,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS57",
+          "id": "aS59",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9318,7 +9312,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS58",
+          "id": "aS5a",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9328,7 +9322,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5v",
+          "id": "aS5x",
           "name": "hire_date",
           "type": "DATE",
           "constraint": "",
@@ -9339,7 +9333,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5w",
+          "id": "aS5y",
           "name": "monthly_salary",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -9350,7 +9344,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5x",
+          "id": "aS5z",
           "name": "vat_number",
           "type": "CHAR(11)",
           "constraint": "",
@@ -9361,7 +9355,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5y",
+          "id": "aS60",
           "name": "hourly_rate",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -9372,7 +9366,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5z",
+          "id": "aS61",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('employee', 'external_contractor')",
@@ -9385,13 +9379,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS64",
+        "id": "eS66",
         "name": "Qualification",
         "x": 880,
         "y": 420,
         "attrs": [
          {
-          "id": "aS65",
+          "id": "aS67",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9406,23 +9400,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS5k",
+        "id": "rS5m",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5j",
+          "id": "aS5l",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -9434,23 +9428,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5n",
+        "id": "rS5p",
         "name": "booking",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5l",
+          "id": "aS5n",
           "name": "booking_date",
           "type": "DATE",
           "constraint": "",
@@ -9460,7 +9454,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5m",
+          "id": "aS5o",
           "name": "turned_up",
           "type": "BOOLEAN",
           "constraint": "",
@@ -9472,67 +9466,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5o",
+        "id": "rS5q",
         "name": "scheduling",
         "ends": [
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5p",
-        "name": "location",
-        "ends": [
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS54",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5q",
-        "name": "teaching",
-        "ends": [
-         {
-          "entity": "eS5a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS5r",
-        "name": "tutoring",
+        "name": "location",
         "ends": [
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS56",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5s",
+        "name": "teaching",
+        "ends": [
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5t",
+        "name": "tutoring",
+        "ends": [
+         {
+          "entity": "eS5c",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "1"
          }
@@ -9540,16 +9534,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS66",
+        "id": "rS68",
         "name": "has",
         "ends": [
          {
-          "entity": "eS5a",
+          "entity": "eS5c",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS64",
+          "entity": "eS66",
           "min": 1,
           "max": "1"
          }
@@ -9559,7 +9553,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS59": {
+      "aS5b": {
        "s": "Qualification",
        "label": "Instructor.qualification (1,N)"
       }
@@ -9569,13 +9563,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS4o",
+        "id": "eS4q",
         "name": "Member",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS4c",
+          "id": "aS4e",
           "name": "card_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9585,7 +9579,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4d",
+          "id": "aS4f",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -9596,7 +9590,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aS4e",
+          "id": "aS4g",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9606,7 +9600,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4f",
+          "id": "aS4h",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9616,7 +9610,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4g",
+          "id": "aS4i",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -9626,7 +9620,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS60",
+          "id": "aS62",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -9636,7 +9630,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS61",
+          "id": "aS63",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9646,7 +9640,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS62",
+          "id": "aS64",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "",
@@ -9656,7 +9650,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS63",
+          "id": "aS65",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9666,7 +9660,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4n",
+          "id": "aS4p",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -9676,7 +9670,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5s",
+          "id": "aS5u",
           "name": "parent_name",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -9687,7 +9681,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5t",
+          "id": "aS5v",
           "name": "parent_phone",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -9698,7 +9692,7 @@ window.ERT_TRACES = [
           "from": "Minor"
          },
          {
-          "id": "aS5u",
+          "id": "aS5w",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minor', 'member')",
@@ -9712,13 +9706,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS4w",
+        "id": "eS4y",
         "name": "Course",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS4s",
+          "id": "aS4u",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9728,7 +9722,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4t",
+          "id": "aS4v",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9738,7 +9732,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4u",
+          "id": "aS4w",
           "name": "level",
           "type": "VARCHAR(12)",
           "constraint": "IN ('beginner','intermediate','advanced')",
@@ -9748,7 +9742,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4v",
+          "id": "aS4x",
           "name": "description",
           "type": "TEXT",
           "constraint": "",
@@ -9761,13 +9755,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS50",
+        "id": "eS52",
         "name": "Lesson",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS4x",
+          "id": "aS4z",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -9777,7 +9771,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4y",
+          "id": "aS50",
           "name": "starts_at",
           "type": "DATETIME",
           "constraint": "",
@@ -9787,7 +9781,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS4z",
+          "id": "aS51",
           "name": "free_places",
           "type": "INT",
           "constraint": ">= 0",
@@ -9801,13 +9795,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS54",
+        "id": "eS56",
         "name": "Room",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS51",
+          "id": "aS53",
           "name": "number",
           "type": "SMALLINT",
           "constraint": "",
@@ -9817,7 +9811,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS52",
+          "id": "aS54",
           "name": "name",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -9827,7 +9821,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS53",
+          "id": "aS55",
           "name": "capacity",
           "type": "INT",
           "constraint": "> 0",
@@ -9840,13 +9834,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS5a",
+        "id": "eS5c",
         "name": "Instructor",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS55",
+          "id": "aS57",
           "name": "staff_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -9856,7 +9850,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS56",
+          "id": "aS58",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -9867,7 +9861,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aS57",
+          "id": "aS59",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9877,7 +9871,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS58",
+          "id": "aS5a",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9887,7 +9881,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5v",
+          "id": "aS5x",
           "name": "hire_date",
           "type": "DATE",
           "constraint": "",
@@ -9898,7 +9892,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5w",
+          "id": "aS5y",
           "name": "monthly_salary",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -9909,7 +9903,7 @@ window.ERT_TRACES = [
           "from": "Employee"
          },
          {
-          "id": "aS5x",
+          "id": "aS5z",
           "name": "vat_number",
           "type": "CHAR(11)",
           "constraint": "",
@@ -9920,7 +9914,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5y",
+          "id": "aS60",
           "name": "hourly_rate",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -9931,7 +9925,7 @@ window.ERT_TRACES = [
           "from": "External contractor"
          },
          {
-          "id": "aS5z",
+          "id": "aS61",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('employee', 'external_contractor')",
@@ -9945,13 +9939,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS64",
+        "id": "eS66",
         "name": "Qualification",
         "x": 880,
         "y": 420,
         "attrs": [
          {
-          "id": "aS67",
+          "id": "aS69",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -9962,7 +9956,7 @@ window.ERT_TRACES = [
           "artificial": true
          },
          {
-          "id": "aS65",
+          "id": "aS67",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -9979,23 +9973,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS5k",
+        "id": "rS5m",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5j",
+          "id": "aS5l",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -10007,23 +10001,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5n",
+        "id": "rS5p",
         "name": "booking",
         "ends": [
          {
-          "entity": "eS4o",
+          "entity": "eS4q",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS5l",
+          "id": "aS5n",
           "name": "booking_date",
           "type": "DATE",
           "constraint": "",
@@ -10033,7 +10027,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS5m",
+          "id": "aS5o",
           "name": "turned_up",
           "type": "BOOLEAN",
           "constraint": "",
@@ -10045,67 +10039,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS5o",
+        "id": "rS5q",
         "name": "scheduling",
         "ends": [
          {
-          "entity": "eS50",
+          "entity": "eS52",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS4w",
+          "entity": "eS4y",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5p",
-        "name": "location",
-        "ends": [
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS54",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS5q",
-        "name": "teaching",
-        "ends": [
-         {
-          "entity": "eS5a",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS50",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS5r",
-        "name": "tutoring",
+        "name": "location",
         "ends": [
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS56",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5s",
+        "name": "teaching",
+        "ends": [
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS5a",
+          "entity": "eS52",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS5t",
+        "name": "tutoring",
+        "ends": [
+         {
+          "entity": "eS5c",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS5c",
           "min": 0,
           "max": "1"
          }
@@ -10113,16 +10107,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS66",
+        "id": "rS68",
         "name": "has",
         "ends": [
          {
-          "entity": "eS5a",
+          "entity": "eS5c",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS64",
+          "entity": "eS66",
           "min": 1,
           "max": "1"
          }
@@ -10132,27 +10126,27 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "eS4o": {
+      "eS4q": {
        "s": "1",
        "label": "Member"
       },
-      "eS5a": {
+      "eS5c": {
        "s": "1",
        "label": "Instructor"
       },
-      "eS4w": {
+      "eS4y": {
        "s": "1",
        "label": "Course"
       },
-      "eS54": {
+      "eS56": {
        "s": "1",
        "label": "Room"
       },
-      "eS50": {
+      "eS52": {
        "s": "1",
        "label": "Lesson"
       },
-      "eS64": {
+      "eS66": {
        "s": "ID",
        "label": "Qualification"
       }
@@ -10164,7 +10158,7 @@ window.ERT_TRACES = [
     "C2": "The entities are the main terms with a list of properties, plus their classifications. Lesson is an entity: it has its own data (date and time, free places) and links course, room and instructor, which would otherwise be an N-ary relationship (to be avoided). Qualifications have no properties of their own and depend on the instructor: they are a (multivalued) attribute.",
     "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. The last sentence (requests to the candidate) holds no data: tick it as read.",
     "C4": "Instructor → Employee, External contractor is TOTAL: every instructor is one of the two types. Member → Minor is PARTIAL: adult members are in no child.",
-    "C5": "In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is an attribute of Enrolment, added to the glossary. The booking date and «whether the member then turned up» (turned_up) are attributes of Booking. The parent's name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute. In the text: the enrolment date is data of the link «enrolment» between Member and Course; the date of the booking and «whether the member then turned up» (turned_up) are data of the link «booking» between Member and Lesson; the name and phone number of a parent belong to Minor. The id of Lesson is not in the trace: it is an artificial attribute. In the schema: Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.",
+    "C5": "In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is an attribute of Enrolment, added to the glossary. The booking date and «whether the member then turned up» (turned_up) are attributes of Booking. The parent's name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute. In the text: the enrolment date, the date of the booking and «whether the member then turned up» (turned_up) are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of enrolment and booking; the name and phone number of a parent belong to Minor. The id of Lesson is not in the trace: it is an artificial attribute. In the schema: Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.",
     "C6": "Relationships are named with nouns. Lesson is linked to Course (scheduling), Room (location) and Instructor (teaching) by three binary relationships in which it takes part (1,1), instead of an N-ary relationship. Enrolment and booking have their own attributes. Tutoring is recursive: an instructor is the tutor of 0..N instructors, an instructor has at most one tutor (0,1).",
     "L1": "age → removed (derivable from birth_date). free_places → kept for operation b, very frequent; it must be updated at every booking.",
     "L2": "Both hierarchies: children merged into the parent, which is dominant (more attributes, more relationships, more operations). The children have few attributes and no relationships of their own; merging the parent into the children would duplicate the relationships teaching, tutoring, enrolment and booking. The attributes of the children become optional (0,1) and «type» is added. For Member the hierarchy is partial, so type can also be 'member'.",
@@ -10172,23 +10166,7 @@ window.ERT_TRACES = [
     "L4": "qualification (1,N) becomes the Qualification entity linked by «has» (Instructor 1,N – Qualification 1,1).",
     "L5": "Member: card_number, used by the check at the entrance (operation e); tax_code stays UNIQUE. Instructor: staff_number. Course: code. Room: number. Lesson: id. Qualification: the same qualification name repeats for different instructors, so name is not enough as a key: an ID is added."
    },
-   "done": {},
-   "attrRels": [
-    {
-     "id": "r_enrol",
-     "name": "enrolment",
-     "a": "t_member",
-     "b": "t_course",
-     "color": "#0097a7"
-    },
-    {
-     "id": "r_booking",
-     "name": "booking",
-     "a": "t_member",
-     "b": "t_lesson",
-     "color": "#6d4c41"
-    }
-   ]
+   "done": {}
   }
  },
  {
@@ -10214,163 +10192,163 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hS6r",
+     "id": "hS6t",
      "start": 70,
      "end": 75,
      "term": "t_course"
     },
     {
-     "id": "hS6l",
+     "id": "hS6n",
      "start": 100,
      "end": 107,
      "term": "t_lesson"
     },
     {
-     "id": "hS6h",
+     "id": "hS6j",
      "start": 113,
      "end": 121,
      "term": "t_member"
     },
     {
-     "id": "hS6p",
+     "id": "hS6r",
      "start": 181,
      "end": 186,
      "term": "t_member"
     },
     {
-     "id": "hS6i",
+     "id": "hS6k",
      "start": 369,
      "end": 377,
      "term": "t_member"
     },
     {
-     "id": "hS6g",
+     "id": "hS6i",
      "start": 378,
      "end": 387,
      "term": "t_minor"
     },
     {
-     "id": "hS6s",
+     "id": "hS6u",
      "start": 478,
      "end": 483,
      "term": "t_course"
     },
     {
-     "id": "hS6j",
+     "id": "hS6l",
      "start": 620,
      "end": 628,
      "term": "t_member"
     },
     {
-     "id": "hS6t",
+     "id": "hS6v",
      "start": 645,
      "end": 650,
      "term": "t_course"
     },
     {
-     "id": "hS6v",
+     "id": "hS6x",
      "start": 715,
      "end": 720,
      "term": "t_course"
     },
     {
-     "id": "hS69",
+     "id": "hS6b",
      "start": 726,
      "end": 736,
      "term": "t_instructor"
     },
     {
-     "id": "hS6b",
+     "id": "hS6d",
      "start": 825,
      "end": 835,
      "term": "t_instructor"
     },
     {
-     "id": "hS6a",
+     "id": "hS6c",
      "start": 869,
      "end": 879,
      "term": "t_instructor"
     },
     {
-     "id": "hS6f",
+     "id": "hS6h",
      "start": 885,
      "end": 895,
      "term": "t_employee"
     },
     {
-     "id": "hS68",
+     "id": "hS6a",
      "start": 983,
      "end": 1004,
      "term": "t_contractor"
     },
     {
-     "id": "hS6c",
+     "id": "hS6e",
      "start": 1069,
      "end": 1079,
      "term": "t_instructor"
     },
     {
-     "id": "hS6d",
+     "id": "hS6f",
      "start": 1115,
      "end": 1125,
      "term": "t_instructor"
     },
     {
-     "id": "hS6x",
+     "id": "hS6z",
      "start": 1158,
      "end": 1162,
      "term": "t_room"
     },
     {
-     "id": "hS6n",
+     "id": "hS6p",
      "start": 1228,
      "end": 1235,
      "term": "t_lesson"
     },
     {
-     "id": "hS6w",
+     "id": "hS6y",
      "start": 1242,
      "end": 1247,
      "term": "t_course"
     },
     {
-     "id": "hS6y",
+     "id": "hS70",
      "start": 1265,
      "end": 1269,
      "term": "t_room"
     },
     {
-     "id": "hS6e",
+     "id": "hS6g",
      "start": 1314,
      "end": 1324,
      "term": "t_instructor"
     },
     {
-     "id": "hS6k",
+     "id": "hS6m",
      "start": 1330,
      "end": 1338,
      "term": "t_member"
     },
     {
-     "id": "hS6m",
+     "id": "hS6o",
      "start": 1352,
      "end": 1359,
      "term": "t_lesson"
     },
     {
-     "id": "hS6u",
+     "id": "hS6w",
      "start": 1364,
      "end": 1369,
      "term": "t_course"
     },
     {
-     "id": "hS6q",
+     "id": "hS6s",
      "start": 1460,
      "end": 1465,
      "term": "t_member"
     },
     {
-     "id": "hS6o",
+     "id": "hS6q",
      "start": 1496,
      "end": 1503,
      "term": "t_lesson"
@@ -10529,444 +10507,444 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cSlw",
+     "id": "cSly",
      "name": "numero_tessera",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSly",
-     "name": "codice_fiscale",
-     "owner": "t_member",
-     "synonyms": ""
-    },
-    {
      "id": "cSm0",
-     "name": "nome",
+     "name": "codice_fiscale",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSm2",
-     "name": "cognome",
+     "name": "nome",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSm4",
-     "name": "data_nascita",
+     "name": "cognome",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSm6",
-     "name": "eta",
+     "name": "data_nascita",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSm8",
-     "name": "indirizzo",
+     "name": "eta",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSma",
-     "name": "via",
+     "name": "indirizzo",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSmc",
-     "name": "civico",
+     "name": "via",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSme",
-     "name": "cap",
+     "name": "civico",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSmg",
-     "name": "citta",
+     "name": "cap",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSmi",
-     "name": "email",
+     "name": "citta",
      "owner": "t_member",
      "synonyms": ""
     },
     {
      "id": "cSmk",
+     "name": "email",
+     "owner": "t_member",
+     "synonyms": ""
+    },
+    {
+     "id": "cSmm",
      "name": "nominativo_genitore",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSmm",
+     "id": "cSmo",
      "name": "telefono_genitore",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSmo",
+     "id": "cSmq",
      "name": "codice",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSmq",
-     "name": "nome",
-     "owner": "t_course",
-     "synonyms": ""
-    },
-    {
      "id": "cSms",
-     "name": "livello",
+     "name": "nome",
      "owner": "t_course",
      "synonyms": ""
     },
     {
      "id": "cSmu",
-     "name": "descrizione",
+     "name": "livello",
      "owner": "t_course",
      "synonyms": ""
     },
     {
      "id": "cSmw",
-     "name": "data_iscrizione",
-     "owner": "r_enrol",
+     "name": "descrizione",
+     "owner": "t_course",
      "synonyms": ""
     },
     {
      "id": "cSmy",
+     "name": "data_iscrizione",
+     "owner": "__rel",
+     "synonyms": ""
+    },
+    {
+     "id": "cSn0",
      "name": "matricola",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSn0",
+     "id": "cSn2",
      "name": "codice_fiscale",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSn2",
-     "name": "nome",
-     "owner": "t_instructor",
-     "synonyms": ""
-    },
-    {
      "id": "cSn4",
-     "name": "cognome",
+     "name": "nome",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
      "id": "cSn6",
-     "name": "qualifica",
+     "name": "cognome",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
      "id": "cSn8",
+     "name": "qualifica",
+     "owner": "t_instructor",
+     "synonyms": ""
+    },
+    {
+     "id": "cSna",
      "name": "data_assunzione",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSna",
+     "id": "cSnc",
      "name": "stipendio_mensile",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSnc",
+     "id": "cSne",
      "name": "partita_iva",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSne",
+     "id": "cSng",
      "name": "tariffa_oraria",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSng",
+     "id": "cSni",
      "name": "numero",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSni",
+     "id": "cSnk",
      "name": "nome",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSnk",
+     "id": "cSnm",
      "name": "capienza",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSnm",
+     "id": "cSno",
      "name": "data_ora",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSno",
+     "id": "cSnq",
      "name": "posti_liberi",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSnq",
+     "id": "cSns",
      "name": "id",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSnr",
+     "id": "cSnt",
      "name": "data_prenotazione",
-     "owner": "r_booking",
+     "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSnt",
+     "id": "cSnv",
      "name": "presente",
-     "owner": "r_booking",
+     "owner": "__rel",
      "synonyms": ""
     }
    ],
    "attrMarks": [
     {
-     "id": "mSlx",
+     "id": "mSlz",
      "start": 154,
      "end": 171,
-     "attr": "cSlw"
-    },
-    {
-     "id": "mSlz",
-     "start": 211,
-     "end": 225,
      "attr": "cSly"
     },
     {
      "id": "mSm1",
-     "start": 230,
-     "end": 234,
+     "start": 211,
+     "end": 225,
      "attr": "cSm0"
     },
     {
      "id": "mSm3",
-     "start": 239,
-     "end": 246,
+     "start": 230,
+     "end": 234,
      "attr": "cSm2"
     },
     {
      "id": "mSm5",
-     "start": 251,
-     "end": 266,
+     "start": 239,
+     "end": 246,
      "attr": "cSm4"
     },
     {
      "id": "mSm7",
-     "start": 270,
-     "end": 273,
+     "start": 251,
+     "end": 266,
      "attr": "cSm6"
     },
     {
      "id": "mSm9",
-     "start": 277,
-     "end": 286,
+     "start": 270,
+     "end": 273,
      "attr": "cSm8"
     },
     {
      "id": "mSmb",
-     "start": 300,
-     "end": 303,
+     "start": 277,
+     "end": 286,
      "attr": "cSma"
     },
     {
      "id": "mSmd",
-     "start": 305,
-     "end": 318,
+     "start": 300,
+     "end": 303,
      "attr": "cSmc"
     },
     {
      "id": "mSmf",
-     "start": 320,
-     "end": 323,
+     "start": 305,
+     "end": 318,
      "attr": "cSme"
     },
     {
      "id": "mSmh",
-     "start": 326,
-     "end": 331,
+     "start": 320,
+     "end": 323,
      "attr": "cSmg"
     },
     {
      "id": "mSmj",
-     "start": 337,
-     "end": 342,
+     "start": 326,
+     "end": 331,
      "attr": "cSmi"
     },
     {
      "id": "mSml",
-     "start": 411,
-     "end": 421,
+     "start": 337,
+     "end": 342,
      "attr": "cSmk"
     },
     {
      "id": "mSmn",
-     "start": 427,
-     "end": 435,
+     "start": 411,
+     "end": 421,
      "attr": "cSmm"
     },
     {
      "id": "mSmp",
-     "start": 539,
-     "end": 545,
+     "start": 427,
+     "end": 435,
      "attr": "cSmo"
     },
     {
      "id": "mSmr",
-     "start": 550,
-     "end": 554,
+     "start": 539,
+     "end": 545,
      "attr": "cSmq"
     },
     {
      "id": "mSmt",
-     "start": 559,
-     "end": 566,
+     "start": 550,
+     "end": 554,
      "attr": "cSms"
     },
     {
      "id": "mSmv",
-     "start": 603,
-     "end": 614,
+     "start": 559,
+     "end": 566,
      "attr": "cSmu"
     },
     {
      "id": "mSmx",
-     "start": 686,
-     "end": 704,
+     "start": 603,
+     "end": 614,
      "attr": "cSmw"
     },
     {
      "id": "mSmz",
-     "start": 747,
-     "end": 756,
+     "start": 686,
+     "end": 704,
      "attr": "cSmy"
     },
     {
      "id": "mSn1",
-     "start": 761,
-     "end": 775,
+     "start": 747,
+     "end": 756,
      "attr": "cSn0"
     },
     {
      "id": "mSn3",
-     "start": 780,
-     "end": 784,
+     "start": 761,
+     "end": 775,
      "attr": "cSn2"
     },
     {
      "id": "mSn5",
-     "start": 789,
-     "end": 796,
+     "start": 780,
+     "end": 784,
      "attr": "cSn4"
     },
     {
      "id": "mSn7",
-     "start": 809,
-     "end": 819,
+     "start": 789,
+     "end": 796,
      "attr": "cSn6"
     },
     {
      "id": "mSn9",
-     "start": 933,
-     "end": 951,
+     "start": 809,
+     "end": 819,
      "attr": "cSn8"
     },
     {
      "id": "mSnb",
-     "start": 957,
-     "end": 974,
+     "start": 933,
+     "end": 951,
      "attr": "cSna"
     },
     {
      "id": "mSnd",
-     "start": 1031,
-     "end": 1042,
+     "start": 957,
+     "end": 974,
      "attr": "cSnc"
     },
     {
      "id": "mSnf",
-     "start": 1048,
-     "end": 1062,
+     "start": 1031,
+     "end": 1042,
      "attr": "cSne"
     },
     {
      "id": "mSnh",
-     "start": 1183,
-     "end": 1189,
+     "start": 1048,
+     "end": 1062,
      "attr": "cSng"
     },
     {
      "id": "mSnj",
-     "start": 1194,
-     "end": 1198,
+     "start": 1183,
+     "end": 1189,
      "attr": "cSni"
     },
     {
      "id": "mSnl",
-     "start": 1205,
-     "end": 1221,
+     "start": 1194,
+     "end": 1198,
      "attr": "cSnk"
     },
     {
      "id": "mSnn",
-     "start": 1284,
-     "end": 1294,
+     "start": 1205,
+     "end": 1221,
      "attr": "cSnm"
     },
     {
-     "id": "mSns",
-     "start": 1426,
-     "end": 1451,
-     "attr": "cSnr"
+     "id": "mSnp",
+     "start": 1284,
+     "end": 1294,
+     "attr": "cSno"
     },
     {
      "id": "mSnu",
-     "start": 1454,
-     "end": 1485,
+     "start": 1426,
+     "end": 1451,
      "attr": "cSnt"
     },
     {
-     "id": "mSnp",
+     "id": "mSnw",
+     "start": 1454,
+     "end": 1485,
+     "attr": "cSnv"
+    },
+    {
+     "id": "mSnr",
      "start": 1542,
      "end": 1571,
-     "attr": "cSno"
+     "attr": "cSnq"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eS7b",
+      "id": "eS7d",
       "name": "Iscritto",
       "x": 30,
       "y": 30,
       "attrs": [
        {
-        "id": "aS6z",
+        "id": "aS71",
         "name": "numero_tessera",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -10976,7 +10954,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS70",
+        "id": "aS72",
         "name": "codice_fiscale",
         "type": "CHAR(16)",
         "constraint": "",
@@ -10986,7 +10964,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS71",
+        "id": "aS73",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -10996,7 +10974,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS72",
+        "id": "aS74",
         "name": "cognome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -11006,7 +10984,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS73",
+        "id": "aS75",
         "name": "data_nascita",
         "type": "DATE",
         "constraint": "",
@@ -11016,7 +10994,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS74",
+        "id": "aS76",
         "name": "eta",
         "type": "INT",
         "constraint": "BETWEEN 6 AND 110",
@@ -11026,7 +11004,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS79",
+        "id": "aS7b",
         "name": "indirizzo",
         "type": "",
         "constraint": "",
@@ -11035,7 +11013,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aS75",
+          "id": "aS77",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -11045,7 +11023,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS76",
+          "id": "aS78",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -11055,7 +11033,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS77",
+          "id": "aS79",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "",
@@ -11065,7 +11043,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS78",
+          "id": "aS7a",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -11077,7 +11055,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "aS7a",
+        "id": "aS7c",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -11089,13 +11067,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS7e",
+      "id": "eS7g",
       "name": "Minorenne",
       "x": 40,
       "y": 420,
       "attrs": [
        {
-        "id": "aS7c",
+        "id": "aS7e",
         "name": "nominativo_genitore",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -11105,7 +11083,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7d",
+        "id": "aS7f",
         "name": "telefono_genitore",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -11117,13 +11095,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS7j",
+      "id": "eS7l",
       "name": "Corso",
       "x": 430,
       "y": 40,
       "attrs": [
        {
-        "id": "aS7f",
+        "id": "aS7h",
         "name": "codice",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -11133,7 +11111,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7g",
+        "id": "aS7i",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -11143,7 +11121,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7h",
+        "id": "aS7j",
         "name": "livello",
         "type": "VARCHAR(12)",
         "constraint": "IN ('base','intermedio','avanzato')",
@@ -11153,7 +11131,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7i",
+        "id": "aS7k",
         "name": "descrizione",
         "type": "TEXT",
         "constraint": "",
@@ -11165,13 +11143,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS7n",
+      "id": "eS7p",
       "name": "Lezione",
       "x": 440,
       "y": 330,
       "attrs": [
        {
-        "id": "aS7k",
+        "id": "aS7m",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -11181,7 +11159,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7l",
+        "id": "aS7n",
         "name": "data_ora",
         "type": "DATETIME",
         "constraint": "",
@@ -11191,7 +11169,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7m",
+        "id": "aS7o",
         "name": "posti_liberi",
         "type": "INT",
         "constraint": ">= 0",
@@ -11203,13 +11181,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS7r",
+      "id": "eS7t",
       "name": "Sala",
       "x": 450,
       "y": 580,
       "attrs": [
        {
-        "id": "aS7o",
+        "id": "aS7q",
         "name": "numero",
         "type": "SMALLINT",
         "constraint": "",
@@ -11219,7 +11197,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7p",
+        "id": "aS7r",
         "name": "nome",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -11229,7 +11207,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7q",
+        "id": "aS7s",
         "name": "capienza",
         "type": "INT",
         "constraint": "> 0",
@@ -11241,13 +11219,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS7x",
+      "id": "eS7z",
       "name": "Istruttore",
       "x": 820,
       "y": 40,
       "attrs": [
        {
-        "id": "aS7s",
+        "id": "aS7u",
         "name": "matricola",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -11257,7 +11235,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7t",
+        "id": "aS7v",
         "name": "codice_fiscale",
         "type": "CHAR(16)",
         "constraint": "",
@@ -11267,7 +11245,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7u",
+        "id": "aS7w",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -11277,7 +11255,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7v",
+        "id": "aS7x",
         "name": "cognome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -11287,7 +11265,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7w",
+        "id": "aS7y",
         "name": "qualifica",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -11299,13 +11277,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS80",
+      "id": "eS82",
       "name": "Dipendente",
       "x": 760,
       "y": 360,
       "attrs": [
        {
-        "id": "aS7y",
+        "id": "aS80",
         "name": "data_assunzione",
         "type": "DATE",
         "constraint": "",
@@ -11315,7 +11293,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7z",
+        "id": "aS81",
         "name": "stipendio_mensile",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -11327,13 +11305,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS83",
+      "id": "eS85",
       "name": "Collaboratore esterno",
       "x": 990,
       "y": 360,
       "attrs": [
        {
-        "id": "aS81",
+        "id": "aS83",
         "name": "partita_iva",
         "type": "CHAR(11)",
         "constraint": "",
@@ -11343,7 +11321,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS82",
+        "id": "aS84",
         "name": "tariffa_oraria",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -11357,42 +11335,42 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gS84",
-      "parent": "eS7b",
+      "id": "gS86",
+      "parent": "eS7d",
       "children": [
-       "eS7e"
+       "eS7g"
       ],
       "total": false
      },
      {
-      "id": "gS85",
-      "parent": "eS7x",
+      "id": "gS87",
+      "parent": "eS7z",
       "children": [
-       "eS80",
-       "eS83"
+       "eS82",
+       "eS85"
       ],
       "total": true
      }
     ],
     "relationships": [
      {
-      "id": "rS87",
+      "id": "rS89",
       "name": "iscrizione",
       "ends": [
        {
-        "entity": "eS7b",
+        "entity": "eS7d",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS7j",
+        "entity": "eS7l",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS86",
+        "id": "aS88",
         "name": "data_iscrizione",
         "type": "DATE",
         "constraint": "",
@@ -11404,23 +11382,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS8a",
+      "id": "rS8c",
       "name": "prenotazione",
       "ends": [
        {
-        "entity": "eS7b",
+        "entity": "eS7d",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS7n",
+        "entity": "eS7p",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS88",
+        "id": "aS8a",
         "name": "data_prenotazione",
         "type": "DATE",
         "constraint": "",
@@ -11430,7 +11408,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS89",
+        "id": "aS8b",
         "name": "presente",
         "type": "BOOLEAN",
         "constraint": "",
@@ -11442,67 +11420,67 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS8b",
+      "id": "rS8d",
       "name": "programmazione",
       "ends": [
        {
-        "entity": "eS7n",
+        "entity": "eS7p",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eS7j",
+        "entity": "eS7l",
         "min": 0,
         "max": "N"
-       }
-      ],
-      "attrs": []
-     },
-     {
-      "id": "rS8c",
-      "name": "svolgimento",
-      "ends": [
-       {
-        "entity": "eS7n",
-        "min": 1,
-        "max": "1"
-       },
-       {
-        "entity": "eS7r",
-        "min": 0,
-        "max": "N"
-       }
-      ],
-      "attrs": []
-     },
-     {
-      "id": "rS8d",
-      "name": "docenza",
-      "ends": [
-       {
-        "entity": "eS7x",
-        "min": 0,
-        "max": "N"
-       },
-       {
-        "entity": "eS7n",
-        "min": 1,
-        "max": "1"
        }
       ],
       "attrs": []
      },
      {
       "id": "rS8e",
-      "name": "tutoraggio",
+      "name": "svolgimento",
       "ends": [
        {
-        "entity": "eS7x",
+        "entity": "eS7p",
+        "min": 1,
+        "max": "1"
+       },
+       {
+        "entity": "eS7t",
+        "min": 0,
+        "max": "N"
+       }
+      ],
+      "attrs": []
+     },
+     {
+      "id": "rS8f",
+      "name": "docenza",
+      "ends": [
+       {
+        "entity": "eS7z",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS7x",
+        "entity": "eS7p",
+        "min": 1,
+        "max": "1"
+       }
+      ],
+      "attrs": []
+     },
+     {
+      "id": "rS8g",
+      "name": "tutoraggio",
+      "ends": [
+       {
+        "entity": "eS7z",
+        "min": 0,
+        "max": "N"
+       },
+       {
+        "entity": "eS7z",
         "min": 0,
         "max": "1"
        }
@@ -11516,13 +11494,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS7b",
+        "id": "eS7d",
         "name": "Iscritto",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS6z",
+          "id": "aS71",
           "name": "numero_tessera",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -11532,7 +11510,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS70",
+          "id": "aS72",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -11542,7 +11520,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS71",
+          "id": "aS73",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -11552,7 +11530,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS72",
+          "id": "aS74",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -11562,7 +11540,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS73",
+          "id": "aS75",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -11572,7 +11550,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS74",
+          "id": "aS76",
           "name": "eta",
           "type": "INT",
           "constraint": "BETWEEN 6 AND 110",
@@ -11584,7 +11562,7 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aS79",
+          "id": "aS7b",
           "name": "indirizzo",
           "type": "",
           "constraint": "",
@@ -11593,7 +11571,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS75",
+            "id": "aS77",
             "name": "via",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -11603,7 +11581,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS76",
+            "id": "aS78",
             "name": "civico",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -11613,7 +11591,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS77",
+            "id": "aS79",
             "name": "cap",
             "type": "CHAR(5)",
             "constraint": "",
@@ -11623,7 +11601,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS78",
+            "id": "aS7a",
             "name": "citta",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -11635,7 +11613,7 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS7a",
+          "id": "aS7c",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -11647,13 +11625,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7e",
+        "id": "eS7g",
         "name": "Minorenne",
         "x": 40,
         "y": 420,
         "attrs": [
          {
-          "id": "aS7c",
+          "id": "aS7e",
           "name": "nominativo_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -11663,7 +11641,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7d",
+          "id": "aS7f",
           "name": "telefono_genitore",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -11675,13 +11653,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7j",
+        "id": "eS7l",
         "name": "Corso",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7f",
+          "id": "aS7h",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -11691,7 +11669,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7g",
+          "id": "aS7i",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -11701,7 +11679,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7h",
+          "id": "aS7j",
           "name": "livello",
           "type": "VARCHAR(12)",
           "constraint": "IN ('base','intermedio','avanzato')",
@@ -11711,7 +11689,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7i",
+          "id": "aS7k",
           "name": "descrizione",
           "type": "TEXT",
           "constraint": "",
@@ -11723,13 +11701,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7n",
+        "id": "eS7p",
         "name": "Lezione",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS7k",
+          "id": "aS7m",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -11739,7 +11717,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7l",
+          "id": "aS7n",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -11749,7 +11727,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7m",
+          "id": "aS7o",
           "name": "posti_liberi",
           "type": "INT",
           "constraint": ">= 0",
@@ -11763,13 +11741,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7r",
+        "id": "eS7t",
         "name": "Sala",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS7o",
+          "id": "aS7q",
           "name": "numero",
           "type": "SMALLINT",
           "constraint": "",
@@ -11779,7 +11757,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7p",
+          "id": "aS7r",
           "name": "nome",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -11789,7 +11767,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7q",
+          "id": "aS7s",
           "name": "capienza",
           "type": "INT",
           "constraint": "> 0",
@@ -11801,13 +11779,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7x",
+        "id": "eS7z",
         "name": "Istruttore",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7s",
+          "id": "aS7u",
           "name": "matricola",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -11817,7 +11795,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7t",
+          "id": "aS7v",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -11827,7 +11805,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7u",
+          "id": "aS7w",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -11837,7 +11815,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7v",
+          "id": "aS7x",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -11847,7 +11825,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7w",
+          "id": "aS7y",
           "name": "qualifica",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -11859,13 +11837,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS80",
+        "id": "eS82",
         "name": "Dipendente",
         "x": 760,
         "y": 360,
         "attrs": [
          {
-          "id": "aS7y",
+          "id": "aS80",
           "name": "data_assunzione",
           "type": "DATE",
           "constraint": "",
@@ -11875,7 +11853,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7z",
+          "id": "aS81",
           "name": "stipendio_mensile",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -11887,13 +11865,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS83",
+        "id": "eS85",
         "name": "Collaboratore esterno",
         "x": 990,
         "y": 360,
         "attrs": [
          {
-          "id": "aS81",
+          "id": "aS83",
           "name": "partita_iva",
           "type": "CHAR(11)",
           "constraint": "",
@@ -11903,7 +11881,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS82",
+          "id": "aS84",
           "name": "tariffa_oraria",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -11917,42 +11895,42 @@ window.ERT_TRACES = [
       ],
       "generalizations": [
        {
-        "id": "gS84",
-        "parent": "eS7b",
+        "id": "gS86",
+        "parent": "eS7d",
         "children": [
-         "eS7e"
+         "eS7g"
         ],
         "total": false
        },
        {
-        "id": "gS85",
-        "parent": "eS7x",
+        "id": "gS87",
+        "parent": "eS7z",
         "children": [
-         "eS80",
-         "eS83"
+         "eS82",
+         "eS85"
         ],
         "total": true
        }
       ],
       "relationships": [
        {
-        "id": "rS87",
+        "id": "rS89",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS86",
+          "id": "aS88",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -11964,23 +11942,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8a",
+        "id": "rS8c",
         "name": "prenotazione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS88",
+          "id": "aS8a",
           "name": "data_prenotazione",
           "type": "DATE",
           "constraint": "",
@@ -11990,7 +11968,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS89",
+          "id": "aS8b",
           "name": "presente",
           "type": "BOOLEAN",
           "constraint": "",
@@ -12002,67 +11980,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8b",
+        "id": "rS8d",
         "name": "programmazione",
         "ends": [
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8c",
-        "name": "svolgimento",
-        "ends": [
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS7r",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8d",
-        "name": "docenza",
-        "ends": [
-         {
-          "entity": "eS7x",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS8e",
-        "name": "tutoraggio",
+        "name": "svolgimento",
         "ends": [
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS7t",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8f",
+        "name": "docenza",
+        "ends": [
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8g",
+        "name": "tutoraggio",
+        "ends": [
+         {
+          "entity": "eS7z",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "1"
          }
@@ -12072,21 +12050,21 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS74": "Derivabile da data_nascita (stessa entità). Eliminata: l'età cambia ogni anno.",
-      "aS7m": "Derivabile: capienza della sala meno il numero di prenotazioni della lezione. Mantenuto: l'operazione b si esegue a ogni prenotazione, conviene non ricalcolarlo (più memoria, meno tempo)."
+      "aS76": "Derivabile da data_nascita (stessa entità). Eliminata: l'età cambia ogni anno.",
+      "aS7o": "Derivabile: capienza della sala meno il numero di prenotazioni della lezione. Mantenuto: l'operazione b si esegue a ogni prenotazione, conviene non ricalcolarlo (più memoria, meno tempo)."
      }
     },
     "L2": {
      "model": {
       "entities": [
        {
-        "id": "eS7b",
+        "id": "eS7d",
         "name": "Iscritto",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS6z",
+          "id": "aS71",
           "name": "numero_tessera",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -12096,7 +12074,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS70",
+          "id": "aS72",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -12106,7 +12084,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS71",
+          "id": "aS73",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12116,7 +12094,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS72",
+          "id": "aS74",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12126,7 +12104,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS73",
+          "id": "aS75",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -12136,7 +12114,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS79",
+          "id": "aS7b",
           "name": "indirizzo",
           "type": "",
           "constraint": "",
@@ -12145,7 +12123,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aS75",
+            "id": "aS77",
             "name": "via",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -12155,7 +12133,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS76",
+            "id": "aS78",
             "name": "civico",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -12165,7 +12143,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS77",
+            "id": "aS79",
             "name": "cap",
             "type": "CHAR(5)",
             "constraint": "",
@@ -12175,7 +12153,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aS78",
+            "id": "aS7a",
             "name": "citta",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -12187,7 +12165,7 @@ window.ERT_TRACES = [
           ]
          },
          {
-          "id": "aS7a",
+          "id": "aS7c",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -12197,7 +12175,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8f",
+          "id": "aS8h",
           "name": "nominativo_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -12208,7 +12186,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8g",
+          "id": "aS8i",
           "name": "telefono_genitore",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -12219,7 +12197,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8h",
+          "id": "aS8j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minorenne', 'iscritto')",
@@ -12232,13 +12210,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7j",
+        "id": "eS7l",
         "name": "Corso",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7f",
+          "id": "aS7h",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -12248,7 +12226,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7g",
+          "id": "aS7i",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12258,7 +12236,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7h",
+          "id": "aS7j",
           "name": "livello",
           "type": "VARCHAR(12)",
           "constraint": "IN ('base','intermedio','avanzato')",
@@ -12268,7 +12246,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7i",
+          "id": "aS7k",
           "name": "descrizione",
           "type": "TEXT",
           "constraint": "",
@@ -12280,13 +12258,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7n",
+        "id": "eS7p",
         "name": "Lezione",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS7k",
+          "id": "aS7m",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -12296,7 +12274,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7l",
+          "id": "aS7n",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -12306,7 +12284,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7m",
+          "id": "aS7o",
           "name": "posti_liberi",
           "type": "INT",
           "constraint": ">= 0",
@@ -12319,13 +12297,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7r",
+        "id": "eS7t",
         "name": "Sala",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS7o",
+          "id": "aS7q",
           "name": "numero",
           "type": "SMALLINT",
           "constraint": "",
@@ -12335,7 +12313,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7p",
+          "id": "aS7r",
           "name": "nome",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -12345,7 +12323,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7q",
+          "id": "aS7s",
           "name": "capienza",
           "type": "INT",
           "constraint": "> 0",
@@ -12357,13 +12335,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7x",
+        "id": "eS7z",
         "name": "Istruttore",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7s",
+          "id": "aS7u",
           "name": "matricola",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -12373,7 +12351,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7t",
+          "id": "aS7v",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -12383,7 +12361,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7u",
+          "id": "aS7w",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12393,7 +12371,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7v",
+          "id": "aS7x",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12403,7 +12381,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7w",
+          "id": "aS7y",
           "name": "qualifica",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12413,7 +12391,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8i",
+          "id": "aS8k",
           "name": "data_assunzione",
           "type": "DATE",
           "constraint": "",
@@ -12424,7 +12402,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8j",
+          "id": "aS8l",
           "name": "stipendio_mensile",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -12435,7 +12413,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8k",
+          "id": "aS8m",
           "name": "partita_iva",
           "type": "CHAR(11)",
           "constraint": "",
@@ -12446,7 +12424,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8l",
+          "id": "aS8n",
           "name": "tariffa_oraria",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -12457,7 +12435,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8m",
+          "id": "aS8o",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('dipendente', 'collaboratore_esterno')",
@@ -12473,23 +12451,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS87",
+        "id": "rS89",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS86",
+          "id": "aS88",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -12501,23 +12479,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8a",
+        "id": "rS8c",
         "name": "prenotazione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS88",
+          "id": "aS8a",
           "name": "data_prenotazione",
           "type": "DATE",
           "constraint": "",
@@ -12527,7 +12505,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS89",
+          "id": "aS8b",
           "name": "presente",
           "type": "BOOLEAN",
           "constraint": "",
@@ -12539,67 +12517,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8b",
+        "id": "rS8d",
         "name": "programmazione",
         "ends": [
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8c",
-        "name": "svolgimento",
-        "ends": [
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS7r",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8d",
-        "name": "docenza",
-        "ends": [
-         {
-          "entity": "eS7x",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS8e",
-        "name": "tutoraggio",
+        "name": "svolgimento",
         "ends": [
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS7t",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8f",
+        "name": "docenza",
+        "ends": [
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8g",
+        "name": "tutoraggio",
+        "ends": [
+         {
+          "entity": "eS7z",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "1"
          }
@@ -12609,11 +12587,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "gS84": {
+      "gS86": {
        "s": "children-into-parent",
        "label": "Iscritto → Minorenne"
       },
-      "gS85": {
+      "gS87": {
        "s": "children-into-parent",
        "label": "Istruttore → Dipendente, Collaboratore esterno"
       }
@@ -12623,13 +12601,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS7b",
+        "id": "eS7d",
         "name": "Iscritto",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS6z",
+          "id": "aS71",
           "name": "numero_tessera",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -12639,7 +12617,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS70",
+          "id": "aS72",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -12649,7 +12627,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS71",
+          "id": "aS73",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12659,7 +12637,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS72",
+          "id": "aS74",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12669,7 +12647,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS73",
+          "id": "aS75",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -12679,7 +12657,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8n",
+          "id": "aS8p",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -12689,7 +12667,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8o",
+          "id": "aS8q",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -12699,7 +12677,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8p",
+          "id": "aS8r",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "",
@@ -12709,7 +12687,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8q",
+          "id": "aS8s",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12719,7 +12697,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7a",
+          "id": "aS7c",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -12729,7 +12707,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8f",
+          "id": "aS8h",
           "name": "nominativo_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -12740,7 +12718,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8g",
+          "id": "aS8i",
           "name": "telefono_genitore",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -12751,7 +12729,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8h",
+          "id": "aS8j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minorenne', 'iscritto')",
@@ -12764,13 +12742,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7j",
+        "id": "eS7l",
         "name": "Corso",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7f",
+          "id": "aS7h",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -12780,7 +12758,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7g",
+          "id": "aS7i",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12790,7 +12768,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7h",
+          "id": "aS7j",
           "name": "livello",
           "type": "VARCHAR(12)",
           "constraint": "IN ('base','intermedio','avanzato')",
@@ -12800,7 +12778,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7i",
+          "id": "aS7k",
           "name": "descrizione",
           "type": "TEXT",
           "constraint": "",
@@ -12812,13 +12790,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7n",
+        "id": "eS7p",
         "name": "Lezione",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS7k",
+          "id": "aS7m",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -12828,7 +12806,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7l",
+          "id": "aS7n",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -12838,7 +12816,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7m",
+          "id": "aS7o",
           "name": "posti_liberi",
           "type": "INT",
           "constraint": ">= 0",
@@ -12851,13 +12829,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7r",
+        "id": "eS7t",
         "name": "Sala",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS7o",
+          "id": "aS7q",
           "name": "numero",
           "type": "SMALLINT",
           "constraint": "",
@@ -12867,7 +12845,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7p",
+          "id": "aS7r",
           "name": "nome",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -12877,7 +12855,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7q",
+          "id": "aS7s",
           "name": "capienza",
           "type": "INT",
           "constraint": "> 0",
@@ -12889,13 +12867,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7x",
+        "id": "eS7z",
         "name": "Istruttore",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7s",
+          "id": "aS7u",
           "name": "matricola",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -12905,7 +12883,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7t",
+          "id": "aS7v",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -12915,7 +12893,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7u",
+          "id": "aS7w",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12925,7 +12903,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7v",
+          "id": "aS7x",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12935,7 +12913,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7w",
+          "id": "aS7y",
           "name": "qualifica",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -12945,7 +12923,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8i",
+          "id": "aS8k",
           "name": "data_assunzione",
           "type": "DATE",
           "constraint": "",
@@ -12956,7 +12934,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8j",
+          "id": "aS8l",
           "name": "stipendio_mensile",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -12967,7 +12945,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8k",
+          "id": "aS8m",
           "name": "partita_iva",
           "type": "CHAR(11)",
           "constraint": "",
@@ -12978,7 +12956,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8l",
+          "id": "aS8n",
           "name": "tariffa_oraria",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -12989,7 +12967,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8m",
+          "id": "aS8o",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('dipendente', 'collaboratore_esterno')",
@@ -13005,23 +12983,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS87",
+        "id": "rS89",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS86",
+          "id": "aS88",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -13033,23 +13011,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8a",
+        "id": "rS8c",
         "name": "prenotazione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS88",
+          "id": "aS8a",
           "name": "data_prenotazione",
           "type": "DATE",
           "constraint": "",
@@ -13059,7 +13037,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS89",
+          "id": "aS8b",
           "name": "presente",
           "type": "BOOLEAN",
           "constraint": "",
@@ -13071,67 +13049,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8b",
+        "id": "rS8d",
         "name": "programmazione",
         "ends": [
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8c",
-        "name": "svolgimento",
-        "ends": [
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS7r",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8d",
-        "name": "docenza",
-        "ends": [
-         {
-          "entity": "eS7x",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS8e",
-        "name": "tutoraggio",
+        "name": "svolgimento",
         "ends": [
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS7t",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8f",
+        "name": "docenza",
+        "ends": [
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8g",
+        "name": "tutoraggio",
+        "ends": [
+         {
+          "entity": "eS7z",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "1"
          }
@@ -13141,7 +13119,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS79": {
+      "aS7b": {
        "s": "split",
        "label": "Iscritto.indirizzo (via, civico, cap, citta)"
       }
@@ -13151,13 +13129,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS7b",
+        "id": "eS7d",
         "name": "Iscritto",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS6z",
+          "id": "aS71",
           "name": "numero_tessera",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13167,7 +13145,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS70",
+          "id": "aS72",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -13177,7 +13155,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS71",
+          "id": "aS73",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13187,7 +13165,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS72",
+          "id": "aS74",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13197,7 +13175,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS73",
+          "id": "aS75",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -13207,7 +13185,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8n",
+          "id": "aS8p",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -13217,7 +13195,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8o",
+          "id": "aS8q",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13227,7 +13205,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8p",
+          "id": "aS8r",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "",
@@ -13237,7 +13215,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8q",
+          "id": "aS8s",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13247,7 +13225,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7a",
+          "id": "aS7c",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -13257,7 +13235,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8f",
+          "id": "aS8h",
           "name": "nominativo_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -13268,7 +13246,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8g",
+          "id": "aS8i",
           "name": "telefono_genitore",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -13279,7 +13257,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8h",
+          "id": "aS8j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minorenne', 'iscritto')",
@@ -13292,13 +13270,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7j",
+        "id": "eS7l",
         "name": "Corso",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7f",
+          "id": "aS7h",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13308,7 +13286,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7g",
+          "id": "aS7i",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13318,7 +13296,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7h",
+          "id": "aS7j",
           "name": "livello",
           "type": "VARCHAR(12)",
           "constraint": "IN ('base','intermedio','avanzato')",
@@ -13328,7 +13306,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7i",
+          "id": "aS7k",
           "name": "descrizione",
           "type": "TEXT",
           "constraint": "",
@@ -13340,13 +13318,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7n",
+        "id": "eS7p",
         "name": "Lezione",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS7k",
+          "id": "aS7m",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -13356,7 +13334,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7l",
+          "id": "aS7n",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -13366,7 +13344,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7m",
+          "id": "aS7o",
           "name": "posti_liberi",
           "type": "INT",
           "constraint": ">= 0",
@@ -13379,13 +13357,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7r",
+        "id": "eS7t",
         "name": "Sala",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS7o",
+          "id": "aS7q",
           "name": "numero",
           "type": "SMALLINT",
           "constraint": "",
@@ -13395,7 +13373,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7p",
+          "id": "aS7r",
           "name": "nome",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -13405,7 +13383,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7q",
+          "id": "aS7s",
           "name": "capienza",
           "type": "INT",
           "constraint": "> 0",
@@ -13417,13 +13395,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS7x",
+        "id": "eS7z",
         "name": "Istruttore",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7s",
+          "id": "aS7u",
           "name": "matricola",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13433,7 +13411,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7t",
+          "id": "aS7v",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -13443,7 +13421,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7u",
+          "id": "aS7w",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13453,7 +13431,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7v",
+          "id": "aS7x",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13463,7 +13441,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8i",
+          "id": "aS8k",
           "name": "data_assunzione",
           "type": "DATE",
           "constraint": "",
@@ -13474,7 +13452,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8j",
+          "id": "aS8l",
           "name": "stipendio_mensile",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -13485,7 +13463,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8k",
+          "id": "aS8m",
           "name": "partita_iva",
           "type": "CHAR(11)",
           "constraint": "",
@@ -13496,7 +13474,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8l",
+          "id": "aS8n",
           "name": "tariffa_oraria",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -13507,7 +13485,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8m",
+          "id": "aS8o",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('dipendente', 'collaboratore_esterno')",
@@ -13520,13 +13498,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eS8r",
+        "id": "eS8t",
         "name": "Qualifica",
         "x": 880,
         "y": 420,
         "attrs": [
          {
-          "id": "aS8s",
+          "id": "aS8u",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13541,23 +13519,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS87",
+        "id": "rS89",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS86",
+          "id": "aS88",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -13569,23 +13547,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8a",
+        "id": "rS8c",
         "name": "prenotazione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS88",
+          "id": "aS8a",
           "name": "data_prenotazione",
           "type": "DATE",
           "constraint": "",
@@ -13595,7 +13573,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS89",
+          "id": "aS8b",
           "name": "presente",
           "type": "BOOLEAN",
           "constraint": "",
@@ -13607,67 +13585,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8b",
+        "id": "rS8d",
         "name": "programmazione",
         "ends": [
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8c",
-        "name": "svolgimento",
-        "ends": [
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS7r",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8d",
-        "name": "docenza",
-        "ends": [
-         {
-          "entity": "eS7x",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS8e",
-        "name": "tutoraggio",
+        "name": "svolgimento",
         "ends": [
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS7t",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8f",
+        "name": "docenza",
+        "ends": [
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8g",
+        "name": "tutoraggio",
+        "ends": [
+         {
+          "entity": "eS7z",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "1"
          }
@@ -13675,16 +13653,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS8t",
+        "id": "rS8v",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eS7x",
+          "entity": "eS7z",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS8r",
+          "entity": "eS8t",
           "min": 1,
           "max": "1"
          }
@@ -13694,7 +13672,7 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aS7w": {
+      "aS7y": {
        "s": "Qualifica",
        "label": "Istruttore.qualifica (1,N)"
       }
@@ -13704,13 +13682,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eS7b",
+        "id": "eS7d",
         "name": "Iscritto",
         "x": 30,
         "y": 30,
         "attrs": [
          {
-          "id": "aS6z",
+          "id": "aS71",
           "name": "numero_tessera",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13720,7 +13698,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS70",
+          "id": "aS72",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -13731,7 +13709,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aS71",
+          "id": "aS73",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13741,7 +13719,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS72",
+          "id": "aS74",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13751,7 +13729,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS73",
+          "id": "aS75",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -13761,7 +13739,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8n",
+          "id": "aS8p",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -13771,7 +13749,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8o",
+          "id": "aS8q",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13781,7 +13759,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8p",
+          "id": "aS8r",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "",
@@ -13791,7 +13769,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8q",
+          "id": "aS8s",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13801,7 +13779,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7a",
+          "id": "aS7c",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -13811,7 +13789,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8f",
+          "id": "aS8h",
           "name": "nominativo_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -13822,7 +13800,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8g",
+          "id": "aS8i",
           "name": "telefono_genitore",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -13833,7 +13811,7 @@ window.ERT_TRACES = [
           "from": "Minorenne"
          },
          {
-          "id": "aS8h",
+          "id": "aS8j",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('minorenne', 'iscritto')",
@@ -13847,13 +13825,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS7j",
+        "id": "eS7l",
         "name": "Corso",
         "x": 430,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7f",
+          "id": "aS7h",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13863,7 +13841,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7g",
+          "id": "aS7i",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -13873,7 +13851,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7h",
+          "id": "aS7j",
           "name": "livello",
           "type": "VARCHAR(12)",
           "constraint": "IN ('base','intermedio','avanzato')",
@@ -13883,7 +13861,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7i",
+          "id": "aS7k",
           "name": "descrizione",
           "type": "TEXT",
           "constraint": "",
@@ -13896,13 +13874,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS7n",
+        "id": "eS7p",
         "name": "Lezione",
         "x": 440,
         "y": 330,
         "attrs": [
          {
-          "id": "aS7k",
+          "id": "aS7m",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -13912,7 +13890,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7l",
+          "id": "aS7n",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -13922,7 +13900,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7m",
+          "id": "aS7o",
           "name": "posti_liberi",
           "type": "INT",
           "constraint": ">= 0",
@@ -13936,13 +13914,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS7r",
+        "id": "eS7t",
         "name": "Sala",
         "x": 450,
         "y": 580,
         "attrs": [
          {
-          "id": "aS7o",
+          "id": "aS7q",
           "name": "numero",
           "type": "SMALLINT",
           "constraint": "",
@@ -13952,7 +13930,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7p",
+          "id": "aS7r",
           "name": "nome",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -13962,7 +13940,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7q",
+          "id": "aS7s",
           "name": "capienza",
           "type": "INT",
           "constraint": "> 0",
@@ -13975,13 +13953,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS7x",
+        "id": "eS7z",
         "name": "Istruttore",
         "x": 820,
         "y": 40,
         "attrs": [
          {
-          "id": "aS7s",
+          "id": "aS7u",
           "name": "matricola",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -13991,7 +13969,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7t",
+          "id": "aS7v",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -14002,7 +13980,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aS7u",
+          "id": "aS7w",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -14012,7 +13990,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7v",
+          "id": "aS7x",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -14022,7 +14000,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS8i",
+          "id": "aS8k",
           "name": "data_assunzione",
           "type": "DATE",
           "constraint": "",
@@ -14033,7 +14011,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8j",
+          "id": "aS8l",
           "name": "stipendio_mensile",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -14044,7 +14022,7 @@ window.ERT_TRACES = [
           "from": "Dipendente"
          },
          {
-          "id": "aS8k",
+          "id": "aS8m",
           "name": "partita_iva",
           "type": "CHAR(11)",
           "constraint": "",
@@ -14055,7 +14033,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8l",
+          "id": "aS8n",
           "name": "tariffa_oraria",
           "type": "DECIMAL(8,2)",
           "constraint": "> 0",
@@ -14066,7 +14044,7 @@ window.ERT_TRACES = [
           "from": "Collaboratore esterno"
          },
          {
-          "id": "aS8m",
+          "id": "aS8o",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('dipendente', 'collaboratore_esterno')",
@@ -14080,13 +14058,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eS8r",
+        "id": "eS8t",
         "name": "Qualifica",
         "x": 880,
         "y": 420,
         "attrs": [
          {
-          "id": "aS8u",
+          "id": "aS8w",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -14097,7 +14075,7 @@ window.ERT_TRACES = [
           "artificial": true
          },
          {
-          "id": "aS8s",
+          "id": "aS8u",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -14114,23 +14092,23 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rS87",
+        "id": "rS89",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS86",
+          "id": "aS88",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -14142,23 +14120,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8a",
+        "id": "rS8c",
         "name": "prenotazione",
         "ends": [
          {
-          "entity": "eS7b",
+          "entity": "eS7d",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aS88",
+          "id": "aS8a",
           "name": "data_prenotazione",
           "type": "DATE",
           "constraint": "",
@@ -14168,7 +14146,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS89",
+          "id": "aS8b",
           "name": "presente",
           "type": "BOOLEAN",
           "constraint": "",
@@ -14180,67 +14158,67 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rS8b",
+        "id": "rS8d",
         "name": "programmazione",
         "ends": [
          {
-          "entity": "eS7n",
+          "entity": "eS7p",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eS7j",
+          "entity": "eS7l",
           "min": 0,
           "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8c",
-        "name": "svolgimento",
-        "ends": [
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
-         },
-         {
-          "entity": "eS7r",
-          "min": 0,
-          "max": "N"
-         }
-        ],
-        "attrs": []
-       },
-       {
-        "id": "rS8d",
-        "name": "docenza",
-        "ends": [
-         {
-          "entity": "eS7x",
-          "min": 0,
-          "max": "N"
-         },
-         {
-          "entity": "eS7n",
-          "min": 1,
-          "max": "1"
          }
         ],
         "attrs": []
        },
        {
         "id": "rS8e",
-        "name": "tutoraggio",
+        "name": "svolgimento",
         "ends": [
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         },
+         {
+          "entity": "eS7t",
+          "min": 0,
+          "max": "N"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8f",
+        "name": "docenza",
+        "ends": [
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eS7x",
+          "entity": "eS7p",
+          "min": 1,
+          "max": "1"
+         }
+        ],
+        "attrs": []
+       },
+       {
+        "id": "rS8g",
+        "name": "tutoraggio",
+        "ends": [
+         {
+          "entity": "eS7z",
+          "min": 0,
+          "max": "N"
+         },
+         {
+          "entity": "eS7z",
           "min": 0,
           "max": "1"
          }
@@ -14248,16 +14226,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rS8t",
+        "id": "rS8v",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eS7x",
+          "entity": "eS7z",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eS8r",
+          "entity": "eS8t",
           "min": 1,
           "max": "1"
          }
@@ -14267,27 +14245,27 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "eS7b": {
+      "eS7d": {
        "s": "1",
        "label": "Iscritto"
       },
-      "eS7x": {
+      "eS7z": {
        "s": "1",
        "label": "Istruttore"
       },
-      "eS7j": {
+      "eS7l": {
        "s": "1",
        "label": "Corso"
       },
-      "eS7r": {
+      "eS7t": {
        "s": "1",
        "label": "Sala"
       },
-      "eS7n": {
+      "eS7p": {
        "s": "1",
        "label": "Lezione"
       },
-      "eS8r": {
+      "eS8t": {
        "s": "ID",
        "label": "Qualifica"
       }
@@ -14299,7 +14277,7 @@ window.ERT_TRACES = [
     "C2": "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni. Lezione è un'entità: ha dati propri (data e ora, posti liberi) e lega corso, sala e istruttore, che altrimenti sarebbero una relazione N-aria (da evitare). Le qualifiche non hanno proprietà proprie e dipendono dall'istruttore: sono un attributo (multivalore).",
     "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta.",
     "C4": "Istruttore → Dipendente, Collaboratore esterno è TOTALE: ogni istruttore è di uno dei due tipi. Iscritto → Minorenne è PARZIALE: gli iscritti maggiorenni non sono in nessun figlio.",
-    "C5": "Nel testo: la data di iscrizione non è un dato dell'iscritto né del corso ma della loro relazione: è un attributo di Iscrizione, aggiunta al glossario. La data della prenotazione e «se il socio si è poi presentato» (presente) sono attributi di Prenotazione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L'id di Lezione non è nella traccia: è un attributo aggiunto. Nel testo: la data di iscrizione è un dato del collegamento «iscrizione» tra Iscritto e Corso; la data della prenotazione e «se il socio si è poi presentato» (presente) sono dati del collegamento «prenotazione» tra Iscritto e Lezione; nominativo e telefono del genitore appartengono a Minorenne. L'id di Lezione non è nella traccia: è un attributo artificiale. Nello schema: Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
+    "C5": "Nel testo: la data di iscrizione non è un dato dell'iscritto né del corso ma della loro relazione: è un attributo di Iscrizione, aggiunta al glossario. La data della prenotazione e «se il socio si è poi presentato» (presente) sono attributi di Prenotazione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L'id di Lezione non è nella traccia: è un attributo aggiunto. Nel testo: la data di iscrizione, la data della prenotazione e «se il socio si è poi presentato» (presente) non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di iscrizione e prenotazione; nominativo e telefono del genitore appartengono a Minorenne. L'id di Lezione non è nella traccia: è un attributo artificiale. Nello schema: Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Per le relazioni si usano sostantivi. Lezione si collega a Corso (programmazione), Sala (svolgimento) e Istruttore (docenza) con tre relazioni binarie in cui partecipa (1,1), al posto di una relazione N-aria. Iscrizione e prenotazione hanno attributi propri. Tutoraggio è ricorsiva: un istruttore fa da tutor a 0..N istruttori, un istruttore ha al massimo un tutor (0,1).",
     "L1": "eta → eliminata (derivabile da data_nascita). posti_liberi → mantenuto per l'operazione b, molto frequente; va aggiornato a ogni prenotazione.",
     "L2": "Entrambe le gerarchie: accorpamento dei figli nel padre, che è dominante (più attributi, più relazioni, più operazioni). I figli hanno pochi attributi e nessuna relazione propria; accorpare il padre nei figli duplicherebbe le relazioni docenza, tutoraggio, iscrizione e prenotazione. Gli attributi dei figli diventano opzionali (0,1) e si aggiunge «tipo». Per Iscritto la gerarchia è parziale, quindi tipo può valere anche 'iscritto'.",
@@ -14307,23 +14285,7 @@ window.ERT_TRACES = [
     "L4": "qualifica (1,N) diventa l'entità Qualifica collegata con «possiede» (Istruttore 1,N – Qualifica 1,1).",
     "L5": "Iscritto: numero_tessera, usato dal controllo all'ingresso (operazione e); codice_fiscale resta UNIQUE. Istruttore: matricola. Corso: codice. Sala: numero. Lezione: id. Qualifica: lo stesso nome di qualifica si ripete per istruttori diversi, quindi nome non basta come chiave: si introduce un ID."
    },
-   "done": {},
-   "attrRels": [
-    {
-     "id": "r_enrol",
-     "name": "iscrizione",
-     "a": "t_member",
-     "b": "t_course",
-     "color": "#0097a7"
-    },
-    {
-     "id": "r_booking",
-     "name": "prenotazione",
-     "a": "t_member",
-     "b": "t_lesson",
-     "color": "#6d4c41"
-    }
-   ]
+   "done": {}
   }
  },
  {
@@ -14351,349 +14313,349 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hS8v",
+     "id": "hS8x",
      "start": 52,
      "end": 69,
      "term": "t_game"
     },
     {
-     "id": "hS8y",
+     "id": "hS90",
      "start": 79,
      "end": 90,
      "term": "t_game"
     },
     {
-     "id": "hS9t",
+     "id": "hS9v",
      "start": 159,
      "end": 164,
      "term": "t_user"
     },
     {
-     "id": "hS98",
+     "id": "hS9a",
      "start": 192,
      "end": 200,
      "term": "t_teacher"
     },
     {
-     "id": "hS9a",
+     "id": "hS9c",
      "start": 204,
      "end": 212,
      "term": "t_student"
     },
     {
-     "id": "hSa8",
+     "id": "hSaa",
      "start": 219,
      "end": 223,
      "term": "t_user"
     },
     {
-     "id": "hSa9",
+     "id": "hSab",
      "start": 276,
      "end": 280,
      "term": "t_user"
     },
     {
-     "id": "hS99",
+     "id": "hS9b",
      "start": 483,
      "end": 491,
      "term": "t_teacher"
     },
     {
-     "id": "hS9r",
+     "id": "hS9t",
      "start": 539,
      "end": 545,
      "term": "t_student"
     },
     {
-     "id": "hS9f",
+     "id": "hS9h",
      "start": 639,
      "end": 646,
      "term": "t_teacher"
     },
     {
-     "id": "hS8w",
+     "id": "hS8y",
      "start": 688,
      "end": 703,
      "term": "t_vclass"
     },
     {
-     "id": "hS9v",
+     "id": "hS9x",
      "start": 778,
      "end": 783,
      "term": "t_vclass"
     },
     {
-     "id": "hS9g",
+     "id": "hS9i",
      "start": 877,
      "end": 884,
      "term": "t_teacher"
     },
     {
-     "id": "hS9b",
+     "id": "hS9d",
      "start": 903,
      "end": 911,
      "term": "t_student"
     },
     {
-     "id": "hS9h",
+     "id": "hS9j",
      "start": 917,
      "end": 924,
      "term": "t_teacher"
     },
     {
-     "id": "hS9w",
+     "id": "hS9y",
      "start": 971,
      "end": 976,
      "term": "t_vclass"
     },
     {
-     "id": "hS9c",
+     "id": "hS9e",
      "start": 1000,
      "end": 1008,
      "term": "t_student"
     },
     {
-     "id": "hS8z",
+     "id": "hS91",
      "start": 1075,
      "end": 1086,
      "term": "t_game"
     },
     {
-     "id": "hS9s",
+     "id": "hS9u",
      "start": 1133,
      "end": 1139,
      "term": "t_topic"
     },
     {
-     "id": "hS94",
+     "id": "hS96",
      "start": 1225,
      "end": 1235,
      "term": "t_game"
     },
     {
-     "id": "hSa5",
+     "id": "hSa7",
      "start": 1346,
      "end": 1351,
      "term": "t_coin"
     },
     {
-     "id": "hSaa",
+     "id": "hSac",
      "start": 1381,
      "end": 1385,
      "term": "t_game"
     },
     {
-     "id": "hSa2",
+     "id": "hSa4",
      "start": 1415,
      "end": 1420,
      "term": "t_game"
     },
     {
-     "id": "hS9q",
+     "id": "hS9s",
      "start": 1425,
      "end": 1432,
      "term": "t_premium"
     },
     {
-     "id": "hSa3",
+     "id": "hSa5",
      "start": 1515,
      "end": 1520,
      "term": "t_game"
     },
     {
-     "id": "hS95",
+     "id": "hS97",
      "start": 1555,
      "end": 1565,
      "term": "t_game"
     },
     {
-     "id": "hS90",
+     "id": "hS92",
      "start": 1597,
      "end": 1608,
      "term": "t_game"
     },
     {
-     "id": "hS9i",
+     "id": "hS9k",
      "start": 1678,
      "end": 1685,
      "term": "t_teacher"
     },
     {
-     "id": "hS91",
+     "id": "hS93",
      "start": 1709,
      "end": 1720,
      "term": "t_game"
     },
     {
-     "id": "hS8x",
+     "id": "hS8z",
      "start": 1772,
      "end": 1787,
      "term": "t_vclass"
     },
     {
-     "id": "hSab",
+     "id": "hSad",
      "start": 1811,
      "end": 1815,
      "term": "t_game"
     },
     {
-     "id": "hS9x",
+     "id": "hS9z",
      "start": 1833,
      "end": 1838,
      "term": "t_vclass"
     },
     {
-     "id": "hS9l",
+     "id": "hS9n",
      "start": 1852,
      "end": 1859,
      "term": "t_student"
     },
     {
-     "id": "hS9p",
+     "id": "hS9r",
      "start": 1874,
      "end": 1881,
      "term": "t_vclass"
     },
     {
-     "id": "hS9y",
+     "id": "hSa0",
      "start": 1990,
      "end": 1995,
      "term": "t_vclass"
     },
     {
-     "id": "hS9u",
+     "id": "hS9w",
      "start": 2000,
      "end": 2005,
      "term": "t_student"
     },
     {
-     "id": "hS92",
+     "id": "hS94",
      "start": 2029,
      "end": 2040,
      "term": "t_game"
     },
     {
-     "id": "hS9j",
+     "id": "hS9l",
      "start": 2057,
      "end": 2064,
      "term": "t_teacher"
     },
     {
-     "id": "hS96",
+     "id": "hS98",
      "start": 2079,
      "end": 2089,
      "term": "t_game"
     },
     {
-     "id": "hS9m",
+     "id": "hS9o",
      "start": 2095,
      "end": 2102,
      "term": "t_student"
     },
     {
-     "id": "hSa6",
+     "id": "hSa8",
      "start": 2112,
      "end": 2117,
      "term": "t_coin"
     },
     {
-     "id": "hSaf",
+     "id": "hSah",
      "start": 2181,
      "end": 2185,
      "term": "t_coin"
     },
     {
-     "id": "hSag",
+     "id": "hSai",
      "start": 2255,
      "end": 2259,
      "term": "t_coin"
     },
     {
-     "id": "hS9n",
+     "id": "hS9p",
      "start": 2295,
      "end": 2302,
      "term": "t_student"
     },
     {
-     "id": "hSac",
+     "id": "hSae",
      "start": 2308,
      "end": 2312,
      "term": "t_game"
     },
     {
-     "id": "hS9z",
+     "id": "hSa1",
      "start": 2318,
      "end": 2323,
      "term": "t_vclass"
     },
     {
-     "id": "hSad",
+     "id": "hSaf",
      "start": 2337,
      "end": 2341,
      "term": "t_game"
     },
     {
-     "id": "hS9d",
+     "id": "hS9f",
      "start": 2428,
      "end": 2436,
      "term": "t_student"
     },
     {
-     "id": "hS93",
+     "id": "hS95",
      "start": 2468,
      "end": 2479,
      "term": "t_game"
     },
     {
-     "id": "hSa7",
+     "id": "hSa9",
      "start": 2569,
      "end": 2574,
      "term": "t_coin"
     },
     {
-     "id": "hS9o",
+     "id": "hS9q",
      "start": 2590,
      "end": 2597,
      "term": "t_student"
     },
     {
-     "id": "hS97",
+     "id": "hS99",
      "start": 2606,
      "end": 2616,
      "term": "t_game"
     },
     {
-     "id": "hSa0",
+     "id": "hSa2",
      "start": 2622,
      "end": 2627,
      "term": "t_vclass"
     },
     {
-     "id": "hSae",
+     "id": "hSag",
      "start": 2671,
      "end": 2675,
      "term": "t_game"
     },
     {
-     "id": "hSa4",
+     "id": "hSa6",
      "start": 2716,
      "end": 2721,
      "term": "t_game"
     },
     {
-     "id": "hSa1",
+     "id": "hSa3",
      "start": 2729,
      "end": 2734,
      "term": "t_vclass"
     },
     {
-     "id": "hS9k",
+     "id": "hS9m",
      "start": 2746,
      "end": 2753,
      "term": "t_teacher"
     },
     {
-     "id": "hS9e",
+     "id": "hS9g",
      "start": 2775,
      "end": 2783,
      "term": "t_student"
@@ -14859,456 +14821,456 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cSnv",
+     "id": "cSnx",
      "name": "username",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSnx",
+     "id": "cSnz",
      "name": "email",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSnz",
+     "id": "cSo1",
      "name": "password",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSo1",
+     "id": "cSo3",
      "name": "first_name",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSo3",
+     "id": "cSo5",
      "name": "last_name",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSo5",
+     "id": "cSo7",
      "name": "birth_date",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSo7",
+     "id": "cSo9",
      "name": "address",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSo9",
+     "id": "cSob",
      "name": "street",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSob",
+     "id": "cSod",
      "name": "house_number",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSod",
+     "id": "cSof",
      "name": "postcode",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSof",
+     "id": "cSoh",
      "name": "city",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSoh",
+     "id": "cSoj",
      "name": "phone",
      "owner": "t_teacher",
      "synonyms": "phone number"
     },
     {
-     "id": "cSoj",
+     "id": "cSol",
      "name": "tax_code",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSol",
+     "id": "cSon",
      "name": "age",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSon",
+     "id": "cSop",
      "name": "parent_email",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSop",
-     "name": "name",
-     "owner": "t_vclass",
-     "synonyms": ""
-    },
-    {
      "id": "cSor",
-     "name": "subject",
+     "name": "name",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSot",
-     "name": "creation_date",
+     "name": "subject",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSov",
-     "name": "enrolment_code",
+     "name": "creation_date",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSox",
-     "name": "enrolled_count",
+     "name": "enrolment_code",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSoz",
+     "name": "enrolled_count",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSp1",
      "name": "name",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSp1",
+     "id": "cSp3",
      "name": "description",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSp3",
+     "id": "cSp5",
      "name": "code",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSp5",
+     "id": "cSp7",
      "name": "title",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSp7",
+     "id": "cSp9",
      "name": "short_description",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSp9",
+     "id": "cSpb",
      "name": "long_description",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpb",
+     "id": "cSpd",
      "name": "max_coins",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpd",
+     "id": "cSpf",
      "name": "image",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpf",
+     "id": "cSph",
      "name": "licence_cost",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSph",
+     "id": "cSpj",
      "name": "expiry_date",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSpj",
-     "name": "added_on",
-     "owner": "r_incl",
-     "synonyms": ""
-    },
-    {
      "id": "cSpl",
-     "name": "enrolment_date",
-     "owner": "r_enrol",
+     "name": "added_on",
+     "owner": "__rel",
      "synonyms": ""
     },
     {
      "id": "cSpn",
+     "name": "enrolment_date",
+     "owner": "__rel",
+     "synonyms": ""
+    },
+    {
+     "id": "cSpp",
      "name": "milestone_number",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSpp",
+     "id": "cSpr",
      "name": "collected_at",
      "owner": "t_coin",
      "synonyms": "date and time"
     },
     {
-     "id": "cSpr",
+     "id": "cSpt",
      "name": "id",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSps",
+     "id": "cSpu",
      "name": "score",
-     "owner": "r_feedback",
+     "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSpu",
+     "id": "cSpw",
      "name": "comment",
-     "owner": "r_feedback",
+     "owner": "__rel",
      "synonyms": ""
     }
    ],
    "attrMarks": [
     {
-     "id": "mSnw",
+     "id": "mSny",
      "start": 305,
      "end": 313,
-     "attr": "cSnv"
-    },
-    {
-     "id": "mSny",
-     "start": 322,
-     "end": 327,
      "attr": "cSnx"
     },
     {
      "id": "mSo0",
-     "start": 346,
-     "end": 354,
+     "start": 322,
+     "end": 327,
      "attr": "cSnz"
     },
     {
      "id": "mSo2",
-     "start": 360,
-     "end": 370,
+     "start": 346,
+     "end": 354,
      "attr": "cSo1"
     },
     {
      "id": "mSo4",
-     "start": 376,
-     "end": 385,
+     "start": 360,
+     "end": 370,
      "attr": "cSo3"
     },
     {
      "id": "mSo6",
-     "start": 391,
-     "end": 404,
+     "start": 376,
+     "end": 385,
      "attr": "cSo5"
     },
     {
      "id": "mSo8",
-     "start": 413,
-     "end": 425,
+     "start": 391,
+     "end": 404,
      "attr": "cSo7"
     },
     {
      "id": "mSoa",
-     "start": 438,
-     "end": 444,
+     "start": 413,
+     "end": 425,
      "attr": "cSo9"
     },
     {
      "id": "mSoc",
-     "start": 446,
-     "end": 458,
+     "start": 438,
+     "end": 444,
      "attr": "cSob"
     },
     {
      "id": "mSoe",
-     "start": 460,
-     "end": 468,
+     "start": 446,
+     "end": 458,
      "attr": "cSod"
     },
     {
      "id": "mSog",
-     "start": 473,
-     "end": 477,
+     "start": 460,
+     "end": 468,
      "attr": "cSof"
     },
     {
      "id": "mSoi",
-     "start": 504,
-     "end": 517,
+     "start": 473,
+     "end": 477,
      "attr": "cSoh"
     },
     {
      "id": "mSok",
-     "start": 571,
-     "end": 579,
+     "start": 504,
+     "end": 517,
      "attr": "cSoj"
     },
     {
      "id": "mSom",
-     "start": 585,
-     "end": 588,
+     "start": 571,
+     "end": 579,
      "attr": "cSol"
     },
     {
      "id": "mSoo",
-     "start": 615,
-     "end": 632,
+     "start": 585,
+     "end": 588,
      "attr": "cSon"
     },
     {
      "id": "mSoq",
-     "start": 726,
-     "end": 730,
+     "start": 615,
+     "end": 632,
      "attr": "cSop"
     },
     {
      "id": "mSos",
-     "start": 737,
-     "end": 744,
+     "start": 726,
+     "end": 730,
      "attr": "cSor"
     },
     {
      "id": "mSou",
-     "start": 813,
-     "end": 826,
+     "start": 737,
+     "end": 744,
      "attr": "cSot"
     },
     {
      "id": "mSow",
-     "start": 835,
-     "end": 849,
+     "start": 813,
+     "end": 826,
      "attr": "cSov"
     },
     {
      "id": "mSoy",
-     "start": 981,
-     "end": 1008,
+     "start": 835,
+     "end": 849,
      "attr": "cSox"
     },
     {
      "id": "mSp0",
-     "start": 1190,
-     "end": 1194,
+     "start": 981,
+     "end": 1008,
      "attr": "cSoz"
     },
     {
      "id": "mSp2",
-     "start": 1201,
-     "end": 1218,
+     "start": 1190,
+     "end": 1194,
      "attr": "cSp1"
     },
     {
      "id": "mSp4",
-     "start": 1242,
-     "end": 1246,
+     "start": 1201,
+     "end": 1218,
      "attr": "cSp3"
     },
     {
      "id": "mSp6",
-     "start": 1250,
-     "end": 1255,
+     "start": 1242,
+     "end": 1246,
      "attr": "cSp5"
     },
     {
      "id": "mSp8",
-     "start": 1259,
-     "end": 1276,
+     "start": 1250,
+     "end": 1255,
      "attr": "cSp7"
     },
     {
      "id": "mSpa",
-     "start": 1306,
-     "end": 1322,
+     "start": 1259,
+     "end": 1276,
      "attr": "cSp9"
     },
     {
      "id": "mSpc",
-     "start": 1328,
-     "end": 1351,
+     "start": 1306,
+     "end": 1322,
      "attr": "cSpb"
     },
     {
      "id": "mSpe",
-     "start": 1402,
-     "end": 1408,
+     "start": 1328,
+     "end": 1351,
      "attr": "cSpd"
     },
     {
      "id": "mSpg",
-     "start": 1448,
-     "end": 1467,
+     "start": 1402,
+     "end": 1408,
      "attr": "cSpf"
     },
     {
      "id": "mSpi",
-     "start": 1476,
-     "end": 1487,
+     "start": 1448,
+     "end": 1467,
      "attr": "cSph"
     },
     {
      "id": "mSpk",
-     "start": 1793,
-     "end": 1838,
+     "start": 1476,
+     "end": 1487,
      "attr": "cSpj"
     },
     {
      "id": "mSpm",
-     "start": 1952,
-     "end": 1966,
+     "start": 1793,
+     "end": 1838,
      "attr": "cSpl"
     },
     {
      "id": "mSpo",
-     "start": 2358,
-     "end": 2389,
+     "start": 1952,
+     "end": 1966,
      "attr": "cSpn"
     },
     {
      "id": "mSpq",
-     "start": 2399,
-     "end": 2426,
+     "start": 2358,
+     "end": 2389,
      "attr": "cSpp"
     },
     {
-     "id": "mSpt",
-     "start": 2491,
-     "end": 2496,
-     "attr": "cSps"
+     "id": "mSps",
+     "start": 2399,
+     "end": 2426,
+     "attr": "cSpr"
     },
     {
      "id": "mSpv",
+     "start": 2491,
+     "end": 2496,
+     "attr": "cSpu"
+    },
+    {
+     "id": "mSpx",
      "start": 2515,
      "end": 2522,
-     "attr": "cSpu"
+     "attr": "cSpw"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eSas",
+      "id": "eSau",
       "name": "User",
       "x": 260,
       "y": 20,
       "attrs": [
        {
-        "id": "aSah",
+        "id": "aSaj",
         "name": "username",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -15318,7 +15280,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSai",
+        "id": "aSak",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "LIKE '%@%'",
@@ -15328,7 +15290,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSaj",
+        "id": "aSal",
         "name": "password",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -15338,7 +15300,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSak",
+        "id": "aSam",
         "name": "first_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -15348,7 +15310,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSal",
+        "id": "aSan",
         "name": "last_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -15358,7 +15320,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSam",
+        "id": "aSao",
         "name": "birth_date",
         "type": "DATE",
         "constraint": "",
@@ -15368,7 +15330,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSar",
+        "id": "aSat",
         "name": "address",
         "type": "",
         "constraint": "",
@@ -15377,7 +15339,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aSan",
+          "id": "aSap",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -15387,7 +15349,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSao",
+          "id": "aSaq",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -15397,7 +15359,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSap",
+          "id": "aSar",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -15407,7 +15369,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSaq",
+          "id": "aSas",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -15421,13 +15383,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSau",
+      "id": "eSaw",
       "name": "Teacher",
       "x": 60,
       "y": 370,
       "attrs": [
        {
-        "id": "aSat",
+        "id": "aSav",
         "name": "phone",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -15439,13 +15401,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSay",
+      "id": "eSb0",
       "name": "Student",
       "x": 400,
       "y": 370,
       "attrs": [
        {
-        "id": "aSav",
+        "id": "aSax",
         "name": "tax_code",
         "type": "CHAR(16)",
         "constraint": "",
@@ -15455,7 +15417,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSaw",
+        "id": "aSay",
         "name": "age",
         "type": "INT",
         "constraint": "BETWEEN 10 AND 25",
@@ -15465,7 +15427,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSax",
+        "id": "aSaz",
         "name": "parent_email",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -15477,13 +15439,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSb4",
+      "id": "eSb6",
       "name": "Virtual class",
       "x": 40,
       "y": 620,
       "attrs": [
        {
-        "id": "aSaz",
+        "id": "aSb1",
         "name": "enrolment_code",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -15493,7 +15455,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb0",
+        "id": "aSb2",
         "name": "name",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -15503,7 +15465,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb1",
+        "id": "aSb3",
         "name": "subject",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -15513,7 +15475,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb2",
+        "id": "aSb4",
         "name": "creation_date",
         "type": "DATE",
         "constraint": "",
@@ -15523,7 +15485,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb3",
+        "id": "aSb5",
         "name": "enrolled_count",
         "type": "INT",
         "constraint": ">= 0",
@@ -15535,13 +15497,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSb8",
+      "id": "eSba",
       "name": "Coin",
       "x": 290,
       "y": 780,
       "attrs": [
        {
-        "id": "aSb5",
+        "id": "aSb7",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -15551,7 +15513,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb6",
+        "id": "aSb8",
         "name": "milestone_number",
         "type": "INT",
         "constraint": "> 0",
@@ -15561,7 +15523,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb7",
+        "id": "aSb9",
         "name": "collected_at",
         "type": "DATETIME",
         "constraint": "",
@@ -15573,13 +15535,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbf",
+      "id": "eSbh",
       "name": "Video game",
       "x": 840,
       "y": 460,
       "attrs": [
        {
-        "id": "aSb9",
+        "id": "aSbb",
         "name": "code",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -15589,7 +15551,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSba",
+        "id": "aSbc",
         "name": "title",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -15599,7 +15561,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbb",
+        "id": "aSbd",
         "name": "short_description",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -15609,7 +15571,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbc",
+        "id": "aSbe",
         "name": "long_description",
         "type": "TEXT",
         "constraint": "",
@@ -15619,7 +15581,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbd",
+        "id": "aSbf",
         "name": "max_coins",
         "type": "INT",
         "constraint": "> 0",
@@ -15629,7 +15591,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbe",
+        "id": "aSbg",
         "name": "image",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -15641,13 +15603,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbi",
+      "id": "eSbk",
       "name": "Premium",
       "x": 850,
       "y": 760,
       "attrs": [
        {
-        "id": "aSbg",
+        "id": "aSbi",
         "name": "licence_cost",
         "type": "DECIMAL(8,2)",
         "constraint": ">= 0",
@@ -15657,7 +15619,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbh",
+        "id": "aSbj",
         "name": "expiry_date",
         "type": "DATE",
         "constraint": "",
@@ -15669,13 +15631,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbl",
+      "id": "eSbn",
       "name": "Topic",
       "x": 1180,
       "y": 480,
       "attrs": [
        {
-        "id": "aSbj",
+        "id": "aSbl",
         "name": "name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -15685,7 +15647,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbk",
+        "id": "aSbm",
         "name": "description",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -15699,35 +15661,35 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gSbm",
-      "parent": "eSas",
+      "id": "gSbo",
+      "parent": "eSau",
       "children": [
-       "eSau",
-       "eSay"
+       "eSaw",
+       "eSb0"
       ],
       "total": true
      },
      {
-      "id": "gSbn",
-      "parent": "eSbf",
+      "id": "gSbp",
+      "parent": "eSbh",
       "children": [
-       "eSbi"
+       "eSbk"
       ],
       "total": false
      }
     ],
     "relationships": [
      {
-      "id": "rSbo",
+      "id": "rSbq",
       "name": "creation",
       "ends": [
        {
-        "entity": "eSau",
+        "entity": "eSaw",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSb4",
+        "entity": "eSb6",
         "min": 1,
         "max": "1"
        }
@@ -15735,23 +15697,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSbq",
+      "id": "rSbs",
       "name": "enrolment",
       "ends": [
        {
-        "entity": "eSay",
+        "entity": "eSb0",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSb4",
+        "entity": "eSb6",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSbp",
+        "id": "aSbr",
         "name": "enrolment_date",
         "type": "DATE",
         "constraint": "",
@@ -15763,23 +15725,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSbs",
+      "id": "rSbu",
       "name": "inclusion",
       "ends": [
        {
-        "entity": "eSb4",
+        "entity": "eSb6",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbf",
+        "entity": "eSbh",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSbr",
+        "id": "aSbt",
         "name": "added_on",
         "type": "DATE",
         "constraint": "",
@@ -15791,16 +15753,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSbt",
+      "id": "rSbv",
       "name": "classification",
       "ends": [
        {
-        "entity": "eSbf",
+        "entity": "eSbh",
         "min": 1,
         "max": "N"
        },
        {
-        "entity": "eSbl",
+        "entity": "eSbn",
         "min": 0,
         "max": "N"
        }
@@ -15808,16 +15770,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSbu",
+      "id": "rSbw",
       "name": "prerequisite",
       "ends": [
        {
-        "entity": "eSbf",
+        "entity": "eSbh",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbf",
+        "entity": "eSbh",
         "min": 0,
         "max": "N"
        }
@@ -15825,23 +15787,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSbx",
+      "id": "rSbz",
       "name": "feedback",
       "ends": [
        {
-        "entity": "eSay",
+        "entity": "eSb0",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbf",
+        "entity": "eSbh",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSbv",
+        "id": "aSbx",
         "name": "score",
         "type": "INT",
         "constraint": "BETWEEN 1 AND 5",
@@ -15851,7 +15813,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbw",
+        "id": "aSby",
         "name": "comment",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -15863,16 +15825,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSby",
+      "id": "rSc0",
       "name": "collection",
       "ends": [
        {
-        "entity": "eSay",
+        "entity": "eSb0",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSb8",
+        "entity": "eSba",
         "min": 1,
         "max": "1"
        }
@@ -15880,16 +15842,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSbz",
+      "id": "rSc1",
       "name": "award",
       "ends": [
        {
-        "entity": "eSb8",
+        "entity": "eSba",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSbf",
+        "entity": "eSbh",
         "min": 0,
         "max": "N"
        }
@@ -15897,16 +15859,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSc0",
+      "id": "rSc2",
       "name": "context",
       "ends": [
        {
-        "entity": "eSb8",
+        "entity": "eSba",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSb4",
+        "entity": "eSb6",
         "min": 0,
         "max": "N"
        }
@@ -15920,13 +15882,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSas",
+        "id": "eSau",
         "name": "User",
         "x": 260,
         "y": 20,
         "attrs": [
          {
-          "id": "aSah",
+          "id": "aSaj",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -15936,7 +15898,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSai",
+          "id": "aSak",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -15946,7 +15908,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSaj",
+          "id": "aSal",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -15956,7 +15918,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSak",
+          "id": "aSam",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -15966,7 +15928,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSal",
+          "id": "aSan",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -15976,7 +15938,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSam",
+          "id": "aSao",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -15986,7 +15948,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSar",
+          "id": "aSat",
           "name": "address",
           "type": "",
           "constraint": "",
@@ -15995,7 +15957,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aSan",
+            "id": "aSap",
             "name": "street",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -16005,7 +15967,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSao",
+            "id": "aSaq",
             "name": "house_number",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -16015,7 +15977,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSap",
+            "id": "aSar",
             "name": "postcode",
             "type": "CHAR(5)",
             "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -16025,7 +15987,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSaq",
+            "id": "aSas",
             "name": "city",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -16039,13 +16001,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSau",
+        "id": "eSaw",
         "name": "Teacher",
         "x": 60,
         "y": 370,
         "attrs": [
          {
-          "id": "aSat",
+          "id": "aSav",
           "name": "phone",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -16057,13 +16019,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSay",
+        "id": "eSb0",
         "name": "Student",
         "x": 400,
         "y": 370,
         "attrs": [
          {
-          "id": "aSav",
+          "id": "aSax",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -16073,7 +16035,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSaw",
+          "id": "aSay",
           "name": "age",
           "type": "INT",
           "constraint": "BETWEEN 10 AND 25",
@@ -16085,7 +16047,7 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aSax",
+          "id": "aSaz",
           "name": "parent_email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -16097,13 +16059,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb4",
+        "id": "eSb6",
         "name": "Virtual class",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSaz",
+          "id": "aSb1",
           "name": "enrolment_code",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -16113,7 +16075,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb0",
+          "id": "aSb2",
           "name": "name",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -16123,7 +16085,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb1",
+          "id": "aSb3",
           "name": "subject",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -16133,7 +16095,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb2",
+          "id": "aSb4",
           "name": "creation_date",
           "type": "DATE",
           "constraint": "",
@@ -16143,7 +16105,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb3",
+          "id": "aSb5",
           "name": "enrolled_count",
           "type": "INT",
           "constraint": ">= 0",
@@ -16157,13 +16119,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb8",
+        "id": "eSba",
         "name": "Coin",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSb5",
+          "id": "aSb7",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -16173,7 +16135,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb6",
+          "id": "aSb8",
           "name": "milestone_number",
           "type": "INT",
           "constraint": "> 0",
@@ -16183,7 +16145,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb7",
+          "id": "aSb9",
           "name": "collected_at",
           "type": "DATETIME",
           "constraint": "",
@@ -16195,13 +16157,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbf",
+        "id": "eSbh",
         "name": "Video game",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSb9",
+          "id": "aSbb",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -16211,7 +16173,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSba",
+          "id": "aSbc",
           "name": "title",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -16221,7 +16183,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbb",
+          "id": "aSbd",
           "name": "short_description",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -16231,7 +16193,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbc",
+          "id": "aSbe",
           "name": "long_description",
           "type": "TEXT",
           "constraint": "",
@@ -16241,7 +16203,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbd",
+          "id": "aSbf",
           "name": "max_coins",
           "type": "INT",
           "constraint": "> 0",
@@ -16251,7 +16213,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbe",
+          "id": "aSbg",
           "name": "image",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -16263,13 +16225,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbi",
+        "id": "eSbk",
         "name": "Premium",
         "x": 850,
         "y": 760,
         "attrs": [
          {
-          "id": "aSbg",
+          "id": "aSbi",
           "name": "licence_cost",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -16279,7 +16241,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbh",
+          "id": "aSbj",
           "name": "expiry_date",
           "type": "DATE",
           "constraint": "",
@@ -16291,13 +16253,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbl",
+        "id": "eSbn",
         "name": "Topic",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSbj",
+          "id": "aSbl",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -16307,7 +16269,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbk",
+          "id": "aSbm",
           "name": "description",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -16321,35 +16283,35 @@ window.ERT_TRACES = [
       ],
       "generalizations": [
        {
-        "id": "gSbm",
-        "parent": "eSas",
+        "id": "gSbo",
+        "parent": "eSau",
         "children": [
-         "eSau",
-         "eSay"
+         "eSaw",
+         "eSb0"
         ],
         "total": true
        },
        {
-        "id": "gSbn",
-        "parent": "eSbf",
+        "id": "gSbp",
+        "parent": "eSbh",
         "children": [
-         "eSbi"
+         "eSbk"
         ],
         "total": false
        }
       ],
       "relationships": [
        {
-        "id": "rSbo",
+        "id": "rSbq",
         "name": "creation",
         "ends": [
          {
-          "entity": "eSau",
+          "entity": "eSaw",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 1,
           "max": "1"
          }
@@ -16357,23 +16319,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbq",
+        "id": "rSbs",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbp",
+          "id": "aSbr",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -16385,23 +16347,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbs",
+        "id": "rSbu",
         "name": "inclusion",
         "ends": [
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbr",
+          "id": "aSbt",
           "name": "added_on",
           "type": "DATE",
           "constraint": "",
@@ -16413,16 +16375,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbt",
+        "id": "rSbv",
         "name": "classification",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSbl",
+          "entity": "eSbn",
           "min": 0,
           "max": "N"
          }
@@ -16430,16 +16392,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbu",
+        "id": "rSbw",
         "name": "prerequisite",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -16447,23 +16409,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbx",
+        "id": "rSbz",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbv",
+          "id": "aSbx",
           "name": "score",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -16473,7 +16435,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbw",
+          "id": "aSby",
           "name": "comment",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -16485,16 +16447,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSby",
+        "id": "rSc0",
         "name": "collection",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          }
@@ -16502,16 +16464,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbz",
+        "id": "rSc1",
         "name": "award",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -16519,16 +16481,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSc0",
+        "id": "rSc2",
         "name": "context",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
@@ -16538,21 +16500,21 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aSaw": "Derivable from birth_date (attribute of the same entity). Removed: the age changes every year, the date of birth is stable.",
-      "aSb3": "Derivable by counting the occurrences of «enrolment». Kept: the «teacher's home page» operation uses it very many times, so it is better not to recompute it every time (more memory, less time)."
+      "aSay": "Derivable from birth_date (attribute of the same entity). Removed: the age changes every year, the date of birth is stable.",
+      "aSb5": "Derivable by counting the occurrences of «enrolment». Kept: the «teacher's home page» operation uses it very many times, so it is better not to recompute it every time (more memory, less time)."
      }
     },
     "L2": {
      "model": {
       "entities": [
        {
-        "id": "eSau",
+        "id": "eSaw",
         "name": "Teacher",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSc1",
+          "id": "aSc3",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -16562,7 +16524,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc2",
+          "id": "aSc4",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -16572,29 +16534,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc3",
+          "id": "aSc5",
           "name": "password",
           "type": "VARCHAR(255)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSc4",
-          "name": "first_name",
-          "type": "VARCHAR(50)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSc5",
-          "name": "last_name",
-          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -16603,115 +16545,6 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSc6",
-          "name": "birth_date",
-          "type": "DATE",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSc7",
-          "name": "address",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": [
-           {
-            "id": "aSc8",
-            "name": "street",
-            "type": "VARCHAR(100)",
-            "constraint": "",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           },
-           {
-            "id": "aSc9",
-            "name": "house_number",
-            "type": "VARCHAR(10)",
-            "constraint": "",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           },
-           {
-            "id": "aSca",
-            "name": "postcode",
-            "type": "CHAR(5)",
-            "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           },
-           {
-            "id": "aScb",
-            "name": "city",
-            "type": "VARCHAR(50)",
-            "constraint": "",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           }
-          ]
-         },
-         {
-          "id": "aSat",
-          "name": "phone",
-          "type": "VARCHAR(15)",
-          "constraint": "",
-          "min": 1,
-          "max": "N",
-          "ident": 0,
-          "sub": []
-         }
-        ]
-       },
-       {
-        "id": "eSay",
-        "name": "Student",
-        "x": 400,
-        "y": 260,
-        "attrs": [
-         {
-          "id": "aScc",
-          "name": "username",
-          "type": "VARCHAR(30)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 1,
-          "sub": []
-         },
-         {
-          "id": "aScd",
-          "name": "email",
-          "type": "VARCHAR(100)",
-          "constraint": "LIKE '%@%'",
-          "min": 1,
-          "max": "1",
-          "ident": 2,
-          "sub": []
-         },
-         {
-          "id": "aSce",
-          "name": "password",
-          "type": "VARCHAR(255)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aScf",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -16721,7 +16554,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScg",
+          "id": "aSc7",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -16731,7 +16564,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSch",
+          "id": "aSc8",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -16741,7 +16574,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSci",
+          "id": "aSc9",
           "name": "address",
           "type": "",
           "constraint": "",
@@ -16750,7 +16583,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aScj",
+            "id": "aSca",
             "name": "street",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -16760,7 +16593,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSck",
+            "id": "aScb",
             "name": "house_number",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -16770,7 +16603,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aScl",
+            "id": "aScc",
             "name": "postcode",
             "type": "CHAR(5)",
             "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -16780,7 +16613,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aScm",
+            "id": "aScd",
             "name": "city",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -16793,6 +16626,135 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSav",
+          "name": "phone",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "N",
+          "ident": 0,
+          "sub": []
+         }
+        ]
+       },
+       {
+        "id": "eSb0",
+        "name": "Student",
+        "x": 400,
+        "y": 260,
+        "attrs": [
+         {
+          "id": "aSce",
+          "name": "username",
+          "type": "VARCHAR(30)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 1,
+          "sub": []
+         },
+         {
+          "id": "aScf",
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "constraint": "LIKE '%@%'",
+          "min": 1,
+          "max": "1",
+          "ident": 2,
+          "sub": []
+         },
+         {
+          "id": "aScg",
+          "name": "password",
+          "type": "VARCHAR(255)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSch",
+          "name": "first_name",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSci",
+          "name": "last_name",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aScj",
+          "name": "birth_date",
+          "type": "DATE",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSck",
+          "name": "address",
+          "type": "",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": [
+           {
+            "id": "aScl",
+            "name": "street",
+            "type": "VARCHAR(100)",
+            "constraint": "",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           },
+           {
+            "id": "aScm",
+            "name": "house_number",
+            "type": "VARCHAR(10)",
+            "constraint": "",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           },
+           {
+            "id": "aScn",
+            "name": "postcode",
+            "type": "CHAR(5)",
+            "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           },
+           {
+            "id": "aSco",
+            "name": "city",
+            "type": "VARCHAR(50)",
+            "constraint": "",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           }
+          ]
+         },
+         {
+          "id": "aSax",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -16802,7 +16764,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSax",
+          "id": "aSaz",
           "name": "parent_email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -16814,13 +16776,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb4",
+        "id": "eSb6",
         "name": "Virtual class",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSaz",
+          "id": "aSb1",
           "name": "enrolment_code",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -16830,7 +16792,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb0",
+          "id": "aSb2",
           "name": "name",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -16840,7 +16802,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb1",
+          "id": "aSb3",
           "name": "subject",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -16850,7 +16812,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb2",
+          "id": "aSb4",
           "name": "creation_date",
           "type": "DATE",
           "constraint": "",
@@ -16860,7 +16822,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb3",
+          "id": "aSb5",
           "name": "enrolled_count",
           "type": "INT",
           "constraint": ">= 0",
@@ -16873,13 +16835,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb8",
+        "id": "eSba",
         "name": "Coin",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSb5",
+          "id": "aSb7",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -16889,7 +16851,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb6",
+          "id": "aSb8",
           "name": "milestone_number",
           "type": "INT",
           "constraint": "> 0",
@@ -16899,7 +16861,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb7",
+          "id": "aSb9",
           "name": "collected_at",
           "type": "DATETIME",
           "constraint": "",
@@ -16911,13 +16873,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbf",
+        "id": "eSbh",
         "name": "Video game",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSb9",
+          "id": "aSbb",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -16927,7 +16889,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSba",
+          "id": "aSbc",
           "name": "title",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -16937,7 +16899,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbb",
+          "id": "aSbd",
           "name": "short_description",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -16947,7 +16909,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbc",
+          "id": "aSbe",
           "name": "long_description",
           "type": "TEXT",
           "constraint": "",
@@ -16957,7 +16919,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbd",
+          "id": "aSbf",
           "name": "max_coins",
           "type": "INT",
           "constraint": "> 0",
@@ -16967,7 +16929,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbe",
+          "id": "aSbg",
           "name": "image",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -16977,7 +16939,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScn",
+          "id": "aScp",
           "name": "licence_cost",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -16988,7 +16950,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSco",
+          "id": "aScq",
           "name": "expiry_date",
           "type": "DATE",
           "constraint": "",
@@ -16999,7 +16961,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aScp",
+          "id": "aScr",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'video_game')",
@@ -17012,13 +16974,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbl",
+        "id": "eSbn",
         "name": "Topic",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSbj",
+          "id": "aSbl",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17028,7 +16990,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbk",
+          "id": "aSbm",
           "name": "description",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -17043,16 +17005,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSbo",
+        "id": "rSbq",
         "name": "creation",
         "ends": [
          {
-          "entity": "eSau",
+          "entity": "eSaw",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 1,
           "max": "1"
          }
@@ -17060,23 +17022,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbq",
+        "id": "rSbs",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbp",
+          "id": "aSbr",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -17088,23 +17050,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbs",
+        "id": "rSbu",
         "name": "inclusion",
         "ends": [
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbr",
+          "id": "aSbt",
           "name": "added_on",
           "type": "DATE",
           "constraint": "",
@@ -17116,16 +17078,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbt",
+        "id": "rSbv",
         "name": "classification",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSbl",
+          "entity": "eSbn",
           "min": 0,
           "max": "N"
          }
@@ -17133,16 +17095,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbu",
+        "id": "rSbw",
         "name": "prerequisite",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -17150,23 +17112,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbx",
+        "id": "rSbz",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbv",
+          "id": "aSbx",
           "name": "score",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -17176,7 +17138,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbw",
+          "id": "aSby",
           "name": "comment",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -17188,16 +17150,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSby",
+        "id": "rSc0",
         "name": "collection",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          }
@@ -17205,16 +17167,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbz",
+        "id": "rSc1",
         "name": "award",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -17222,16 +17184,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSc0",
+        "id": "rSc2",
         "name": "context",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
@@ -17241,11 +17203,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "gSbm": {
+      "gSbo": {
        "s": "parent-into-children",
        "label": "User → Teacher, Student"
       },
-      "gSbn": {
+      "gSbp": {
        "s": "children-into-parent",
        "label": "Video game → Premium"
       }
@@ -17255,13 +17217,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSau",
+        "id": "eSaw",
         "name": "Teacher",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSc1",
+          "id": "aSc3",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -17271,7 +17233,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc2",
+          "id": "aSc4",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -17281,7 +17243,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc3",
+          "id": "aSc5",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -17291,7 +17253,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc4",
+          "id": "aSc6",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17301,7 +17263,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc5",
+          "id": "aSc7",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17311,7 +17273,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc6",
+          "id": "aSc8",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -17321,7 +17283,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScq",
+          "id": "aScs",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -17331,7 +17293,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScr",
+          "id": "aSct",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -17341,7 +17303,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScs",
+          "id": "aScu",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -17351,7 +17313,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSct",
+          "id": "aScv",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17361,7 +17323,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSat",
+          "id": "aSav",
           "name": "phone",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -17373,13 +17335,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSay",
+        "id": "eSb0",
         "name": "Student",
         "x": 400,
         "y": 260,
         "attrs": [
          {
-          "id": "aScc",
+          "id": "aSce",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -17389,7 +17351,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScd",
+          "id": "aScf",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -17399,7 +17361,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSce",
+          "id": "aScg",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -17409,7 +17371,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScf",
+          "id": "aSch",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17419,7 +17381,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScg",
+          "id": "aSci",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17429,7 +17391,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSch",
+          "id": "aScj",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -17439,7 +17401,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScu",
+          "id": "aScw",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -17449,7 +17411,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScv",
+          "id": "aScx",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -17459,7 +17421,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScw",
+          "id": "aScy",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -17469,7 +17431,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScx",
+          "id": "aScz",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17479,7 +17441,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSav",
+          "id": "aSax",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -17489,7 +17451,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSax",
+          "id": "aSaz",
           "name": "parent_email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -17501,13 +17463,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb4",
+        "id": "eSb6",
         "name": "Virtual class",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSaz",
+          "id": "aSb1",
           "name": "enrolment_code",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -17517,7 +17479,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb0",
+          "id": "aSb2",
           "name": "name",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -17527,7 +17489,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb1",
+          "id": "aSb3",
           "name": "subject",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17537,7 +17499,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb2",
+          "id": "aSb4",
           "name": "creation_date",
           "type": "DATE",
           "constraint": "",
@@ -17547,7 +17509,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb3",
+          "id": "aSb5",
           "name": "enrolled_count",
           "type": "INT",
           "constraint": ">= 0",
@@ -17560,13 +17522,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb8",
+        "id": "eSba",
         "name": "Coin",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSb5",
+          "id": "aSb7",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -17576,7 +17538,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb6",
+          "id": "aSb8",
           "name": "milestone_number",
           "type": "INT",
           "constraint": "> 0",
@@ -17586,7 +17548,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb7",
+          "id": "aSb9",
           "name": "collected_at",
           "type": "DATETIME",
           "constraint": "",
@@ -17598,13 +17560,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbf",
+        "id": "eSbh",
         "name": "Video game",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSb9",
+          "id": "aSbb",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -17614,7 +17576,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSba",
+          "id": "aSbc",
           "name": "title",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -17624,7 +17586,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbb",
+          "id": "aSbd",
           "name": "short_description",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -17634,7 +17596,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbc",
+          "id": "aSbe",
           "name": "long_description",
           "type": "TEXT",
           "constraint": "",
@@ -17644,7 +17606,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbd",
+          "id": "aSbf",
           "name": "max_coins",
           "type": "INT",
           "constraint": "> 0",
@@ -17654,7 +17616,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbe",
+          "id": "aSbg",
           "name": "image",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -17664,7 +17626,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScn",
+          "id": "aScp",
           "name": "licence_cost",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -17675,7 +17637,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSco",
+          "id": "aScq",
           "name": "expiry_date",
           "type": "DATE",
           "constraint": "",
@@ -17686,7 +17648,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aScp",
+          "id": "aScr",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'video_game')",
@@ -17699,13 +17661,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbl",
+        "id": "eSbn",
         "name": "Topic",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSbj",
+          "id": "aSbl",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17715,7 +17677,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbk",
+          "id": "aSbm",
           "name": "description",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -17730,16 +17692,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSbo",
+        "id": "rSbq",
         "name": "creation",
         "ends": [
          {
-          "entity": "eSau",
+          "entity": "eSaw",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 1,
           "max": "1"
          }
@@ -17747,23 +17709,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbq",
+        "id": "rSbs",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbp",
+          "id": "aSbr",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -17775,23 +17737,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbs",
+        "id": "rSbu",
         "name": "inclusion",
         "ends": [
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbr",
+          "id": "aSbt",
           "name": "added_on",
           "type": "DATE",
           "constraint": "",
@@ -17803,16 +17765,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbt",
+        "id": "rSbv",
         "name": "classification",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSbl",
+          "entity": "eSbn",
           "min": 0,
           "max": "N"
          }
@@ -17820,16 +17782,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbu",
+        "id": "rSbw",
         "name": "prerequisite",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -17837,23 +17799,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbx",
+        "id": "rSbz",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbv",
+          "id": "aSbx",
           "name": "score",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -17863,7 +17825,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbw",
+          "id": "aSby",
           "name": "comment",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -17875,16 +17837,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSby",
+        "id": "rSc0",
         "name": "collection",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          }
@@ -17892,16 +17854,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbz",
+        "id": "rSc1",
         "name": "award",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -17909,16 +17871,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSc0",
+        "id": "rSc2",
         "name": "context",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
@@ -17928,11 +17890,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aSc7": {
+      "aSc9": {
        "s": "split",
        "label": "Teacher.address (street, house_number, postcode, city)"
       },
-      "aSci": {
+      "aSck": {
        "s": "split",
        "label": "Student.address (street, house_number, postcode, city)"
       }
@@ -17942,13 +17904,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSau",
+        "id": "eSaw",
         "name": "Teacher",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSc1",
+          "id": "aSc3",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -17958,7 +17920,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc2",
+          "id": "aSc4",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -17968,7 +17930,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc3",
+          "id": "aSc5",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -17978,7 +17940,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc4",
+          "id": "aSc6",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17988,7 +17950,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc5",
+          "id": "aSc7",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -17998,7 +17960,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc6",
+          "id": "aSc8",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -18008,7 +17970,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScq",
+          "id": "aScs",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -18018,7 +17980,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScr",
+          "id": "aSct",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -18028,7 +17990,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScs",
+          "id": "aScu",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -18038,7 +18000,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSct",
+          "id": "aScv",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18050,13 +18012,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSay",
+        "id": "eSb0",
         "name": "Student",
         "x": 400,
         "y": 260,
         "attrs": [
          {
-          "id": "aScc",
+          "id": "aSce",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -18066,7 +18028,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScd",
+          "id": "aScf",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -18076,7 +18038,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSce",
+          "id": "aScg",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -18086,7 +18048,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScf",
+          "id": "aSch",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18096,7 +18058,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScg",
+          "id": "aSci",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18106,7 +18068,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSch",
+          "id": "aScj",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -18116,7 +18078,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScu",
+          "id": "aScw",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -18126,7 +18088,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScv",
+          "id": "aScx",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -18136,7 +18098,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScw",
+          "id": "aScy",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -18146,7 +18108,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScx",
+          "id": "aScz",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18156,7 +18118,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSav",
+          "id": "aSax",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -18166,7 +18128,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSax",
+          "id": "aSaz",
           "name": "parent_email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -18178,13 +18140,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb4",
+        "id": "eSb6",
         "name": "Virtual class",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSaz",
+          "id": "aSb1",
           "name": "enrolment_code",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -18194,7 +18156,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb0",
+          "id": "aSb2",
           "name": "name",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -18204,7 +18166,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb1",
+          "id": "aSb3",
           "name": "subject",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18214,7 +18176,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb2",
+          "id": "aSb4",
           "name": "creation_date",
           "type": "DATE",
           "constraint": "",
@@ -18224,7 +18186,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb3",
+          "id": "aSb5",
           "name": "enrolled_count",
           "type": "INT",
           "constraint": ">= 0",
@@ -18237,13 +18199,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSb8",
+        "id": "eSba",
         "name": "Coin",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSb5",
+          "id": "aSb7",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -18253,7 +18215,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb6",
+          "id": "aSb8",
           "name": "milestone_number",
           "type": "INT",
           "constraint": "> 0",
@@ -18263,7 +18225,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb7",
+          "id": "aSb9",
           "name": "collected_at",
           "type": "DATETIME",
           "constraint": "",
@@ -18275,13 +18237,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbf",
+        "id": "eSbh",
         "name": "Video game",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSb9",
+          "id": "aSbb",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -18291,7 +18253,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSba",
+          "id": "aSbc",
           "name": "title",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -18301,7 +18263,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbb",
+          "id": "aSbd",
           "name": "short_description",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -18311,7 +18273,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbc",
+          "id": "aSbe",
           "name": "long_description",
           "type": "TEXT",
           "constraint": "",
@@ -18321,7 +18283,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbd",
+          "id": "aSbf",
           "name": "max_coins",
           "type": "INT",
           "constraint": "> 0",
@@ -18331,7 +18293,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScn",
+          "id": "aScp",
           "name": "licence_cost",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -18342,7 +18304,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSco",
+          "id": "aScq",
           "name": "expiry_date",
           "type": "DATE",
           "constraint": "",
@@ -18353,7 +18315,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aScp",
+          "id": "aScr",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'video_game')",
@@ -18366,13 +18328,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSbl",
+        "id": "eSbn",
         "name": "Topic",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSbj",
+          "id": "aSbl",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18382,7 +18344,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbk",
+          "id": "aSbm",
           "name": "description",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -18394,13 +18356,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eScy",
+        "id": "eSd0",
         "name": "Phone",
         "x": 300,
         "y": 30,
         "attrs": [
          {
-          "id": "aScz",
+          "id": "aSd1",
           "name": "number",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -18412,13 +18374,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSd1",
+        "id": "eSd3",
         "name": "Image",
         "x": 1180,
         "y": 740,
         "attrs": [
          {
-          "id": "aSd2",
+          "id": "aSd4",
           "name": "file_path",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -18433,16 +18395,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSbo",
+        "id": "rSbq",
         "name": "creation",
         "ends": [
          {
-          "entity": "eSau",
+          "entity": "eSaw",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 1,
           "max": "1"
          }
@@ -18450,23 +18412,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbq",
+        "id": "rSbs",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbp",
+          "id": "aSbr",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -18478,23 +18440,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbs",
+        "id": "rSbu",
         "name": "inclusion",
         "ends": [
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbr",
+          "id": "aSbt",
           "name": "added_on",
           "type": "DATE",
           "constraint": "",
@@ -18506,16 +18468,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbt",
+        "id": "rSbv",
         "name": "classification",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSbl",
+          "entity": "eSbn",
           "min": 0,
           "max": "N"
          }
@@ -18523,16 +18485,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbu",
+        "id": "rSbw",
         "name": "prerequisite",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -18540,23 +18502,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbx",
+        "id": "rSbz",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbv",
+          "id": "aSbx",
           "name": "score",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -18566,7 +18528,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbw",
+          "id": "aSby",
           "name": "comment",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -18578,16 +18540,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSby",
+        "id": "rSc0",
         "name": "collection",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          }
@@ -18595,16 +18557,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbz",
+        "id": "rSc1",
         "name": "award",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -18612,16 +18574,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSc0",
+        "id": "rSc2",
         "name": "context",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
@@ -18629,16 +18591,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSd0",
+        "id": "rSd2",
         "name": "has",
         "ends": [
          {
-          "entity": "eSau",
+          "entity": "eSaw",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eScy",
+          "entity": "eSd0",
           "min": 1,
           "max": "1"
          }
@@ -18646,16 +18608,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSd3",
+        "id": "rSd5",
         "name": "has",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "3"
          },
          {
-          "entity": "eSd1",
+          "entity": "eSd3",
           "min": 1,
           "max": "1"
          }
@@ -18665,11 +18627,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aSat": {
+      "aSav": {
        "s": "Phone",
        "label": "Teacher.phone (1,N)"
       },
-      "aSbe": {
+      "aSbg": {
        "s": "Image",
        "label": "Video game.image (0,3)"
       }
@@ -18679,13 +18641,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSau",
+        "id": "eSaw",
         "name": "Teacher",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSc1",
+          "id": "aSc3",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -18695,7 +18657,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc2",
+          "id": "aSc4",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -18706,7 +18668,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aSc3",
+          "id": "aSc5",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -18716,7 +18678,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc4",
+          "id": "aSc6",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18726,7 +18688,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc5",
+          "id": "aSc7",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18736,7 +18698,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSc6",
+          "id": "aSc8",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -18746,7 +18708,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScq",
+          "id": "aScs",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -18756,7 +18718,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScr",
+          "id": "aSct",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -18766,7 +18728,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScs",
+          "id": "aScu",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -18776,7 +18738,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSct",
+          "id": "aScv",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18789,13 +18751,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSay",
+        "id": "eSb0",
         "name": "Student",
         "x": 400,
         "y": 260,
         "attrs": [
          {
-          "id": "aScc",
+          "id": "aSce",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -18805,7 +18767,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScd",
+          "id": "aScf",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -18816,7 +18778,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aSce",
+          "id": "aScg",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -18826,7 +18788,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScf",
+          "id": "aSch",
           "name": "first_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18836,7 +18798,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScg",
+          "id": "aSci",
           "name": "last_name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18846,7 +18808,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSch",
+          "id": "aScj",
           "name": "birth_date",
           "type": "DATE",
           "constraint": "",
@@ -18856,7 +18818,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScu",
+          "id": "aScw",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -18866,7 +18828,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScv",
+          "id": "aScx",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -18876,7 +18838,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScw",
+          "id": "aScy",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -18886,7 +18848,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScx",
+          "id": "aScz",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18896,7 +18858,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSav",
+          "id": "aSax",
           "name": "tax_code",
           "type": "CHAR(16)",
           "constraint": "",
@@ -18907,7 +18869,7 @@ window.ERT_TRACES = [
           "unique": 3
          },
          {
-          "id": "aSax",
+          "id": "aSaz",
           "name": "parent_email",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -18920,13 +18882,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSb4",
+        "id": "eSb6",
         "name": "Virtual class",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSd4",
+          "id": "aSd6",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -18937,7 +18899,7 @@ window.ERT_TRACES = [
           "artificial": true
          },
          {
-          "id": "aSaz",
+          "id": "aSb1",
           "name": "enrolment_code",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -18948,7 +18910,7 @@ window.ERT_TRACES = [
           "unique": 1
          },
          {
-          "id": "aSb0",
+          "id": "aSb2",
           "name": "name",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -18958,7 +18920,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb1",
+          "id": "aSb3",
           "name": "subject",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -18968,7 +18930,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb2",
+          "id": "aSb4",
           "name": "creation_date",
           "type": "DATE",
           "constraint": "",
@@ -18978,7 +18940,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb3",
+          "id": "aSb5",
           "name": "enrolled_count",
           "type": "INT",
           "constraint": ">= 0",
@@ -18992,13 +18954,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSb8",
+        "id": "eSba",
         "name": "Coin",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSb5",
+          "id": "aSb7",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -19008,7 +18970,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb6",
+          "id": "aSb8",
           "name": "milestone_number",
           "type": "INT",
           "constraint": "> 0",
@@ -19018,7 +18980,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb7",
+          "id": "aSb9",
           "name": "collected_at",
           "type": "DATETIME",
           "constraint": "",
@@ -19031,13 +18993,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSbf",
+        "id": "eSbh",
         "name": "Video game",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSb9",
+          "id": "aSbb",
           "name": "code",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -19047,7 +19009,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSba",
+          "id": "aSbc",
           "name": "title",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -19057,7 +19019,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbb",
+          "id": "aSbd",
           "name": "short_description",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -19067,7 +19029,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbc",
+          "id": "aSbe",
           "name": "long_description",
           "type": "TEXT",
           "constraint": "",
@@ -19077,7 +19039,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbd",
+          "id": "aSbf",
           "name": "max_coins",
           "type": "INT",
           "constraint": "> 0",
@@ -19087,7 +19049,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aScn",
+          "id": "aScp",
           "name": "licence_cost",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -19098,7 +19060,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSco",
+          "id": "aScq",
           "name": "expiry_date",
           "type": "DATE",
           "constraint": "",
@@ -19109,7 +19071,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aScp",
+          "id": "aScr",
           "name": "type",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'video_game')",
@@ -19123,13 +19085,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSbl",
+        "id": "eSbn",
         "name": "Topic",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSbj",
+          "id": "aSbl",
           "name": "name",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -19139,7 +19101,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbk",
+          "id": "aSbm",
           "name": "description",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -19152,13 +19114,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eScy",
+        "id": "eSd0",
         "name": "Phone",
         "x": 300,
         "y": 30,
         "attrs": [
          {
-          "id": "aScz",
+          "id": "aSd1",
           "name": "number",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -19171,13 +19133,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSd1",
+        "id": "eSd3",
         "name": "Image",
         "x": 1180,
         "y": 740,
         "attrs": [
          {
-          "id": "aSd5",
+          "id": "aSd7",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -19188,7 +19150,7 @@ window.ERT_TRACES = [
           "artificial": true
          },
          {
-          "id": "aSd2",
+          "id": "aSd4",
           "name": "file_path",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -19205,16 +19167,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSbo",
+        "id": "rSbq",
         "name": "creation",
         "ends": [
          {
-          "entity": "eSau",
+          "entity": "eSaw",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 1,
           "max": "1"
          }
@@ -19222,23 +19184,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbq",
+        "id": "rSbs",
         "name": "enrolment",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbp",
+          "id": "aSbr",
           "name": "enrolment_date",
           "type": "DATE",
           "constraint": "",
@@ -19250,23 +19212,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbs",
+        "id": "rSbu",
         "name": "inclusion",
         "ends": [
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbr",
+          "id": "aSbt",
           "name": "added_on",
           "type": "DATE",
           "constraint": "",
@@ -19278,16 +19240,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSbt",
+        "id": "rSbv",
         "name": "classification",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSbl",
+          "entity": "eSbn",
           "min": 0,
           "max": "N"
          }
@@ -19295,16 +19257,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbu",
+        "id": "rSbw",
         "name": "prerequisite",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -19312,23 +19274,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbx",
+        "id": "rSbz",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSbv",
+          "id": "aSbx",
           "name": "score",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -19338,7 +19300,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSbw",
+          "id": "aSby",
           "name": "comment",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -19350,16 +19312,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSby",
+        "id": "rSc0",
         "name": "collection",
         "ends": [
          {
-          "entity": "eSay",
+          "entity": "eSb0",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          }
@@ -19367,16 +19329,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSbz",
+        "id": "rSc1",
         "name": "award",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "N"
          }
@@ -19384,16 +19346,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSc0",
+        "id": "rSc2",
         "name": "context",
         "ends": [
          {
-          "entity": "eSb8",
+          "entity": "eSba",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSb4",
+          "entity": "eSb6",
           "min": 0,
           "max": "N"
          }
@@ -19401,16 +19363,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSd0",
+        "id": "rSd2",
         "name": "has",
         "ends": [
          {
-          "entity": "eSau",
+          "entity": "eSaw",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eScy",
+          "entity": "eSd0",
           "min": 1,
           "max": "1"
          }
@@ -19418,16 +19380,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSd3",
+        "id": "rSd5",
         "name": "has",
         "ends": [
          {
-          "entity": "eSbf",
+          "entity": "eSbh",
           "min": 0,
           "max": "3"
          },
          {
-          "entity": "eSd1",
+          "entity": "eSd3",
           "min": 1,
           "max": "1"
          }
@@ -19437,35 +19399,35 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "eSau": {
+      "eSaw": {
        "s": "1",
        "label": "Teacher"
       },
-      "eSay": {
+      "eSb0": {
        "s": "1",
        "label": "Student"
       },
-      "eSb4": {
+      "eSb6": {
        "s": "ID",
        "label": "Virtual class"
       },
-      "eSbf": {
+      "eSbh": {
        "s": "1",
        "label": "Video game"
       },
-      "eSbl": {
+      "eSbn": {
        "s": "1",
        "label": "Topic"
       },
-      "eSb8": {
+      "eSba": {
        "s": "1",
        "label": "Coin"
       },
-      "eScy": {
+      "eSd0": {
        "s": "1",
        "label": "Phone"
       },
-      "eSd1": {
+      "eSd3": {
        "s": "ID",
        "label": "Image"
       }
@@ -19477,7 +19439,7 @@ window.ERT_TRACES = [
     "C2": "The entities are the main terms with a list of properties, plus their classifications (Teacher, Student; Premium). Coin is an entity: it has its own data (milestone, date and time) and links student, game and class, which would otherwise be an N-ary relationship (to be avoided). The ranking is derived data: it is obtained by counting the coins.",
     "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. Reading the trace again (3.1), every sentence must find a place: for example «the teacher can regenerate the code» will be used in step L5 to rule out enrolment_code as a key.",
     "C4": "User → Teacher, Student is TOTAL (filled triangle): every user belongs to one of the two categories. Video game → Premium is PARTIAL (empty triangle): some games are not premium.",
-    "C5": "In the text: the date a game is added to a class and the date a student enrols in a class are attributes of the Inclusion and Enrolment relationships, added to the glossary; score and comment are attributes of the Feedback relationship. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute. In the text: the date a game is added to a class is data of the link «inclusion» between Virtual class and Video game; the enrolment date is data of the link «enrolment» between Student and Virtual class; score and comment are data of the link «feedback» between Student and Video game. «Phone numbers» becomes the attribute phone (1,N). The id of Coin is not in the trace: it is an artificial attribute. In the schema: address is composite (street, house_number, postcode, city); phone (1,N) and image (0,3) are multivalued; parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.",
+    "C5": "In the text: the date a game is added to a class and the date a student enrols in a class are attributes of the Inclusion and Enrolment relationships, added to the glossary; score and comment are attributes of the Feedback relationship. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute. In the text: the date a game is added to a class, the date a student enrols in a class, score and comment of the feedback are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of inclusion, enrolment and feedback. «Phone numbers» becomes the attribute phone (1,N). The id of Coin is not in the trace: it is an artificial attribute. In the schema: address is composite (street, house_number, postcode, city); phone (1,N) and image (0,3) are multivalued; parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.",
     "C6": "Relationships are named with nouns. Coins link student, game and class: instead of a ternary relationship the Coin entity is used, with three binary relationships in which it takes part (1,1): collection, award, context. Prerequisite is a recursive relationship on Video game. Enrolment, inclusion and feedback have their own attributes.",
     "L1": "age → removed (derivable from birth_date, a value that is not stable). enrolled_count → kept to optimise the most frequent operation (teacher's home page), at the cost of more memory and of updating it at every enrolment.",
     "L2": "User: parent merged into the children. Teacher and Student have different relationships, so merging them into User would \"dirty\" it with many null attributes. The hierarchy is total, so no occurrence is lost. Premium: children merged into the parent. The child has only two attributes, which become optional (0,1), and \"type\" is added. The hierarchy is partial, so type can also be 'video_game'.",
@@ -19485,30 +19447,7 @@ window.ERT_TRACES = [
     "L4": "phone (1,N) becomes the Phone entity linked by \"has\" (Teacher 1,N – Phone 1,1). image (0,3) becomes the Image entity linked by \"has\" (Video game 0,3 – Image 1,1).",
     "L5": "Teacher and Student: username (used by the login operation, the most frequent one); email and tax_code stay UNIQUE. Virtual class: the enrolment code can be regenerated (a value that is not stable over time), so an ID is added. Image: the file path can change, so an ID is used. Coin already had an artificial id."
    },
-   "done": {},
-   "attrRels": [
-    {
-     "id": "r_enrol",
-     "name": "enrolment",
-     "a": "t_student",
-     "b": "t_vclass",
-     "color": "#0097a7"
-    },
-    {
-     "id": "r_incl",
-     "name": "inclusion",
-     "a": "t_vclass",
-     "b": "t_game",
-     "color": "#6d4c41"
-    },
-    {
-     "id": "r_feedback",
-     "name": "feedback",
-     "a": "t_student",
-     "b": "t_game",
-     "color": "#e84393"
-    }
-   ]
+   "done": {}
   }
  },
  {
@@ -19536,349 +19475,349 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hSd6",
+     "id": "hSd8",
      "start": 68,
      "end": 85,
      "term": "t_game"
     },
     {
-     "id": "hSd9",
+     "id": "hSdb",
      "start": 94,
      "end": 105,
      "term": "t_game"
     },
     {
-     "id": "hSe2",
+     "id": "hSe4",
      "start": 183,
      "end": 189,
      "term": "t_user"
     },
     {
-     "id": "hSdt",
+     "id": "hSdv",
      "start": 213,
      "end": 220,
      "term": "t_teacher"
     },
     {
-     "id": "hSdk",
+     "id": "hSdm",
      "start": 228,
      "end": 236,
      "term": "t_student"
     },
     {
-     "id": "hSe3",
+     "id": "hSe5",
      "start": 243,
      "end": 249,
      "term": "t_user"
     },
     {
-     "id": "hSe4",
+     "id": "hSe6",
      "start": 301,
      "end": 307,
      "term": "t_user"
     },
     {
-     "id": "hSdu",
+     "id": "hSdw",
      "start": 494,
      "end": 501,
      "term": "t_teacher"
     },
     {
-     "id": "hSe5",
+     "id": "hSe7",
      "start": 557,
      "end": 563,
      "term": "t_student"
     },
     {
-     "id": "hSdv",
+     "id": "hSdx",
      "start": 660,
      "end": 667,
      "term": "t_teacher"
     },
     {
-     "id": "hSd7",
+     "id": "hSd9",
      "start": 729,
      "end": 744,
      "term": "t_vclass"
     },
     {
-     "id": "hSe8",
+     "id": "hSea",
      "start": 839,
      "end": 845,
      "term": "t_vclass"
     },
     {
-     "id": "hSdw",
+     "id": "hSdy",
      "start": 935,
      "end": 942,
      "term": "t_teacher"
     },
     {
-     "id": "hSdl",
+     "id": "hSdn",
      "start": 966,
      "end": 974,
      "term": "t_student"
     },
     {
-     "id": "hSdx",
+     "id": "hSdz",
      "start": 1012,
      "end": 1019,
      "term": "t_teacher"
     },
     {
-     "id": "hSe9",
+     "id": "hSeb",
      "start": 1051,
      "end": 1057,
      "term": "t_vclass"
     },
     {
-     "id": "hSdm",
+     "id": "hSdo",
      "start": 1093,
      "end": 1101,
      "term": "t_student"
     },
     {
-     "id": "hSda",
+     "id": "hSdc",
      "start": 1157,
      "end": 1168,
      "term": "t_game"
     },
     {
-     "id": "hSdj",
+     "id": "hSdl",
      "start": 1216,
      "end": 1225,
      "term": "t_topic"
     },
     {
-     "id": "hSdf",
+     "id": "hSdh",
      "start": 1341,
      "end": 1351,
      "term": "t_game"
     },
     {
-     "id": "hSei",
+     "id": "hSek",
      "start": 1473,
      "end": 1479,
      "term": "t_coin"
     },
     {
-     "id": "hSen",
+     "id": "hSep",
      "start": 1532,
      "end": 1537,
      "term": "t_game"
     },
     {
-     "id": "hSef",
+     "id": "hSeh",
      "start": 1568,
      "end": 1574,
      "term": "t_game"
     },
     {
-     "id": "hSe1",
+     "id": "hSe3",
      "start": 1580,
      "end": 1587,
      "term": "t_premium"
     },
     {
-     "id": "hSeg",
+     "id": "hSei",
      "start": 1685,
      "end": 1691,
      "term": "t_game"
     },
     {
-     "id": "hSdg",
+     "id": "hSdi",
      "start": 1730,
      "end": 1740,
      "term": "t_game"
     },
     {
-     "id": "hSdb",
+     "id": "hSdd",
      "start": 1774,
      "end": 1785,
      "term": "t_game"
     },
     {
-     "id": "hSdy",
+     "id": "hSe0",
      "start": 1852,
      "end": 1859,
      "term": "t_teacher"
     },
     {
-     "id": "hSdc",
+     "id": "hSde",
      "start": 1886,
      "end": 1897,
      "term": "t_game"
     },
     {
-     "id": "hSd8",
+     "id": "hSda",
      "start": 1941,
      "end": 1956,
      "term": "t_vclass"
     },
     {
-     "id": "hSeo",
+     "id": "hSeq",
      "start": 1989,
      "end": 1994,
      "term": "t_game"
     },
     {
-     "id": "hSea",
+     "id": "hSec",
      "start": 2018,
      "end": 2024,
      "term": "t_vclass"
     },
     {
-     "id": "hSdp",
+     "id": "hSdr",
      "start": 2030,
      "end": 2038,
      "term": "t_student"
     },
     {
-     "id": "hSe7",
+     "id": "hSe9",
      "start": 2055,
      "end": 2061,
      "term": "t_vclass"
     },
     {
-     "id": "hSeb",
+     "id": "hSed",
      "start": 2183,
      "end": 2189,
      "term": "t_vclass"
     },
     {
-     "id": "hSe6",
+     "id": "hSe8",
      "start": 2192,
      "end": 2198,
      "term": "t_student"
     },
     {
-     "id": "hSdd",
+     "id": "hSdf",
      "start": 2215,
      "end": 2226,
      "term": "t_game"
     },
     {
-     "id": "hSdz",
+     "id": "hSe1",
      "start": 2240,
      "end": 2247,
      "term": "t_teacher"
     },
     {
-     "id": "hSdh",
+     "id": "hSdj",
      "start": 2262,
      "end": 2272,
      "term": "t_game"
     },
     {
-     "id": "hSdq",
+     "id": "hSds",
      "start": 2277,
      "end": 2285,
      "term": "t_student"
     },
     {
-     "id": "hSej",
+     "id": "hSel",
      "start": 2318,
      "end": 2324,
      "term": "t_coin"
     },
     {
-     "id": "hSel",
+     "id": "hSen",
      "start": 2368,
      "end": 2374,
      "term": "t_coin"
     },
     {
-     "id": "hSem",
+     "id": "hSeo",
      "start": 2459,
      "end": 2465,
      "term": "t_coin"
     },
     {
-     "id": "hSdr",
+     "id": "hSdt",
      "start": 2492,
      "end": 2500,
      "term": "t_student"
     },
     {
-     "id": "hSep",
+     "id": "hSer",
      "start": 2505,
      "end": 2510,
      "term": "t_game"
     },
     {
-     "id": "hSec",
+     "id": "hSee",
      "start": 2515,
      "end": 2521,
      "term": "t_vclass"
     },
     {
-     "id": "hSeq",
+     "id": "hSes",
      "start": 2532,
      "end": 2537,
      "term": "t_game"
     },
     {
-     "id": "hSdn",
+     "id": "hSdp",
      "start": 2625,
      "end": 2633,
      "term": "t_student"
     },
     {
-     "id": "hSde",
+     "id": "hSdg",
      "start": 2675,
      "end": 2686,
      "term": "t_game"
     },
     {
-     "id": "hSek",
+     "id": "hSem",
      "start": 2791,
      "end": 2797,
      "term": "t_coin"
     },
     {
-     "id": "hSds",
+     "id": "hSdu",
      "start": 2814,
      "end": 2822,
      "term": "t_student"
     },
     {
-     "id": "hSdi",
+     "id": "hSdk",
      "start": 2834,
      "end": 2844,
      "term": "t_game"
     },
     {
-     "id": "hSed",
+     "id": "hSef",
      "start": 2852,
      "end": 2858,
      "term": "t_vclass"
     },
     {
-     "id": "hSer",
+     "id": "hSet",
      "start": 2899,
      "end": 2904,
      "term": "t_game"
     },
     {
-     "id": "hSeh",
+     "id": "hSej",
      "start": 2954,
      "end": 2960,
      "term": "t_game"
     },
     {
-     "id": "hSee",
+     "id": "hSeg",
      "start": 2967,
      "end": 2973,
      "term": "t_vclass"
     },
     {
-     "id": "hSe0",
+     "id": "hSe2",
      "start": 2982,
      "end": 2989,
      "term": "t_teacher"
     },
     {
-     "id": "hSdo",
+     "id": "hSdq",
      "start": 3029,
      "end": 3037,
      "term": "t_student"
@@ -20044,456 +19983,456 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cSpw",
+     "id": "cSpy",
      "name": "username",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSpy",
+     "id": "cSq0",
      "name": "email",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSq0",
+     "id": "cSq2",
      "name": "password",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSq2",
-     "name": "nome",
-     "owner": "t_user",
-     "synonyms": ""
-    },
-    {
      "id": "cSq4",
-     "name": "cognome",
+     "name": "nome",
      "owner": "t_user",
      "synonyms": ""
     },
     {
      "id": "cSq6",
-     "name": "data_nascita",
+     "name": "cognome",
      "owner": "t_user",
      "synonyms": ""
     },
     {
      "id": "cSq8",
-     "name": "indirizzo",
+     "name": "data_nascita",
      "owner": "t_user",
      "synonyms": ""
     },
     {
      "id": "cSqa",
-     "name": "via",
+     "name": "indirizzo",
      "owner": "t_user",
      "synonyms": ""
     },
     {
      "id": "cSqc",
-     "name": "civico",
+     "name": "via",
      "owner": "t_user",
      "synonyms": ""
     },
     {
      "id": "cSqe",
-     "name": "cap",
+     "name": "civico",
      "owner": "t_user",
      "synonyms": ""
     },
     {
      "id": "cSqg",
-     "name": "citta",
+     "name": "cap",
      "owner": "t_user",
      "synonyms": ""
     },
     {
      "id": "cSqi",
+     "name": "citta",
+     "owner": "t_user",
+     "synonyms": ""
+    },
+    {
+     "id": "cSqk",
      "name": "telefono",
      "owner": "t_teacher",
      "synonyms": "recapito telefonico"
     },
     {
-     "id": "cSqk",
+     "id": "cSqm",
      "name": "codice_fiscale",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSqm",
+     "id": "cSqo",
      "name": "eta",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSqo",
+     "id": "cSqq",
      "name": "email_genitore",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSqq",
-     "name": "nome",
-     "owner": "t_vclass",
-     "synonyms": ""
-    },
-    {
      "id": "cSqs",
-     "name": "materia",
+     "name": "nome",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSqu",
-     "name": "data_creazione",
+     "name": "materia",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSqw",
-     "name": "codice_iscrizione",
+     "name": "data_creazione",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSqy",
-     "name": "numero_iscritti",
+     "name": "codice_iscrizione",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
      "id": "cSr0",
+     "name": "numero_iscritti",
+     "owner": "t_vclass",
+     "synonyms": ""
+    },
+    {
+     "id": "cSr2",
      "name": "nome",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSr2",
+     "id": "cSr4",
      "name": "descrizione",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSr4",
+     "id": "cSr6",
      "name": "codice",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSr6",
+     "id": "cSr8",
      "name": "titolo",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSr8",
+     "id": "cSra",
      "name": "descrizione_breve",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSra",
+     "id": "cSrc",
      "name": "descrizione_estesa",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSrc",
+     "id": "cSre",
      "name": "monete_max",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSre",
+     "id": "cSrg",
      "name": "immagine",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSrg",
+     "id": "cSri",
      "name": "costo_licenza",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSri",
+     "id": "cSrk",
      "name": "data_scadenza",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSrk",
-     "name": "data_inserimento",
-     "owner": "r_incl",
-     "synonyms": ""
-    },
-    {
      "id": "cSrm",
-     "name": "data_iscrizione",
-     "owner": "r_enrol",
+     "name": "data_inserimento",
+     "owner": "__rel",
      "synonyms": ""
     },
     {
      "id": "cSro",
+     "name": "data_iscrizione",
+     "owner": "__rel",
+     "synonyms": ""
+    },
+    {
+     "id": "cSrq",
      "name": "numero_traguardo",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSrq",
+     "id": "cSrs",
      "name": "data_ora",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSrs",
+     "id": "cSru",
      "name": "id",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSrt",
+     "id": "cSrv",
      "name": "punteggio",
-     "owner": "r_feedback",
+     "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSrv",
+     "id": "cSrx",
      "name": "commento",
-     "owner": "r_feedback",
+     "owner": "__rel",
      "synonyms": ""
     }
    ],
    "attrMarks": [
     {
-     "id": "mSpx",
+     "id": "mSpz",
      "start": 326,
      "end": 334,
-     "attr": "cSpw"
-    },
-    {
-     "id": "mSpz",
-     "start": 339,
-     "end": 344,
      "attr": "cSpy"
     },
     {
      "id": "mSq1",
-     "start": 367,
-     "end": 375,
+     "start": 339,
+     "end": 344,
      "attr": "cSq0"
     },
     {
      "id": "mSq3",
-     "start": 380,
-     "end": 384,
+     "start": 367,
+     "end": 375,
      "attr": "cSq2"
     },
     {
      "id": "mSq5",
-     "start": 389,
-     "end": 396,
+     "start": 380,
+     "end": 384,
      "attr": "cSq4"
     },
     {
      "id": "mSq7",
-     "start": 401,
-     "end": 416,
+     "start": 389,
+     "end": 396,
      "attr": "cSq6"
     },
     {
      "id": "mSq9",
-     "start": 421,
-     "end": 443,
+     "start": 401,
+     "end": 416,
      "attr": "cSq8"
     },
     {
      "id": "mSqb",
-     "start": 457,
-     "end": 460,
+     "start": 421,
+     "end": 443,
      "attr": "cSqa"
     },
     {
      "id": "mSqd",
-     "start": 462,
-     "end": 475,
+     "start": 457,
+     "end": 460,
      "attr": "cSqc"
     },
     {
      "id": "mSqf",
-     "start": 477,
-     "end": 480,
+     "start": 462,
+     "end": 475,
      "attr": "cSqe"
     },
     {
      "id": "mSqh",
-     "start": 483,
-     "end": 488,
+     "start": 477,
+     "end": 480,
      "attr": "cSqg"
     },
     {
      "id": "mSqj",
-     "start": 530,
-     "end": 549,
+     "start": 483,
+     "end": 488,
      "attr": "cSqi"
     },
     {
      "id": "mSql",
-     "start": 581,
-     "end": 595,
+     "start": 530,
+     "end": 549,
      "attr": "cSqk"
     },
     {
      "id": "mSqn",
-     "start": 599,
-     "end": 602,
+     "start": 581,
+     "end": 595,
      "attr": "cSqm"
     },
     {
      "id": "mSqp",
-     "start": 630,
-     "end": 650,
+     "start": 599,
+     "end": 602,
      "attr": "cSqo"
     },
     {
      "id": "mSqr",
-     "start": 772,
-     "end": 776,
+     "start": 630,
+     "end": 650,
      "attr": "cSqq"
     },
     {
      "id": "mSqt",
-     "start": 786,
-     "end": 807,
+     "start": 772,
+     "end": 776,
      "attr": "cSqs"
     },
     {
      "id": "mSqv",
-     "start": 870,
-     "end": 887,
+     "start": 786,
+     "end": 807,
      "attr": "cSqu"
     },
     {
      "id": "mSqx",
-     "start": 893,
-     "end": 910,
+     "start": 870,
+     "end": 887,
      "attr": "cSqw"
     },
     {
      "id": "mSqz",
-     "start": 1080,
-     "end": 1110,
+     "start": 893,
+     "end": 910,
      "attr": "cSqy"
     },
     {
      "id": "mSr1",
-     "start": 1302,
-     "end": 1306,
+     "start": 1080,
+     "end": 1110,
      "attr": "cSr0"
     },
     {
      "id": "mSr3",
-     "start": 1313,
-     "end": 1330,
+     "start": 1302,
+     "end": 1306,
      "attr": "cSr2"
     },
     {
      "id": "mSr5",
-     "start": 1369,
-     "end": 1375,
+     "start": 1313,
+     "end": 1330,
      "attr": "cSr4"
     },
     {
      "id": "mSr7",
-     "start": 1380,
-     "end": 1386,
+     "start": 1369,
+     "end": 1375,
      "attr": "cSr6"
     },
     {
      "id": "mSr9",
-     "start": 1392,
-     "end": 1409,
+     "start": 1380,
+     "end": 1386,
      "attr": "cSr8"
     },
     {
      "id": "mSrb",
-     "start": 1440,
-     "end": 1458,
+     "start": 1392,
+     "end": 1409,
      "attr": "cSra"
     },
     {
      "id": "mSrd",
-     "start": 1463,
-     "end": 1488,
+     "start": 1440,
+     "end": 1458,
      "attr": "cSrc"
     },
     {
      "id": "mSrf",
-     "start": 1551,
-     "end": 1559,
+     "start": 1463,
+     "end": 1488,
      "attr": "cSre"
     },
     {
      "id": "mSrh",
-     "start": 1624,
-     "end": 1651,
+     "start": 1551,
+     "end": 1559,
      "attr": "cSrg"
     },
     {
      "id": "mSrj",
-     "start": 1657,
-     "end": 1673,
+     "start": 1624,
+     "end": 1651,
      "attr": "cSri"
     },
     {
      "id": "mSrl",
-     "start": 1974,
-     "end": 2011,
+     "start": 1657,
+     "end": 1673,
      "attr": "cSrk"
     },
     {
      "id": "mSrn",
-     "start": 2139,
-     "end": 2157,
+     "start": 1974,
+     "end": 2011,
      "attr": "cSrm"
     },
     {
      "id": "mSrp",
-     "start": 2557,
-     "end": 2587,
+     "start": 2139,
+     "end": 2157,
      "attr": "cSro"
     },
     {
      "id": "mSrr",
-     "start": 2592,
-     "end": 2604,
+     "start": 2557,
+     "end": 2587,
      "attr": "cSrq"
     },
     {
-     "id": "mSru",
-     "start": 2705,
-     "end": 2714,
-     "attr": "cSrt"
+     "id": "mSrt",
+     "start": 2592,
+     "end": 2604,
+     "attr": "cSrs"
     },
     {
      "id": "mSrw",
+     "start": 2705,
+     "end": 2714,
+     "attr": "cSrv"
+    },
+    {
+     "id": "mSry",
      "start": 2732,
      "end": 2740,
-     "attr": "cSrv"
+     "attr": "cSrx"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eSf3",
+      "id": "eSf5",
       "name": "Utente",
       "x": 260,
       "y": 20,
       "attrs": [
        {
-        "id": "aSes",
+        "id": "aSeu",
         "name": "username",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -20503,7 +20442,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSet",
+        "id": "aSev",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "LIKE '%@%'",
@@ -20513,7 +20452,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSeu",
+        "id": "aSew",
         "name": "password",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -20523,7 +20462,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSev",
+        "id": "aSex",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -20533,7 +20472,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSew",
+        "id": "aSey",
         "name": "cognome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -20543,7 +20482,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSex",
+        "id": "aSez",
         "name": "data_nascita",
         "type": "DATE",
         "constraint": "",
@@ -20553,7 +20492,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf2",
+        "id": "aSf4",
         "name": "indirizzo",
         "type": "",
         "constraint": "",
@@ -20562,7 +20501,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aSey",
+          "id": "aSf0",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -20572,7 +20511,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSez",
+          "id": "aSf1",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -20582,7 +20521,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf0",
+          "id": "aSf2",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -20592,7 +20531,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf1",
+          "id": "aSf3",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -20606,13 +20545,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSf5",
+      "id": "eSf7",
       "name": "Docente",
       "x": 60,
       "y": 370,
       "attrs": [
        {
-        "id": "aSf4",
+        "id": "aSf6",
         "name": "telefono",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -20624,13 +20563,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSf9",
+      "id": "eSfb",
       "name": "Studente",
       "x": 400,
       "y": 370,
       "attrs": [
        {
-        "id": "aSf6",
+        "id": "aSf8",
         "name": "codice_fiscale",
         "type": "CHAR(16)",
         "constraint": "",
@@ -20640,7 +20579,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf7",
+        "id": "aSf9",
         "name": "eta",
         "type": "INT",
         "constraint": "BETWEEN 10 AND 25",
@@ -20650,7 +20589,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf8",
+        "id": "aSfa",
         "name": "email_genitore",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -20662,13 +20601,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSff",
+      "id": "eSfh",
       "name": "Classe virtuale",
       "x": 40,
       "y": 620,
       "attrs": [
        {
-        "id": "aSfa",
+        "id": "aSfc",
         "name": "codice_iscrizione",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -20678,7 +20617,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfb",
+        "id": "aSfd",
         "name": "nome",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -20688,7 +20627,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfc",
+        "id": "aSfe",
         "name": "materia",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -20698,7 +20637,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfd",
+        "id": "aSff",
         "name": "data_creazione",
         "type": "DATE",
         "constraint": "",
@@ -20708,7 +20647,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfe",
+        "id": "aSfg",
         "name": "numero_iscritti",
         "type": "INT",
         "constraint": ">= 0",
@@ -20720,13 +20659,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSfj",
+      "id": "eSfl",
       "name": "Moneta",
       "x": 290,
       "y": 780,
       "attrs": [
        {
-        "id": "aSfg",
+        "id": "aSfi",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -20736,7 +20675,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfh",
+        "id": "aSfj",
         "name": "numero_traguardo",
         "type": "INT",
         "constraint": "> 0",
@@ -20746,7 +20685,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfi",
+        "id": "aSfk",
         "name": "data_ora",
         "type": "DATETIME",
         "constraint": "",
@@ -20758,13 +20697,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSfq",
+      "id": "eSfs",
       "name": "Videogioco",
       "x": 840,
       "y": 460,
       "attrs": [
        {
-        "id": "aSfk",
+        "id": "aSfm",
         "name": "codice",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -20774,7 +20713,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfl",
+        "id": "aSfn",
         "name": "titolo",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -20784,7 +20723,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfm",
+        "id": "aSfo",
         "name": "descrizione_breve",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -20794,7 +20733,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfn",
+        "id": "aSfp",
         "name": "descrizione_estesa",
         "type": "TEXT",
         "constraint": "",
@@ -20804,7 +20743,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfo",
+        "id": "aSfq",
         "name": "monete_max",
         "type": "INT",
         "constraint": "> 0",
@@ -20814,7 +20753,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfp",
+        "id": "aSfr",
         "name": "immagine",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -20826,13 +20765,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSft",
+      "id": "eSfv",
       "name": "Premium",
       "x": 850,
       "y": 760,
       "attrs": [
        {
-        "id": "aSfr",
+        "id": "aSft",
         "name": "costo_licenza",
         "type": "DECIMAL(8,2)",
         "constraint": ">= 0",
@@ -20842,7 +20781,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfs",
+        "id": "aSfu",
         "name": "data_scadenza",
         "type": "DATE",
         "constraint": "",
@@ -20854,13 +20793,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSfw",
+      "id": "eSfy",
       "name": "Argomento",
       "x": 1180,
       "y": 480,
       "attrs": [
        {
-        "id": "aSfu",
+        "id": "aSfw",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -20870,7 +20809,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfv",
+        "id": "aSfx",
         "name": "descrizione",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -20884,35 +20823,35 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gSfx",
-      "parent": "eSf3",
+      "id": "gSfz",
+      "parent": "eSf5",
       "children": [
-       "eSf5",
-       "eSf9"
+       "eSf7",
+       "eSfb"
       ],
       "total": true
      },
      {
-      "id": "gSfy",
-      "parent": "eSfq",
+      "id": "gSg0",
+      "parent": "eSfs",
       "children": [
-       "eSft"
+       "eSfv"
       ],
       "total": false
      }
     ],
     "relationships": [
      {
-      "id": "rSfz",
+      "id": "rSg1",
       "name": "creazione",
       "ends": [
        {
-        "entity": "eSf5",
+        "entity": "eSf7",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSff",
+        "entity": "eSfh",
         "min": 1,
         "max": "1"
        }
@@ -20920,23 +20859,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSg1",
+      "id": "rSg3",
       "name": "iscrizione",
       "ends": [
        {
-        "entity": "eSf9",
+        "entity": "eSfb",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSff",
+        "entity": "eSfh",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSg0",
+        "id": "aSg2",
         "name": "data_iscrizione",
         "type": "DATE",
         "constraint": "",
@@ -20948,23 +20887,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSg3",
+      "id": "rSg5",
       "name": "inclusione",
       "ends": [
        {
-        "entity": "eSff",
+        "entity": "eSfh",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSfq",
+        "entity": "eSfs",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSg2",
+        "id": "aSg4",
         "name": "data_inserimento",
         "type": "DATE",
         "constraint": "",
@@ -20976,16 +20915,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSg4",
+      "id": "rSg6",
       "name": "classificazione",
       "ends": [
        {
-        "entity": "eSfq",
+        "entity": "eSfs",
         "min": 1,
         "max": "N"
        },
        {
-        "entity": "eSfw",
+        "entity": "eSfy",
         "min": 0,
         "max": "N"
        }
@@ -20993,16 +20932,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSg5",
+      "id": "rSg7",
       "name": "propedeuticita",
       "ends": [
        {
-        "entity": "eSfq",
+        "entity": "eSfs",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSfq",
+        "entity": "eSfs",
         "min": 0,
         "max": "N"
        }
@@ -21010,23 +20949,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSg8",
+      "id": "rSga",
       "name": "feedback",
       "ends": [
        {
-        "entity": "eSf9",
+        "entity": "eSfb",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSfq",
+        "entity": "eSfs",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSg6",
+        "id": "aSg8",
         "name": "punteggio",
         "type": "INT",
         "constraint": "BETWEEN 1 AND 5",
@@ -21036,7 +20975,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSg7",
+        "id": "aSg9",
         "name": "commento",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -21048,16 +20987,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSg9",
+      "id": "rSgb",
       "name": "raccolta",
       "ends": [
        {
-        "entity": "eSf9",
+        "entity": "eSfb",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSfj",
+        "entity": "eSfl",
         "min": 1,
         "max": "1"
        }
@@ -21065,16 +21004,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSga",
+      "id": "rSgc",
       "name": "assegnazione",
       "ends": [
        {
-        "entity": "eSfj",
+        "entity": "eSfl",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSfq",
+        "entity": "eSfs",
         "min": 0,
         "max": "N"
        }
@@ -21082,16 +21021,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSgb",
+      "id": "rSgd",
       "name": "contesto",
       "ends": [
        {
-        "entity": "eSfj",
+        "entity": "eSfl",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSff",
+        "entity": "eSfh",
         "min": 0,
         "max": "N"
        }
@@ -21105,13 +21044,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSf3",
+        "id": "eSf5",
         "name": "Utente",
         "x": 260,
         "y": 20,
         "attrs": [
          {
-          "id": "aSes",
+          "id": "aSeu",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -21121,7 +21060,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSet",
+          "id": "aSev",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -21131,7 +21070,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSeu",
+          "id": "aSew",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -21141,7 +21080,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSev",
+          "id": "aSex",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -21151,7 +21090,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSew",
+          "id": "aSey",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -21161,7 +21100,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSex",
+          "id": "aSez",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -21171,7 +21110,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf2",
+          "id": "aSf4",
           "name": "indirizzo",
           "type": "",
           "constraint": "",
@@ -21180,7 +21119,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aSey",
+            "id": "aSf0",
             "name": "via",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -21190,7 +21129,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSez",
+            "id": "aSf1",
             "name": "civico",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -21200,7 +21139,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSf0",
+            "id": "aSf2",
             "name": "cap",
             "type": "CHAR(5)",
             "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -21210,7 +21149,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSf1",
+            "id": "aSf3",
             "name": "citta",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -21224,13 +21163,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSf5",
+        "id": "eSf7",
         "name": "Docente",
         "x": 60,
         "y": 370,
         "attrs": [
          {
-          "id": "aSf4",
+          "id": "aSf6",
           "name": "telefono",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -21242,13 +21181,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSf9",
+        "id": "eSfb",
         "name": "Studente",
         "x": 400,
         "y": 370,
         "attrs": [
          {
-          "id": "aSf6",
+          "id": "aSf8",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -21258,7 +21197,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf7",
+          "id": "aSf9",
           "name": "eta",
           "type": "INT",
           "constraint": "BETWEEN 10 AND 25",
@@ -21270,7 +21209,7 @@ window.ERT_TRACES = [
           "removed": true
          },
          {
-          "id": "aSf8",
+          "id": "aSfa",
           "name": "email_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -21282,13 +21221,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSff",
+        "id": "eSfh",
         "name": "Classe virtuale",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSfa",
+          "id": "aSfc",
           "name": "codice_iscrizione",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -21298,7 +21237,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfb",
+          "id": "aSfd",
           "name": "nome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -21308,7 +21247,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfc",
+          "id": "aSfe",
           "name": "materia",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -21318,7 +21257,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfd",
+          "id": "aSff",
           "name": "data_creazione",
           "type": "DATE",
           "constraint": "",
@@ -21328,7 +21267,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfe",
+          "id": "aSfg",
           "name": "numero_iscritti",
           "type": "INT",
           "constraint": ">= 0",
@@ -21342,13 +21281,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfj",
+        "id": "eSfl",
         "name": "Moneta",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSfg",
+          "id": "aSfi",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -21358,7 +21297,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfh",
+          "id": "aSfj",
           "name": "numero_traguardo",
           "type": "INT",
           "constraint": "> 0",
@@ -21368,7 +21307,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfi",
+          "id": "aSfk",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -21380,13 +21319,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfq",
+        "id": "eSfs",
         "name": "Videogioco",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSfk",
+          "id": "aSfm",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -21396,7 +21335,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfl",
+          "id": "aSfn",
           "name": "titolo",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -21406,7 +21345,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfm",
+          "id": "aSfo",
           "name": "descrizione_breve",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -21416,7 +21355,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfn",
+          "id": "aSfp",
           "name": "descrizione_estesa",
           "type": "TEXT",
           "constraint": "",
@@ -21426,7 +21365,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfo",
+          "id": "aSfq",
           "name": "monete_max",
           "type": "INT",
           "constraint": "> 0",
@@ -21436,7 +21375,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfp",
+          "id": "aSfr",
           "name": "immagine",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -21448,13 +21387,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSft",
+        "id": "eSfv",
         "name": "Premium",
         "x": 850,
         "y": 760,
         "attrs": [
          {
-          "id": "aSfr",
+          "id": "aSft",
           "name": "costo_licenza",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -21464,7 +21403,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfs",
+          "id": "aSfu",
           "name": "data_scadenza",
           "type": "DATE",
           "constraint": "",
@@ -21476,13 +21415,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfw",
+        "id": "eSfy",
         "name": "Argomento",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSfu",
+          "id": "aSfw",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -21492,7 +21431,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfv",
+          "id": "aSfx",
           "name": "descrizione",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -21506,35 +21445,35 @@ window.ERT_TRACES = [
       ],
       "generalizations": [
        {
-        "id": "gSfx",
-        "parent": "eSf3",
+        "id": "gSfz",
+        "parent": "eSf5",
         "children": [
-         "eSf5",
-         "eSf9"
+         "eSf7",
+         "eSfb"
         ],
         "total": true
        },
        {
-        "id": "gSfy",
-        "parent": "eSfq",
+        "id": "gSg0",
+        "parent": "eSfs",
         "children": [
-         "eSft"
+         "eSfv"
         ],
         "total": false
        }
       ],
       "relationships": [
        {
-        "id": "rSfz",
+        "id": "rSg1",
         "name": "creazione",
         "ends": [
          {
-          "entity": "eSf5",
+          "entity": "eSf7",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 1,
           "max": "1"
          }
@@ -21542,23 +21481,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg1",
+        "id": "rSg3",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg0",
+          "id": "aSg2",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -21570,23 +21509,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg3",
+        "id": "rSg5",
         "name": "inclusione",
         "ends": [
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg2",
+          "id": "aSg4",
           "name": "data_inserimento",
           "type": "DATE",
           "constraint": "",
@@ -21598,16 +21537,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg4",
+        "id": "rSg6",
         "name": "classificazione",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSfw",
+          "entity": "eSfy",
           "min": 0,
           "max": "N"
          }
@@ -21615,16 +21554,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg5",
+        "id": "rSg7",
         "name": "propedeuticita",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -21632,23 +21571,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg8",
+        "id": "rSga",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg6",
+          "id": "aSg8",
           "name": "punteggio",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -21658,7 +21597,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSg7",
+          "id": "aSg9",
           "name": "commento",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -21670,16 +21609,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg9",
+        "id": "rSgb",
         "name": "raccolta",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          }
@@ -21687,16 +21626,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSga",
+        "id": "rSgc",
         "name": "assegnazione",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -21704,16 +21643,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSgb",
+        "id": "rSgd",
         "name": "contesto",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
@@ -21723,21 +21662,21 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aSf7": "Derivabile da data_nascita (attributo della stessa entità). Eliminato: l'età cambia ogni anno, la data di nascita è stabile.",
-      "aSfe": "Derivabile contando le occorrenze di «iscrizione». Mantenuto: l'operazione «home del docente» lo usa moltissime volte, conviene non ricalcolarlo ogni volta (più memoria, meno tempo)."
+      "aSf9": "Derivabile da data_nascita (attributo della stessa entità). Eliminato: l'età cambia ogni anno, la data di nascita è stabile.",
+      "aSfg": "Derivabile contando le occorrenze di «iscrizione». Mantenuto: l'operazione «home del docente» lo usa moltissime volte, conviene non ricalcolarlo ogni volta (più memoria, meno tempo)."
      }
     },
     "L2": {
      "model": {
       "entities": [
        {
-        "id": "eSf5",
+        "id": "eSf7",
         "name": "Docente",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSgc",
+          "id": "aSge",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -21747,7 +21686,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgd",
+          "id": "aSgf",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -21757,29 +21696,9 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSge",
+          "id": "aSgg",
           "name": "password",
           "type": "VARCHAR(255)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSgf",
-          "name": "nome",
-          "type": "VARCHAR(50)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSgg",
-          "name": "cognome",
-          "type": "VARCHAR(50)",
           "constraint": "",
           "min": 1,
           "max": "1",
@@ -21788,115 +21707,6 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSgh",
-          "name": "data_nascita",
-          "type": "DATE",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSgi",
-          "name": "indirizzo",
-          "type": "",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": [
-           {
-            "id": "aSgj",
-            "name": "via",
-            "type": "VARCHAR(100)",
-            "constraint": "",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           },
-           {
-            "id": "aSgk",
-            "name": "civico",
-            "type": "VARCHAR(10)",
-            "constraint": "",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           },
-           {
-            "id": "aSgl",
-            "name": "cap",
-            "type": "CHAR(5)",
-            "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           },
-           {
-            "id": "aSgm",
-            "name": "citta",
-            "type": "VARCHAR(50)",
-            "constraint": "",
-            "min": 1,
-            "max": "1",
-            "ident": 0,
-            "sub": []
-           }
-          ]
-         },
-         {
-          "id": "aSf4",
-          "name": "telefono",
-          "type": "VARCHAR(15)",
-          "constraint": "",
-          "min": 1,
-          "max": "N",
-          "ident": 0,
-          "sub": []
-         }
-        ]
-       },
-       {
-        "id": "eSf9",
-        "name": "Studente",
-        "x": 400,
-        "y": 260,
-        "attrs": [
-         {
-          "id": "aSgn",
-          "name": "username",
-          "type": "VARCHAR(30)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 1,
-          "sub": []
-         },
-         {
-          "id": "aSgo",
-          "name": "email",
-          "type": "VARCHAR(100)",
-          "constraint": "LIKE '%@%'",
-          "min": 1,
-          "max": "1",
-          "ident": 2,
-          "sub": []
-         },
-         {
-          "id": "aSgp",
-          "name": "password",
-          "type": "VARCHAR(255)",
-          "constraint": "",
-          "min": 1,
-          "max": "1",
-          "ident": 0,
-          "sub": []
-         },
-         {
-          "id": "aSgq",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -21906,7 +21716,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgr",
+          "id": "aSgi",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -21916,7 +21726,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgs",
+          "id": "aSgj",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -21926,7 +21736,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgt",
+          "id": "aSgk",
           "name": "indirizzo",
           "type": "",
           "constraint": "",
@@ -21935,7 +21745,7 @@ window.ERT_TRACES = [
           "ident": 0,
           "sub": [
            {
-            "id": "aSgu",
+            "id": "aSgl",
             "name": "via",
             "type": "VARCHAR(100)",
             "constraint": "",
@@ -21945,7 +21755,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSgv",
+            "id": "aSgm",
             "name": "civico",
             "type": "VARCHAR(10)",
             "constraint": "",
@@ -21955,7 +21765,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSgw",
+            "id": "aSgn",
             "name": "cap",
             "type": "CHAR(5)",
             "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -21965,7 +21775,7 @@ window.ERT_TRACES = [
             "sub": []
            },
            {
-            "id": "aSgx",
+            "id": "aSgo",
             "name": "citta",
             "type": "VARCHAR(50)",
             "constraint": "",
@@ -21978,6 +21788,135 @@ window.ERT_TRACES = [
          },
          {
           "id": "aSf6",
+          "name": "telefono",
+          "type": "VARCHAR(15)",
+          "constraint": "",
+          "min": 1,
+          "max": "N",
+          "ident": 0,
+          "sub": []
+         }
+        ]
+       },
+       {
+        "id": "eSfb",
+        "name": "Studente",
+        "x": 400,
+        "y": 260,
+        "attrs": [
+         {
+          "id": "aSgp",
+          "name": "username",
+          "type": "VARCHAR(30)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 1,
+          "sub": []
+         },
+         {
+          "id": "aSgq",
+          "name": "email",
+          "type": "VARCHAR(100)",
+          "constraint": "LIKE '%@%'",
+          "min": 1,
+          "max": "1",
+          "ident": 2,
+          "sub": []
+         },
+         {
+          "id": "aSgr",
+          "name": "password",
+          "type": "VARCHAR(255)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSgs",
+          "name": "nome",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSgt",
+          "name": "cognome",
+          "type": "VARCHAR(50)",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSgu",
+          "name": "data_nascita",
+          "type": "DATE",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": []
+         },
+         {
+          "id": "aSgv",
+          "name": "indirizzo",
+          "type": "",
+          "constraint": "",
+          "min": 1,
+          "max": "1",
+          "ident": 0,
+          "sub": [
+           {
+            "id": "aSgw",
+            "name": "via",
+            "type": "VARCHAR(100)",
+            "constraint": "",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           },
+           {
+            "id": "aSgx",
+            "name": "civico",
+            "type": "VARCHAR(10)",
+            "constraint": "",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           },
+           {
+            "id": "aSgy",
+            "name": "cap",
+            "type": "CHAR(5)",
+            "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           },
+           {
+            "id": "aSgz",
+            "name": "citta",
+            "type": "VARCHAR(50)",
+            "constraint": "",
+            "min": 1,
+            "max": "1",
+            "ident": 0,
+            "sub": []
+           }
+          ]
+         },
+         {
+          "id": "aSf8",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -21987,7 +21926,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf8",
+          "id": "aSfa",
           "name": "email_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -21999,13 +21938,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSff",
+        "id": "eSfh",
         "name": "Classe virtuale",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSfa",
+          "id": "aSfc",
           "name": "codice_iscrizione",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -22015,7 +21954,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfb",
+          "id": "aSfd",
           "name": "nome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -22025,7 +21964,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfc",
+          "id": "aSfe",
           "name": "materia",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22035,7 +21974,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfd",
+          "id": "aSff",
           "name": "data_creazione",
           "type": "DATE",
           "constraint": "",
@@ -22045,7 +21984,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfe",
+          "id": "aSfg",
           "name": "numero_iscritti",
           "type": "INT",
           "constraint": ">= 0",
@@ -22058,13 +21997,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfj",
+        "id": "eSfl",
         "name": "Moneta",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSfg",
+          "id": "aSfi",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -22074,7 +22013,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfh",
+          "id": "aSfj",
           "name": "numero_traguardo",
           "type": "INT",
           "constraint": "> 0",
@@ -22084,7 +22023,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfi",
+          "id": "aSfk",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -22096,13 +22035,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfq",
+        "id": "eSfs",
         "name": "Videogioco",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSfk",
+          "id": "aSfm",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -22112,7 +22051,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfl",
+          "id": "aSfn",
           "name": "titolo",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -22122,7 +22061,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfm",
+          "id": "aSfo",
           "name": "descrizione_breve",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -22132,7 +22071,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfn",
+          "id": "aSfp",
           "name": "descrizione_estesa",
           "type": "TEXT",
           "constraint": "",
@@ -22142,7 +22081,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfo",
+          "id": "aSfq",
           "name": "monete_max",
           "type": "INT",
           "constraint": "> 0",
@@ -22152,7 +22091,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfp",
+          "id": "aSfr",
           "name": "immagine",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -22162,7 +22101,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgy",
+          "id": "aSh0",
           "name": "costo_licenza",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -22173,7 +22112,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSgz",
+          "id": "aSh1",
           "name": "data_scadenza",
           "type": "DATE",
           "constraint": "",
@@ -22184,7 +22123,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSh0",
+          "id": "aSh2",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'videogioco')",
@@ -22197,13 +22136,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfw",
+        "id": "eSfy",
         "name": "Argomento",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSfu",
+          "id": "aSfw",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22213,7 +22152,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfv",
+          "id": "aSfx",
           "name": "descrizione",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -22228,16 +22167,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSfz",
+        "id": "rSg1",
         "name": "creazione",
         "ends": [
          {
-          "entity": "eSf5",
+          "entity": "eSf7",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 1,
           "max": "1"
          }
@@ -22245,23 +22184,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg1",
+        "id": "rSg3",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg0",
+          "id": "aSg2",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -22273,23 +22212,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg3",
+        "id": "rSg5",
         "name": "inclusione",
         "ends": [
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg2",
+          "id": "aSg4",
           "name": "data_inserimento",
           "type": "DATE",
           "constraint": "",
@@ -22301,16 +22240,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg4",
+        "id": "rSg6",
         "name": "classificazione",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSfw",
+          "entity": "eSfy",
           "min": 0,
           "max": "N"
          }
@@ -22318,16 +22257,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg5",
+        "id": "rSg7",
         "name": "propedeuticita",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -22335,23 +22274,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg8",
+        "id": "rSga",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg6",
+          "id": "aSg8",
           "name": "punteggio",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -22361,7 +22300,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSg7",
+          "id": "aSg9",
           "name": "commento",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -22373,16 +22312,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg9",
+        "id": "rSgb",
         "name": "raccolta",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          }
@@ -22390,16 +22329,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSga",
+        "id": "rSgc",
         "name": "assegnazione",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -22407,16 +22346,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSgb",
+        "id": "rSgd",
         "name": "contesto",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
@@ -22426,11 +22365,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "gSfx": {
+      "gSfz": {
        "s": "parent-into-children",
        "label": "Utente → Docente, Studente"
       },
-      "gSfy": {
+      "gSg0": {
        "s": "children-into-parent",
        "label": "Videogioco → Premium"
       }
@@ -22440,13 +22379,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSf5",
+        "id": "eSf7",
         "name": "Docente",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSgc",
+          "id": "aSge",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -22456,7 +22395,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgd",
+          "id": "aSgf",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -22466,7 +22405,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSge",
+          "id": "aSgg",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -22476,7 +22415,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgf",
+          "id": "aSgh",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22486,7 +22425,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgg",
+          "id": "aSgi",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22496,7 +22435,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgh",
+          "id": "aSgj",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -22506,7 +22445,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh1",
+          "id": "aSh3",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -22516,7 +22455,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh2",
+          "id": "aSh4",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -22526,7 +22465,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh3",
+          "id": "aSh5",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -22536,7 +22475,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh4",
+          "id": "aSh6",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22546,7 +22485,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf4",
+          "id": "aSf6",
           "name": "telefono",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -22558,13 +22497,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSf9",
+        "id": "eSfb",
         "name": "Studente",
         "x": 400,
         "y": 260,
         "attrs": [
          {
-          "id": "aSgn",
+          "id": "aSgp",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -22574,7 +22513,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgo",
+          "id": "aSgq",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -22584,7 +22523,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgp",
+          "id": "aSgr",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -22594,7 +22533,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgq",
+          "id": "aSgs",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22604,7 +22543,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgr",
+          "id": "aSgt",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22614,7 +22553,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgs",
+          "id": "aSgu",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -22624,7 +22563,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh5",
+          "id": "aSh7",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -22634,7 +22573,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh6",
+          "id": "aSh8",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -22644,7 +22583,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh7",
+          "id": "aSh9",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -22654,7 +22593,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh8",
+          "id": "aSha",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22664,7 +22603,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf6",
+          "id": "aSf8",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -22674,7 +22613,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf8",
+          "id": "aSfa",
           "name": "email_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -22686,13 +22625,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSff",
+        "id": "eSfh",
         "name": "Classe virtuale",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSfa",
+          "id": "aSfc",
           "name": "codice_iscrizione",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -22702,7 +22641,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfb",
+          "id": "aSfd",
           "name": "nome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -22712,7 +22651,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfc",
+          "id": "aSfe",
           "name": "materia",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22722,7 +22661,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfd",
+          "id": "aSff",
           "name": "data_creazione",
           "type": "DATE",
           "constraint": "",
@@ -22732,7 +22671,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfe",
+          "id": "aSfg",
           "name": "numero_iscritti",
           "type": "INT",
           "constraint": ">= 0",
@@ -22745,13 +22684,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfj",
+        "id": "eSfl",
         "name": "Moneta",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSfg",
+          "id": "aSfi",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -22761,7 +22700,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfh",
+          "id": "aSfj",
           "name": "numero_traguardo",
           "type": "INT",
           "constraint": "> 0",
@@ -22771,7 +22710,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfi",
+          "id": "aSfk",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -22783,13 +22722,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfq",
+        "id": "eSfs",
         "name": "Videogioco",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSfk",
+          "id": "aSfm",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -22799,7 +22738,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfl",
+          "id": "aSfn",
           "name": "titolo",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -22809,7 +22748,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfm",
+          "id": "aSfo",
           "name": "descrizione_breve",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -22819,7 +22758,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfn",
+          "id": "aSfp",
           "name": "descrizione_estesa",
           "type": "TEXT",
           "constraint": "",
@@ -22829,7 +22768,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfo",
+          "id": "aSfq",
           "name": "monete_max",
           "type": "INT",
           "constraint": "> 0",
@@ -22839,7 +22778,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfp",
+          "id": "aSfr",
           "name": "immagine",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -22849,7 +22788,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgy",
+          "id": "aSh0",
           "name": "costo_licenza",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -22860,7 +22799,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSgz",
+          "id": "aSh1",
           "name": "data_scadenza",
           "type": "DATE",
           "constraint": "",
@@ -22871,7 +22810,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSh0",
+          "id": "aSh2",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'videogioco')",
@@ -22884,13 +22823,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfw",
+        "id": "eSfy",
         "name": "Argomento",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSfu",
+          "id": "aSfw",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -22900,7 +22839,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfv",
+          "id": "aSfx",
           "name": "descrizione",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -22915,16 +22854,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSfz",
+        "id": "rSg1",
         "name": "creazione",
         "ends": [
          {
-          "entity": "eSf5",
+          "entity": "eSf7",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 1,
           "max": "1"
          }
@@ -22932,23 +22871,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg1",
+        "id": "rSg3",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg0",
+          "id": "aSg2",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -22960,23 +22899,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg3",
+        "id": "rSg5",
         "name": "inclusione",
         "ends": [
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg2",
+          "id": "aSg4",
           "name": "data_inserimento",
           "type": "DATE",
           "constraint": "",
@@ -22988,16 +22927,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg4",
+        "id": "rSg6",
         "name": "classificazione",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSfw",
+          "entity": "eSfy",
           "min": 0,
           "max": "N"
          }
@@ -23005,16 +22944,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg5",
+        "id": "rSg7",
         "name": "propedeuticita",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -23022,23 +22961,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg8",
+        "id": "rSga",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg6",
+          "id": "aSg8",
           "name": "punteggio",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -23048,7 +22987,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSg7",
+          "id": "aSg9",
           "name": "commento",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -23060,16 +22999,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg9",
+        "id": "rSgb",
         "name": "raccolta",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          }
@@ -23077,16 +23016,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSga",
+        "id": "rSgc",
         "name": "assegnazione",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -23094,16 +23033,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSgb",
+        "id": "rSgd",
         "name": "contesto",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
@@ -23113,11 +23052,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aSgi": {
+      "aSgk": {
        "s": "split",
        "label": "Docente.indirizzo (via, civico, cap, citta)"
       },
-      "aSgt": {
+      "aSgv": {
        "s": "split",
        "label": "Studente.indirizzo (via, civico, cap, citta)"
       }
@@ -23127,13 +23066,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSf5",
+        "id": "eSf7",
         "name": "Docente",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSgc",
+          "id": "aSge",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -23143,7 +23082,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgd",
+          "id": "aSgf",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -23153,7 +23092,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSge",
+          "id": "aSgg",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -23163,7 +23102,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgf",
+          "id": "aSgh",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23173,7 +23112,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgg",
+          "id": "aSgi",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23183,7 +23122,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgh",
+          "id": "aSgj",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -23193,7 +23132,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh1",
+          "id": "aSh3",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -23203,7 +23142,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh2",
+          "id": "aSh4",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -23213,7 +23152,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh3",
+          "id": "aSh5",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -23223,7 +23162,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh4",
+          "id": "aSh6",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23235,13 +23174,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSf9",
+        "id": "eSfb",
         "name": "Studente",
         "x": 400,
         "y": 260,
         "attrs": [
          {
-          "id": "aSgn",
+          "id": "aSgp",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -23251,7 +23190,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgo",
+          "id": "aSgq",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -23261,7 +23200,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgp",
+          "id": "aSgr",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -23271,7 +23210,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgq",
+          "id": "aSgs",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23281,7 +23220,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgr",
+          "id": "aSgt",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23291,7 +23230,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgs",
+          "id": "aSgu",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -23301,7 +23240,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh5",
+          "id": "aSh7",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -23311,7 +23250,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh6",
+          "id": "aSh8",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -23321,7 +23260,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh7",
+          "id": "aSh9",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -23331,7 +23270,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh8",
+          "id": "aSha",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23341,7 +23280,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf6",
+          "id": "aSf8",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -23351,7 +23290,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf8",
+          "id": "aSfa",
           "name": "email_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -23363,13 +23302,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSff",
+        "id": "eSfh",
         "name": "Classe virtuale",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aSfa",
+          "id": "aSfc",
           "name": "codice_iscrizione",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -23379,7 +23318,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfb",
+          "id": "aSfd",
           "name": "nome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -23389,7 +23328,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfc",
+          "id": "aSfe",
           "name": "materia",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23399,7 +23338,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfd",
+          "id": "aSff",
           "name": "data_creazione",
           "type": "DATE",
           "constraint": "",
@@ -23409,7 +23348,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfe",
+          "id": "aSfg",
           "name": "numero_iscritti",
           "type": "INT",
           "constraint": ">= 0",
@@ -23422,13 +23361,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfj",
+        "id": "eSfl",
         "name": "Moneta",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSfg",
+          "id": "aSfi",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -23438,7 +23377,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfh",
+          "id": "aSfj",
           "name": "numero_traguardo",
           "type": "INT",
           "constraint": "> 0",
@@ -23448,7 +23387,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfi",
+          "id": "aSfk",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -23460,13 +23399,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfq",
+        "id": "eSfs",
         "name": "Videogioco",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSfk",
+          "id": "aSfm",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -23476,7 +23415,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfl",
+          "id": "aSfn",
           "name": "titolo",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -23486,7 +23425,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfm",
+          "id": "aSfo",
           "name": "descrizione_breve",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -23496,7 +23435,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfn",
+          "id": "aSfp",
           "name": "descrizione_estesa",
           "type": "TEXT",
           "constraint": "",
@@ -23506,7 +23445,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfo",
+          "id": "aSfq",
           "name": "monete_max",
           "type": "INT",
           "constraint": "> 0",
@@ -23516,7 +23455,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgy",
+          "id": "aSh0",
           "name": "costo_licenza",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -23527,7 +23466,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSgz",
+          "id": "aSh1",
           "name": "data_scadenza",
           "type": "DATE",
           "constraint": "",
@@ -23538,7 +23477,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSh0",
+          "id": "aSh2",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'videogioco')",
@@ -23551,13 +23490,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSfw",
+        "id": "eSfy",
         "name": "Argomento",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSfu",
+          "id": "aSfw",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23567,7 +23506,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfv",
+          "id": "aSfx",
           "name": "descrizione",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -23579,13 +23518,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eSh9",
+        "id": "eShb",
         "name": "Telefono",
         "x": 300,
         "y": 30,
         "attrs": [
          {
-          "id": "aSha",
+          "id": "aShc",
           "name": "numero",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -23597,13 +23536,13 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "eShc",
+        "id": "eShe",
         "name": "Immagine",
         "x": 1180,
         "y": 740,
         "attrs": [
          {
-          "id": "aShd",
+          "id": "aShf",
           "name": "percorso_file",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -23618,16 +23557,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSfz",
+        "id": "rSg1",
         "name": "creazione",
         "ends": [
          {
-          "entity": "eSf5",
+          "entity": "eSf7",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 1,
           "max": "1"
          }
@@ -23635,23 +23574,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg1",
+        "id": "rSg3",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg0",
+          "id": "aSg2",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -23663,23 +23602,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg3",
+        "id": "rSg5",
         "name": "inclusione",
         "ends": [
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg2",
+          "id": "aSg4",
           "name": "data_inserimento",
           "type": "DATE",
           "constraint": "",
@@ -23691,16 +23630,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg4",
+        "id": "rSg6",
         "name": "classificazione",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSfw",
+          "entity": "eSfy",
           "min": 0,
           "max": "N"
          }
@@ -23708,16 +23647,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg5",
+        "id": "rSg7",
         "name": "propedeuticita",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -23725,23 +23664,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg8",
+        "id": "rSga",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg6",
+          "id": "aSg8",
           "name": "punteggio",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -23751,7 +23690,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSg7",
+          "id": "aSg9",
           "name": "commento",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -23763,16 +23702,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg9",
+        "id": "rSgb",
         "name": "raccolta",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          }
@@ -23780,16 +23719,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSga",
+        "id": "rSgc",
         "name": "assegnazione",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -23797,16 +23736,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSgb",
+        "id": "rSgd",
         "name": "contesto",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
@@ -23814,16 +23753,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rShb",
+        "id": "rShd",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eSf5",
+          "entity": "eSf7",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSh9",
+          "entity": "eShb",
           "min": 1,
           "max": "1"
          }
@@ -23831,16 +23770,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rShe",
+        "id": "rShg",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "3"
          },
          {
-          "entity": "eShc",
+          "entity": "eShe",
           "min": 1,
           "max": "1"
          }
@@ -23850,11 +23789,11 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "aSf4": {
+      "aSf6": {
        "s": "Telefono",
        "label": "Docente.telefono (1,N)"
       },
-      "aSfp": {
+      "aSfr": {
        "s": "Immagine",
        "label": "Videogioco.immagine (0,3)"
       }
@@ -23864,13 +23803,13 @@ window.ERT_TRACES = [
      "model": {
       "entities": [
        {
-        "id": "eSf5",
+        "id": "eSf7",
         "name": "Docente",
         "x": 40,
         "y": 150,
         "attrs": [
          {
-          "id": "aSgc",
+          "id": "aSge",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -23880,7 +23819,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgd",
+          "id": "aSgf",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -23891,7 +23830,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aSge",
+          "id": "aSgg",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -23901,7 +23840,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgf",
+          "id": "aSgh",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23911,7 +23850,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgg",
+          "id": "aSgi",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23921,7 +23860,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgh",
+          "id": "aSgj",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -23931,7 +23870,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh1",
+          "id": "aSh3",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -23941,7 +23880,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh2",
+          "id": "aSh4",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -23951,7 +23890,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh3",
+          "id": "aSh5",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -23961,7 +23900,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh4",
+          "id": "aSh6",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -23974,13 +23913,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSf9",
+        "id": "eSfb",
         "name": "Studente",
         "x": 400,
         "y": 260,
         "attrs": [
          {
-          "id": "aSgn",
+          "id": "aSgp",
           "name": "username",
           "type": "VARCHAR(30)",
           "constraint": "",
@@ -23990,7 +23929,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgo",
+          "id": "aSgq",
           "name": "email",
           "type": "VARCHAR(100)",
           "constraint": "LIKE '%@%'",
@@ -24001,7 +23940,7 @@ window.ERT_TRACES = [
           "unique": 2
          },
          {
-          "id": "aSgp",
+          "id": "aSgr",
           "name": "password",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -24011,7 +23950,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgq",
+          "id": "aSgs",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -24021,7 +23960,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgr",
+          "id": "aSgt",
           "name": "cognome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -24031,7 +23970,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgs",
+          "id": "aSgu",
           "name": "data_nascita",
           "type": "DATE",
           "constraint": "",
@@ -24041,7 +23980,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh5",
+          "id": "aSh7",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -24051,7 +23990,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh6",
+          "id": "aSh8",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -24061,7 +24000,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh7",
+          "id": "aSh9",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -24071,7 +24010,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSh8",
+          "id": "aSha",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -24081,7 +24020,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSf6",
+          "id": "aSf8",
           "name": "codice_fiscale",
           "type": "CHAR(16)",
           "constraint": "",
@@ -24092,7 +24031,7 @@ window.ERT_TRACES = [
           "unique": 3
          },
          {
-          "id": "aSf8",
+          "id": "aSfa",
           "name": "email_genitore",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -24105,13 +24044,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSff",
+        "id": "eSfh",
         "name": "Classe virtuale",
         "x": 40,
         "y": 620,
         "attrs": [
          {
-          "id": "aShf",
+          "id": "aShh",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -24122,7 +24061,7 @@ window.ERT_TRACES = [
           "artificial": true
          },
          {
-          "id": "aSfa",
+          "id": "aSfc",
           "name": "codice_iscrizione",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -24133,7 +24072,7 @@ window.ERT_TRACES = [
           "unique": 1
          },
          {
-          "id": "aSfb",
+          "id": "aSfd",
           "name": "nome",
           "type": "VARCHAR(20)",
           "constraint": "",
@@ -24143,7 +24082,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfc",
+          "id": "aSfe",
           "name": "materia",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -24153,7 +24092,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfd",
+          "id": "aSff",
           "name": "data_creazione",
           "type": "DATE",
           "constraint": "",
@@ -24163,7 +24102,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfe",
+          "id": "aSfg",
           "name": "numero_iscritti",
           "type": "INT",
           "constraint": ">= 0",
@@ -24177,13 +24116,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSfj",
+        "id": "eSfl",
         "name": "Moneta",
         "x": 290,
         "y": 780,
         "attrs": [
          {
-          "id": "aSfg",
+          "id": "aSfi",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -24193,7 +24132,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfh",
+          "id": "aSfj",
           "name": "numero_traguardo",
           "type": "INT",
           "constraint": "> 0",
@@ -24203,7 +24142,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfi",
+          "id": "aSfk",
           "name": "data_ora",
           "type": "DATETIME",
           "constraint": "",
@@ -24216,13 +24155,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSfq",
+        "id": "eSfs",
         "name": "Videogioco",
         "x": 840,
         "y": 460,
         "attrs": [
          {
-          "id": "aSfk",
+          "id": "aSfm",
           "name": "codice",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -24232,7 +24171,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfl",
+          "id": "aSfn",
           "name": "titolo",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -24242,7 +24181,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfm",
+          "id": "aSfo",
           "name": "descrizione_breve",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -24252,7 +24191,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfn",
+          "id": "aSfp",
           "name": "descrizione_estesa",
           "type": "TEXT",
           "constraint": "",
@@ -24262,7 +24201,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfo",
+          "id": "aSfq",
           "name": "monete_max",
           "type": "INT",
           "constraint": "> 0",
@@ -24272,7 +24211,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSgy",
+          "id": "aSh0",
           "name": "costo_licenza",
           "type": "DECIMAL(8,2)",
           "constraint": ">= 0",
@@ -24283,7 +24222,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSgz",
+          "id": "aSh1",
           "name": "data_scadenza",
           "type": "DATE",
           "constraint": "",
@@ -24294,7 +24233,7 @@ window.ERT_TRACES = [
           "from": "Premium"
          },
          {
-          "id": "aSh0",
+          "id": "aSh2",
           "name": "tipo",
           "type": "VARCHAR(20)",
           "constraint": "IN ('premium', 'videogioco')",
@@ -24308,13 +24247,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSfw",
+        "id": "eSfy",
         "name": "Argomento",
         "x": 1180,
         "y": 480,
         "attrs": [
          {
-          "id": "aSfu",
+          "id": "aSfw",
           "name": "nome",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -24324,7 +24263,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSfv",
+          "id": "aSfx",
           "name": "descrizione",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -24337,13 +24276,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eSh9",
+        "id": "eShb",
         "name": "Telefono",
         "x": 300,
         "y": 30,
         "attrs": [
          {
-          "id": "aSha",
+          "id": "aShc",
           "name": "numero",
           "type": "VARCHAR(15)",
           "constraint": "",
@@ -24356,13 +24295,13 @@ window.ERT_TRACES = [
         "pkChosen": true
        },
        {
-        "id": "eShc",
+        "id": "eShe",
         "name": "Immagine",
         "x": 1180,
         "y": 740,
         "attrs": [
          {
-          "id": "aShg",
+          "id": "aShi",
           "name": "id",
           "type": "INT",
           "constraint": "AUTO_INCREMENT",
@@ -24373,7 +24312,7 @@ window.ERT_TRACES = [
           "artificial": true
          },
          {
-          "id": "aShd",
+          "id": "aShf",
           "name": "percorso_file",
           "type": "VARCHAR(255)",
           "constraint": "",
@@ -24390,16 +24329,16 @@ window.ERT_TRACES = [
       "generalizations": [],
       "relationships": [
        {
-        "id": "rSfz",
+        "id": "rSg1",
         "name": "creazione",
         "ends": [
          {
-          "entity": "eSf5",
+          "entity": "eSf7",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 1,
           "max": "1"
          }
@@ -24407,23 +24346,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg1",
+        "id": "rSg3",
         "name": "iscrizione",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg0",
+          "id": "aSg2",
           "name": "data_iscrizione",
           "type": "DATE",
           "constraint": "",
@@ -24435,23 +24374,23 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg3",
+        "id": "rSg5",
         "name": "inclusione",
         "ends": [
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg2",
+          "id": "aSg4",
           "name": "data_inserimento",
           "type": "DATE",
           "constraint": "",
@@ -24463,16 +24402,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg4",
+        "id": "rSg6",
         "name": "classificazione",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSfw",
+          "entity": "eSfy",
           "min": 0,
           "max": "N"
          }
@@ -24480,16 +24419,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg5",
+        "id": "rSg7",
         "name": "propedeuticita",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -24497,23 +24436,23 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSg8",
+        "id": "rSga",
         "name": "feedback",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
         ],
         "attrs": [
          {
-          "id": "aSg6",
+          "id": "aSg8",
           "name": "punteggio",
           "type": "INT",
           "constraint": "BETWEEN 1 AND 5",
@@ -24523,7 +24462,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSg7",
+          "id": "aSg9",
           "name": "commento",
           "type": "VARCHAR(160)",
           "constraint": "",
@@ -24535,16 +24474,16 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "rSg9",
+        "id": "rSgb",
         "name": "raccolta",
         "ends": [
          {
-          "entity": "eSf9",
+          "entity": "eSfb",
           "min": 0,
           "max": "N"
          },
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          }
@@ -24552,16 +24491,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSga",
+        "id": "rSgc",
         "name": "assegnazione",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "N"
          }
@@ -24569,16 +24508,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rSgb",
+        "id": "rSgd",
         "name": "contesto",
         "ends": [
          {
-          "entity": "eSfj",
+          "entity": "eSfl",
           "min": 1,
           "max": "1"
          },
          {
-          "entity": "eSff",
+          "entity": "eSfh",
           "min": 0,
           "max": "N"
          }
@@ -24586,16 +24525,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rShb",
+        "id": "rShd",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eSf5",
+          "entity": "eSf7",
           "min": 1,
           "max": "N"
          },
          {
-          "entity": "eSh9",
+          "entity": "eShb",
           "min": 1,
           "max": "1"
          }
@@ -24603,16 +24542,16 @@ window.ERT_TRACES = [
         "attrs": []
        },
        {
-        "id": "rShe",
+        "id": "rShg",
         "name": "possiede",
         "ends": [
          {
-          "entity": "eSfq",
+          "entity": "eSfs",
           "min": 0,
           "max": "3"
          },
          {
-          "entity": "eShc",
+          "entity": "eShe",
           "min": 1,
           "max": "1"
          }
@@ -24622,35 +24561,35 @@ window.ERT_TRACES = [
       ]
      },
      "decisions": {
-      "eSf5": {
+      "eSf7": {
        "s": "1",
        "label": "Docente"
       },
-      "eSf9": {
+      "eSfb": {
        "s": "1",
        "label": "Studente"
       },
-      "eSff": {
+      "eSfh": {
        "s": "ID",
        "label": "Classe virtuale"
       },
-      "eSfq": {
+      "eSfs": {
        "s": "1",
        "label": "Videogioco"
       },
-      "eSfw": {
+      "eSfy": {
        "s": "1",
        "label": "Argomento"
       },
-      "eSfj": {
+      "eSfl": {
        "s": "1",
        "label": "Moneta"
       },
-      "eSh9": {
+      "eShb": {
        "s": "1",
        "label": "Telefono"
       },
-      "eShc": {
+      "eShe": {
        "s": "ID",
        "label": "Immagine"
       }
@@ -24662,7 +24601,7 @@ window.ERT_TRACES = [
     "C2": "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni (Docente, Studente; Premium). Moneta è un'entità: ha dati propri (traguardo, data e ora) e lega studente, gioco e classe, che altrimenti sarebbero una relazione N-aria (da evitare). La classifica è un dato derivato: si ottiene contando le monete.",
     "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. Rileggendo la traccia (3.1) ogni frase deve trovare posto: per esempio «il codice può essere rigenerato» servirà al passo L5 per scartare codice_iscrizione come chiave.",
     "C4": "Utente → Docente, Studente è TOTALE (triangolo pieno): ogni utente appartiene a una delle due categorie. Videogioco → Premium è PARZIALE (triangolo vuoto): ci sono giochi che non sono premium.",
-    "C5": "Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe sono attributi delle relazioni Inclusione e Iscrizione, aggiunte al glossario; punteggio e commento sono attributi della relazione Feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo aggiunto. Nel testo: la data di inserimento di un gioco in una classe è un dato del collegamento «inclusione» tra Classe virtuale e Videogioco; la data di iscrizione è un dato del collegamento «iscrizione» tra Studente e Classe virtuale; punteggio e commento sono dati del collegamento «feedback» tra Studente e Videogioco. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo artificiale. Nello schema: indirizzo è composto (via, civico, cap, citta); telefono (1,N) e immagine (0,3) sono multivalore; email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
+    "C5": "Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe sono attributi delle relazioni Inclusione e Iscrizione, aggiunte al glossario; punteggio e commento sono attributi della relazione Feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo aggiunto. Nel testo: la data di inserimento di un gioco in una classe, la data di iscrizione di uno studente a una classe, punteggio e commento del feedback non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di inclusione, iscrizione e feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo artificiale. Nello schema: indirizzo è composto (via, civico, cap, citta); telefono (1,N) e immagine (0,3) sono multivalore; email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Per le relazioni si usano sostantivi. Le monete collegano studente, gioco e classe: invece di una relazione ternaria si usa l'entità Moneta con tre relazioni binarie in cui partecipa (1,1): raccolta, assegnazione, contesto. Propedeuticità è una relazione ricorsiva su Videogioco. Iscrizione, inclusione e feedback hanno attributi propri.",
     "L1": "eta → eliminata (derivabile da data_nascita, valore non stabile). numero_iscritti → mantenuto per ottimizzare l'operazione più frequente (home del docente), a costo di più memoria e di doverlo aggiornare a ogni iscrizione.",
     "L2": "Utente: accorpamento del padre nei figli. Docente e Studente hanno relazioni diverse, quindi accorparli in Utente lo \"sporcherebbe\" con molti attributi nulli. La gerarchia è totale, quindi non si perdono occorrenze. Premium: accorpamento dei figli nel padre. Il figlio ha solo due attributi, che diventano opzionali (0,1), e si aggiunge \"tipo\". La gerarchia è parziale, quindi tipo può valere anche 'videogioco'.",
@@ -24670,30 +24609,7 @@ window.ERT_TRACES = [
     "L4": "telefono (1,N) diventa l'entità Telefono collegata con \"possiede\" (Docente 1,N – Telefono 1,1). immagine (0,3) diventa l'entità Immagine collegata con \"possiede\" (Videogioco 0,3 – Immagine 1,1).",
     "L5": "Docente e Studente: username (usato dall'operazione di accesso, la più frequente); email e codice_fiscale restano UNIQUE. Classe virtuale: il codice iscrizione può essere rigenerato (valore non stabile nel tempo), quindi si introduce un ID. Immagine: il percorso del file può cambiare, quindi si usa un ID. Moneta aveva già un id artificiale."
    },
-   "done": {},
-   "attrRels": [
-    {
-     "id": "r_enrol",
-     "name": "iscrizione",
-     "a": "t_student",
-     "b": "t_vclass",
-     "color": "#0097a7"
-    },
-    {
-     "id": "r_incl",
-     "name": "inclusione",
-     "a": "t_vclass",
-     "b": "t_game",
-     "color": "#6d4c41"
-    },
-    {
-     "id": "r_feedback",
-     "name": "feedback",
-     "a": "t_student",
-     "b": "t_game",
-     "color": "#e84393"
-    }
-   ]
+   "done": {}
   }
  }
 ];

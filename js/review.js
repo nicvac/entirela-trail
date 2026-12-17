@@ -82,8 +82,7 @@
     } else if (id === 'C5') {
       ERSteps.attrData(w);
       out.push(t('txt.attrCatalog') + ':');
-      const tn = (id) => (w.terms.find((x) => x.id === id) || {}).name || '?';
-      ERSteps.orderedTerms(w).concat(w.attrRels.map((r) => ({ id: r.id, name: `${r.name} (${tn(r.a)} – ${tn(r.b)})`, kind: 'relationship' }))).forEach((o) => {
+      ERSteps.orderedTerms(w).concat([{ id: ERSteps.REL, name: t('c5.relPending'), kind: 'relationship' }]).forEach((o) => {
         const list = w.attrCatalog.filter((a) => a.owner === o.id);
         if (!list.length) return;
         out.push(`- ${o.name} (${ERSteps.kindLabel(o.kind)}): ` + list.map((a) => {
