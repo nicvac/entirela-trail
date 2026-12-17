@@ -200,13 +200,20 @@
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) { /* private mode */ } };
     let win = null, cur = null, i = 0, els = null;
     const capOf = (k) => (cur.slides[k].key ? t(cur.slides[k].key) : (cur.slides[k].caption || ''));
+    // the window may go past the left, right and bottom edges of the page: a piece of its title bar
+    // (at least KEEP px to grab, all its height) always stays visible to drag it back; it never goes above the top
+    const KEEP = 80;
     const clamp = () => {
       if (!win) return;
       const W = window.innerWidth, H = window.innerHeight;
-      if (win.offsetWidth > W - 8) win.style.width = (W - 8) + 'px';
-      if (!g.min && win.offsetHeight > H - 8) win.style.height = (H - 8) + 'px';
-      win.style.left = Math.max(4, Math.min(win.offsetLeft, W - win.offsetWidth - 4)) + 'px';
-      win.style.top = Math.max(4, Math.min(win.offsetTop, H - win.offsetHeight - 4)) + 'px';
+      const head = win.querySelector('.fwin-head'), hh = head ? head.offsetHeight : 36;
+      if (win.offsetWidth > W) win.style.width = W + 'px';
+      if (!g.min && win.offsetHeight > H) win.style.height = H + 'px';
+      // past the left edge the visible piece is the right end of the title bar: the buttons plus KEEP px to grab it
+      const btn = head && head.querySelector('button');
+      const tools = btn ? head.getBoundingClientRect().right - btn.getBoundingClientRect().left : 0;
+      win.style.left = Math.max(KEEP + tools - win.offsetWidth, Math.min(win.offsetLeft, W - KEEP)) + 'px';
+      win.style.top = Math.max(0, Math.min(win.offsetTop, H - hh)) + 'px';
     };
     const keep = () => {
       if (!win) return;
