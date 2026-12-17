@@ -481,6 +481,17 @@
   "c6.pendingTitle": "{n} attributes to be assigned to the relationships.",
   "c6.pendingDone": "All the attributes to be assigned to the relationships have been assigned.",
   "c6.pendingTip": "In step 5.1 you marked them as “to be assigned to a relationship”: add them to the right relationship as you find it.",
-  "c6.pendingTodo": "to be assigned"
+  "c6.pendingTodo": "to be assigned",
+  "slides.theory": "Theory",
+  "slides.detach": "Detach",
+  "slides.detachTitle": "Detach the slides into a window of their own, to keep them at hand while you do the exercise",
+  "slides.dock": "Put back",
+  "slides.dockTitle": "Put the slides back in the page (or double click the title of the window)",
+  "slides.minimize": "Reduce to the title bar",
+  "slides.restore": "Restore the window",
+  "slides.floating": "The slides of this step ({n}) are in their own window: move it by the title, resize it from the edges.",
+  "slides.show": "Show",
+  "slides.showTitle": "Restore the window of the slides if it is reduced",
+  "slides.winLabel": "Slides window"
  }
 }

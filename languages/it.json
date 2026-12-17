@@ -481,6 +481,17 @@
   "c6.pendingTitle": "{n} attributi da assegnare alle relazioni.",
   "c6.pendingDone": "Tutti gli attributi da assegnare alle relazioni sono stati assegnati.",
   "c6.pendingTip": "Nel passo 5.1 li hai segnati come «da assegnare a una relazione»: aggiungili alla relazione giusta mentre la trovi.",
-  "c6.pendingTodo": "da assegnare"
+  "c6.pendingTodo": "da assegnare",
+  "slides.theory": "Teoria",
+  "slides.detach": "Stacca",
+  "slides.detachTitle": "Stacca le slide in una finestra a parte, da tenere sempre sottomano mentre fai l'esercizio",
+  "slides.dock": "Riaggancia",
+  "slides.dockTitle": "Rimetti le slide nella pagina (o doppio clic sul titolo della finestra)",
+  "slides.minimize": "Riduci alla barra del titolo",
+  "slides.restore": "Ripristina la finestra",
+  "slides.floating": "Le slide di questo passo ({n}) sono nella finestra a parte: spostala dal titolo, ridimensionala dai bordi.",
+  "slides.show": "Mostra",
+  "slides.showTitle": "Ripristina la finestra delle slide se è ridotta",
+  "slides.winLabel": "Finestra delle slide"
  }
 }

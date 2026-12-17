@@ -58,6 +58,7 @@
   }
 
   /* ====================================================================== */
+  UI.slideWin.onDock = () => render();
   function render() {
     flushSave();
     applyLanguage();
@@ -65,6 +66,7 @@
     document.title = `${APP} – ${t('app.tagline')}`;
     const r = route();
     root.innerHTML = '';
+    UI.slideWin.hide(); // the step page shows it again with its slides
     if (r[0] === 't' && r[1]) return stepPage('student', r[1], r[2] || 'INTRO');
     if (r[0] === 'a' && r[1]) { if (!Store.isAdmin()) return go('admin'); return stepPage('author', r[1], r[2] || 'C1'); }
     if (r[0] === 'r') { if (!App.review) return go('admin'); return stepPage('review', App.review.traceId, r[1] || 'INTRO'); }
@@ -203,7 +205,18 @@
     // theory (slides) and task side by side; both can be folded into a thin bar
     const showSlides = stp.slides && stp.slides.length && !hideSlides;
     const taskBox = stp.task ? h('details.card.task', { open: true }, h('summary', h('h3', ctx.author ? t('author.taskTitle') : t('ui.yourTurn'))), h('div', { html: stp.task })) : null;
-    if (showSlides || taskBox) main.appendChild(h('div.introrow' + (showSlides && taskBox ? '' : '.single'), showSlides ? UI.slideViewer(stp.slides, { open: !ctx.work.done[stp.id], onDownload: (b) => ERReview.downloadSlides(b) }) : null, taskBox));
+    const download = (b) => ERReview.downloadSlides(b);
+    const winTitle = `${t('slides.theory')} · ${/^[A-Za-z0-9]+$/.test(stp.num) ? stp.num + ' – ' : ''}${stp.title}`;
+    const floating = showSlides && UI.slideWin.isFloat();
+    if (floating) {
+      // the slides are in their own window: a thin bar remembers it and puts them back in the page
+      UI.slideWin.show(stp.slides, winTitle, download);
+      main.appendChild(h('div.slidesfloat', UI.icon('slides'), h('span', t('slides.floating', { n: stp.slides.length })),
+        h('button.btn.small', { onclick: () => UI.slideWin.restore(), title: t('slides.showTitle') }, t('slides.show')),
+        h('button.btn.small', { onclick: () => UI.slideWin.dock(), title: t('slides.dockTitle') }, UI.icon('dock'), t('slides.dock'))));
+    }
+    const viewer = showSlides && !floating ? UI.slideViewer(stp.slides, { open: !ctx.work.done[stp.id], onDownload: download, onDetach: (i) => { UI.slideWin.detach(stp.slides, winTitle, download, i); render(); } }) : null;
+    if (viewer || taskBox) main.appendChild(h('div.introrow' + (viewer && taskBox ? '' : '.single'), viewer, taskBox));
     if (ctx.author && stp.group) {
       main.appendChild(h('div.card', { style: { marginBottom: '16px', borderLeft: '5px solid var(--green)' } }, h('h3', t('author.notesTitle')),
         h('textarea', { rows: 3, value: (ctx.work.notes || {})[stp.id] || '', placeholder: t('author.notesPh'), oninput: (e) => { ctx.work.notes = ctx.work.notes || {}; ctx.work.notes[stp.id] = e.target.value; ctx.save(); } })));

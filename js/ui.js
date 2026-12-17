@@ -92,7 +92,12 @@
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    circle: '<circle cx="12" cy="12" r="8"/>'
+    circle: '<circle cx="12" cy="12" r="8"/>',
+    pop: '<path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    dock: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M11 9l-3 3 3 3"/>',
+    min: '<path d="M5 12h14"/>',
+    restore: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+    slides: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 8h6M7 11h10"/>'
   };
   function icon(name) {
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -112,8 +117,49 @@
     toggle() { theme.set(theme.get() === 'dark' ? 'light' : 'dark'); return theme.get(); }
   };
 
-  // slide viewer: carousel + thumbnails + full screen with its own navigation
-  function slideViewer(slides, { open = true, onDownload = null } = {}) {
+  // full screen viewer of a set of slides, with its own navigation (onGo: the slide shown, to keep the viewers in step)
+  function lightbox(slides, start, onGo) {
+    let i = start || 0;
+    const capOf = (k) => (slides[k].key ? t(slides[k].key) : (slides[k].caption || ''));
+    const many = slides.length > 1;
+    const big = h('img', { alt: '' });
+    const bcap = h('div.cap'), bcnt = h('div.cnt');
+    const dots = h('div.dots');
+    const go = (k) => {
+      i = (k + slides.length) % slides.length;
+      big.src = slides[i].src; big.alt = capOf(i) || 'slide';
+      bcap.textContent = capOf(i); bcnt.textContent = `${i + 1} / ${slides.length}`;
+      [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i));
+      if (onGo) onGo(i);
+    };
+    if (many) slides.forEach((s, k) => dots.appendChild(h('button', { type: 'button', title: `${k + 1}`, 'aria-label': `${k + 1} / ${slides.length}`, onclick: () => go(k) })));
+    const close = () => { lb.remove(); document.removeEventListener('keydown', onKey, true); };
+    const onKey = (e) => {
+      if (!lb.isConnected) { document.removeEventListener('keydown', onKey, true); return; }
+      if (e.key === 'Escape') { e.stopPropagation(); close(); }
+      else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); go(i + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); e.stopPropagation(); go(i - 1); }
+      else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
+    };
+    const stage = h('div.lbstage', big,
+      many ? h('button.lbnav.prev', { type: 'button', title: t('ui.previous'), 'aria-label': t('ui.previous'), onclick: () => go(i - 1) }, '‹') : null,
+      many ? h('button.lbnav.next', { type: 'button', title: t('ui.next'), 'aria-label': t('ui.next'), onclick: () => go(i + 1) }, '›') : null);
+    // swipe on touch screens
+    let sx = null;
+    stage.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+    stage.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(i + (e.clientX < sx ? 1 : -1)); sx = null; });
+    stage.addEventListener('click', (e) => { if (e.target === stage) close(); });
+    const lb = h('div.lightbox', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('slides.fullscreen') },
+      h('div.lbtop', bcap, bcnt, h('button.lbclose', { type: 'button', title: t('ui.close'), 'aria-label': t('ui.close'), onclick: close }, '×')),
+      stage,
+      h('div.lbbottom', dots, h('div.keys', many ? t('slides.fsKeys') : t('slides.fsClose'))));
+    document.body.appendChild(lb);
+    document.addEventListener('keydown', onKey, true);
+    go(i);
+  }
+
+  // slide viewer in the page: carousel + thumbnails + full screen, download, detach into a window
+  function slideViewer(slides, { open = true, onDownload = null, onDetach = null } = {}) {
     let i = 0;
     const capOf = (k) => (slides[k].key ? t(slides[k].key) : (slides[k].caption || ''));
     const img = h('img', { alt: '' });
@@ -129,54 +175,153 @@
       [...thumbs.children].forEach((x, j) => x.classList.toggle('on', j === i));
     };
     slides.forEach((s, k) => thumbs.appendChild(h('img', { src: s.src, alt: s.key ? t(s.key) : '', loading: 'lazy', onclick: () => show(k) })));
-    function fullScreen() {
-      const many = slides.length > 1;
-      const big = h('img', { alt: '' });
-      const bcap = h('div.cap'), bcnt = h('div.cnt');
-      const dots = h('div.dots');
-      const go = (k) => {
-        show(k);
-        big.src = slides[i].src; big.alt = capOf(i) || 'slide';
-        bcap.textContent = capOf(i); bcnt.textContent = `${i + 1} / ${slides.length}`;
-        [...dots.children].forEach((d, j) => d.classList.toggle('on', j === i));
-      };
-      if (many) slides.forEach((s, k) => dots.appendChild(h('button', { type: 'button', title: `${k + 1}`, 'aria-label': `${k + 1} / ${slides.length}`, onclick: () => go(k) })));
-      const close = () => { lb.remove(); document.removeEventListener('keydown', onKey); };
-      const onKey = (e) => {
-        if (!lb.isConnected) { document.removeEventListener('keydown', onKey); return; }
-        if (e.key === 'Escape') close();
-        else if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
-        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
-        else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
-      };
-      const stage = h('div.lbstage', big,
-        many ? h('button.lbnav.prev', { type: 'button', title: t('ui.previous'), 'aria-label': t('ui.previous'), onclick: () => go(i - 1) }, '‹') : null,
-        many ? h('button.lbnav.next', { type: 'button', title: t('ui.next'), 'aria-label': t('ui.next'), onclick: () => go(i + 1) }, '›') : null);
-      // swipe on touch screens
-      let sx = null;
-      stage.addEventListener('pointerdown', (e) => { sx = e.clientX; });
-      stage.addEventListener('pointerup', (e) => { if (sx !== null && Math.abs(e.clientX - sx) > 50) go(i + (e.clientX < sx ? 1 : -1)); sx = null; });
-      stage.addEventListener('click', (e) => { if (e.target === stage) close(); });
-      const lb = h('div.lightbox', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('slides.fullscreen') },
-        h('div.lbtop', bcap, bcnt, h('button.lbclose', { type: 'button', title: t('ui.close'), 'aria-label': t('ui.close'), onclick: close }, '×')),
-        stage,
-        h('div.lbbottom', dots, h('div.keys', many ? t('slides.fsKeys') : t('slides.fsClose'))));
-      document.body.appendChild(lb);
-      document.addEventListener('keydown', onKey);
-      go(i);
-    }
+    const fullScreen = () => lightbox(slides, i, show);
     img.addEventListener('click', fullScreen);
     const stage = h('div.slidestage', img,
       slides.length > 1 ? h('button.nav.prev', { type: 'button', onclick: () => show(i - 1), title: t('ui.previous') }, '‹') : null,
       slides.length > 1 ? h('button.nav.next', { type: 'button', onclick: () => show(i + 1), title: t('ui.next') }, '›') : null,
       h('button.full', { type: 'button', onclick: fullScreen, title: t('slides.fullscreen') }, icon('expand'), t('slides.fullscreen')),
       count);
+    const tools = h('span.slidetools',
+      onDetach ? h('button.btn.small.ghost', { type: 'button', title: t('slides.detachTitle'), onclick: () => onDetach(i) }, icon('pop'), t('slides.detach')) : null,
+      onDownload ? h('button.btn.small.ghost', { type: 'button', title: t('slides.download'), onclick: (e) => onDownload(e.currentTarget) }, icon('download'), t('slides.downloadShort')) : null);
     const d = h('details.slides', { open }, h('summary', t('slides.summary', { n: slides.length })),
-      h('div.slideview', stage, cap, slides.length > 1 || onDownload ? h('div.slidefoot', slides.length > 1 ? thumbs : h('span'),
-        onDownload ? h('button.btn.small.ghost', { type: 'button', title: t('slides.download'), onclick: (e) => onDownload(e.currentTarget) }, icon('download'), t('slides.downloadShort')) : null) : null));
+      h('div.slideview', stage, cap, h('div.slidefoot', slides.length > 1 ? thumbs : h('span'), tools)));
     show(0);
     return d;
   }
+
+  // slides in a floating window (as the detached panels of FlowLab): it stays on screen while the student works,
+  // it can be moved, resized from every edge, reduced to its title bar, shown full screen and put back in the page
+  const slideWin = (() => {
+    const KEY = 'entirelatrail:slidewin';
+    let g = {};
+    try { g = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { g = {}; }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(g)); } catch (e) { /* private mode */ } };
+    let win = null, cur = null, i = 0, els = null;
+    const capOf = (k) => (cur.slides[k].key ? t(cur.slides[k].key) : (cur.slides[k].caption || ''));
+    const clamp = () => {
+      if (!win) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      if (win.offsetWidth > W - 8) win.style.width = (W - 8) + 'px';
+      if (!g.min && win.offsetHeight > H - 8) win.style.height = (H - 8) + 'px';
+      win.style.left = Math.max(4, Math.min(win.offsetLeft, W - win.offsetWidth - 4)) + 'px';
+      win.style.top = Math.max(4, Math.min(win.offsetTop, H - win.offsetHeight - 4)) + 'px';
+    };
+    const keep = () => {
+      if (!win) return;
+      g.x = win.offsetLeft; g.y = win.offsetTop; g.w = win.offsetWidth;
+      if (!g.min) g.h = win.offsetHeight;
+      save();
+    };
+    const go = (k) => {
+      if (!cur) return;
+      i = (k + cur.slides.length) % cur.slides.length;
+      const c = capOf(i);
+      els.img.src = cur.slides[i].src; els.img.alt = c || 'slide';
+      els.cap.textContent = c; els.cap.title = c;
+      els.count.textContent = `${i + 1} / ${cur.slides.length}`;
+      [...els.thumbs.children].forEach((x, j) => x.classList.toggle('on', j === i));
+      cur.i = i;
+    };
+    const setMin = (min) => {
+      g.min = min; save();
+      win.classList.toggle('min', min);
+      els.minBtn.innerHTML = ''; els.minBtn.append(icon(min ? 'restore' : 'min'));
+      els.minBtn.title = min ? t('slides.restore') : t('slides.minimize');
+      els.minBtn.setAttribute('aria-expanded', String(!min));
+      win.style.height = min ? '' : (g.h || 420) + 'px';
+      clamp();
+    };
+    function build() {
+      els = { img: h('img', { alt: '' }), cap: h('div.sw-cap'), count: h('span.sw-count'), thumbs: h('div.thumbs'), title: h('span.fwin-title') };
+      els.minBtn = h('button.iconbtn', { type: 'button', onclick: () => setMin(!g.min) });
+      const many = cur.slides.length > 1;
+      cur.slides.forEach((s, k) => els.thumbs.appendChild(h('img', { src: s.src, alt: s.key ? t(s.key) : '', loading: 'lazy', onclick: () => go(k) })));
+      const head = h('div.fwin-head',
+        icon('slides'), els.title, els.count, h('span.grow'),
+        cur.onDownload ? h('button.iconbtn', { type: 'button', title: t('slides.download'), 'aria-label': t('slides.download'), onclick: (e) => cur.onDownload(e.currentTarget) }, icon('download')) : null,
+        h('button.iconbtn', { type: 'button', title: t('slides.fullscreen'), 'aria-label': t('slides.fullscreen'), onclick: () => lightbox(cur.slides, i, go) }, icon('expand')),
+        els.minBtn,
+        h('button.iconbtn', { type: 'button', title: t('slides.dockTitle'), 'aria-label': t('slides.dockTitle'), onclick: () => api.dock() }, icon('dock')));
+      const stage = h('div.sw-stage', els.img,
+        many ? h('button.nav.prev', { type: 'button', onclick: () => go(i - 1), title: t('ui.previous'), 'aria-label': t('ui.previous') }, '‹') : null,
+        many ? h('button.nav.next', { type: 'button', onclick: () => go(i + 1), title: t('ui.next'), 'aria-label': t('ui.next') }, '›') : null);
+      els.img.addEventListener('dblclick', () => lightbox(cur.slides, i, go));
+      const body = h('div.fwin-body', stage, els.cap, many ? els.thumbs : null);
+      const grips = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map((ed) => h('div.grip.g-' + ed, { 'data-ed': ed }));
+      win = h('div.fwin.slidewin', { role: 'dialog', 'aria-label': t('slides.winLabel'), tabindex: '-1' }, head, body, ...grips);
+      document.body.appendChild(win);
+      Object.assign(win.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: (g.h || 420) + 'px' });
+      setMin(!!g.min);
+      // move by the title bar (double click: back in the page)
+      head.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('button')) return;
+        e.preventDefault(); head.setPointerCapture(e.pointerId);
+        const sx = e.clientX, sy = e.clientY, ox = win.offsetLeft, oy = win.offsetTop;
+        win.classList.add('moving');
+        const mv = (ev) => { win.style.left = ox + ev.clientX - sx + 'px'; win.style.top = oy + ev.clientY - sy + 'px'; clamp(); };
+        const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); head.removeEventListener('pointercancel', up); win.classList.remove('moving'); keep(); };
+        head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up); head.addEventListener('pointercancel', up);
+      });
+      head.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) api.dock(); });
+      // resize from every edge and corner (a window reduced to its title bar only in width)
+      grips.forEach((gr) => gr.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        const ed = gr.dataset.ed;
+        if (g.min && /[ns]/.test(ed) && !/[ew]/.test(ed)) return;
+        e.preventDefault(); e.stopPropagation(); gr.setPointerCapture(e.pointerId);
+        const d = { sx: e.clientX, sy: e.clientY, x: win.offsetLeft, y: win.offsetTop, w: win.offsetWidth, h: win.offsetHeight };
+        const MW = 260, MH = 200;
+        document.body.classList.add('resizing');
+        const mv = (ev) => {
+          const dx = ev.clientX - d.sx, dy = ev.clientY - d.sy, st = win.style;
+          if (ed.includes('e')) st.width = Math.max(MW, d.w + dx) + 'px';
+          if (ed.includes('w')) { const w = Math.max(MW, Math.min(d.w - dx, d.x + d.w)); st.width = w + 'px'; st.left = d.x + d.w - w + 'px'; }
+          if (!g.min && ed.includes('s')) st.height = Math.max(MH, d.h + dy) + 'px';
+          if (!g.min && ed.includes('n')) { const hh = Math.max(MH, Math.min(d.h - dy, d.y + d.h)); st.height = hh + 'px'; st.top = d.y + d.h - hh + 'px'; }
+        };
+        const up = () => { gr.removeEventListener('pointermove', mv); gr.removeEventListener('pointerup', up); gr.removeEventListener('pointercancel', up); document.body.classList.remove('resizing'); clamp(); keep(); };
+        gr.addEventListener('pointermove', mv); gr.addEventListener('pointerup', up); gr.addEventListener('pointercancel', up);
+      }));
+      // arrows change slide while the window has the focus
+      win.addEventListener('keydown', (e) => {
+        if (e.target.closest('input, textarea, select')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(i + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+      });
+      win.addEventListener('pointerdown', () => { if (!win.contains(document.activeElement)) win.focus({ preventScroll: true }); });
+      if (window.ResizeObserver) { let tm = null; new ResizeObserver(() => { clearTimeout(tm); tm = setTimeout(() => { if (win && win.isConnected && !document.body.classList.contains('resizing')) keep(); }, 250); }).observe(win); }
+    }
+    window.addEventListener('resize', () => { clamp(); });
+    const same = (a, b) => a && b && a.length === b.length && a.every((x, k) => x.src === b[k].src);
+    const api = {
+      isFloat: () => !!g.float,
+      onDock: null,
+      // shows the slides of a step in the window (keeps the slide shown when the step does not change)
+      show(slides, title, onDownload) {
+        const keepI = cur && same(cur.slides, slides) ? (cur.i || 0) : 0;
+        if (win && !(cur && same(cur.slides, slides))) { win.remove(); win = null; }
+        cur = { slides, title, onDownload, i: keepI };
+        if (!win) build();
+        els.title.textContent = title; els.title.title = title;
+        go(keepI);
+      },
+      detach(slides, title, onDownload, start = 0) {
+        const W = window.innerWidth, H = window.innerHeight;
+        if (!g.w) { g.w = Math.min(560, Math.max(320, Math.round(W * 0.38))); g.h = Math.min(H - 80, Math.round(g.w * 0.62) + 110); g.x = W - g.w - 16; g.y = Math.min(120, Math.max(8, H - g.h - 8)); }
+        g.float = true; g.min = false; save();
+        api.hide();
+        api.show(slides, title, onDownload);
+        go(start);
+        win.focus({ preventScroll: true });
+      },
+      dock() { g.float = false; save(); api.hide(); if (api.onDock) api.onDock(); },
+      restore() { if (win && g.min) setMin(false); if (win) win.focus({ preventScroll: true }); },
+      hide() { if (win) { win.remove(); win = null; } }
+    };
+    return api;
+  })();
 
   // SHA-256 (fallback when crypto.subtle is not available, e.g. when the page is opened from disk)
   function sha256js(ascii) {
@@ -224,5 +369,5 @@
     return sha256js(utf8);
   }
 
-  window.UI = { h, esc, toast, modal, confirm: confirmBox, alert: alertBox, download, pickFile, slug, slideViewer, sha256, icon, theme };
+  window.UI = { h, esc, toast, modal, confirm: confirmBox, alert: alertBox, download, pickFile, slug, slideViewer, slideWin, lightbox, sha256, icon, theme };
 })();
