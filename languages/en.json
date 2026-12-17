@@ -493,6 +493,10 @@
   "slides.show": "Show",
   "slides.showTitle": "Restore the window of the slides if it is reduced",
   "slides.winLabel": "Slides window",
-  "sol.close": "Close the solution"
+  "sol.close": "Close the solution",
+  "sol.needDone": "Mark the step as completed first",
+  "sol.openTitle": "Open the solution of this step in a window",
+  "ui.undoDoneTitle": "Press to remove the completion",
+  "ui.stepActions": "Step actions"
  }
 }

@@ -421,7 +421,23 @@ textarea.autogrow { field-sizing: content; resize: none; overflow: hidden; min-h
 .cmp li.miss { border-color: var(--err-line); } .cmp li.warn { border-color: var(--warn-line); }
 
 .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 9px; z-index: 120; font-size: 14px; box-shadow: var(--shadow-pop); }
-.footer-nav { display: flex; justify-content: space-between; margin-top: 12px; gap: 10px; }
+body:has(.stepbar) .toast { bottom: 76px; } /* above the bar of the step */
+/* the bar of the step: always visible at the bottom of the page */
+.stepbar { position: sticky; bottom: 0; z-index: 30; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px;
+  margin: 16px -4px 0; padding: 8px 10px; background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(6px);
+  border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; box-shadow: 0 -4px 14px rgba(0, 0, 0, .06); }
+.stepbar .stepacts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.stepbar .navbtn { max-width: 100%; display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.stepbar .navbtn .navlbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stepbar > :first-child { justify-self: start; }
+.stepbar > :last-child { justify-self: end; }
+.stepbar .btn.isdone { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+.stepbar .btn:disabled { opacity: .45; cursor: not-allowed; }
+@media (max-width: 760px) {
+  .stepbar { grid-template-columns: 1fr 1fr; }
+  .stepbar .stepacts { grid-column: 1 / -1; order: -1; }
+}
+@media print { .stepbar { display: none; } }
 
 /* ---------- teacher area ---------- */
 .admin { max-width: 1240px; margin: 0 auto; padding: 16px 18px 50px; }

@@ -177,31 +177,18 @@
 
     // side menu
     const side = h('nav.sidebar');
-    let lastGroup = null;
+    let lastGroup = null, navCur = null;
     STEPS.forEach((s) => {
       if (s.group && s.group !== lastGroup) { side.appendChild(h('h4', t('group.' + s.group))); lastGroup = s.group; }
       if (!s.group && lastGroup) { side.appendChild(h('h4', ' ')); lastGroup = null; }
-      side.appendChild(h('div.navitem', { class: (s.id === stp.id ? 'active' : '') + (ctx.work.done[s.id] ? ' done' : ''), onclick: () => go(link(s.id)) }, h('span.num', ctx.work.done[s.id] ? '✓' : s.num), s.short));
+      const it = h('div.navitem', { class: (s.id === stp.id ? 'active' : '') + (ctx.work.done[s.id] ? ' done' : ''), onclick: () => go(link(s.id)) }, h('span.num', ctx.work.done[s.id] ? '✓' : s.num), s.short);
+      if (s.id === stp.id) navCur = it;
+      side.appendChild(it);
     });
     const main = h('main.main');
     root.appendChild(h('div.shell', side, main));
 
-    // header
-    const actions = h('div.actions');
-    if (stp.group && ctx.canSolve) actions.append(h('button.btn.green.keep', { onclick: () => showSolution(ctx, stp) }, UI.icon('bulb'), t('ui.solution')));
-    if (stp.group && ctx.canReview) {
-      const ok = mode === 'review' || ctx.work.done[stp.id];
-      actions.append(h('button.btn.blue.keep', { disabled: !ok, title: ok ? t('ai.buttonTitle') : t('ai.needDone'), onclick: () => ctx.aiReview(stp.id) }, UI.icon('ai'), t('ai.button')));
-    }
-    if (stp.group && !ctx.ro && !ctx.author) {
-      actions.appendChild(h('button.btn' + (ctx.work.done[stp.id] ? '' : '.primary'), {
-        onclick: () => {
-          ctx.work.done[stp.id] = !ctx.work.done[stp.id]; ctx.save();
-          if (ctx.work.done[stp.id]) { const i = STEPS.indexOf(stp); toast(t('ui.stepDone')); setTimeout(() => go(link(STEPS[i + 1].id)), 300); } else render();
-        }
-      }, ctx.work.done[stp.id] ? '✓ ' + t('ui.completed') : t('ui.markDone')));
-    }
-    main.appendChild(h('div.stephead', h('div.badge', stp.num), h('div', h('div.sub', stp.group ? t('group.' + stp.group) : trace.title), h('h1', stp.title)), actions));
+    main.appendChild(h('div.stephead', h('div.badge', stp.num), h('div', h('div.sub', stp.group ? t('group.' + stp.group) : trace.title), h('h1', stp.title))));
     const hideSlides = trace.exam && trace.examHideSlides && mode === 'student';
     // theory (slides) and task side by side; both can be folded into a thin bar
     const showSlides = stp.slides && stp.slides.length && !hideSlides;
@@ -231,22 +218,51 @@
       stp.render(inner, ctx);
     }
     drawWork();
+    // one bar at the bottom of the page, always visible: previous step, the actions of this step, next step.
+    // The solution and the AI review open only once the step is marked as completed (the teacher always sees them).
     const i = STEPS.indexOf(stp);
-    main.appendChild(h('div.footer-nav',
-      i > 0 ? h('button.btn', { onclick: () => go(link(STEPS[i - 1].id)) }, '← ' + STEPS[i - 1].title) : h('span'),
-      i < STEPS.length - 1 ? h('button.btn', { onclick: () => go(link(STEPS[i + 1].id)) }, STEPS[i + 1].title + ' →') : h('span')));
-    // the solution window, if open, shows the solution of this step
-    if (solOpen && stp.group && ctx.canSolve) showSolution(ctx, stp);
+    const isDone = () => !!ctx.work.done[stp.id];
+    const unlocked = () => mode === 'review' || isDone();
+    const solBtn = stp.group && ctx.canSolve ? h('button.btn.green.keep', { onclick: () => { if (unlocked()) showSolution(ctx, stp); } }, UI.icon('bulb'), t('ui.solution')) : null;
+    const aiBtn = stp.group && ctx.canReview ? h('button.btn.blue.keep', { onclick: () => { if (unlocked()) ctx.aiReview(stp.id); } }, UI.icon('ai'), t('ai.button')) : null;
+    const doneBtn = stp.group && !ctx.ro && !ctx.author ? h('button.btn.keep', {
+      onclick: () => {
+        ctx.work.done[stp.id] = !isDone(); ctx.save();
+        if (isDone()) toast(t('ui.stepDone')); else closeSolution();
+        refreshBar();
+      }
+    }) : null;
+    function refreshBar() {
+      const ok = unlocked();
+      if (solBtn) { solBtn.disabled = !ok; solBtn.title = ok ? t('sol.openTitle') : t('sol.needDone'); }
+      if (aiBtn) { aiBtn.disabled = !ok; aiBtn.title = ok ? t('ai.buttonTitle') : t('ai.needDone'); }
+      if (doneBtn) {
+        doneBtn.className = 'btn keep' + (isDone() ? ' isdone' : ' primary');
+        doneBtn.textContent = isDone() ? '✓ ' + t('ui.completed') : t('ui.markDone');
+        doneBtn.title = isDone() ? t('ui.undoDoneTitle') : '';
+      }
+      if (navCur) { navCur.classList.toggle('done', isDone()); navCur.querySelector('.num').textContent = isDone() ? '✓' : stp.num; }
+    }
+    const stepBtn = (k, back) => {
+      const s2 = STEPS[k];
+      if (!s2) return h('span.navspace');
+      const label = /^[A-Za-z0-9]+$/.test(s2.num) ? `${s2.num} · ${s2.short}` : s2.short;
+      return h('button.btn.navbtn', { onclick: () => go(link(s2.id)), title: `${back ? t('ui.previous') : t('ui.next')}: ${s2.title}` },
+        back ? '← ' : '', h('span.navlbl', label), back ? '' : ' →');
+    };
+    const mid = [solBtn, aiBtn, doneBtn].filter(Boolean);
+    main.appendChild(h('div.stepbar', { role: 'toolbar', 'aria-label': t('ui.stepActions') },
+      stepBtn(i - 1, true), h('div.stepacts', mid), stepBtn(i + 1, false)));
+    refreshBar();
     window.scrollTo(0, 0);
   }
 
   /* ---------------------------- solution of one step ---------------------------- */
-  // the solution of the step in a floating window (as the slides): it stays open beside the student's work
-  // and follows the steps, so the two can be compared quickly
-  let solOpen = false, solFw = null;
+  // the solution of the step in a floating window (as the slides), beside the student's work so the two can be
+  // compared quickly; it closes when the student moves to another step
+  let solFw = null;
   function closeSolution() { if (solFw) { solFw.close(); solFw = null; } }
   function showSolution(ctx, stp) {
-    solOpen = true;
     const sol = JSON.parse(JSON.stringify(ctx.trace.solution));
     const sc = { trace: ctx.trace, work: sol, ro: true, save() {}, uiPrefix: 'SOL_', rerender() {} };
     const note = (sol.notes || {})[stp.id];
@@ -256,8 +272,8 @@
       title, iconName: 'bulb', className: 'solwin', label: t('ui.solution'),
       body: h('div.sol-body', h('div.warnbox', { style: { marginBottom: '8px' } }, t('sol.notUnique')),
         note ? h('div.solnote', h('b', t('sol.why') + ' '), note) : null, area),
-      buttons: [h('button.iconbtn', { type: 'button', title: t('sol.close'), 'aria-label': t('sol.close'), onclick: () => { solOpen = false; closeSolution(); } }, '✕')],
-      size: (W, H) => { const w = Math.min(920, Math.max(380, Math.round(W * 0.5))); return { w, h: Math.max(320, H - 150), x: Math.max(8, W - w - 16), y: 110 }; }
+      buttons: [h('button.iconbtn', { type: 'button', title: t('sol.close'), 'aria-label': t('sol.close'), onclick: closeSolution }, '✕')],
+      size: (W, H) => { const w = Math.min(920, Math.max(380, Math.round(W * 0.5))); return { w, h: Math.max(300, H - 205), x: Math.max(8, W - w - 16), y: 110 }; } // ends above the bar of the step
     });
     sc.rerender = () => { area.innerHTML = ''; stp.render(area, sc); };
     stp.render(area, sc);

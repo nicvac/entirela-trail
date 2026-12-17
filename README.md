@@ -13,7 +13,8 @@ Database design step by step: a static web app (HTML + JavaScript, nothing to in
 | Logical | L1–L5 | redundancies, removing hierarchies, composite attributes, multivalued attributes, choice of identifiers |
 
 Every step shows the slides (original images, in Italian), the task, the tool and:
-- **Solution** – the reference solution of the step; **Full solution** at the hand-in page.
+- **Step bar** – always visible at the bottom: previous step, **Solution**, **AI review**, **Mark as completed**, next step. Marking a step as completed does not move to the next step; pressing it again removes the completion.
+- **Solution** – available once the step is marked as completed: the reference solution of the step in a floating, resizable window beside the student's work; it closes when the student changes step. **Full solution** at the hand-in page.
 - **AI review** – available once the step is marked as completed: it creates a PDF with instructions for an AI chatbot (LLM), the student's work and the reference solution. The student uploads it to ChatGPT, Claude, Gemini… and gets a tutor-style review.
 - **Full screen** on the slides: ← → (or a swipe) to change slide, Esc to close.
 - **Detachable slides**: «Detach» moves the slides of the step into a floating window that stays on screen while the student works (and follows the steps): move it by the title bar, resize it from any edge, reduce it to the title bar and restore it, full screen, download, and «Put back» (or a double click on the title) to dock it in the page again. Position and size are remembered.

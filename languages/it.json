@@ -493,6 +493,10 @@
   "slides.show": "Mostra",
   "slides.showTitle": "Ripristina la finestra delle slide se è ridotta",
   "slides.winLabel": "Finestra delle slide",
-  "sol.close": "Chiudi la soluzione"
+  "sol.close": "Chiudi la soluzione",
+  "sol.needDone": "Prima segna il passo come completato",
+  "sol.openTitle": "Apri la soluzione di questo passo in una finestra",
+  "ui.undoDoneTitle": "Premi per togliere il completamento",
+  "ui.stepActions": "Azioni del passo"
  }
 }
