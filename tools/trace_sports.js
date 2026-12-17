@@ -19,30 +19,27 @@ Il candidato, fatte le opportune ipotesi aggiuntive, sviluppi: 1. un'analisi del
       'd) il numero di lezioni tenute da ciascun istruttore in un mese;',
       "e) il controllo all'ingresso tramite il numero di tessera (operazione molto frequente)."
     ],
+    // glossary: the main terms (future main entities); the classifications are only in the highlighting key
     terms: {
-      member: ['Iscritto', 'socio', 'Persona iscritta al centro sportivo, identificata dal numero di tessera.', ['iscritti', 'iscritto', 'socio', 'soci']],
-      minor: ['Iscritto minorenne', 'minorenne', 'Iscritto con meno di 18 anni: serve il contatto di un genitore.', ['minorenni']],
-      course: ['Corso', '', 'Attività proposta dal centro (es. pilates) con un livello.', ['corsi', 'corso']],
-      instructor: ['Istruttore', '', 'Persona che tiene le lezioni; può essere dipendente o collaboratore esterno.', ['istruttori', 'istruttore']],
-      employee: ['Dipendente', '', 'Istruttore assunto dal centro, con stipendio mensile.', ['dipendenti']],
-      contractor: ['Collaboratore esterno', 'collaboratore', 'Istruttore con partita IVA, pagato a ore.', ['collaboratori esterni']],
+      member: ['Iscritto', 'Socio, Minorenne', 'Persona iscritta al centro sportivo, identificata dal numero di tessera.', ['iscritti', 'iscritto', 'socio']],
+      minor: ['Minorenne', '', '', ['minorenni']],
+      course: ['Corso', '', 'Attività proposta dal centro (es. pilates), con un livello.', ['corsi', 'corso']],
+      instructor: ['Istruttore', 'Dipendente, Collaboratore esterno', 'Chi tiene le lezioni; un istruttore esperto fa da tutor ai nuovi.', ['istruttori', 'istruttore']],
+      employee: ['Dipendente', '', '', ['dipendenti']],
+      contractor: ['Collaboratore esterno', '', '', ['collaboratori esterni']],
       room: ['Sala', '', 'Spazio del centro in cui si svolgono le lezioni.', ['sale', 'sala']],
-      lesson: ['Lezione', '', 'Incontro di un corso in una sala, in una data e ora, tenuto da un istruttore.', ['lezioni', 'lezione']],
-      booking: ['Prenotazione', '', 'Richiesta di un iscritto di partecipare a una lezione.', ['prenotazioni', 'prenotazione']],
-      tutor: ['Tutor', '', "Istruttore esperto che affianca un istruttore appena arrivato.", ['tutor']]
+      lesson: ['Lezione', '', 'Singolo incontro di un corso, in una sala, in una data e ora.', ['lezioni', 'lezione']]
     },
+    // structured text: for each main term classifications, data and links (data of a link in brackets)
     structured: {
-      member: ['Iscritto minorenne', 'numero di tessera (univoco)\ncodice fiscale (univoco)\nnome\ncognome\ndata di nascita\netà\nindirizzo (via, civico, CAP, città)\nemail (può mancare)', 'si iscrive ai corsi (data iscrizione)\nprenota le lezioni (data prenotazione, presente)'],
-      minor: ['', 'nominativo del genitore\ntelefono del genitore', ''],
-      course: ['', 'codice\nnome\nlivello (base, intermedio, avanzato)\ndescrizione', 'ha iscritti\nha lezioni'],
-      instructor: ['Dipendente\nCollaboratore esterno', 'matricola\ncodice fiscale\nnome\ncognome\nqualifiche (una o più)', 'tiene le lezioni\nfa da tutor ad altri istruttori'],
-      employee: ['', 'data di assunzione\nstipendio mensile', ''],
-      contractor: ['', 'partita IVA\ntariffa oraria', ''],
-      room: ['', 'numero\nnome\ncapienza massima', 'ospita le lezioni'],
-      lesson: ['', 'data e ora\nposti ancora liberi', 'di un corso\nin una sala\ntenuta da un istruttore\nprenotata dagli iscritti']
+      member: ['minorenni', 'numero di tessera\ncodice fiscale\nnome\ncognome\ndata di nascita\netà\nindirizzo (via, numero civico, CAP, città)\nemail (può mancare)\nnominativo di un genitore (minorenne)\ntelefono di un genitore (minorenne)', 'Corsi\n- corsi a cui si iscrive (data di iscrizione)\nLezioni\n- lezioni prenotate (data della prenotazione, presente)'],
+      course: ['', 'codice\nnome\nlivello (base, intermedio, avanzato)\ndescrizione', 'Iscritti\n- iscritti al corso\nLezioni\n- lezioni del corso'],
+      instructor: ['dipendenti\ncollaboratori esterni', 'matricola\ncodice fiscale\nnome\ncognome\nqualifiche (una o più)\ndata di assunzione (dipendente)\nstipendio mensile (dipendente)\npartita IVA (collaboratore esterno)\ntariffa oraria (collaboratore esterno)', 'Lezioni\n- lezioni che tiene\nIstruttori\n- istruttore esperto che gli fa da tutor'],
+      room: ['', 'numero\nnome\ncapienza massima', 'Lezioni\n- lezioni che si svolgono nella sala'],
+      lesson: ['', 'data e ora\nnumero di posti ancora liberi', 'Corsi\n- corso di cui fa parte\nSale\n- sala in cui si svolge\nIstruttori\n- istruttore che la tiene\nIscritti\n- iscritti che la prenotano']
     },
     n: {
-      Member: 'Iscritto', Minor: 'Iscritto minorenne', Course: 'Corso', Instructor: 'Istruttore', Employee: 'Dipendente', Contractor: 'Collaboratore esterno', Room: 'Sala', Lesson: 'Lezione', Qualification: 'Qualifica',
+      Member: 'Iscritto', Minor: 'Minorenne', Course: 'Corso', Instructor: 'Istruttore', Employee: 'Dipendente', Contractor: 'Collaboratore esterno', Room: 'Sala', Lesson: 'Lezione', Qualification: 'Qualifica',
       card: 'numero_tessera', tax: 'codice_fiscale', first: 'nome', last: 'cognome', birth: 'data_nascita', age: 'eta', address: 'indirizzo', street: 'via', number: 'civico', postcode: 'cap', city: 'citta', email: 'email',
       parentName: 'nominativo_genitore', parentPhone: 'telefono_genitore',
       code: 'codice', cname: 'nome', level: 'livello', levels: "IN ('base','intermedio','avanzato')", desc: 'descrizione',
@@ -50,21 +47,21 @@ Il candidato, fatte le opportune ipotesi aggiuntive, sviluppi: 1. un'analisi del
       roomNo: 'numero', roomName: 'nome', capacity: 'capienza',
       id: 'id', when: 'data_ora', free: 'posti_liberi',
       enrolment: 'iscrizione', enrolDate: 'data_iscrizione', booking: 'prenotazione', bookDate: 'data_prenotazione', attended: 'presente',
-      tutoring: 'tutoraggio', about: 'riguarda', heldIn: 'si_svolge_in', teaches: 'tiene', has: 'possiede', type: 'tipo'
+      tutoring: 'tutoraggio', about: 'programmazione', heldIn: 'svolgimento', teaches: 'docenza', has: 'possiede', type: 'tipo'
     },
     decisions: {
       age: "Derivabile da data_nascita (stessa entità). Eliminata: l'età cambia ogni anno.",
       free: "Derivabile: capienza della sala meno il numero di prenotazioni della lezione. Mantenuto: l'operazione b si esegue a ogni prenotazione, conviene non ricalcolarlo (più memoria, meno tempo)."
     },
     notes: {
-      C1: 'Iscritto e socio sono sinonimi: stesso colore. Iscritto minorenne è una specializzazione di Iscritto; Dipendente e Collaboratore esterno sono specializzazioni di Istruttore: stesso colore del padre, sottolineatura diversa. Prenotazione e tutor si sottolineano perché sono concetti della traccia, anche se diventeranno relazioni.',
-      C2: "Lezione è un'entità: lega tre concetti (corso, sala, istruttore) e ha dati propri (data e ora). È il caso della relazione N-aria trasformata in entità. Prenotazione è una relazione con attributi tra Iscritto e Lezione; tutor è una relazione ricorsiva tra istruttori. Le qualifiche non hanno proprietà proprie: sono un attributo (multivalore) di Istruttore.",
-      C3: "Ogni frase deve trovare posto nella traccia strutturata. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta.",
-      C4: 'Istruttore → Dipendente, Collaboratore esterno è TOTALE: ogni istruttore è di uno dei due tipi. Iscritto → Iscritto minorenne è PARZIALE: gli iscritti maggiorenni non sono in nessun figlio.',
-      C5: "Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
-      C6: 'Lezione si collega a Corso, Sala e Istruttore con tre relazioni binarie in cui partecipa (1,1). Iscrizione e prenotazione hanno attributi propri. Tutoraggio è ricorsiva: un istruttore fa da tutor a 0..N istruttori, un istruttore ha al massimo un tutor (0,1).',
+      C1: 'Cinque termini principali, ognuno con un colore: Iscritto (sinonimo socio), Corso, Istruttore, Sala, Lezione. Le classificazioni hanno lo stesso colore del termine e un simbolo diverso (sottolineatura ondulata): «minorenni» per Iscritto, «dipendenti» e «collaboratori esterni» per Istruttore; nel glossario finiscono tra i sinonimi. Prenotazione e tutor non sono termini principali: sono collegamenti tra entità e si scrivono tra i collegamenti della traccia strutturata.',
+      C2: "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni. Lezione è un'entità: ha dati propri (data e ora, posti liberi) e lega corso, sala e istruttore, che altrimenti sarebbero una relazione N-aria (da evitare). Le qualifiche non hanno proprietà proprie e dipendono dall'istruttore: sono un attributo (multivalore).",
+      C3: "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta.",
+      C4: 'Istruttore → Dipendente, Collaboratore esterno è TOTALE: ogni istruttore è di uno dei due tipi. Iscritto → Minorenne è PARZIALE: gli iscritti maggiorenni non sono in nessun figlio.',
+      C5: "Nel testo: la data di iscrizione è un dato del collegamento «iscrizione» tra Iscritto e Corso; la data della prenotazione e «se il socio si è poi presentato» (presente) sono dati del collegamento «prenotazione» tra Iscritto e Lezione; nominativo e telefono del genitore appartengono a Minorenne. L'id di Lezione non è nella traccia: è un attributo artificiale. Nello schema: Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
+      C6: 'Per le relazioni si usano sostantivi. Lezione si collega a Corso (programmazione), Sala (svolgimento) e Istruttore (docenza) con tre relazioni binarie in cui partecipa (1,1), al posto di una relazione N-aria. Iscrizione e prenotazione hanno attributi propri. Tutoraggio è ricorsiva: un istruttore fa da tutor a 0..N istruttori, un istruttore ha al massimo un tutor (0,1).',
       L1: "eta → eliminata (derivabile da data_nascita). posti_liberi → mantenuto per l'operazione b, molto frequente; va aggiornato a ogni prenotazione.",
-      L2: 'Entrambe le gerarchie: accorpamento dei figli nel padre. I figli hanno pochi attributi e nessuna relazione propria; accorpare il padre nei figli duplicherebbe le relazioni tiene, tutoraggio, iscrizione e prenotazione. Gli attributi dei figli diventano opzionali (0,1) e si aggiunge «tipo». Per Iscritto la gerarchia è parziale, quindi tipo può valere anche \'iscritto\'.',
+      L2: 'Entrambe le gerarchie: accorpamento dei figli nel padre, che è dominante (più attributi, più relazioni, più operazioni). I figli hanno pochi attributi e nessuna relazione propria; accorpare il padre nei figli duplicherebbe le relazioni docenza, tutoraggio, iscrizione e prenotazione. Gli attributi dei figli diventano opzionali (0,1) e si aggiunge «tipo». Per Iscritto la gerarchia è parziale, quindi tipo può valere anche \'iscritto\'.',
       L3: 'indirizzo si separa in via, civico, cap e citta: sono dati con domini diversi e le ricerche per città sono plausibili.',
       L4: 'qualifica (1,N) diventa l\'entità Qualifica collegata con «possiede» (Istruttore 1,N – Qualifica 1,1).',
       L5: "Iscritto: numero_tessera, usato dal controllo all'ingresso (operazione e); codice_fiscale resta UNIQUE. Istruttore: matricola. Corso: codice. Sala: numero. Lezione: id. Qualifica: lo stesso nome di qualifica si ripete per istruttori diversi, quindi nome non basta come chiave: si introduce un ID."
@@ -88,29 +85,24 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
       'e) the check at the entrance by card number (very frequent operation).'
     ],
     terms: {
-      member: ['Member', '', 'Person enrolled in the sports centre, identified by the card number.', ['members', 'member']],
-      minor: ['Minor member', 'minor', 'Member under 18: a parent contact is needed.', ['minors']],
-      course: ['Course', '', 'Activity offered by the centre (e.g. pilates) with a level.', ['courses', 'course']],
-      instructor: ['Instructor', '', 'Person who teaches the lessons; either an employee or an external contractor.', ['instructors', 'instructor']],
-      employee: ['Employee', '', 'Instructor hired by the centre, with a monthly salary.', ['employees']],
-      contractor: ['External contractor', 'contractor', 'Instructor with a VAT number, paid by the hour.', ['external contractors']],
+      member: ['Member', 'Minor', 'Person enrolled in the sports centre, identified by the card number.', ['members', 'member']],
+      minor: ['Minor', '', '', ['minors']],
+      course: ['Course', '', 'Activity offered by the centre (e.g. pilates), with a level.', ['courses', 'course']],
+      instructor: ['Instructor', 'Employee, External contractor', 'Who teaches the lessons; an experienced instructor is the tutor of the new ones.', ['instructors', 'instructor']],
+      employee: ['Employee', '', '', ['employees']],
+      contractor: ['External contractor', '', '', ['external contractors']],
       room: ['Room', '', 'Space of the centre where the lessons take place.', ['rooms', 'room']],
-      lesson: ['Lesson', '', 'Session of a course in a room, on a date and time, taught by an instructor.', ['lessons', 'lesson']],
-      booking: ['Booking', '', 'Request of a member to take part in a lesson.', ['bookings', 'booking']],
-      tutor: ['Tutor', '', 'Experienced instructor who supports a newly arrived instructor.', ['tutor']]
+      lesson: ['Lesson', '', 'Single session of a course, in a room, on a date and time.', ['lessons', 'lesson']]
     },
     structured: {
-      member: ['Minor member', 'card number (unique)\ntax code (unique)\nfirst name\nlast name\ndate of birth\nage\naddress (street, house number, postcode, city)\nemail (may be missing)', 'enrols in courses (enrolment date)\nbooks lessons (booking date, turned up)'],
-      minor: ['', 'parent name\nparent phone', ''],
-      course: ['', 'code\nname\nlevel (beginner, intermediate, advanced)\ndescription', 'has members\nhas lessons'],
-      instructor: ['Employee\nExternal contractor', 'staff number\ntax code\nfirst name\nlast name\nqualifications (one or more)', 'teaches lessons\nis the tutor of other instructors'],
-      employee: ['', 'hire date\nmonthly salary', ''],
-      contractor: ['', 'VAT number\nhourly rate', ''],
-      room: ['', 'number\nname\nmaximum capacity', 'hosts the lessons'],
-      lesson: ['', 'date and time\nplaces still free', 'of a course\nin a room\ntaught by an instructor\nbooked by members']
+      member: ['minors', 'card number\ntax code\nfirst name\nlast name\ndate of birth\nage\naddress (street, house number, postcode, city)\nemail (may be missing)\nname of a parent (minor)\nphone number of a parent (minor)', 'Courses\n- courses they enrol in (enrolment date)\nLessons\n- lessons booked (date of the booking, turned up)'],
+      course: ['', 'code\nname\nlevel (beginner, intermediate, advanced)\ndescription', 'Members\n- members enrolled\nLessons\n- lessons of the course'],
+      instructor: ['employees\nexternal contractors', 'staff number\ntax code\nfirst name\nlast name\nqualifications (one or more)\nhire date (employee)\nmonthly salary (employee)\nVAT number (external contractor)\nhourly rate (external contractor)', 'Lessons\n- lessons they teach\nInstructors\n- experienced instructor acting as their tutor'],
+      room: ['', 'number\nname\nmaximum capacity', 'Lessons\n- lessons held in the room'],
+      lesson: ['', 'date and time\nnumber of places still free', 'Courses\n- course it belongs to\nRooms\n- room where it takes place\nInstructors\n- instructor who teaches it\nMembers\n- members who book it']
     },
     n: {
-      Member: 'Member', Minor: 'Minor member', Course: 'Course', Instructor: 'Instructor', Employee: 'Employee', Contractor: 'External contractor', Room: 'Room', Lesson: 'Lesson', Qualification: 'Qualification',
+      Member: 'Member', Minor: 'Minor', Course: 'Course', Instructor: 'Instructor', Employee: 'Employee', Contractor: 'External contractor', Room: 'Room', Lesson: 'Lesson', Qualification: 'Qualification',
       card: 'card_number', tax: 'tax_code', first: 'first_name', last: 'last_name', birth: 'birth_date', age: 'age', address: 'address', street: 'street', number: 'house_number', postcode: 'postcode', city: 'city', email: 'email',
       parentName: 'parent_name', parentPhone: 'parent_phone',
       code: 'code', cname: 'name', level: 'level', levels: "IN ('beginner','intermediate','advanced')", desc: 'description',
@@ -118,21 +110,21 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
       roomNo: 'number', roomName: 'name', capacity: 'capacity',
       id: 'id', when: 'starts_at', free: 'free_places',
       enrolment: 'enrolment', enrolDate: 'enrolment_date', booking: 'booking', bookDate: 'booking_date', attended: 'turned_up',
-      tutoring: 'tutoring', about: 'about', heldIn: 'held_in', teaches: 'teaches', has: 'has', type: 'type'
+      tutoring: 'tutoring', about: 'scheduling', heldIn: 'location', teaches: 'teaching', has: 'has', type: 'type'
     },
     decisions: {
       age: 'Derivable from birth_date (same entity). Removed: the age changes every year.',
       free: 'Derivable: room capacity minus the number of bookings of the lesson. Kept: operation b runs at every booking, so it is better not to recompute it (more memory, less time).'
     },
     notes: {
-      C1: 'Member is used throughout; Minor member is a specialisation of Member, Employee and External contractor are specialisations of Instructor: same colour as the parent, different underline. Booking and tutor are underlined because they are concepts of the trace, even if they will become relationships.',
-      C2: 'Lesson is an entity: it links three concepts (course, room, instructor) and has its own data (date and time). It is the case of the N-ary relationship turned into an entity. Booking is a relationship with attributes between Member and Lesson; tutor is a recursive relationship between instructors. Qualifications have no properties of their own: they are a (multivalued) attribute of Instructor.',
-      C3: 'Every sentence must find a place in the structured text. The last sentence (requests to the candidate) holds no data: tick it as read.',
-      C4: 'Instructor → Employee, External contractor is TOTAL: every instructor is one of the two types. Member → Minor member is PARTIAL: adult members are in no child.',
-      C5: 'Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.',
-      C6: 'Lesson is linked to Course, Room and Instructor by three binary relationships in which it takes part (1,1). Enrolment and booking have their own attributes. Tutoring is recursive: an instructor is the tutor of 0..N instructors, an instructor has at most one tutor (0,1).',
+      C1: 'Five main terms, each with a colour: Member, Course, Instructor, Room, Lesson. The classifications have the same colour as the term and a different symbol (wavy underline): «minors» for Member, «employees» and «external contractors» for Instructor; in the glossary they go among the synonyms. Booking and tutor are not main terms: they are links between entities and are written among the links of the structured text.',
+      C2: 'The entities are the main terms with a list of properties, plus their classifications. Lesson is an entity: it has its own data (date and time, free places) and links course, room and instructor, which would otherwise be an N-ary relationship (to be avoided). Qualifications have no properties of their own and depend on the instructor: they are a (multivalued) attribute.',
+      C3: 'For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. The last sentence (requests to the candidate) holds no data: tick it as read.',
+      C4: 'Instructor → Employee, External contractor is TOTAL: every instructor is one of the two types. Member → Minor is PARTIAL: adult members are in no child.',
+      C5: 'In the text: the enrolment date is data of the link «enrolment» between Member and Course; the date of the booking and «whether the member then turned up» (turned_up) are data of the link «booking» between Member and Lesson; the name and phone number of a parent belong to Minor. The id of Lesson is not in the trace: it is an artificial attribute. In the schema: Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.',
+      C6: 'Relationships are named with nouns. Lesson is linked to Course (scheduling), Room (location) and Instructor (teaching) by three binary relationships in which it takes part (1,1), instead of an N-ary relationship. Enrolment and booking have their own attributes. Tutoring is recursive: an instructor is the tutor of 0..N instructors, an instructor has at most one tutor (0,1).',
       L1: 'age → removed (derivable from birth_date). free_places → kept for operation b, very frequent; it must be updated at every booking.',
-      L2: "Both hierarchies: children merged into the parent. The children have few attributes and no relationships of their own; merging the parent into the children would duplicate the relationships teaches, tutoring, enrolment and booking. The attributes of the children become optional (0,1) and «type» is added. For Member the hierarchy is partial, so type can also be 'member'.",
+      L2: "Both hierarchies: children merged into the parent, which is dominant (more attributes, more relationships, more operations). The children have few attributes and no relationships of their own; merging the parent into the children would duplicate the relationships teaching, tutoring, enrolment and booking. The attributes of the children become optional (0,1) and «type» is added. For Member the hierarchy is partial, so type can also be 'member'.",
       L3: 'address is split into street, house_number, postcode and city: they have different domains and searches by city are plausible.',
       L4: 'qualification (1,N) becomes the Qualification entity linked by «has» (Instructor 1,N – Qualification 1,1).',
       L5: 'Member: card_number, used by the check at the entrance (operation e); tax_code stays UNIQUE. Instructor: staff_number. Course: code. Room: number. Lesson: id. Qualification: the same qualification name repeats for different instructors, so name is not enough as a key: an ID is added.'
@@ -145,13 +137,12 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
     const W = ERM.emptyWork(L.id);
     const C = ERM.COLORS;
     const look = {
-      member: [C[0], 'solid', null, 'entity'], minor: [C[0], 'dashed', 'member', 'entity'],
+      member: [C[0], 'solid', null, 'entity'], minor: [C[0], 'wavy', 'member', 'entity'],
       course: [C[1], 'solid', null, 'entity'],
-      instructor: [C[2], 'solid', null, 'entity'], employee: [C[2], 'dashed', 'instructor', 'entity'], contractor: [C[2], 'wavy', 'instructor', 'entity'],
-      room: [C[3], 'solid', null, 'entity'], lesson: [C[4], 'solid', null, 'entity'],
-      booking: [C[5], 'solid', null, 'relationship'], tutor: [C[7], 'solid', null, 'relationship']
+      instructor: [C[2], 'solid', null, 'entity'], employee: [C[2], 'wavy', 'instructor', 'entity'], contractor: [C[2], 'wavy', 'instructor', 'entity'],
+      room: [C[3], 'solid', null, 'entity'], lesson: [C[4], 'solid', null, 'entity']
     };
-    const links = { member: ['minor', 'course', 'lesson', 'booking'], minor: ['member'], course: ['member', 'lesson'], instructor: ['employee', 'contractor', 'lesson', 'tutor'], employee: ['instructor'], contractor: ['instructor'], room: ['lesson'], lesson: ['course', 'room', 'instructor', 'booking'], booking: ['member', 'lesson'], tutor: ['instructor'] };
+    const links = { member: ['course', 'lesson'], minor: [], course: ['member', 'lesson'], instructor: ['lesson'], employee: [], contractor: [], room: ['lesson'], lesson: ['course', 'room', 'instructor', 'member'] };
     const words = {};
     Object.entries(L.terms).forEach(([k, [name, synonyms, description, ws]]) => {
       const [color, style, parent, kind] = look[k];

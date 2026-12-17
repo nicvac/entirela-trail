@@ -216,7 +216,11 @@ details.task:not([open]) > summary::after { content: " ▸"; }
 .c5text .c1grid > .card { background: var(--bg); }
 h3.c5sub { font-size: 15px; margin: 4px 0 6px; }
 .pop .kind, .agroup .kind { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-left: 4px; }
-.attrpop { width: 330px; }
+.attrpop { width: 360px; }
+.attrpop .newrel { margin-top: 8px; }
+.attrpop .newrel summary { cursor: pointer; color: var(--accent); }
+.attrpop .newrel select { flex: 1; min-width: 0; }
+.attrpop .newrel input { flex: 1; }
 .acat { display: flex; flex-direction: column; gap: 2px; }
 .agroup { margin: 8px 0 2px; font-weight: 700; font-size: 13.5px; display: flex; align-items: baseline; gap: 4px; }
 .agroup:first-child { margin-top: 0; }

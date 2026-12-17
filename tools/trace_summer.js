@@ -11,49 +11,48 @@ I corsi hanno un codice, un titolo, una classe alla quale sono rivolti, un luogo
 Per gli insegnanti verrà indicato il cognome, l'età e il luogo dove sono nati, il nome del corso che tengono e di quelli che hanno tenuto in passato e tutti i loro recapiti telefonici.
 I docenti possono essere dipendenti interni della scuola oppure collaboratori esterni.`,
     operations: [],
+    // glossary of the slides: only the main terms (the future main entities). The classifications are terms of the
+    // highlighting key only (same colour, wavy underline) and their words go among the synonyms of the main term.
     terms: {
-      student: ['Studente', 'partecipante, alunno', "Partecipante a un corso di recupero: alunno con debito oppure studente esterno.", [{ w: 'partecipanti', nth: [0, 1] }, 'alunni']],
-      debt: ['Studente con debito', 'con debito', "Alunno della scuola che ha avuto il debito nella materia.", ['hanno avuto il debito']],
-      extStudent: ['Studente esterno', 'esterno', "Studente di un'altra scuola che ha chiesto il passaggio d'istituto.", ['studenti esterni']],
-      course: ['Corso', '', 'Singola attività di recupero, con codice, titolo e classe.', ['corsi', 'corso']],
-      edition: ['Edizione', '', 'Singola attivazione di un corso con le proprie date.', ['edizioni']],
-      teacher: ['Docente', 'insegnante', 'Chi tiene i corsi: dipendente interno o collaboratore esterno.', ['docenti', 'insegnanti']],
-      internal: ['Docente interno', 'interno', 'Docente dipendente della scuola.', ['dipendenti interni']],
-      external: ['Docente esterno', 'collaboratore esterno', 'Docente collaboratore esterno.', ['collaboratori esterni']]
+      student: ['Studente', 'Partecipante, Alunno, Studente esterno, Hanno debito', '', [{ w: 'partecipanti', nth: [0, 1] }, 'studenti']],
+      debt: ['Con_debito', '', '', ['hanno avuto il debito']],
+      extStudent: ['Esterno', '', '', ['esterni']],
+      course: ['Corso', '', 'Attività recupero', ['corsi', 'corso']],
+      edition: ['Edizione', '', 'Singola attivazione del corso con proprie date', ['edizioni']],
+      teacher: ['Docente', 'Insegnante, Collaboratore esterno, Dipendente interno', 'Chi tiene i corsi (attuali e passati)', ['docenti', 'insegnanti']],
+      internal: ['Interno', '', '', ['dipendenti']],
+      external: ['Esterno', '', '', ['collaboratori esterni']]
     },
+    // structured text of the slides: classifications, data and links of the main terms
     structured: {
-      student: ['Studente con debito\nStudente esterno', 'matricola\ncodice fiscale\ncognome\netà\nsesso\nclasse\nsezione\nnumero di telefono\nscuola di provenienza (esterni)', 'edizioni che stanno frequentando\nedizioni che hanno frequentato (giudizio finale)'],
-      debt: ['', '', ''],
-      extStudent: ['', 'scuola di provenienza', ''],
-      course: ['', 'codice\ntitolo\nclasse', 'composto da edizioni'],
-      edition: ['', 'data di inizio\ndata di fine\nnumero di partecipanti\nluogo', 'di un corso'],
-      teacher: ['Docente interno\nDocente esterno', 'cognome\netà\nluogo di nascita\nrecapiti telefonici (uno o più)', 'edizione corrente\nedizioni passate'],
-      internal: ['', '', ''],
-      external: ['', '', '']
+      student: ['con debito\nesterni', 'matricola\nCF\ncognome\netà\nsesso\nclasse\nsezione\nnum. telefono\nscuola di provenienza (esterno)', 'Edizioni\n- edizioni che stanno frequentando\n- edizioni che hanno frequentato (voto finale)'],
+      course: ['', 'codice\ntitolo\nclasse', ''],
+      edition: ['', 'data inizio\ndata fine\nnumero partecipanti\nluogo', 'Corsi\n- composto da'],
+      teacher: ['interni\nesterni', 'cognome\netà\nluogo nascita\nrecapiti telefonici', 'Edizioni\n- edizione corrente\n- edizione passata']
     },
     n: {
-      Student: 'Studente', Debt: 'Studente con debito', ExtStudent: 'Studente esterno', Edition: 'Edizione', Course: 'Corso', Teacher: 'Docente', Internal: 'Docente interno', External: 'Docente esterno', Phone: 'Telefono',
-      matricola: 'matricola', cf: 'cf', surname: 'cognome', age: 'eta', sex: 'sesso', sexes: "IN ('M','F')", cls: 'classe', section: 'sezione', phone: 'telefono', school: 'scuola_provenienza', birth: 'data_nascita',
+      Student: 'Studente', Debt: 'Con_debito', ExtStudent: 'Esterno', Edition: 'Edizione', Course: 'Corso', Teacher: 'Docente', Internal: 'Interno', External: 'Esterno', Phone: 'Telefono',
+      matricola: 'matricola', cf: 'cf', surname: 'cognome', age: 'eta', sex: 'sesso', sexes: "IN ('m','f')", cls: 'classe', section: 'sezione', phone: 'telefono', school: 'scuola_prov', birth: 'data_nascita',
       start: 'data_inizio', end: 'data_fine', count: 'numero_partecipanti', place: 'luogo', id: 'id',
-      code: 'codice', title: 'titolo', birthplace: 'luogo_nascita', phones: 'recapiti_telefonici', prefix: 'prefisso', number: 'numero',
+      code: 'codice', title: 'titolo', birthplace: 'luogo_di_nascita', phones: 'recapiti_telefonici', prefix: 'prefisso', number: 'numero',
       currAtt: 'partecipazione_corrente', pastAtt: 'partecipazione_passata', mark: 'voto', currTeach: 'docenza_corrente', pastTeach: 'docenza_passata', offering: 'erogazione', has: 'possiede', type: 'tipo'
     },
     decisions: {
-      age: "Derivabile da una data di nascita: si sostituisce l'attributo «instabile» età con quello «stabile» data_nascita.",
-      count: 'Derivabile contando le partecipazioni (operazione di conteggio). Eliminato.'
+      age: "Attributo «instabile»: si rimpiazza con l'attributo «stabile» data_nascita.",
+      count: 'Derivabile da operazioni di conteggio delle occorrenze (le partecipazioni). Eliminato.'
     },
     notes: {
-      C1: 'È la soluzione delle slide: Studente (partecipanti, alunni) e le sue classificazioni con debito / esterni con la stessa sottolineatura ondulata; Corso, Edizione; Docente (insegnanti) con interni / esterni.',
-      C2: 'Le quattro entità sono Studente, Corso, Edizione e Docente. Le classificazioni sono entità figlie. Edizione esiste a sé: ha date, partecipanti e luogo propri.',
-      C3: 'Come nella slide 3: classificazioni, dati e collegamenti per ogni termine, poi si rilegge la traccia (3.1).',
-      C4: 'Come nella slide 4: Studente → con debito, esterno e Docente → interno, esterno, entrambe totali.',
-      C5: 'Come nella slide con i domini: cf CHAR(16), cognome VARCHAR(20), eta INT tra 14 e 65, sesso CHAR(1) M/F. Studente ha due identificatori (matricola, cf). recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero). Docente non ha un identificatore naturale: id artificiale. Anche Edizione ha un id.',
-      C6: 'Come nello schema concettuale delle slide: partecipazione corrente e passata (con voto) tra Studente ed Edizione, docenza corrente e passata tra Docente ed Edizione, erogazione tra Corso ed Edizione.',
-      L1: 'Come nelle slide: età → data_nascita in Studente e Docente; numero_partecipanti eliminato perché si ottiene contando.',
-      L2: 'Come nelle slide: figli nel padre per entrambe le gerarchie, con l\'attributo tipo; scuola_provenienza passa a Studente come opzionale.',
-      L3: 'recapiti_telefonici (prefisso, numero) si unisce in un solo attributo telefono, la soluzione più comune.',
-      L4: 'Come nelle slide: telefono (1,N) diventa l\'entità Telefono collegata a Docente con «possiede».',
-      L5: 'Come nelle slide: Studente ha due identificatori, si sceglie matricola (usata da più operazioni); cf resta univoco.'
+      C1: 'Come nella slide 1: quattro termini principali, ognuno con un colore: Studente (verde), Corso (rosso), Edizione (blu), Docente (giallo). Le classificazioni hanno lo stesso colore e un simbolo diverso (sottolineatura ondulata): «hanno avuto il debito» ed «esterni» per Studente, «dipendenti» e «collaboratori esterni» per Docente. Nel glossario restano solo i termini principali: le parole delle classificazioni sono tra i sinonimi.',
+      C2: 'Le entità sono i termini principali Studente, Corso, Edizione e Docente, più le loro classificazioni (Con_debito, Esterno; Interno, Esterno). Edizione esiste indipendentemente dagli altri concetti e ha un elenco di proprietà. Nome e telefono invece dipendono da altri concetti: sono attributi.',
+      C3: 'Come nella slide 3: per ogni termine del glossario classificazioni, dati (termini secondari) e collegamenti, poi si rilegge la traccia originale (3.1). «Scuola di provenienza» è un dato dei soli studenti esterni; «voto finale» è un dato del collegamento con le edizioni frequentate.',
+      C4: 'Come nella slide 4: Studente → Con_debito, Esterno e Docente → Interno, Esterno; entrambe le gerarchie sono totali (triangolo pieno).',
+      C5: 'Nel testo: il giudizio finale è il voto del collegamento «ha_frequentato» tra Studente ed Edizione (slide 5); il luogo appartiene all\'edizione; gli id di Edizione e Docente sono attributi artificiali, non presenti nella traccia. Nello schema, come nelle slide: Studente ha due identificatori (matricola, cf); recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero); Edizione e Docente hanno l\'attributo artificiale id. Domini delle slide: cf CHAR(16), cognome VARCHAR(20), eta INT in [14,65], sesso CHAR(1) in {m,f}, data_inizio DATE.',
+      C6: 'Come nello schema concettuale delle slide: partecipazione corrente e partecipazione passata (con voto) tra Studente ed Edizione, docenza corrente e docenza passata tra Docente ed Edizione, erogazione tra Corso ed Edizione.',
+      L1: 'Come nelle slide: eta → data_nascita in Studente e Docente (attributo instabile rimpiazzato da uno stabile); numero_partecipanti eliminato perché si ottiene contando le partecipazioni.',
+      L2: 'Come nelle slide: accorpamento dei figli nel padre per entrambe le gerarchie; scuola_prov passa a Studente e si aggiunge tipo ∈ {con_debito, esterno} per Studente e tipo ∈ {interno, esterno} per Docente.',
+      L3: 'Come nelle slide: prefisso e numero si uniscono nell\'attributo telefono, la soluzione più comune per un telefono.',
+      L4: 'Come nelle slide: telefono (1,N) diventa l\'entità Telefono collegata a Docente con «possiede» (Docente 1,N – Telefono 1,1).',
+      L5: 'Come nelle slide: Studente ha due identificatori e si sceglie matricola; Edizione e Docente usano id, Corso codice, Telefono numero.'
     }
   };
 
@@ -66,48 +65,44 @@ For the teachers we will record the surname, the age and the place where they we
 Teachers can be internal employees of the school or external collaborators.`,
     operations: [],
     terms: {
-      student: ['Student', 'participant, pupil', 'Participant in a recovery course: a pupil who failed the subject or an external student.', [{ w: 'participants', nth: [0, 1] }, 'pupils']],
-      debt: ['Recovering student', 'failed', 'Pupil of the school who failed the subject.', ['have failed that subject']],
-      extStudent: ['External student', 'external', 'Student from another school who asked to transfer.', ['external students']],
-      course: ['Course', '', 'Single recovery activity, with code, title and class.', ['courses', 'course']],
-      edition: ['Edition', '', 'Single run of a course with its own dates.', ['editions']],
-      teacher: ['Teacher', '', 'Who teaches the courses: internal employee or external collaborator.', ['teachers']],
-      internal: ['Internal teacher', 'internal', 'Teacher employed by the school.', ['internal employees']],
-      external: ['External teacher', 'external collaborator', 'Teacher who is an external collaborator.', ['external collaborators']]
+      student: ['Student', 'Participant, Pupil, External student, Have failed', '', [{ w: 'participants', nth: [0, 1] }, 'students']],
+      debt: ['With_debt', '', '', ['have failed that subject']],
+      extStudent: ['External', '', '', ['external']],
+      course: ['Course', '', 'Recovery activity', ['courses', 'course']],
+      edition: ['Edition', '', 'Single run of the course with its own dates', ['editions']],
+      teacher: ['Teacher', 'External collaborator, Internal employee', 'Who teaches the courses (current and past)', ['teachers']],
+      internal: ['Internal', '', '', ['employees']],
+      external: ['External', '', '', ['external collaborators']]
     },
     structured: {
-      student: ['Recovering student\nExternal student', 'student number\ntax code\nsurname\nage\nsex\nclass\nsection\nphone number\nschool they come from (external)', 'editions they are attending\neditions they attended (final mark)'],
-      debt: ['', '', ''],
-      extStudent: ['', 'school they come from', ''],
-      course: ['', 'code\ntitle\nclass', 'made of editions'],
-      edition: ['', 'start date\nend date\nnumber of participants\nplace', 'of a course'],
-      teacher: ['Internal teacher\nExternal teacher', 'surname\nage\nbirthplace\nphone numbers (one or more)', 'current edition\npast editions'],
-      internal: ['', '', ''],
-      external: ['', '', '']
+      student: ['with debt\nexternal', 'student number\ntax code\nsurname\nage\nsex\nclass\nsection\nphone number\nschool they come from (external)', 'Editions\n- editions they are attending\n- editions they attended (final mark)'],
+      course: ['', 'code\ntitle\nclass', ''],
+      edition: ['', 'start date\nend date\nnumber of participants\nplace', 'Courses\n- made up of'],
+      teacher: ['internal\nexternal', 'surname\nage\nplace of birth\nphone numbers', 'Editions\n- current edition\n- past edition']
     },
     n: {
-      Student: 'Student', Debt: 'Recovering student', ExtStudent: 'External student', Edition: 'Edition', Course: 'Course', Teacher: 'Teacher', Internal: 'Internal teacher', External: 'External teacher', Phone: 'Phone',
-      matricola: 'student_number', cf: 'tax_code', surname: 'surname', age: 'age', sex: 'sex', sexes: "IN ('M','F')", cls: 'class', section: 'section', phone: 'phone', school: 'previous_school', birth: 'birth_date',
+      Student: 'Student', Debt: 'With_debt', ExtStudent: 'External', Edition: 'Edition', Course: 'Course', Teacher: 'Teacher', Internal: 'Internal', External: 'External', Phone: 'Phone',
+      matricola: 'student_number', cf: 'tax_code', surname: 'surname', age: 'age', sex: 'sex', sexes: "IN ('m','f')", cls: 'class', section: 'section', phone: 'phone', school: 'previous_school', birth: 'birth_date',
       start: 'start_date', end: 'end_date', count: 'participants_count', place: 'place', id: 'id',
-      code: 'code', title: 'title', birthplace: 'birthplace', phones: 'phone_numbers', prefix: 'prefix', number: 'number',
+      code: 'code', title: 'title', birthplace: 'place_of_birth', phones: 'phone_numbers', prefix: 'prefix', number: 'number',
       currAtt: 'current_attendance', pastAtt: 'past_attendance', mark: 'mark', currTeach: 'current_teaching', pastTeach: 'past_teaching', offering: 'offering', has: 'has', type: 'type'
     },
     decisions: {
-      age: 'Derivable from a date of birth: the "unstable" attribute age is replaced by the "stable" birth_date.',
-      count: 'Derivable by counting the attendances (counting operation). Removed.'
+      age: 'Unstable attribute: it is replaced by the stable attribute birth_date.',
+      count: 'Derivable by counting the occurrences (the attendances). Removed.'
     },
     notes: {
-      C1: 'This is the solution of the slides: Student (participants, pupils) and its classifications recovering / external with the same wavy underline; Course, Edition; Teacher with internal / external.',
-      C2: 'The four entities are Student, Course, Edition and Teacher. The classifications are child entities. Edition exists on its own: it has its own dates, participants and place.',
-      C3: 'As in slide 3: classifications, data and links for each term, then read the trace again (3.1).',
-      C4: 'As in slide 4: Student → recovering, external and Teacher → internal, external, both total.',
-      C5: 'As in the slide with the domains: tax_code CHAR(16), surname VARCHAR(20), age INT between 14 and 65, sex CHAR(1) M/F. Student has two identifiers (student_number, tax_code). phone_numbers is multivalued (1,N) and composite (prefix, number). Teacher has no natural identifier: artificial id. Edition also has an id.',
-      C6: 'As in the conceptual schema of the slides: current and past attendance (with mark) between Student and Edition, current and past teaching between Teacher and Edition, offering between Course and Edition.',
-      L1: 'As in the slides: age → birth_date in Student and Teacher; participants_count removed because it is obtained by counting.',
-      L2: 'As in the slides: children merged into the parent for both hierarchies, with the type attribute; previous_school moves to Student as optional.',
-      L3: 'phone_numbers (prefix, number) is merged into a single attribute phone, the most common solution.',
-      L4: 'As in the slides: phone (1,N) becomes the Phone entity linked to Teacher by «has».',
-      L5: 'As in the slides: Student has two identifiers, student_number is chosen (used by more operations); tax_code stays unique.'
+      C1: 'As in slide 1: four main terms, each with a colour: Student (green), Course (red), Edition (blue), Teacher (yellow). The classifications have the same colour and a different symbol (wavy underline): «have failed that subject» and «external» for Student, «employees» and «external collaborators» for Teacher. Only the main terms stay in the glossary: the words of the classifications are among the synonyms.',
+      C2: 'The entities are the main terms Student, Course, Edition and Teacher, plus their classifications (With_debt, External; Internal, External). Edition exists independently of the other concepts and has a list of properties. Name and phone instead depend on other concepts: they are attributes.',
+      C3: 'As in slide 3: for each term of the glossary classifications, data (secondary terms) and links, then read the original trace again (3.1). «School they come from» is data of the external students only; «final mark» is data of the link with the editions attended.',
+      C4: 'As in slide 4: Student → With_debt, External and Teacher → Internal, External; both hierarchies are total (filled triangle).',
+      C5: 'In the text: the final mark is the mark of the link «attended» between Student and Edition (slide 5); the place belongs to the edition; the ids of Edition and Teacher are artificial attributes, not in the trace. In the schema, as in the slides: Student has two identifiers (student_number, tax_code); phone_numbers is multivalued (1,N) and composite (prefix, number); Edition and Teacher have the artificial attribute id. Domains of the slides: tax_code CHAR(16), surname VARCHAR(20), age INT in [14,65], sex CHAR(1) in {m,f}, start_date DATE.',
+      C6: 'As in the conceptual schema of the slides: current attendance and past attendance (with mark) between Student and Edition, current teaching and past teaching between Teacher and Edition, offering between Course and Edition.',
+      L1: 'As in the slides: age → birth_date in Student and Teacher (unstable attribute replaced by a stable one); participants_count removed because it is obtained by counting the attendances.',
+      L2: 'As in the slides: children merged into the parent for both hierarchies; previous_school moves to Student and type ∈ {with_debt, external} is added to Student, type ∈ {internal, external} to Teacher.',
+      L3: 'As in the slides: prefix and number are merged into the attribute phone, the most common solution for a phone.',
+      L4: 'As in the slides: phone (1,N) becomes the Phone entity linked to Teacher by «has» (Teacher 1,N – Phone 1,1).',
+      L5: 'As in the slides: Student has two identifiers and student_number is chosen; Edition and Teacher use id, Course code, Phone number.'
     }
   };
 
@@ -117,12 +112,14 @@ Teachers can be internal employees of the school or external collaborators.`,
     const W = ERM.emptyWork(L.id);
     const C = ERM.COLORS;
     // colours as in the slides: Student green, Course red, Edition blue, Teacher yellow
+    // colours of the slides: Student green, Course red, Edition blue, Teacher yellow; classifications wavy
     const look = {
-      student: [C[2], 'solid', null, 'entity'], debt: [C[2], 'wavy', 'student', 'entity'], extStudent: [C[2], 'dashed', 'student', 'entity'],
+      student: [C[2], 'solid', null, 'entity'], debt: [C[2], 'wavy', 'student', 'entity'], extStudent: [C[2], 'wavy', 'student', 'entity'],
       course: [C[0], 'solid', null, 'entity'], edition: [C[1], 'solid', null, 'entity'],
-      teacher: [C[4], 'solid', null, 'entity'], internal: [C[4], 'wavy', 'teacher', 'entity'], external: [C[4], 'dashed', 'teacher', 'entity']
+      teacher: [C[4], 'solid', null, 'entity'], internal: [C[4], 'wavy', 'teacher', 'entity'], external: [C[4], 'wavy', 'teacher', 'entity']
     };
-    const links = { student: ['debt', 'extStudent', 'edition'], debt: ['student'], extStudent: ['student'], course: ['edition'], edition: ['course', 'student', 'teacher'], teacher: ['internal', 'external', 'edition'], internal: ['teacher'], external: ['teacher'] };
+    // links of the glossary of the slides
+    const links = { student: ['edition'], debt: [], extStudent: [], course: ['edition'], edition: ['course', 'teacher', 'student'], teacher: ['edition'], internal: [], external: [] };
     const words = {};
     Object.entries(L.terms).forEach(([k, [name, synonyms, description, ws]]) => {
       const [color, style, parent, kind] = look[k];
@@ -151,55 +148,56 @@ Teachers can be internal employees of the school or external collaborators.`,
     Object.entries(L.structured).forEach(([k, [classifications, data, lk]]) => { W.structured['t_' + k] = { classifications, data, links: lk }; });
     ERM.sentences(TEXT).forEach((s, i) => { W.coverage[i] = true; });
 
-    // conceptual schema (as in the slides)
+    // conceptual schema of the slides (attributes and domains as written there)
     const m = W.conceptual;
     const A = ERM.newAttr;
-    const ent = (name, x, y, attrs) => { const e = ERM.newEntity(name, x, y); e.attrs = attrs; m.entities.push(e); return e; };
+    const ent = (name, x, y, attrs, hint) => { const e = ERM.newEntity(name, x, y); e.attrs = attrs; if (hint) e.hint = hint; m.entities.push(e); return e; };
     const student = ent(n.Student, 30, 30, [
-      A(n.matricola, { type: 'VARCHAR(10)', ident: 1 }),
+      A(n.matricola, { type: '', ident: 1 }),
       A(n.cf, { type: 'CHAR(16)', ident: 2 }),
       A(n.surname, { type: 'VARCHAR(20)' }),
       A(n.age, { type: 'INT', constraint: 'BETWEEN 14 AND 65' }),
       A(n.sex, { type: 'CHAR(1)', constraint: n.sexes }),
-      A(n.cls, { type: 'CHAR(1)' }),
-      A(n.section, { type: 'CHAR(1)' }),
-      A(n.phone, { type: 'VARCHAR(15)' })
+      A(n.cls, { type: '' }),
+      A(n.section, { type: '' }),
+      A(n.phone, { type: '' })
     ]);
-    const debt = ent(n.Debt, 0, 310, []);
-    const ext = ent(n.ExtStudent, 170, 310, [A(n.school, { type: 'VARCHAR(100)' })]);
-    const edition = ent(n.Edition, 380, 40, [
+    const debt = ent(n.Debt, 0, 330, [], n.Student);
+    const ext = ent(n.ExtStudent, 170, 330, [A(n.school, { type: '' })], n.Student);
+    const edition = ent(n.Edition, 400, 30, [
       A(n.start, { type: 'DATE' }),
-      A(n.end, { type: 'DATE' }),
-      A(n.count, { type: 'INT', constraint: '>= 0' }),
-      A(n.place, { type: 'VARCHAR(50)' }),
-      A(n.id, { type: 'INT', ident: 1, constraint: 'AUTO_INCREMENT' })
+      A(n.end, { type: '' }),
+      A(n.count, { type: '' }),
+      A(n.place, { type: '' }),
+      A(n.id, { type: '', ident: 1 })
     ]);
-    const course = ent(n.Course, 400, 320, [
-      A(n.code, { type: 'VARCHAR(10)', ident: 1 }),
-      A(n.title, { type: 'VARCHAR(100)' }),
-      A(n.cls, { type: 'CHAR(1)' })
+    const course = ent(n.Course, 410, 360, [
+      A(n.code, { type: '', ident: 1 }),
+      A(n.title, { type: '' }),
+      A(n.cls, { type: '' })
     ]);
-    const teacher = ent(n.Teacher, 720, 40, [
-      A(n.surname, { type: 'VARCHAR(20)' }),
-      A(n.age, { type: 'INT', constraint: 'BETWEEN 22 AND 70' }),
-      A(n.birthplace, { type: 'VARCHAR(50)' }),
-      A(n.phones, { type: '', max: 'N', sub: [A(n.prefix, { type: 'VARCHAR(5)' }), A(n.number, { type: 'VARCHAR(12)' })] }),
-      A(n.id, { type: 'INT', ident: 1, constraint: 'AUTO_INCREMENT' })
+    const teacher = ent(n.Teacher, 760, 30, [
+      A(n.surname, { type: '' }),
+      A(n.age, { type: '' }),
+      A(n.birthplace, { type: '' }),
+      A(n.phones, { type: '', max: 'N', sub: [A(n.prefix, { type: '' }), A(n.number, { type: '' })] }),
+      A(n.id, { type: '', ident: 1 })
     ]);
-    const internal = ent(n.Internal, 660, 320, []);
-    const external = ent(n.External, 830, 320, []);
+    const internal = ent(n.Internal, 700, 330, [], n.Teacher);
+    const external = ent(n.External, 880, 330, [], n.Teacher);
     m.generalizations.push({ id: ERM.uid('g'), parent: student.id, children: [debt.id, ext.id], total: true });
     m.generalizations.push({ id: ERM.uid('g'), parent: teacher.id, children: [internal.id, external.id], total: true });
+    // participation of each entity (min, max), read from the crow's feet of the slides
     const rel = (name, a, amin, amax, b, bmin, bmax, attrs = []) => {
       const r = ERM.newRel(name, a.id, b.id);
       r.ends[0].min = amin; r.ends[0].max = amax; r.ends[1].min = bmin; r.ends[1].max = bmax; r.attrs = attrs;
       m.relationships.push(r); return r;
     };
-    rel(n.currAtt, student, 0, '1', edition, 0, 'N');
-    rel(n.pastAtt, student, 0, 'N', edition, 0, 'N', [A(n.mark, { type: 'INT', constraint: 'BETWEEN 1 AND 10' })]);
-    rel(n.currTeach, teacher, 0, '1', edition, 0, '1');
-    rel(n.pastTeach, teacher, 0, 'N', edition, 0, '1');
-    rel(n.offering, course, 1, 'N', edition, 1, '1');
+    rel(n.currAtt, student, 0, 'N', edition, 0, 'N');
+    rel(n.pastAtt, student, 0, 'N', edition, 0, 'N', [A(n.mark, { type: '' })]);
+    rel(n.currTeach, teacher, 0, 'N', edition, 1, 'N');
+    rel(n.pastTeach, teacher, 0, 'N', edition, 1, 'N');
+    rel(n.offering, course, 0, 'N', edition, 1, '1');
 
     // logical design (as in the slides)
     const byName = (mm, x) => mm.entities.find((e) => e.name === x);
@@ -209,7 +207,7 @@ Teachers can be internal employees of the school or external collaborators.`,
       [n.Student, n.Teacher].forEach((x) => {
         const e = byName(mm, x); const a = attrOf(e, n.age);
         a.derived = true; a.removed = true; st.decisions[a.id] = L.decisions.age;
-        e.attrs.splice(e.attrs.indexOf(a) + 1, 0, ERM.newAttr(n.birth, { type: 'DATE' }));
+        e.attrs.splice(e.attrs.indexOf(a) + 1, 0, ERM.newAttr(n.birth, { type: '' }));
       });
       const c = attrOf(byName(mm, n.Edition), n.count); c.derived = true; c.removed = true; st.decisions[c.id] = L.decisions.count;
     }
@@ -225,14 +223,14 @@ Teachers can be internal employees of the school or external collaborators.`,
       const st = ERM.logicalState(W, 'L3'); const mm = st.model;
       const a = attrOf(byName(mm, n.Teacher), n.phones);
       st.decisions = { [a.id]: { s: 'merge', label: `${n.Teacher}.${n.phones} (${n.prefix}, ${n.number})` } };
-      ERM.compositeMerge(mm, a.id, n.phone, 'VARCHAR(20)');
+      ERM.compositeMerge(mm, a.id, n.phone, '');
     }
     {
       const st = ERM.logicalState(W, 'L4'); const mm = st.model;
       const p = attrOf(byName(mm, n.Teacher), n.phone);
       st.decisions = { [p.id]: { s: n.Phone, label: `${n.Teacher}.${n.phone} (1,N)` } };
       ERM.multiToEntity(mm, p.id, n.Phone, n.has);
-      const pe = byName(mm, n.Phone); pe.x = 740; pe.y = 330; pe.attrs[0].name = n.number;
+      const pe = byName(mm, n.Phone); pe.x = 790; pe.y = 380; pe.attrs[0].name = n.number;
     }
     {
       const st = ERM.logicalState(W, 'L5'); const mm = st.model; st.decisions = {};
@@ -240,6 +238,6 @@ Teachers can be internal employees of the school or external collaborators.`,
       pick(n.Student, 1); pick(n.Edition, 1); pick(n.Course, 1); pick(n.Teacher, 1); pick(n.Phone, 1);
     }
     W.notes = L.notes;
-    return { id: L.id, family: 'summer-courses', order: 0, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-16', solution: W };
+    return { id: L.id, family: 'summer-courses', order: 0, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-17', solution: W };
   };
 };

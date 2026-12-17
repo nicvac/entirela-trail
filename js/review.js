@@ -82,7 +82,8 @@
     } else if (id === 'C5') {
       ERSteps.attrData(w);
       out.push(t('txt.attrCatalog') + ':');
-      ERSteps.orderedTerms(w).forEach((o) => {
+      const tn = (id) => (w.terms.find((x) => x.id === id) || {}).name || '?';
+      ERSteps.orderedTerms(w).concat(w.attrRels.map((r) => ({ id: r.id, name: `${r.name} (${tn(r.a)} – ${tn(r.b)})`, kind: 'relationship' }))).forEach((o) => {
         const list = w.attrCatalog.filter((a) => a.owner === o.id);
         if (!list.length) return;
         out.push(`- ${o.name} (${ERSteps.kindLabel(o.kind)}): ` + list.map((a) => {
@@ -103,10 +104,10 @@
   }
 
   /* ---------------- diagram images ---------------- */
-  async function diagramPNG(model) {
+  async function diagramPNG(model, work) {
     const box = h('div', { style: { position: 'absolute', left: '-20000px', top: '0', width: '1300px', height: '860px' } });
     document.body.appendChild(box);
-    const d = ERDiagram.create(box, { editable: false });
+    const d = ERDiagram.create(box, { editable: false, colorOf: ERSteps.colorOf(work, model) });
     d.setModel(model); d.fit();
     if (document.fonts && document.fonts.ready) await document.fonts.ready;
     d.render();
@@ -137,8 +138,8 @@
       y += gap;
     };
     const heading = (txt, size = 14) => { ensure(14); y += 2; para(txt, { size, bold: true, gap: 1 }); doc.setDrawColor(228, 87, 46); doc.setLineWidth(0.6); doc.line(M, y - 1, M + 40, y - 1); y += 3; };
-    const image = async (model, label) => {
-      const png = await diagramPNG(model); if (!png) return;
+    const image = async (model, label, work) => {
+      const png = await diagramPNG(model, work); if (!png) return;
       let iw = TW, ih = (png.h / png.w) * iw;
       if (ih > 200) { ih = 200; iw = (png.w / png.h) * ih; }
       ensure(ih + 8); para(label, { size: 9, bold: true, gap: 1, color: [74, 88, 105] });
@@ -164,13 +165,13 @@
       para(s.task.replace(/<li>/g, '\n- ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\n\s*\n/g, '\n').trim(), { size: 9, color: [74, 88, 105] });
       heading(t('ai.studentWork'), 12);
       para(stepText(mine, trace, id), { size: 9, mono: true });
-      if (id === 'C6' || (id === 'C4' && !stepIds.includes('C6')) || (id === 'C5' && !stepIds.includes('C6'))) await image(mine.conceptual, t('ai.studentDiagram'));
-      if (ERM.LSTEPS.includes(id) && mine.logical[id]) await image(mine.logical[id].model, t('ai.studentDiagram'));
+      if (id === 'C6' || (id === 'C4' && !stepIds.includes('C6')) || (id === 'C5' && !stepIds.includes('C6'))) await image(mine.conceptual, t('ai.studentDiagram'), mine);
+      if (ERM.LSTEPS.includes(id) && mine.logical[id]) await image(mine.logical[id].model, t('ai.studentDiagram'), mine);
       heading(t('ai.reference'), 12);
       if ((sol.notes || {})[id]) para(t('ai.why') + ': ' + sol.notes[id], { size: 9, color: [18, 119, 95] });
       para(stepText(sol, trace, id), { size: 9, mono: true });
-      if (id === 'C6' || (id === 'C4' && !stepIds.includes('C6')) || (id === 'C5' && !stepIds.includes('C6'))) await image(sol.conceptual, t('ai.referenceDiagram'));
-      if (ERM.LSTEPS.includes(id) && sol.logical[id]) await image(sol.logical[id].model, t('ai.referenceDiagram'));
+      if (id === 'C6' || (id === 'C4' && !stepIds.includes('C6')) || (id === 'C5' && !stepIds.includes('C6'))) await image(sol.conceptual, t('ai.referenceDiagram'), sol);
+      if (ERM.LSTEPS.includes(id) && sol.logical[id]) await image(sol.logical[id].model, t('ai.referenceDiagram'), sol);
     }
     const name = `EntiRelaTrail_AI_${UI.slug(who.name || 'student')}_${UI.slug(trace.title)}${stepIds.length === 1 ? '_' + stepIds[0] : ''}.pdf`;
     doc.save(name);
@@ -297,7 +298,7 @@
       const l = (v) => (v || '').split('\n').filter((z) => z.trim()).join('; ');
       return h('p', h('b', x.name), h('br'), `${t('c3.classifications')}: ${l(s.classifications)}`, h('br'), `${t('c3.data')}: ${l(s.data)}`, h('br'), `${t('c3.links')}: ${l(s.links)}`);
     }));
-    const diag = (m) => { const box = h('div.rdiag'); setTimeout(() => { const d = ERDiagram.create(box, { editable: false }); d.setModel(m); d.fit(); }, 0); return box; };
+    const diag = (m) => { const box = h('div.rdiag'); setTimeout(() => { const d = ERDiagram.create(box, { editable: false, colorOf: ERSteps.colorOf(work, m) }); d.setModel(m); d.fit(); }, 0); return box; };
     const noteOnly = (id) => { const n = notes && (work.notes || {})[id]; if (n) root.append(h('section.rsec', h('h2', `${stepById(id).num} – ${stepById(id).title}`), h('div.solnote', h('b', t('sol.why') + ' '), n))); };
     noteOnly('C4');
     ERSteps.attrData(work);
