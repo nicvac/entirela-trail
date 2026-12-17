@@ -14725,7 +14725,8 @@ window.ERT_TRACES = [
      "links": [
       "t_topic",
       "t_vclass",
-      "t_coin"
+      "t_coin",
+      "t_user"
      ],
      "kind": "entity"
     },
@@ -19887,7 +19888,8 @@ window.ERT_TRACES = [
      "links": [
       "t_topic",
       "t_vclass",
-      "t_coin"
+      "t_coin",
+      "t_user"
      ],
      "kind": "entity"
     },

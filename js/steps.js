@@ -26,6 +26,14 @@
     ta.addEventListener('input', () => { if (/\n/.test(ta.value)) { ta.value = ta.value.replace(/\s*\n+\s*/g, ', '); ta.dispatchEvent(new Event('input')); } });
     return grow(ta);
   };
+  // links saved by earlier versions in one direction only are completed in the other one
+  function symmetricLinks(w) {
+    const ids = new Set(w.terms.map((x) => x.id));
+    w.terms.forEach((x) => (x.links || []).forEach((id) => {
+      const y = w.terms.find((z) => z.id === id);
+      if (y && ids.has(x.id) && !(y.links || []).includes(x.id)) y.links = [...(y.links || []), x.id];
+    }));
+  }
   const termLabel = (x, tag = 'span') => h(tag + '.uline', { class: 's-' + x.style, style: ulStyle(x) }, x.name);
   const kindLabel = (k) => (k ? t('kind.' + k) : t('kind.none'));
 
@@ -460,6 +468,12 @@
       const w = ctx.work;
       const draw = () => { el.innerHTML = ''; build(); };
       const changed = () => { ctx.save(); draw(); };
+      // a link between two terms goes both ways: Corsi → Docenti is also Docenti → Corsi
+      const setLink = (x, y, on) => {
+        const set = (a, b) => { a.links = (a.links || []).filter((l) => l !== b.id); if (on) a.links.push(b.id); };
+        set(x, y); set(y, x);
+      };
+      symmetricLinks(ctx.work);
       // a term being renamed: the glossary, the links and the menus show the new name at once (without losing the focus)
       const renamed = (x) => {
         el.querySelectorAll(`[data-tn="${x.id}"]`).forEach((n) => { n.innerHTML = ''; n.append(termLabel(x)); });
@@ -505,7 +519,7 @@
               forms.length && !ctx.ro ? h('div.suggest', { style: { marginTop: '4px' } }, forms.map((f) => h('span.chip', { title: t('c1.addSynonym'), onclick: () => { x.synonyms = (x.synonyms ? x.synonyms + ', ' : '') + f; changed(); } }, '+ ' + f))) : null),
             h('td', h('div.suggest', w.terms.filter((y) => y.id !== x.id && !y.parent).map((y) => {
               const on = (x.links || []).includes(y.id);
-              return h('span.chip' + (on ? '.on' : ''), { 'data-tc': y.id, onclick: () => { x.links = on ? x.links.filter((l) => l !== y.id) : [...(x.links || []), y.id]; changed(); } }, y.name);
+              return h('span.chip' + (on ? '.on' : ''), { 'data-tc': y.id, onclick: () => { setLink(x, y, !on); changed(); } }, y.name);
             })))));
         });
         el.appendChild(h('div.card', { style: { marginTop: '16px' } }, h('h3', t('c1.glossary')),
