@@ -226,6 +226,7 @@
       i = (k + cur.slides.length) % cur.slides.length;
       const c = capOf(i);
       els.img.src = cur.slides[i].src; els.img.alt = c || 'slide';
+      if (els.scroll) els.scroll.scrollTop = 0;
       els.cap.textContent = c; els.cap.title = c;
       els.count.textContent = `${i + 1} / ${cur.slides.length}`;
       [...els.thumbs.children].forEach((x, j) => x.classList.toggle('on', j === i));
@@ -251,7 +252,9 @@
         h('button.iconbtn', { type: 'button', title: t('slides.fullscreen'), 'aria-label': t('slides.fullscreen'), onclick: () => lightbox(cur.slides, i, go) }, icon('expand')),
         els.minBtn,
         h('button.iconbtn', { type: 'button', title: t('slides.dockTitle'), 'aria-label': t('slides.dockTitle'), onclick: () => api.dock() }, icon('dock')));
-      const stage = h('div.sw-stage', els.img,
+      // the slide takes the width of the window (page width); if it is taller than the window it scrolls
+      els.scroll = h('div.sw-scroll', els.img);
+      const stage = h('div.sw-stage', els.scroll,
         many ? h('button.nav.prev', { type: 'button', onclick: () => go(i - 1), title: t('ui.previous'), 'aria-label': t('ui.previous') }, '‹') : null,
         many ? h('button.nav.next', { type: 'button', onclick: () => go(i + 1), title: t('ui.next'), 'aria-label': t('ui.next') }, '›') : null);
       els.img.addEventListener('dblclick', () => lightbox(cur.slides, i, go));

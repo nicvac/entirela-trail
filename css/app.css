@@ -201,8 +201,9 @@ details.task:not([open]) > summary::after { content: " ▸"; }
 .fwin-head .grow { flex: 1; }
 .fwin-head .iconbtn { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; flex: none; }
 .fwin-body { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 4px; padding: 6px; }
-.sw-stage { position: relative; min-height: 0; background: #ffffff; border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.sw-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; cursor: zoom-in; }
+.sw-stage { position: relative; min-height: 0; background: #ffffff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; }
+.sw-scroll { min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.sw-stage img { width: 100%; height: auto; display: block; cursor: zoom-in; }
 .sw-stage .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(23, 34, 45, .72); color: #fff; font-size: 16px; cursor: pointer; }
 .sw-stage .nav.prev { left: 6px; } .sw-stage .nav.next { right: 6px; }
 .sw-cap { font-size: 12.5px; color: var(--ink2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
