@@ -72,9 +72,9 @@
       ERSteps.orderedTerms(w).forEach((x) => out.push(`- ${x.name} -> ${ERSteps.kindLabel(x.kind)}${x.why ? ' (' + x.why + ')' : ''}`));
       if (!w.terms.length) out.push(t('txt.none'));
     } else if (id === 'C3') {
-      ERM.entityTerms(w).forEach((x) => {
-        const s = w.structured[x.id] || {};
-        const l = (v) => (v || '').split('\n').map((z) => z.trim()).filter(Boolean).join('; ') || '—';
+      ERM.entityTerms(w).filter((x) => !x.parent).forEach((x) => {
+        const s = ERSteps.structView(w, x);
+        const l = (v) => v.join('; ') || '—';
         out.push(`${x.name}`, `  ${t('c3.classifications')}: ${l(s.classifications)}`, `  ${t('c3.data')}: ${l(s.data)}`, `  ${t('c3.links')}: ${l(s.links)}`);
       });
       const sent = ERM.sentences(trace.text);
@@ -292,9 +292,9 @@
         h('tbody', ERSteps.orderedTerms(work).map((x) => h('tr', h('td', ERSteps.termLabel(x)), h('td', x.description || ''), h('td', x.synonyms || ''),
           h('td', (x.links || []).map((l) => (work.terms.find((y) => y.id === l) || {}).name).filter(Boolean).join(', ')))))));
     sec('C2', h('ul', ERSteps.orderedTerms(work).map((x) => h('li', ERSteps.termLabel(x), ' → ', h('b', ERSteps.kindLabel(x.kind)), x.why ? ` (${x.why})` : ''))));
-    sec('C3', ...ERM.entityTerms(work).map((x) => {
-      const s = work.structured[x.id] || {};
-      const l = (v) => (v || '').split('\n').filter((z) => z.trim()).join('; ');
+    sec('C3', ...ERM.entityTerms(work).filter((x) => !x.parent).map((x) => {
+      const s = ERSteps.structView(work, x);
+      const l = (v) => v.join('; ');
       return h('p', h('b', x.name), h('br'), `${t('c3.classifications')}: ${l(s.classifications)}`, h('br'), `${t('c3.data')}: ${l(s.data)}`, h('br'), `${t('c3.links')}: ${l(s.links)}`);
     }));
     const diag = (m) => { const box = h('div.rdiag'); setTimeout(() => { const d = ERDiagram.create(box, { editable: false, colorOf: ERSteps.colorOf(work, m) }); d.setModel(m); d.fit(); }, 0); return box; };

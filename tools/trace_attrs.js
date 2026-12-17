@@ -6,7 +6,7 @@
 // Used by tools/build_traces.js.
 const SPEC = {
   'summer-courses-it': {
-    note: 'Nel testo: il giudizio finale non è un dato dello studente ma della sua partecipazione passata a un corso, quindi è un attributo della relazione Partecipazione passata (aggiunta al glossario); nello schema si chiama voto, «giudizio finale» è un sinonimo. Il luogo appartiene all\'edizione. Gli id di Edizione e Docente non sono nella traccia: sono attributi aggiunti.',
+    note: 'Nel testo: il giudizio finale non è un dato dello studente ma della sua partecipazione passata a un corso, quindi si segna come «da assegnare a una relazione»: al passo 6 va in partecipazione_passata; nello schema si chiama voto, «giudizio finale» è un sinonimo. Il luogo appartiene all\'edizione. Gli id di Edizione e Docente non sono nella traccia: sono attributi aggiunti.',
     attrs: [
       ['student', 'matricola', ['matricola']],
       ['student', 'cf', ['codice fiscale']],
@@ -34,7 +34,7 @@ const SPEC = {
     ]
   },
   'summer-courses-en': {
-    note: 'In the text: the final mark is not data of the student but of their past attendance of a course, so it is an attribute of the Past attendance relationship (added to the glossary). The place belongs to the edition. The ids of Edition and Teacher are not in the trace: they are added attributes.',
+    note: 'In the text: the final mark is not data of the student but of their past attendance of a course, so it is marked as «to be assigned to a relationship»: in step 6 it goes to past_attendance. The place belongs to the edition. The ids of Edition and Teacher are not in the trace: they are added attributes.',
     attrs: [
       ['student', 'student_number', ['student number']],
       ['student', 'tax_code', ['tax code']],
@@ -62,7 +62,7 @@ const SPEC = {
     ]
   },
   'sports-centre-it': {
-    note: 'Nel testo: la data di iscrizione non è un dato dell\'iscritto né del corso ma della loro relazione: è un attributo di Iscrizione, aggiunta al glossario. La data della prenotazione e «se il socio si è poi presentato» (presente) sono attributi di Prenotazione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L\'id di Lezione non è nella traccia: è un attributo aggiunto.',
+    note: 'Nel testo: la data di iscrizione non è un dato dell\'iscritto né del corso ma della loro relazione: si segna come «da assegnare a una relazione» e al passo 6 va nella relazione tra iscritto e corso. Lo stesso vale per la data della prenotazione e «se il socio si è poi presentato» (presente), che vanno nella relazione tra iscritto e lezione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L\'id di Lezione non è nella traccia: è un attributo aggiunto.',
     attrs: [
       ['member', 'numero_tessera', ['numero di tessera']],
       ['member', 'codice_fiscale', ['codice fiscale']],
@@ -103,7 +103,7 @@ const SPEC = {
     ]
   },
   'sports-centre-en': {
-    note: 'In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is an attribute of Enrolment, added to the glossary. The booking date and «whether the member then turned up» (turned_up) are attributes of Booking. The parent\'s name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute.',
+    note: 'In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is marked as «to be assigned to a relationship» and in step 6 it goes to the relationship between member and course. The same holds for the booking date and «whether the member then turned up» (turned_up), which go to the relationship between member and lesson. The parent\'s name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute.',
     attrs: [
       ['member', 'card_number', ['card number']],
       ['member', 'tax_code', ['tax code']],
@@ -144,7 +144,7 @@ const SPEC = {
     ]
   },
   'educational-games-2023-it': {
-    note: 'Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe sono attributi delle relazioni Inclusione e Iscrizione, aggiunte al glossario; punteggio e commento sono attributi della relazione Feedback. «Recapiti telefonici» diventa l\'attributo telefono (1,N). L\'id di Moneta non è nella traccia: è un attributo aggiunto.',
+    note: 'Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe non sono dati di una sola entità: si segnano come «da assegnare a una relazione» e al passo 6 vanno nelle relazioni tra classe e videogioco e tra studente e classe. Lo stesso vale per punteggio e commento, che vanno nella relazione tra studente e videogioco. «Recapiti telefonici» diventa l\'attributo telefono (1,N). L\'id di Moneta non è nella traccia: è un attributo aggiunto.',
     attrs: [
       ['user', 'username', ['username']],
       ['user', 'email', ['email']],
@@ -186,7 +186,7 @@ const SPEC = {
     ]
   },
   'educational-games-2023-en': {
-    note: 'In the text: the date a game is added to a class and the date a student enrols in a class are attributes of the Inclusion and Enrolment relationships, added to the glossary; score and comment are attributes of the Feedback relationship. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute.',
+    note: 'In the text: the date a game is added to a class and the date a student enrols in a class are not data of a single entity: they are marked as «to be assigned to a relationship» and in step 6 they go to the relationships between class and video game and between student and class. The same holds for score and comment, which go to the relationship between student and video game. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute.',
     attrs: [
       ['user', 'username', ['username']],
       ['user', 'email', ['email']],

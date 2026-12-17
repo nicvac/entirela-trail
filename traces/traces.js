@@ -222,23 +222,51 @@ window.ERT_TRACES = [
    "structured": {
     "t_student": {
      "classifications": "with debt\nexternal",
-     "data": "student number\ntax code\nsurname\nage\nsex\nclass\nsection\nphone number\nschool they come from (external)",
-     "links": "Editions\n- editions they are attending\n- editions they attended (final mark)"
+     "rels": [
+      {
+       "id": "l1t_edition",
+       "to": "t_edition",
+       "name": "editions they are attending"
+      },
+      {
+       "id": "l2t_edition",
+       "to": "t_edition",
+       "name": "editions they attended (final mark)"
+      }
+     ],
+     "v": 2
     },
     "t_course": {
      "classifications": "",
-     "data": "code\ntitle\nclass",
-     "links": ""
+     "rels": [],
+     "v": 2
     },
     "t_edition": {
      "classifications": "",
-     "data": "start date\nend date\nnumber of participants\nplace",
-     "links": "Courses\n- made up of"
+     "rels": [
+      {
+       "id": "l1t_course",
+       "to": "t_course",
+       "name": "made up of"
+      }
+     ],
+     "v": 2
     },
     "t_teacher": {
      "classifications": "internal\nexternal",
-     "data": "surname\nage\nplace of birth\nphone numbers",
-     "links": "Editions\n- current edition\n- past edition"
+     "rels": [
+      {
+       "id": "l1t_edition",
+       "to": "t_edition",
+       "name": "current edition"
+      },
+      {
+       "id": "l2t_edition",
+       "to": "t_edition",
+       "name": "past edition"
+      }
+     ],
+     "v": 2
     }
    },
    "coverage": {
@@ -3014,7 +3042,7 @@ window.ERT_TRACES = [
     "C2": "The entities are the main terms Student, Course, Edition and Teacher, plus their classifications (With_debt, External; Internal, External). Edition is an entity: it has a list of properties (dates, place, number of participants) and the same level of abstraction as Course and Student. Name and phone instead have no properties of their own and are data of another concept: they are attributes.",
     "C3": "As in slide 3: for each term of the glossary classifications, data (secondary terms) and links, then read the original trace again (3.1). «School they come from» is data of the external students only; «final mark» is data of the link with the editions attended.",
     "C4": "As in slide 4: Student → With_debt, External and Teacher → Internal, External; both hierarchies are total (filled triangle).",
-    "C5": "In the text: the final mark is not data of the student but of their past attendance of a course, so it is an attribute of the Past attendance relationship (added to the glossary). The place belongs to the edition. The ids of Edition and Teacher are not in the trace: they are added attributes. In the text: the final mark is the mark of the editions attended, that is an attribute to assign to a relationship: in step 6 it becomes the attribute mark of past_attendance; the place belongs to the edition; the ids of Edition and Teacher are artificial attributes, not in the trace. In the schema, as in the slides: Student has two identifiers (student_number, tax_code); phone_numbers is multivalued (1,N) and composite (prefix, number); Edition and Teacher have the artificial attribute id. Domains: those of the slides (tax_code CHAR(16), surname VARCHAR(20), age INT in [14,65], sex CHAR(1) in {m,f}, start_date DATE) and, for the other attributes, the most suitable types (e.g. class INT between 1 and 5, id INT AUTO_INCREMENT).",
+    "C5": "In the text: the final mark is not data of the student but of their past attendance of a course, so it is marked as «to be assigned to a relationship»: in step 6 it goes to past_attendance. The place belongs to the edition. The ids of Edition and Teacher are not in the trace: they are added attributes. In the text: the final mark is the mark of the editions attended, that is an attribute to assign to a relationship: in step 6 it becomes the attribute mark of past_attendance; the place belongs to the edition; the ids of Edition and Teacher are artificial attributes, not in the trace. In the schema, as in the slides: Student has two identifiers (student_number, tax_code); phone_numbers is multivalued (1,N) and composite (prefix, number); Edition and Teacher have the artificial attribute id. Domains: those of the slides (tax_code CHAR(16), surname VARCHAR(20), age INT in [14,65], sex CHAR(1) in {m,f}, start_date DATE) and, for the other attributes, the most suitable types (e.g. class INT between 1 and 5, id INT AUTO_INCREMENT).",
     "C6": "As in the conceptual schema of the slides: current attendance and past attendance (with mark) between Student and Edition, current teaching and past teaching between Teacher and Edition, offering between Course and Edition.",
     "L1": "As in the slides: age → birth_date in Student and Teacher (unstable attribute replaced by a stable one); participants_count removed because it is obtained by counting the attendances.",
     "L2": "As in the slides: children merged into the parent for both hierarchies; previous_school moves to Student and type ∈ {with_debt, external} is added to Student, type ∈ {internal, external} to Teacher.",
@@ -3247,23 +3275,51 @@ window.ERT_TRACES = [
    "structured": {
     "t_student": {
      "classifications": "con debito\nesterni",
-     "data": "matricola\nCF\ncognome\netà\nsesso\nclasse\nsezione\nnum. telefono\nscuola di provenienza (esterno)",
-     "links": "Edizioni\n- edizioni che stanno frequentando\n- edizioni che hanno frequentato (voto finale)"
+     "rels": [
+      {
+       "id": "l1t_edition",
+       "to": "t_edition",
+       "name": "edizioni che stanno frequentando"
+      },
+      {
+       "id": "l2t_edition",
+       "to": "t_edition",
+       "name": "edizioni che hanno frequentato (voto finale)"
+      }
+     ],
+     "v": 2
     },
     "t_course": {
      "classifications": "",
-     "data": "codice\ntitolo\nclasse",
-     "links": ""
+     "rels": [],
+     "v": 2
     },
     "t_edition": {
      "classifications": "",
-     "data": "data inizio\ndata fine\nnumero partecipanti\nluogo",
-     "links": "Corsi\n- composto da"
+     "rels": [
+      {
+       "id": "l1t_course",
+       "to": "t_course",
+       "name": "composto da"
+      }
+     ],
+     "v": 2
     },
     "t_teacher": {
      "classifications": "interni\nesterni",
-     "data": "cognome\netà\nluogo nascita\nrecapiti telefonici",
-     "links": "Edizioni\n- edizione corrente\n- edizione passata"
+     "rels": [
+      {
+       "id": "l1t_edition",
+       "to": "t_edition",
+       "name": "edizione corrente"
+      },
+      {
+       "id": "l2t_edition",
+       "to": "t_edition",
+       "name": "edizione passata"
+      }
+     ],
+     "v": 2
     }
    },
    "coverage": {
@@ -6039,7 +6095,7 @@ window.ERT_TRACES = [
     "C2": "Le entità sono i termini principali Studente, Corso, Edizione e Docente, più le loro classificazioni (Con_debito, Esterno; Interno, Esterno). Edizione è un'entità: ha un elenco di proprietà (date, luogo, numero di partecipanti) e ha lo stesso livello di astrazione di Corso e Studente. Nome e telefono invece non hanno proprietà proprie e sono dati di un altro concetto: sono attributi.",
     "C3": "Come nella slide 3: per ogni termine del glossario classificazioni, dati (termini secondari) e collegamenti, poi si rilegge la traccia originale (3.1). «Scuola di provenienza» è un dato dei soli studenti esterni; «voto finale» è un dato del collegamento con le edizioni frequentate.",
     "C4": "Come nella slide 4: Studente → Con_debito, Esterno e Docente → Interno, Esterno; entrambe le gerarchie sono totali (triangolo pieno).",
-    "C5": "Nel testo: il giudizio finale non è un dato dello studente ma della sua partecipazione passata a un corso, quindi è un attributo della relazione Partecipazione passata (aggiunta al glossario); nello schema si chiama voto, «giudizio finale» è un sinonimo. Il luogo appartiene all'edizione. Gli id di Edizione e Docente non sono nella traccia: sono attributi aggiunti. Nel testo: il giudizio finale è il voto delle edizioni frequentate, cioè un attributo da assegnare a una relazione: nel passo 6 diventa l'attributo voto di partecipazione_passata; il luogo appartiene all'edizione; gli id di Edizione e Docente sono attributi artificiali, non presenti nella traccia. Nello schema, come nelle slide: Studente ha due identificatori (matricola, cf); recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero); Edizione e Docente hanno l'attributo artificiale id. Domini: quelli delle slide (cf CHAR(16), cognome VARCHAR(20), eta INT in [14,65], sesso CHAR(1) in {m,f}, data_inizio DATE) e, per gli altri attributi, i tipi più adatti (es. classe INT tra 1 e 5, id INT AUTO_INCREMENT).",
+    "C5": "Nel testo: il giudizio finale non è un dato dello studente ma della sua partecipazione passata a un corso, quindi si segna come «da assegnare a una relazione»: al passo 6 va in partecipazione_passata; nello schema si chiama voto, «giudizio finale» è un sinonimo. Il luogo appartiene all'edizione. Gli id di Edizione e Docente non sono nella traccia: sono attributi aggiunti. Nel testo: il giudizio finale è il voto delle edizioni frequentate, cioè un attributo da assegnare a una relazione: nel passo 6 diventa l'attributo voto di partecipazione_passata; il luogo appartiene all'edizione; gli id di Edizione e Docente sono attributi artificiali, non presenti nella traccia. Nello schema, come nelle slide: Studente ha due identificatori (matricola, cf); recapiti_telefonici è multivalore (1,N) e composto (prefisso, numero); Edizione e Docente hanno l'attributo artificiale id. Domini: quelli delle slide (cf CHAR(16), cognome VARCHAR(20), eta INT in [14,65], sesso CHAR(1) in {m,f}, data_inizio DATE) e, per gli altri attributi, i tipi più adatti (es. classe INT tra 1 e 5, id INT AUTO_INCREMENT).",
     "C6": "Come nello schema concettuale delle slide: partecipazione corrente e partecipazione passata (con voto) tra Studente ed Edizione, docenza corrente e docenza passata tra Docente ed Edizione, erogazione tra Corso ed Edizione.",
     "L1": "Come nelle slide: eta → data_nascita in Studente e Docente (attributo instabile rimpiazzato da uno stabile); numero_partecipanti eliminato perché si ottiene contando le partecipazioni.",
     "L2": "Come nelle slide: accorpamento dei figli nel padre per entrambe le gerarchie; scuola_prov passa a Studente e si aggiunge tipo ∈ {con_debito, esterno} per Studente e tipo ∈ {interno, esterno} per Docente.",
@@ -6343,28 +6399,88 @@ window.ERT_TRACES = [
    "structured": {
     "t_member": {
      "classifications": "minors",
-     "data": "card number\ntax code\nfirst name\nlast name\ndate of birth\nage\naddress (street, house number, postcode, city)\nemail (may be missing)\nname of a parent (minor)\nphone number of a parent (minor)",
-     "links": "Courses\n- courses they enrol in (enrolment date)\nLessons\n- lessons booked (date of the booking, turned up)"
+     "rels": [
+      {
+       "id": "l1t_course",
+       "to": "t_course",
+       "name": "courses they enrol in (enrolment date)"
+      },
+      {
+       "id": "l2t_lesson",
+       "to": "t_lesson",
+       "name": "lessons booked (date of the booking, turned up)"
+      }
+     ],
+     "v": 2
     },
     "t_course": {
      "classifications": "",
-     "data": "code\nname\nlevel (beginner, intermediate, advanced)\ndescription",
-     "links": "Members\n- members enrolled\nLessons\n- lessons of the course"
+     "rels": [
+      {
+       "id": "l1t_member",
+       "to": "t_member",
+       "name": "members enrolled"
+      },
+      {
+       "id": "l2t_lesson",
+       "to": "t_lesson",
+       "name": "lessons of the course"
+      }
+     ],
+     "v": 2
     },
     "t_instructor": {
      "classifications": "employees\nexternal contractors",
-     "data": "staff number\ntax code\nfirst name\nlast name\nqualifications (one or more)\nhire date (employee)\nmonthly salary (employee)\nVAT number (external contractor)\nhourly rate (external contractor)",
-     "links": "Lessons\n- lessons they teach\nInstructors\n- experienced instructor acting as their tutor"
+     "rels": [
+      {
+       "id": "l1t_lesson",
+       "to": "t_lesson",
+       "name": "lessons they teach"
+      },
+      {
+       "id": "l2t_instructor",
+       "to": "t_instructor",
+       "name": "experienced instructor acting as their tutor"
+      }
+     ],
+     "v": 2
     },
     "t_room": {
      "classifications": "",
-     "data": "number\nname\nmaximum capacity",
-     "links": "Lessons\n- lessons held in the room"
+     "rels": [
+      {
+       "id": "l1t_lesson",
+       "to": "t_lesson",
+       "name": "lessons held in the room"
+      }
+     ],
+     "v": 2
     },
     "t_lesson": {
      "classifications": "",
-     "data": "date and time\nnumber of places still free",
-     "links": "Courses\n- course it belongs to\nRooms\n- room where it takes place\nInstructors\n- instructor who teaches it\nMembers\n- members who book it"
+     "rels": [
+      {
+       "id": "l1t_course",
+       "to": "t_course",
+       "name": "course it belongs to"
+      },
+      {
+       "id": "l2t_room",
+       "to": "t_room",
+       "name": "room where it takes place"
+      },
+      {
+       "id": "l3t_instructor",
+       "to": "t_instructor",
+       "name": "instructor who teaches it"
+      },
+      {
+       "id": "l4t_member",
+       "to": "t_member",
+       "name": "members who book it"
+      }
+     ],
+     "v": 2
     }
    },
    "coverage": {
@@ -10158,7 +10274,7 @@ window.ERT_TRACES = [
     "C2": "The entities are the main terms with a list of properties, plus their classifications. Lesson is an entity: it has its own data (date and time, free places) and links course, room and instructor, which would otherwise be an N-ary relationship (to be avoided). Qualifications have no properties of their own and depend on the instructor: they are a (multivalued) attribute.",
     "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. The last sentence (requests to the candidate) holds no data: tick it as read.",
     "C4": "Instructor → Employee, External contractor is TOTAL: every instructor is one of the two types. Member → Minor is PARTIAL: adult members are in no child.",
-    "C5": "In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is an attribute of Enrolment, added to the glossary. The booking date and «whether the member then turned up» (turned_up) are attributes of Booking. The parent's name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute. In the text: the enrolment date, the date of the booking and «whether the member then turned up» (turned_up) are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of enrolment and booking; the name and phone number of a parent belong to Minor. The id of Lesson is not in the trace: it is an artificial attribute. In the schema: Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.",
+    "C5": "In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is marked as «to be assigned to a relationship» and in step 6 it goes to the relationship between member and course. The same holds for the booking date and «whether the member then turned up» (turned_up), which go to the relationship between member and lesson. The parent's name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute. In the text: the enrolment date, the date of the booking and «whether the member then turned up» (turned_up) are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of enrolment and booking; the name and phone number of a parent belong to Minor. The id of Lesson is not in the trace: it is an artificial attribute. In the schema: Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.",
     "C6": "Relationships are named with nouns. Lesson is linked to Course (scheduling), Room (location) and Instructor (teaching) by three binary relationships in which it takes part (1,1), instead of an N-ary relationship. Enrolment and booking have their own attributes. Tutoring is recursive: an instructor is the tutor of 0..N instructors, an instructor has at most one tutor (0,1).",
     "L1": "age → removed (derivable from birth_date). free_places → kept for operation b, very frequent; it must be updated at every booking.",
     "L2": "Both hierarchies: children merged into the parent, which is dominant (more attributes, more relationships, more operations). The children have few attributes and no relationships of their own; merging the parent into the children would duplicate the relationships teaching, tutoring, enrolment and booking. The attributes of the children become optional (0,1) and «type» is added. For Member the hierarchy is partial, so type can also be 'member'.",
@@ -10462,28 +10578,88 @@ window.ERT_TRACES = [
    "structured": {
     "t_member": {
      "classifications": "minorenni",
-     "data": "numero di tessera\ncodice fiscale\nnome\ncognome\ndata di nascita\netà\nindirizzo (via, numero civico, CAP, città)\nemail (può mancare)\nnominativo di un genitore (minorenne)\ntelefono di un genitore (minorenne)",
-     "links": "Corsi\n- corsi a cui si iscrive (data di iscrizione)\nLezioni\n- lezioni prenotate (data della prenotazione, presente)"
+     "rels": [
+      {
+       "id": "l1t_course",
+       "to": "t_course",
+       "name": "corsi a cui si iscrive (data di iscrizione)"
+      },
+      {
+       "id": "l2t_lesson",
+       "to": "t_lesson",
+       "name": "lezioni prenotate (data della prenotazione, presente)"
+      }
+     ],
+     "v": 2
     },
     "t_course": {
      "classifications": "",
-     "data": "codice\nnome\nlivello (base, intermedio, avanzato)\ndescrizione",
-     "links": "Iscritti\n- iscritti al corso\nLezioni\n- lezioni del corso"
+     "rels": [
+      {
+       "id": "l1t_member",
+       "to": "t_member",
+       "name": "iscritti al corso"
+      },
+      {
+       "id": "l2t_lesson",
+       "to": "t_lesson",
+       "name": "lezioni del corso"
+      }
+     ],
+     "v": 2
     },
     "t_instructor": {
      "classifications": "dipendenti\ncollaboratori esterni",
-     "data": "matricola\ncodice fiscale\nnome\ncognome\nqualifiche (una o più)\ndata di assunzione (dipendente)\nstipendio mensile (dipendente)\npartita IVA (collaboratore esterno)\ntariffa oraria (collaboratore esterno)",
-     "links": "Lezioni\n- lezioni che tiene\nIstruttori\n- istruttore esperto che gli fa da tutor"
+     "rels": [
+      {
+       "id": "l1t_lesson",
+       "to": "t_lesson",
+       "name": "lezioni che tiene"
+      },
+      {
+       "id": "l2t_instructor",
+       "to": "t_instructor",
+       "name": "istruttore esperto che gli fa da tutor"
+      }
+     ],
+     "v": 2
     },
     "t_room": {
      "classifications": "",
-     "data": "numero\nnome\ncapienza massima",
-     "links": "Lezioni\n- lezioni che si svolgono nella sala"
+     "rels": [
+      {
+       "id": "l1t_lesson",
+       "to": "t_lesson",
+       "name": "lezioni che si svolgono nella sala"
+      }
+     ],
+     "v": 2
     },
     "t_lesson": {
      "classifications": "",
-     "data": "data e ora\nnumero di posti ancora liberi",
-     "links": "Corsi\n- corso di cui fa parte\nSale\n- sala in cui si svolge\nIstruttori\n- istruttore che la tiene\nIscritti\n- iscritti che la prenotano"
+     "rels": [
+      {
+       "id": "l1t_course",
+       "to": "t_course",
+       "name": "corso di cui fa parte"
+      },
+      {
+       "id": "l2t_room",
+       "to": "t_room",
+       "name": "sala in cui si svolge"
+      },
+      {
+       "id": "l3t_instructor",
+       "to": "t_instructor",
+       "name": "istruttore che la tiene"
+      },
+      {
+       "id": "l4t_member",
+       "to": "t_member",
+       "name": "iscritti che la prenotano"
+      }
+     ],
+     "v": 2
     }
    },
    "coverage": {
@@ -14277,7 +14453,7 @@ window.ERT_TRACES = [
     "C2": "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni. Lezione è un'entità: ha dati propri (data e ora, posti liberi) e lega corso, sala e istruttore, che altrimenti sarebbero una relazione N-aria (da evitare). Le qualifiche non hanno proprietà proprie e dipendono dall'istruttore: sono un attributo (multivalore).",
     "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta.",
     "C4": "Istruttore → Dipendente, Collaboratore esterno è TOTALE: ogni istruttore è di uno dei due tipi. Iscritto → Minorenne è PARZIALE: gli iscritti maggiorenni non sono in nessun figlio.",
-    "C5": "Nel testo: la data di iscrizione non è un dato dell'iscritto né del corso ma della loro relazione: è un attributo di Iscrizione, aggiunta al glossario. La data della prenotazione e «se il socio si è poi presentato» (presente) sono attributi di Prenotazione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L'id di Lezione non è nella traccia: è un attributo aggiunto. Nel testo: la data di iscrizione, la data della prenotazione e «se il socio si è poi presentato» (presente) non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di iscrizione e prenotazione; nominativo e telefono del genitore appartengono a Minorenne. L'id di Lezione non è nella traccia: è un attributo artificiale. Nello schema: Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
+    "C5": "Nel testo: la data di iscrizione non è un dato dell'iscritto né del corso ma della loro relazione: si segna come «da assegnare a una relazione» e al passo 6 va nella relazione tra iscritto e corso. Lo stesso vale per la data della prenotazione e «se il socio si è poi presentato» (presente), che vanno nella relazione tra iscritto e lezione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L'id di Lezione non è nella traccia: è un attributo aggiunto. Nel testo: la data di iscrizione, la data della prenotazione e «se il socio si è poi presentato» (presente) non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di iscrizione e prenotazione; nominativo e telefono del genitore appartengono a Minorenne. L'id di Lezione non è nella traccia: è un attributo artificiale. Nello schema: Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Per le relazioni si usano sostantivi. Lezione si collega a Corso (programmazione), Sala (svolgimento) e Istruttore (docenza) con tre relazioni binarie in cui partecipa (1,1), al posto di una relazione N-aria. Iscrizione e prenotazione hanno attributi propri. Tutoraggio è ricorsiva: un istruttore fa da tutor a 0..N istruttori, un istruttore ha al massimo un tutor (0,1).",
     "L1": "eta → eliminata (derivabile da data_nascita). posti_liberi → mantenuto per l'operazione b, molto frequente; va aggiornato a ogni prenotazione.",
     "L2": "Entrambe le gerarchie: accorpamento dei figli nel padre, che è dominante (più attributi, più relazioni, più operazioni). I figli hanno pochi attributi e nessuna relazione propria; accorpare il padre nei figli duplicherebbe le relazioni docenza, tutoraggio, iscrizione e prenotazione. Gli attributi dei figli diventano opzionali (0,1) e si aggiunge «tipo». Per Iscritto la gerarchia è parziale, quindi tipo può valere anche 'iscritto'.",
@@ -14773,28 +14949,113 @@ window.ERT_TRACES = [
    "structured": {
     "t_user": {
      "classifications": "teachers\nstudents",
-     "data": "username (unique)\nemail (unique)\npassword\nfirst name\nlast name\ndate of birth\nhome address (street, house number, postcode, city)\nphone numbers, one or more (teacher)\ntax code (student)\nage (student)\nemail of a parent, minors only (student)",
-     "links": "Virtual classes\n- classes created (teacher)\n- classes they enrol in (student) (enrolment date)\nVideo games\n- video games rated (student) (score, comment)\nCoins\n- coins collected (student)"
+     "rels": [
+      {
+       "id": "l1t_vclass",
+       "to": "t_vclass",
+       "name": "classes created (teacher)"
+      },
+      {
+       "id": "l2t_vclass",
+       "to": "t_vclass",
+       "name": "classes they enrol in (student) (enrolment date)"
+      },
+      {
+       "id": "l3t_game",
+       "to": "t_game",
+       "name": "video games rated (student) (score, comment)"
+      },
+      {
+       "id": "l4t_coin",
+       "to": "t_coin",
+       "name": "coins collected (student)"
+      }
+     ],
+     "v": 2
     },
     "t_vclass": {
      "classifications": "",
-     "data": "name\nsubject\ncreation date\nenrolment code (can be regenerated)\nnumber of enrolled students",
-     "links": "Users\n- teacher who creates it\n- enrolled students\nVideo games\n- video games included (date added)\nCoins\n- coins collected in the class"
+     "rels": [
+      {
+       "id": "l1t_user",
+       "to": "t_user",
+       "name": "teacher who creates it"
+      },
+      {
+       "id": "l2t_user",
+       "to": "t_user",
+       "name": "enrolled students"
+      },
+      {
+       "id": "l3t_game",
+       "to": "t_game",
+       "name": "video games included (date added)"
+      },
+      {
+       "id": "l4t_coin",
+       "to": "t_coin",
+       "name": "coins collected in the class"
+      }
+     ],
+     "v": 2
     },
     "t_game": {
      "classifications": "premium",
-     "data": "code\ntitle\nshort description (max 160 characters)\nlong description\nnumber of virtual coins\nimages, up to three\nannual licence cost (premium)\nexpiry date (premium)",
-     "links": "Topics\n- topics it is classified under\nVideo games\n- video games it is a prerequisite of\nVirtual classes\n- classes it is included in\nCoins\n- coins collected in the game"
+     "rels": [
+      {
+       "id": "l1t_topic",
+       "to": "t_topic",
+       "name": "topics it is classified under"
+      },
+      {
+       "id": "l2t_game",
+       "to": "t_game",
+       "name": "video games it is a prerequisite of"
+      },
+      {
+       "id": "l3t_vclass",
+       "to": "t_vclass",
+       "name": "classes it is included in"
+      },
+      {
+       "id": "l4t_coin",
+       "to": "t_coin",
+       "name": "coins collected in the game"
+      }
+     ],
+     "v": 2
     },
     "t_topic": {
      "classifications": "",
-     "data": "name\nshort description",
-     "links": "Video games\n- video games classified"
+     "rels": [
+      {
+       "id": "l1t_game",
+       "to": "t_game",
+       "name": "video games classified"
+      }
+     ],
+     "v": 2
     },
     "t_coin": {
      "classifications": "",
-     "data": "number of the milestone reached\ndate and time of collection",
-     "links": "Users\n- student who collects it\nVideo games\n- video game it is collected in\nVirtual classes\n- class in which the game is played"
+     "rels": [
+      {
+       "id": "l1t_user",
+       "to": "t_user",
+       "name": "student who collects it"
+      },
+      {
+       "id": "l2t_game",
+       "to": "t_game",
+       "name": "video game it is collected in"
+      },
+      {
+       "id": "l3t_vclass",
+       "to": "t_vclass",
+       "name": "class in which the game is played"
+      }
+     ],
+     "v": 2
     }
    },
    "coverage": {
@@ -19440,7 +19701,7 @@ window.ERT_TRACES = [
     "C2": "The entities are the main terms with a list of properties, plus their classifications (Teacher, Student; Premium). Coin is an entity: it has its own data (milestone, date and time) and links student, game and class, which would otherwise be an N-ary relationship (to be avoided). The ranking is derived data: it is obtained by counting the coins.",
     "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. Reading the trace again (3.1), every sentence must find a place: for example «the teacher can regenerate the code» will be used in step L5 to rule out enrolment_code as a key.",
     "C4": "User → Teacher, Student is TOTAL (filled triangle): every user belongs to one of the two categories. Video game → Premium is PARTIAL (empty triangle): some games are not premium.",
-    "C5": "In the text: the date a game is added to a class and the date a student enrols in a class are attributes of the Inclusion and Enrolment relationships, added to the glossary; score and comment are attributes of the Feedback relationship. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute. In the text: the date a game is added to a class, the date a student enrols in a class, score and comment of the feedback are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of inclusion, enrolment and feedback. «Phone numbers» becomes the attribute phone (1,N). The id of Coin is not in the trace: it is an artificial attribute. In the schema: address is composite (street, house_number, postcode, city); phone (1,N) and image (0,3) are multivalued; parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.",
+    "C5": "In the text: the date a game is added to a class and the date a student enrols in a class are not data of a single entity: they are marked as «to be assigned to a relationship» and in step 6 they go to the relationships between class and video game and between student and class. The same holds for score and comment, which go to the relationship between student and video game. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute. In the text: the date a game is added to a class, the date a student enrols in a class, score and comment of the feedback are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of inclusion, enrolment and feedback. «Phone numbers» becomes the attribute phone (1,N). The id of Coin is not in the trace: it is an artificial attribute. In the schema: address is composite (street, house_number, postcode, city); phone (1,N) and image (0,3) are multivalued; parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.",
     "C6": "Relationships are named with nouns. Coins link student, game and class: instead of a ternary relationship the Coin entity is used, with three binary relationships in which it takes part (1,1): collection, award, context. Prerequisite is a recursive relationship on Video game. Enrolment, inclusion and feedback have their own attributes.",
     "L1": "age → removed (derivable from birth_date, a value that is not stable). enrolled_count → kept to optimise the most frequent operation (teacher's home page), at the cost of more memory and of updating it at every enrolment.",
     "L2": "User: parent merged into the children. Teacher and Student have different relationships, so merging them into User would \"dirty\" it with many null attributes. The hierarchy is total, so no occurrence is lost. Premium: children merged into the parent. The child has only two attributes, which become optional (0,1), and \"type\" is added. The hierarchy is partial, so type can also be 'video_game'.",
@@ -19936,28 +20197,113 @@ window.ERT_TRACES = [
    "structured": {
     "t_user": {
      "classifications": "docenti\nstudenti",
-     "data": "username (univoco)\nemail (univoca)\npassword\nnome\ncognome\ndata di nascita\nindirizzo di residenza (via, numero civico, CAP, città)\nrecapiti telefonici, uno o più (docente)\ncodice fiscale (studente)\netà (studente)\nemail di un genitore, solo minorenni (studente)",
-     "links": "Classi virtuali\n- classi create (docente)\n- classi a cui si iscrive (studente) (data di iscrizione)\nVideogiochi\n- videogiochi valutati (studente) (punteggio, commento)\nMonete\n- monete raccolte (studente)"
+     "rels": [
+      {
+       "id": "l1t_vclass",
+       "to": "t_vclass",
+       "name": "classi create (docente)"
+      },
+      {
+       "id": "l2t_vclass",
+       "to": "t_vclass",
+       "name": "classi a cui si iscrive (studente) (data di iscrizione)"
+      },
+      {
+       "id": "l3t_game",
+       "to": "t_game",
+       "name": "videogiochi valutati (studente) (punteggio, commento)"
+      },
+      {
+       "id": "l4t_coin",
+       "to": "t_coin",
+       "name": "monete raccolte (studente)"
+      }
+     ],
+     "v": 2
     },
     "t_vclass": {
      "classifications": "",
-     "data": "nome\nmateria\ndata di creazione\ncodice iscrizione (può essere rigenerato)\nnumero di studenti iscritti",
-     "links": "Utenti\n- docente che la crea\n- studenti iscritti\nVideogiochi\n- videogiochi inclusi (data di inserimento)\nMonete\n- monete raccolte nella classe"
+     "rels": [
+      {
+       "id": "l1t_user",
+       "to": "t_user",
+       "name": "docente che la crea"
+      },
+      {
+       "id": "l2t_user",
+       "to": "t_user",
+       "name": "studenti iscritti"
+      },
+      {
+       "id": "l3t_game",
+       "to": "t_game",
+       "name": "videogiochi inclusi (data di inserimento)"
+      },
+      {
+       "id": "l4t_coin",
+       "to": "t_coin",
+       "name": "monete raccolte nella classe"
+      }
+     ],
+     "v": 2
     },
     "t_game": {
      "classifications": "premium",
-     "data": "codice\ntitolo\ndescrizione breve (max 160 caratteri)\ndescrizione estesa\nnumero di monete virtuali\nimmagini, fino a tre\ncosto annuale della licenza (premium)\ndata di scadenza (premium)",
-     "links": "Argomenti\n- argomenti con cui è classificato\nVideogiochi\n- videogiochi di cui è propedeutico\nClassi virtuali\n- classi in cui è incluso\nMonete\n- monete raccolte nel gioco"
+     "rels": [
+      {
+       "id": "l1t_topic",
+       "to": "t_topic",
+       "name": "argomenti con cui è classificato"
+      },
+      {
+       "id": "l2t_game",
+       "to": "t_game",
+       "name": "videogiochi di cui è propedeutico"
+      },
+      {
+       "id": "l3t_vclass",
+       "to": "t_vclass",
+       "name": "classi in cui è incluso"
+      },
+      {
+       "id": "l4t_coin",
+       "to": "t_coin",
+       "name": "monete raccolte nel gioco"
+      }
+     ],
+     "v": 2
     },
     "t_topic": {
      "classifications": "",
-     "data": "nome\nbreve descrizione",
-     "links": "Videogiochi\n- videogiochi classificati"
+     "rels": [
+      {
+       "id": "l1t_game",
+       "to": "t_game",
+       "name": "videogiochi classificati"
+      }
+     ],
+     "v": 2
     },
     "t_coin": {
      "classifications": "",
-     "data": "numero del traguardo raggiunto\ndata e ora della raccolta",
-     "links": "Utenti\n- studente che la raccoglie\nVideogiochi\n- videogioco in cui è raccolta\nClassi virtuali\n- classe in cui è svolto il gioco"
+     "rels": [
+      {
+       "id": "l1t_user",
+       "to": "t_user",
+       "name": "studente che la raccoglie"
+      },
+      {
+       "id": "l2t_game",
+       "to": "t_game",
+       "name": "videogioco in cui è raccolta"
+      },
+      {
+       "id": "l3t_vclass",
+       "to": "t_vclass",
+       "name": "classe in cui è svolto il gioco"
+      }
+     ],
+     "v": 2
     }
    },
    "coverage": {
@@ -24603,7 +24949,7 @@ window.ERT_TRACES = [
     "C2": "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni (Docente, Studente; Premium). Moneta è un'entità: ha dati propri (traguardo, data e ora) e lega studente, gioco e classe, che altrimenti sarebbero una relazione N-aria (da evitare). La classifica è un dato derivato: si ottiene contando le monete.",
     "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. Rileggendo la traccia (3.1) ogni frase deve trovare posto: per esempio «il codice può essere rigenerato» servirà al passo L5 per scartare codice_iscrizione come chiave.",
     "C4": "Utente → Docente, Studente è TOTALE (triangolo pieno): ogni utente appartiene a una delle due categorie. Videogioco → Premium è PARZIALE (triangolo vuoto): ci sono giochi che non sono premium.",
-    "C5": "Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe sono attributi delle relazioni Inclusione e Iscrizione, aggiunte al glossario; punteggio e commento sono attributi della relazione Feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo aggiunto. Nel testo: la data di inserimento di un gioco in una classe, la data di iscrizione di uno studente a una classe, punteggio e commento del feedback non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di inclusione, iscrizione e feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo artificiale. Nello schema: indirizzo è composto (via, civico, cap, citta); telefono (1,N) e immagine (0,3) sono multivalore; email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
+    "C5": "Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe non sono dati di una sola entità: si segnano come «da assegnare a una relazione» e al passo 6 vanno nelle relazioni tra classe e videogioco e tra studente e classe. Lo stesso vale per punteggio e commento, che vanno nella relazione tra studente e videogioco. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo aggiunto. Nel testo: la data di inserimento di un gioco in una classe, la data di iscrizione di uno studente a una classe, punteggio e commento del feedback non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di inclusione, iscrizione e feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo artificiale. Nello schema: indirizzo è composto (via, civico, cap, citta); telefono (1,N) e immagine (0,3) sono multivalore; email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Per le relazioni si usano sostantivi. Le monete collegano studente, gioco e classe: invece di una relazione ternaria si usa l'entità Moneta con tre relazioni binarie in cui partecipa (1,1): raccolta, assegnazione, contesto. Propedeuticità è una relazione ricorsiva su Videogioco. Iscrizione, inclusione e feedback hanno attributi propri.",
     "L1": "eta → eliminata (derivabile da data_nascita, valore non stabile). numero_iscritti → mantenuto per ottimizzare l'operazione più frequente (home del docente), a costo di più memoria e di doverlo aggiornare a ogni iscrizione.",
     "L2": "Utente: accorpamento del padre nei figli. Docente e Studente hanno relazioni diverse, quindi accorparli in Utente lo \"sporcherebbe\" con molti attributi nulli. La gerarchia è totale, quindi non si perdono occorrenze. Premium: accorpamento dei figli nel padre. Il figlio ha solo due attributi, che diventano opzionali (0,1), e si aggiunge \"tipo\". La gerarchia è parziale, quindi tipo può valere anche 'videogioco'.",

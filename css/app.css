@@ -489,3 +489,20 @@ body:has(.stepbar) .toast { bottom: 76px; } /* above the bar of the step */
   #print .er-tools { display: none; }
   #print .rsec { page-break-before: always; }
 }
+
+/* step 3: data of a term (attributes marked in the text) and links as rows */
+.c3data { display: flex; flex-wrap: wrap; gap: 4px; }
+.dchip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 8px; border-radius: 999px; font-size: 13px;
+  background: color-mix(in srgb, var(--c) 14%, var(--panel)); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); }
+.dchip.s-wavy, .dchip.s-dashed { border-style: dashed; }
+.dchip .kind { font-size: 10px; color: var(--muted); }
+.dchip button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0 3px; border-radius: 50%; }
+.dchip button:hover { color: var(--err); background: color-mix(in srgb, var(--c) 20%, transparent); }
+.c3add { margin-top: 5px; gap: 4px; flex-wrap: nowrap; }
+.c3add input { flex: 1; min-width: 0; }
+.c3add select { max-width: 40%; }
+.c3rels { display: grid; gap: 4px; }
+.lrow { display: grid; grid-template-columns: minmax(80px, 34%) minmax(0, 1fr) auto; gap: 4px; align-items: start; padding-left: 6px; border-left: 3px solid var(--c); }
+.lrow select, .lrow textarea { min-width: 0; width: 100%; }
+.lrow textarea.autogrow { min-height: 30px; }
+fieldset.ro .lrow { grid-template-columns: minmax(80px, 34%) minmax(0, 1fr); }

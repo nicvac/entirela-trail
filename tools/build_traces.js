@@ -303,6 +303,29 @@ const SPORTS = require('./trace_sports.js')(ERM);
 const traces = [...['en', 'it'].map(SUMMER), ...['en', 'it'].map(SPORTS), ...['en', 'it'].map(build)];
 const ATTRS = require('./trace_attrs.js');
 traces.forEach((x) => ATTRS(ERM, x));
+// step 3: the data come from the attributes marked in the text (step 5.1 solution, shared); the links become rows
+// (entity at the other end + name). The headers of the structured text name the linked entity.
+const HEAD = {
+  Edizioni: 'edition', Corsi: 'course', Lezioni: 'lesson', Iscritti: 'member', Istruttori: 'instructor', Sale: 'room',
+  'Classi virtuali': 'vclass', Videogiochi: 'game', Monete: 'coin', Utenti: 'user', Argomenti: 'topic',
+  Editions: 'edition', Courses: 'course', Lessons: 'lesson', Members: 'member', Instructors: 'instructor', Rooms: 'room',
+  'Virtual classes': 'vclass', 'Video games': 'game', Coins: 'coin', Users: 'user', Topics: 'topic'
+};
+traces.forEach((x) => {
+  const W = x.solution;
+  Object.values(W.structured).forEach((st) => {
+    let to = '';
+    st.rels = [];
+    (st.links || '').split('\n').map((l) => l.trim()).filter(Boolean).forEach((l) => {
+      if (!/^-/.test(l)) {
+        if (!HEAD[l] || !W.terms.some((y) => y.id === 't_' + HEAD[l])) throw new Error(`${x.id}: linked entity «${l}» not found`);
+        to = 't_' + HEAD[l]; return;
+      }
+      st.rels.push({ id: 'l' + (st.rels.length + 1) + to, to, name: l.replace(/^-\s*/, '') });
+    });
+    delete st.data; delete st.links; st.v = 2;
+  });
+});
 // the links of the glossary go both ways
 traces.forEach((x) => { const T = x.solution.terms; T.forEach((a) => (a.links || []).forEach((id) => { const b = T.find((z) => z.id === id); if (b && !(b.links || []).includes(a.id)) b.links = [...(b.links || []), a.id]; })); });
 fs.writeFileSync(path.join(__dirname, '..', 'traces', 'traces.js'),

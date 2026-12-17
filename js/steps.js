@@ -424,10 +424,6 @@
       h('option', { value: '' }, t('ui.choose')),
       model.entities.map((e) => h('option', { value: e.id, selected: sel && sel.id === e.id }, entLabel(model, e)))));
   }
-  const structuredFor = (work, name) => {
-    const x = work.terms.find((y) => y.kind === 'entity' && ERM.sameName(y.name, name));
-    return x ? (work.structured[x.id] || {}) : {};
-  };
   const lines = (s) => (s || '').split('\n').map((x) => x.trim()).filter(Boolean);
 
   function relSentence(m, r) {
@@ -555,6 +551,48 @@
   });
 
   /* ---------- C3 structured text ---------- */
+  // work.structured[termId] = { classifications: text, rels: [{id, to, name}], v: 2 } for each main term.
+  // The data of a term are the attributes of the catalogue (shared with step 5) owned by the term or by its
+  // classifications: the student marks them in the text with the colour of the entity, or adds them.
+  // The links are rows: the entity at the other end and the name of the link.
+  const kidsOf = (w, x) => w.terms.filter((y) => y.parent === x.id);
+  const isMarked = (w, a) => w.attrMarks.some((m) => m.attr === a.id);
+  // attributes marked in the text or added in step 3 (not those added in step 5, e.g. an artificial id)
+  function dataOf(w, x) {
+    attrData(w);
+    return [x, ...kidsOf(w, x)].flatMap((o) => w.attrCatalog.filter((a) => a.owner === o.id && (a.from === 'C3' || isMarked(w, a))).map((a) => ({ a, o })));
+  }
+  function structOf(w, x) {
+    attrData(w);
+    const s = w.structured[x.id] = w.structured[x.id] || { classifications: '', rels: [], v: 2 };
+    if (s.v !== 2) {
+      // earlier versions: data and links written as text, one per line
+      lines(s.data).forEach((l) => {
+        const nm = ERM.ident(l.replace(/\(.*?\)/g, ''));
+        if (nm && !w.attrCatalog.some((a) => [x.id, ...kidsOf(w, x).map((k) => k.id)].includes(a.owner) && ERM.attrMatch(a.name, nm))) newAttrTerm(w, nm, x.id).from = 'C3';
+      });
+      s.rels = s.rels || [];
+      let to = '';
+      lines(s.links).forEach((l) => {
+        const head = !/^[-–•]/.test(l) && w.terms.find((y) => !y.parent && y.kind === 'entity' && ERM.sameName(y.name, l));
+        if (head) { to = head.id; return; }
+        s.rels.push({ id: ERM.uid('l'), to, name: l.replace(/^[-–•]\s*/, '') });
+      });
+      delete s.data; delete s.links; s.v = 2;
+    }
+    s.rels = s.rels || [];
+    s.rels.forEach((r) => { if (r.to && !termById(w, r.to)) r.to = ''; });
+    return s;
+  }
+  // the structured text as lines (summary, AI review, step 6)
+  function structView(w, x) {
+    const s = structOf(w, x);
+    return {
+      classifications: lines(s.classifications),
+      data: dataOf(w, x).map(({ a, o }) => (o === x ? a.name : `${a.name} (${o.name})`)),
+      links: s.rels.filter((r) => r.name || r.to).map((r) => { const y = termById(w, r.to); return (y ? y.name + ': ' : '') + (r.name || '—'); })
+    };
+  }
   step({
     id: 'C3', group: 'conceptual', num: '3',
     slides: [S('s06.jpg')],
@@ -563,19 +601,51 @@
       // one card for each main term, as in the slides: its classifications are listed inside it
       const ents = ERM.entityTerms(w).filter((x) => !x.parent || !termById(w, x.parent));
       if (!ents.length) { el.appendChild(h('div.warnbox', t('c3.needEntities'))); return; }
-      const grid = h('div.sgrid');
+      const redo = () => { ctx.save(); ctx.rerender(); };
+      // the data are marked in the text with the colour of their entity (the same passages of step 5)
+      el.appendChild(h('div.card.c3text', h('h3', t('c3.textTitle')), ctx.ro ? null : h('div.tip', t('c3.textTip')),
+        attrText(ctx.trace.text, w, { editable: !ctx.ro, onChange: redo })));
+      const grid = h('div.sgrid', { style: { marginTop: '12px' } });
       ents.forEach((x) => {
-        const s = w.structured[x.id] = w.structured[x.id] || { classifications: '', data: '', links: '' };
-        const kids = w.terms.filter((y) => y.parent === x.id).map((y) => y.name);
-        const links = (x.links || []).map((id) => termById(w, id)).filter((y) => y && !y.parent).map((y) => y.name);
-        const ta = (k, rows, ph) => h('textarea', { rows, value: s[k] || '', placeholder: ph, oninput: (e) => { s[k] = e.target.value; ctx.save(); } });
+        const s = structOf(w, x);
+        const kids = kidsOf(w, x);
+        // classifications
+        const cls = h('textarea', { rows: 2, value: s.classifications || '', placeholder: t('c3.classificationsPh'), oninput: (e) => { s.classifications = e.target.value; ctx.save(); } });
+        // data
+        const data = dataOf(w, x);
+        const dataBox = h('div.c3data', data.length ? data.map(({ a, o }) => {
+          const forms = markForms(w, ctx.trace.text, a);
+          return h('span.dchip', { style: { '--c': o.color }, class: 's-' + o.style, title: forms.length ? t('c5.inText', { forms: forms.join(', ') }) : t('c3.addedHere') },
+            a.name, o !== x ? h('span.kind', o.name) : null,
+            ctx.ro ? null : h('button', { type: 'button', title: t('ui.delete'), 'aria-label': t('ui.delete'), onclick: () => { deleteAttrTerm(w, a.id); redo(); } }, '×'));
+        }) : h('span.small.muted', t('c3.dataEmpty')));
+        let addData = null;
+        if (!ctx.ro) {
+          const nm = h('input', { placeholder: t('c3.addDataPh') });
+          const own = kids.length ? h('select', { title: t('c5.owner') }, [x, ...kids].map((o) => h('option', { value: o.id }, (o.parent ? '↳ ' : '') + o.name))) : null;
+          const add = () => { const v = nm.value.trim(); if (!v) return; newAttrTerm(w, v, own ? own.value : x.id).from = 'C3'; redo(); };
+          nm.addEventListener('keydown', (e) => { if (e.key === 'Enter') add(); });
+          addData = h('div.row.c3add', nm, own, h('button.btn.small', { type: 'button', onclick: add, title: t('c3.addData') }, '+'));
+        }
+        // links: the entity at the other end and the name of the link
+        const others = ents;
+        const relBox = h('div.c3rels', s.rels.length ? s.rels.map((r) => {
+          const y = termById(w, r.to);
+          return h('div.lrow', { style: { '--c': y ? y.color : 'var(--line)' } },
+            h('select', { title: t('c3.linkTo'), onchange: (e) => { r.to = e.target.value; redo(); } },
+              h('option', { value: '' }, t('c3.linkToPh')), others.map((o) => h('option', { value: o.id, selected: o.id === r.to }, o.name))),
+            oneLine(h('textarea', { rows: 1, value: r.name || '', placeholder: t('c3.linkNamePh'), oninput: (e) => { r.name = e.target.value; ctx.save(); } })),
+            ctx.ro ? null : h('button.iconbtn.danger', { type: 'button', title: t('ui.delete'), 'aria-label': t('ui.delete'), onclick: () => { s.rels = s.rels.filter((z) => z !== r); redo(); } }, '✕'));
+        }) : h('span.small.muted', t('c3.linksEmpty')));
+        const fromGloss = (x.links || []).map((id) => termById(w, id)).filter((y) => y && !y.parent && ents.includes(y) && !s.rels.some((r) => r.to === y.id));
         grid.appendChild(h('div.scard', { style: { '--c': x.color } },
           h('h4', termLabel(x)),
-          h('label', t('c3.classifications'), kids.length && !ctx.ro ? h('button.btn.small.ghost', { onclick: () => { s.classifications = kids.join('\n'); ctx.save(); ctx.rerender(); } }, t('c3.fromGlossary')) : null),
-          ta('classifications', 2, t('c3.classificationsPh')),
-          h('label', t('c3.data')), ta('data', 5, t('c3.dataPh')),
-          h('label', t('c3.links'), links.length && !ctx.ro ? h('button.btn.small.ghost', { onclick: () => { s.links = links.map((l) => t('c3.withPrefix', { name: l })).join('\n'); ctx.save(); ctx.rerender(); } }, t('c3.fromGlossary')) : null),
-          ta('links', 3, t('c3.linksPh'))));
+          h('label', t('c3.classifications'), kids.length && !ctx.ro ? h('button.btn.small.ghost', { onclick: () => { s.classifications = kids.map((k) => k.name).join('\n'); redo(); } }, t('c3.fromGlossary')) : null),
+          cls,
+          h('label', t('c3.data')), dataBox, addData,
+          h('label', t('c3.links'), fromGloss.length && !ctx.ro ? h('button.btn.small.ghost', { title: t('c3.fromGlossaryTitle'), onclick: () => { fromGloss.forEach((y) => s.rels.push({ id: ERM.uid('l'), to: y.id, name: '' })); redo(); } }, t('c3.fromGlossary')) : null),
+          relBox,
+          ctx.ro ? null : h('button.btn.small', { type: 'button', style: { marginTop: '4px' }, onclick: () => { s.rels.push({ id: ERM.uid('l'), to: (fromGloss[0] || {}).id || '', name: '' }); redo(); } }, t('c3.addLink'))));
       });
       const sent = ERM.sentences(ctx.trace.text);
       const done = sent.filter((x, i) => w.coverage[i]).length;
@@ -699,12 +769,6 @@
           if (!sel) { p.appendChild(h('div.tip', t('c5.pick'))); return; }
           const chips = catalogChips(w, sel, api, catalogFor(w, m, sel));
           if (chips) p.appendChild(chips);
-          else {
-            const data = lines(structuredFor(w, sel.name).data);
-            const have = (d) => sel.attrs.some((a) => ERM.attrMatch(a.name, ERM.ident(d)));
-            if (data.length) p.appendChild(h('div.card', h('h3', t('c5.fromStructured')), h('div.small.muted', t('c5.clickToAdd')),
-              h('div.suggest', { style: { marginTop: '5px' } }, data.map((d) => h('span.chip' + (have(d) ? '.on' : ''), { onclick: () => { if (!have(d)) { sel.attrs.push(ERM.newAttr(ERM.ident(d))); api.refresh(); } } }, d)))));
-          }
           p.appendChild(h('div.card', h('h3', t('c5.attributesOf', { name: sel.name })), attrEditor(sel.attrs, { onStruct: api.refresh, onEdit: api.edited, ro: ctx.ro })));
         }
       });
@@ -774,7 +838,8 @@
           if (s && s.kind === 'entity') {
             const e = ERM.entity(m, s.id);
             if (e) {
-              const col = lines(structuredFor(w, e.name).links);
+              const x = termOfEntity(w, m, e);
+              const col = x && !x.parent ? structView(w, x).links : [];
               p.appendChild(h('div.card', h('h3', e.name), col.length ? h('div', h('div.small.muted', t('c6.linksFromStructured')), h('ul.small', col.map((c) => h('li', c)))) : h('div.small.muted', t('c6.noLinks')),
                 h('div.small.muted', t('c6.startsHere'))));
             }
@@ -999,5 +1064,5 @@
     }
   });
 
-  window.ERSteps = { STEPS, highlightText, attrText, attrData, colorOf, REL, orderedTerms, termLabel, relSentence, kindLabel, ui };
+  window.ERSteps = { STEPS, highlightText, attrText, attrData, colorOf, REL, structView, orderedTerms, termLabel, relSentence, kindLabel, ui };
 })();

@@ -6,7 +6,7 @@ Database design step by step: a static web app (HTML + JavaScript, nothing to in
 |---|---|---|
 | Conceptual | 1 Glossary | colour underlining (one colour per main term, same colour with a wavy underline = classification), glossary of the main terms with description, synonyms (classifications included) and links |
 | | 2 Entities | classification of the terms (entity / relationship / attribute / derived data) |
-| | 3 Structured text | classifications, data, links + 3.1 coverage check sentence by sentence |
+| | 3 Structured text | classifications; data marked in the text with the colour of their entity (shared with step 5) or added by hand; links as rows (linked entity + name) + 3.1 coverage check sentence by sentence |
 | | 4 Hierarchies | E-R editor: entities, total/partial hierarchies |
 | | 5 Attributes | 5.1 attributes in the text: passages marked with the colour of their entity or relationship, synonyms, attributes not in the trace · 5.2 in the schema: domain (SQL type + constraint), cardinality, composite attributes, identifiers |
 | | 6 Relationships | binary/recursive relationships with attributes, cardinalities (crow's foot), N-ary relationship → entity |
