@@ -199,43 +199,38 @@ Teachers can be internal employees of the school or external collaborators.`,
     rel(n.pastTeach, teacher, 0, 'N', edition, 1, 'N');
     rel(n.offering, course, 0, 'N', edition, 1, '1');
 
-    // logical design (as in the slides)
+    // logical design (as in the slides): the decisions of each step; the schemas follow from them
     const byName = (mm, x) => mm.entities.find((e) => e.name === x);
     const attrOf = (e, x) => e.attrs.find((a) => a.name === x);
+    const cm = W.conceptual;
     {
-      const st = ERM.logicalState(W, 'L1'); const mm = st.model; st.decisions = {};
-      [n.Student, n.Teacher].forEach((x) => {
-        const e = byName(mm, x); const a = attrOf(e, n.age);
-        a.derived = true; a.removed = true; st.decisions[a.id] = L.decisions.age;
-        e.attrs.splice(e.attrs.indexOf(a) + 1, 0, ERM.newAttr(n.birth, { type: 'DATE' }));
+      const d = ERM.lstate(W, 'L1').decisions;
+      [n.Student, n.Teacher].forEach((x) => { d[attrOf(byName(cm, x), n.age).id] = { derived: true, action: 'replace', repl: { name: n.birth, type: 'DATE' }, why: L.decisions.age }; });
+      d[attrOf(byName(cm, n.Edition), n.count).id] = { derived: true, action: 'remove', why: L.decisions.count };
+    }
+    {
+      const d = ERM.lstate(W, 'L3').decisions;
+      cm.generalizations.forEach((g) => { d[g.id] = { s: 'children-into-parent' }; });
+      // the relationships moved from the children keep the cardinality of the conceptual schema, with 0 as minimum
+      const L3 = ERM.logicalModel(W, 'L3', { marked: true }), st3 = ERM.lstate(W, 'L3');
+      L3.relationships.filter((r) => r.ends.some((e) => e.recard)).forEach((r) => {
+        const orig = cm.relationships.find((x) => x.id === r.id);
+        st3.cards[r.id] = r.ends.map((e, i) => (e.recard ? { min: 0, max: orig.ends[i].max } : {}));
       });
-      const c = attrOf(byName(mm, n.Edition), n.count); c.derived = true; c.removed = true; st.decisions[c.id] = L.decisions.count;
     }
     {
-      const st = ERM.logicalState(W, 'L2'); const mm = st.model;
-      const gS = mm.generalizations.find((g) => byName(mm, n.Student).id === g.parent);
-      const gT = mm.generalizations.find((g) => byName(mm, n.Teacher).id === g.parent);
-      st.decisions = { [gS.id]: { s: 'children-into-parent', label: `${n.Student} → ${n.Debt}, ${n.ExtStudent}` }, [gT.id]: { s: 'children-into-parent', label: `${n.Teacher} → ${n.Internal}, ${n.External}` } };
-      ERM.childrenIntoParent(mm, gS.id);
-      ERM.childrenIntoParent(mm, gT.id);
+      const a = attrOf(byName(ERM.logicalInput(W, 'L4'), n.Teacher), n.phones);
+      ERM.lstate(W, 'L4').decisions[a.id] = { s: 'merge', name: n.phone, type: 'VARCHAR(15)' };
     }
     {
-      const st = ERM.logicalState(W, 'L3'); const mm = st.model;
-      const a = attrOf(byName(mm, n.Teacher), n.phones);
-      st.decisions = { [a.id]: { s: 'merge', label: `${n.Teacher}.${n.phones} (${n.prefix}, ${n.number})` } };
-      ERM.compositeMerge(mm, a.id, n.phone, 'VARCHAR(15)');
+      const p = attrOf(byName(ERM.logicalInput(W, 'L5'), n.Teacher), n.phone);
+      const st = ERM.lstate(W, 'L5');
+      st.decisions[p.id] = { on: true, entity: n.Phone, attr: n.number, rel: n.has };
+      st.pos['mv_' + p.id] = { x: 790, y: 380 };
     }
     {
-      const st = ERM.logicalState(W, 'L4'); const mm = st.model;
-      const p = attrOf(byName(mm, n.Teacher), n.phone);
-      st.decisions = { [p.id]: { s: n.Phone, label: `${n.Teacher}.${n.phone} (1,N)` } };
-      ERM.multiToEntity(mm, p.id, n.Phone, n.has);
-      const pe = byName(mm, n.Phone); pe.x = 790; pe.y = 380; pe.attrs[0].name = n.number;
-    }
-    {
-      const st = ERM.logicalState(W, 'L5'); const mm = st.model; st.decisions = {};
-      const pick = (x, c) => { const e = byName(mm, x); st.decisions[e.id] = { s: String(c), label: x }; ERM.choosePK(mm, e.id, c); };
-      pick(n.Student, 1); pick(n.Edition, 1); pick(n.Course, 1); pick(n.Teacher, 1); pick(n.Phone, 1);
+      const d = ERM.lstate(W, 'L6').decisions, mm = ERM.logicalInput(W, 'L6');
+      [n.Student, n.Edition, n.Course, n.Teacher, n.Phone].forEach((x) => { d[byName(mm, x).id] = { key: '1' }; });
     }
     W.notes = L.notes;
     return { id: L.id, family: 'summer-courses', order: 0, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-17', solution: W };

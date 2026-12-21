@@ -246,8 +246,14 @@
     document.body.appendChild(win);
     Object.assign(win.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' });
     setMin(!!g.min); raise();
+    // a double click on the title bar reduces the window to the bar, a second one restores it (detected here,
+    // because the drag below takes the pointer and the browser's dblclick does not always arrive; works on touch too)
+    let lastDown = 0;
     head.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || e.target.closest('button')) return;
+      const now = Date.now();
+      if (now - lastDown < 400) { lastDown = 0; e.preventDefault(); if (onDblTitle) onDblTitle(); else setMin(!g.min); return; }
+      lastDown = now;
       e.preventDefault(); head.setPointerCapture(e.pointerId);
       const sx = e.clientX, sy = e.clientY, ox = win.offsetLeft, oy = win.offsetTop;
       win.classList.add('moving');
@@ -256,7 +262,6 @@
       head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up); head.addEventListener('pointercancel', up);
     });
     // a double click on the title bar runs the window's own action (the slides go back into the page) or reduces / expands it
-    head.addEventListener('dblclick', (e) => { if (e.target.closest('button')) return; if (onDblTitle) onDblTitle(); else setMin(!g.min); });
     grips.forEach((gr) => gr.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       const ed = gr.dataset.ed;
@@ -333,7 +338,6 @@
           cur.onDownload ? h('button.iconbtn', { type: 'button', title: t('slides.download'), 'aria-label': t('slides.download'), onclick: (e) => cur.onDownload(e.currentTarget) }, icon('download')) : null,
           h('button.iconbtn', { type: 'button', title: t('slides.fullscreen'), 'aria-label': t('slides.fullscreen'), onclick: () => lightbox(cur.slides, i, go) }, icon('expand')),
           h('button.iconbtn', { type: 'button', title: t('slides.dockTitle'), 'aria-label': t('slides.dockTitle'), onclick: () => api.dock() }, icon('dock'))].filter(Boolean),
-        onDblTitle: () => api.dock(),
         size: () => { const w = Math.min(560, Math.max(320, Math.round(W * 0.38))); const hh = Math.min(H - 80, Math.round(w * 0.62) + 110); return { w, h: hh, x: W - w - 16, y: Math.min(120, Math.max(8, H - hh - 8)) }; }
       });
       fw.setExtra(els.count);

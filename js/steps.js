@@ -499,7 +499,7 @@
 
   // "diagram + panel" layout
   // panelAt: an element of its own for the panel (e.g. above the schema, full width) instead of beside the schema
-  function erLayout(container, ctx, model, { stepId, panel, editable = true, onSelect = null, panelAt = null }) {
+  function erLayout(container, ctx, model, { stepId, panel, editable = true, onSelect = null, panelAt = null, onMove = null }) {
     const key = (ctx.uiPrefix || '') + stepId;
     const st = ui[key] = ui[key] || { sel: null };
     const diagBox = h('div');
@@ -510,7 +510,7 @@
       editable,
       colorOf: colorOf(ctx.work, model),
       onSelect: (s) => { st.sel = s; drawPanel(); if (onSelect) onSelect(s, apiOf()); },
-      onChange: () => ctx.save()
+      onChange: (kind) => { if (kind === 'move' && onMove) onMove(); ctx.save(); }
     });
     diag.setModel(model);
     if (st.sel) diag.select(st.sel.id);
@@ -591,9 +591,10 @@
       C3: 'per ogni entità scrivi classificazioni, dati e collegamenti, poi verifichi che tutto il testo sia coperto.',
       C4: 'disegni entità e gerarchie, totali o parziali.', C5: 'definisci gli attributi: dominio SQL, vincoli, cardinalità e identificatori.',
       C6: 'colleghi le entità con relazioni e cardinalità.', C7: 'rivedi lo schema concettuale completo: diagramma e specifica di tutti gli attributi.',
-      LINTRO: 'scopri che cosa cambia passando dallo schema concettuale a quello logico.', L1: 'individui i dati derivabili e decidi se tenerli o toglierli.',
-      L2: 'trasformi le gerarchie: figli nel padre o padre nei figli.', L3: 'unisci o separi le parti degli attributi composti.',
-      L4: 'trasformi gli attributi multivalore in nuove entità.', L5: 'scegli una sola chiave primaria per ogni entità.', END: 'esporti il lavoro e lo consegni.'
+      LINTRO: 'scopri che cosa cambia passando dallo schema concettuale a quello logico.', L1: 'individui gli attributi derivabili e decidi se mantenerli, eliminarli o sostituirli.',
+      L2: 'individui le relazioni derivabili da altre (nei cicli) e decidi se mantenerle.', L3: 'trasformi le gerarchie: figli nel padre o padre nei figli.',
+      L4: 'unisci o separi le parti degli attributi composti.', L5: 'trasformi gli attributi multivalore in nuove entità.',
+      L6: 'scegli una sola chiave primaria per ogni entità.', L7: 'rivedi lo schema logico completo e lo confronti con la soluzione.', END: 'esporti il lavoro e lo consegni.'
     },
     en: {
       title: 'What you will do', lead: 'Starting from the text of the trace you will reach, one step at a time, the logical schema of the database.',
@@ -601,9 +602,10 @@
       C3: 'for each entity write classifications, data and links, then check that the whole text is covered.',
       C4: 'draw entities and hierarchies, total or partial.', C5: 'define the attributes: SQL domain, constraints, cardinality and identifiers.',
       C6: 'link the entities with relationships and cardinalities.', C7: 'review the whole conceptual schema: diagram and specification of every attribute.',
-      LINTRO: 'find out what changes going from the conceptual schema to the logical one.', L1: 'find the derivable data and decide whether to keep or remove it.',
-      L2: 'turn the hierarchies: children into the parent or parent into the children.', L3: 'merge or split the parts of composite attributes.',
-      L4: 'turn multivalued attributes into new entities.', L5: 'choose only one primary key for each entity.', END: 'export your work and hand it in.'
+      LINTRO: 'find out what changes going from the conceptual schema to the logical one.', L1: 'find the derivable attributes and decide whether to keep, remove or replace them.',
+      L2: 'find the relationships derivable from others (in cycles) and decide whether to keep them.', L3: 'turn the hierarchies: children into the parent or parent into the children.',
+      L4: 'merge or split the parts of composite attributes.', L5: 'turn multivalued attributes into new entities.',
+      L6: 'choose only one primary key for each entity.', L7: 'review the whole logical schema and compare it with the solution.', END: 'export your work and hand it in.'
     }
   };
   function introSteps(ctx) {
@@ -731,10 +733,11 @@
   // The links are rows: the entity at the other end and the name of the link.
   const kidsOf = (w, x) => w.terms.filter((y) => y.parent === x.id);
   const isMarked = (w, a) => w.attrMarks.some((m) => m.attr === a.id);
-  // attributes marked in the text or added in step 3 (not those added in step 5, e.g. an artificial id)
+  // every attribute of the catalogue owned by the term or its classifications: the same list step 5 turns into the
+  // attributes of the entity (an artificial id added in step 5 is not in the catalogue), so the two steps always agree
   function dataOf(w, x) {
     attrData(w);
-    return [x, ...kidsOf(w, x)].flatMap((o) => w.attrCatalog.filter((a) => a.owner === o.id && (a.from === 'C3' || isMarked(w, a))).map((a) => ({ a, o })));
+    return [x, ...kidsOf(w, x)].flatMap((o) => w.attrCatalog.filter((a) => a.owner === o.id).map((a) => ({ a, o })));
   }
   function structOf(w, x) {
     attrData(w);
@@ -1398,7 +1401,7 @@
   }
   // the floating windows of step 6 (the relationship being edited, the N-ary tool): closed when the page changes
   let relFw = null, naryFw = null, listFw = null;
-  function closeFloats() { [relFw, naryFw, listFw].forEach((f) => { if (f) f.close(); }); relFw = naryFw = listFw = null; }
+  function closeFloats() { [relFw, naryFw, listFw, ldecFw].forEach((f) => { if (f) f.close(); }); relFw = naryFw = listFw = ldecFw = null; }
   // the list of the relationships at the top right, the windows of one relationship (or of the N-ary tool) beside it
   const LIST_W = 360;
   const listSize = (W, H) => ({ w: LIST_W, h: Math.min(420, Math.round(H * 0.45)), x: Math.max(8, W - LIST_W - 24), y: 90 });
@@ -1604,43 +1607,47 @@
     m.relationships.filter((r) => r.attrs.length).forEach((r) => out.push(h('h3.spech', `${r.name} (${t('c5.rel')})`), specTable(r.attrs)));
     return out;
   }
+  // the whole schema of a phase: the diagram, the specification of every attribute entity by entity (each one opens
+  // and closes), the end of the phase and the comparison with the solution (open once the last step is completed)
+  function schemaReview(el, ctx, w, m, { key, doneTitle, doneText, solModel, unlocked }) {
+    if (!m.entities.length) { el.appendChild(h('div.warnbox', t('er.emptySchema'))); return; }
+    const diagBox = h('div');
+    el.append(h('h3.c5sub', t('c7.diagram')), h('div', diagBox, legendBar()));
+    const diag = ERDiagram.create(diagBox, { editable: false, colorOf: colorOf(w, m) });
+    diag.setModel(m);
+    setTimeout(() => diag.fit(), 0);
+    const color = (e) => { const x = termById(w, e.term) || termOfEntity(w, m, e); return x ? x.color : 'var(--line)'; };
+    const k7 = (ctx.uiPrefix || '') + key;
+    ui[k7] = ui[k7] || { open: {} };
+    const groups = entityTree(m).map(({ e, depth }) => ({ id: e.id, depth, name: e.name, color: color(e), attrs: e.attrs, kind: t('c5.ent'), keys: Object.keys(ERM.identGroups(e)).length }))
+      .concat(m.relationships.filter((r) => r.attrs.length).map((r) => ({ id: r.id, depth: 0, name: r.name, color: 'var(--muted)', attrs: r.attrs, kind: t('c5.rel'), rel: true })));
+    const list = h('div.speclist', groups.map((g) => {
+      const det = h('details.card.specent', { open: !!ui[k7].open[g.id], style: { '--c': g.color, marginLeft: g.depth * 22 + 'px' }, ontoggle: () => { ui[k7].open[g.id] = det.open; } },
+        h('summary', h('b', (g.depth ? '↳ ' : '') + g.name), h('span.small.muted', ` · ${g.kind} · ` + t('c7.nAttrs', { n: g.attrs.length }) + (g.rel ? '' : ' · ' + t('c7.nKeys', { n: g.keys })))),
+        specTable(g.attrs));
+      return det;
+    }));
+    const all = (open) => { list.querySelectorAll('details').forEach((d) => { d.open = open; }); };
+    el.append(h('div.row', { style: { margin: '18px 0 8px', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } }, h('h3.c5sub', { style: { margin: 0, flex: 1 } }, t('c7.attributes')),
+      h('button.btn.small.keep', { onclick: () => all(true) }, t('c7.openAll')), h('button.btn.small.keep', { onclick: () => all(false) }, t('c7.closeAll'))), list);
+    el.appendChild(h('div.phaseend', UI.icon('check'), h('div', h('b', doneTitle), h('div.small', doneText))));
+    // the comparison with the solution: once the last step of the phase is completed (the teacher always)
+    if (ctx.canSolve && ctx.showSolution && !ctx.uiPrefix && solModel) {
+      const ok = ctx.review || unlocked;
+      const out = h('div');
+      el.appendChild(h('div.card.cmpcard', h('div.row', { style: { gap: '10px', alignItems: 'center', flexWrap: 'wrap' } },
+        h('h3', { style: { margin: 0, flex: 1 } }, t('c7.cmpTitle')),
+        h('button.btn.green.keep', { disabled: !ok, title: ok ? '' : (key === 'C7' ? t('c7.cmpNeedDone') : t('l7.cmpNeedDone')), onclick: () => { out.innerHTML = ''; out.appendChild(compareSchema(m, solModel())); ctx.showSolution(); } }, UI.icon('bulb'), t('c7.cmpButton'))),
+        h('p.small.muted', ok ? t('c7.cmpHelp') : (key === 'C7' ? t('c7.cmpNeedDone') : t('l7.cmpNeedDone'))), out));
+    }
+  }
   step({
     id: 'C7', group: 'conceptual', num: '7', info: true,
     slides: [S('s14.jpg')],
     render(el, ctx) {
       const w = attrData(ctx.work), m = w.conceptual;
       if (!ctx.ro) { syncSchema(w); syncAttrs(w); syncLinkRels(w); ctx.save(); }
-      if (!m.entities.length) { el.appendChild(h('div.warnbox', t('er.emptySchema'))); return; }
-      const diagBox = h('div');
-      el.append(h('h3.c5sub', t('c7.diagram')), h('div', diagBox, legendBar()));
-      const diag = ERDiagram.create(diagBox, { editable: false, colorOf: colorOf(w, m) });
-      diag.setModel(m);
-      setTimeout(() => diag.fit(), 0);
-      // the specification of the attributes, one entity (or relationship with attributes) at a time
-      const color = (e) => { const x = termById(w, e.term) || termOfEntity(w, m, e); return x ? x.color : 'var(--line)'; };
-      const k7 = (ctx.uiPrefix || '') + 'C7';
-      ui[k7] = ui[k7] || { open: {} };
-      const groups = entityTree(m).map(({ e, depth }) => ({ id: e.id, depth, name: e.name, color: color(e), attrs: e.attrs, kind: t('c5.ent'), keys: Object.keys(ERM.identGroups(e)).length }))
-        .concat(m.relationships.filter((r) => r.attrs.length).map((r) => ({ id: r.id, depth: 0, name: r.name, color: 'var(--muted)', attrs: r.attrs, kind: t('c5.rel'), rel: true })));
-      const list = h('div.speclist', groups.map((g) => {
-        const det = h('details.card.specent', { open: !!ui[k7].open[g.id], style: { '--c': g.color, marginLeft: g.depth * 22 + 'px' }, ontoggle: () => { ui[k7].open[g.id] = det.open; } },
-          h('summary', h('b', (g.depth ? '↳ ' : '') + g.name), h('span.small.muted', ` · ${g.kind} · ` + t('c7.nAttrs', { n: g.attrs.length }) + (g.rel ? '' : ' · ' + t('c7.nKeys', { n: g.keys })))),
-          specTable(g.attrs));
-        return det;
-      }));
-      const all = (open) => { list.querySelectorAll('details').forEach((d) => { d.open = open; }); };
-      el.append(h('div.row', { style: { margin: '18px 0 8px', gap: '8px', alignItems: 'center', flexWrap: 'wrap' } }, h('h3.c5sub', { style: { margin: 0, flex: 1 } }, t('c7.attributes')),
-        h('button.btn.small.keep', { onclick: () => all(true) }, t('c7.openAll')), h('button.btn.small.keep', { onclick: () => all(false) }, t('c7.closeAll'))), list);
-      el.appendChild(h('div.phaseend', UI.icon('check'), h('div', h('b', t('c7.doneTitle')), h('div.small', t('c7.doneText')))));
-      // the comparison with the solution: once the relationships (step 6) are completed, the teacher always
-      if (ctx.canSolve && ctx.showSolution && !ctx.uiPrefix) {
-        const ok = ctx.review || ctx.work.done.C6;
-        const out = h('div');
-        el.appendChild(h('div.card.cmpcard', h('div.row', { style: { gap: '10px', alignItems: 'center', flexWrap: 'wrap' } },
-          h('h3', { style: { margin: 0, flex: 1 } }, t('c7.cmpTitle')),
-          h('button.btn.green.keep', { disabled: !ok, title: ok ? '' : t('c7.cmpNeedDone'), onclick: () => { out.innerHTML = ''; out.appendChild(compareSchema(m, ctx.trace.solution.conceptual)); ctx.showSolution(); } }, UI.icon('bulb'), t('c7.cmpButton'))),
-          ok ? h('p.small.muted', t('c7.cmpHelp')) : h('p.small.muted', t('c7.cmpNeedDone')), out));
-      }
+      schemaReview(el, ctx, w, m, { key: 'C7', doneTitle: t('c7.doneTitle'), doneText: t('c7.doneText'), solModel: () => ctx.trace.solution.conceptual, unlocked: ctx.work.done.C6 });
     }
   });
 
@@ -1665,209 +1672,364 @@
   });
 
   /* ---------- logical design ---------- */
+  // Every logical step has the same page as the conceptual ones: n.1 the TIPs of the slides (and the operations of the
+  // trace where they help to decide), n.2 the decisions, entity by entity, n.3 the schema after the step. The schema is
+  // worked out from the previous step and the decisions (ERM.logicalModel): nothing is applied by hand, every decision
+  // can be changed and a change in an earlier step reaches this one. A click on the schema opens the decision of that
+  // element in a floating window.
+  const opsOf = (ctx) => ctx.trace.operations || [];
+  const opsWith = (ctx, name) => { const k = ERM.norm(String(name || '').replace(/_/g, ' ')); return k ? opsOf(ctx).filter((o) => ERM.norm(o).includes(k)).length : 0; };
+  const ownerLabel = (m, o) => (o.ends ? `${o.name} (${o.ends.map((e) => (ERM.entity(m, e.entity) || {}).name).join(' – ')})` : o.name);
+  // a group of decisions (one entity, one hierarchy…) that opens and closes; open when it still has something to decide
+  function lgroup(x, id, title, sub, body, { color, todo = false, depth = 0, open: open0 = false } = {}) {
+    const open = x.U.open[id] !== undefined ? x.U.open[id] : todo || open0;
+    const det = h('details.card.lgroup' + (todo ? '.todo' : ''), { open, style: { '--c': color || 'var(--line)', marginLeft: depth * 20 + 'px' }, ontoggle: () => { x.U.open[id] = det.open; } },
+      h('summary', h('b', (depth ? '↳ ' : '') + title), sub ? h('span.small.muted', ' · ' + sub) : null, todo ? h('span.todo.small', ' ' + t('l.toDecide')) : null), body);
+    return det;
+  }
+  const whyBox = (x, d, ph) => h('textarea.why', { rows: 2, value: d.why || '', placeholder: ph || t('l.whyPh'), disabled: x.ro, oninput: (e) => { d.why = e.target.value; x.save(); } });
+  const radios = (name, opts, cur, onPick, ro) => h('div.radios', opts.map(([v, label, title]) => h('label', { title: title || null }, h('input', { type: 'radio', name, value: v, checked: cur === v, disabled: ro, onchange: () => onPick(v) }), label)));
+  // the cardinalities of a relationship moved or created by the step: written in this step's cards
+  function cardEditor(x, r) {
+    return h('div.lcard', relSentence(x.m, r, x.ro ? null : { refresh: () => { x.st.cards[r.id] = r.ends.map((e) => ({ min: e.min, max: e.max })); x.redo(); } }));
+  }
+  let ldecFw = null;
   function logicalStep(def) {
     step(Object.assign({ group: 'logical' }, def, {
+      beforeDone(ctx) {
+        const x = lctx(ctx, def);
+        const todo = def.todo ? def.todo(x) : [];
+        return todo.length ? t('l.doneTodo', { n: todo.length, list: todo.slice(0, 6).join(', ') + (todo.length > 6 ? '…' : '') }) : null;
+      },
       render(el, ctx) {
         const w = ctx.work;
+        if (!ctx.ro) closeFloats();
         if (!w.conceptual.entities.length) { el.appendChild(h('div.warnbox', t('l.needConceptual'))); return; }
-        const st = ERM.logicalState(w, def.id);
-        const m = st.model;
-        st.decisions = st.decisions || {};
-        if (ctx.trace.operations && ctx.trace.operations.length && def.ops) el.appendChild(h('details.card', { style: { marginBottom: '14px' } }, h('summary', h('b', t('ops.title'))), h('ol.ops.small', ctx.trace.operations.map((o) => h('li', o)))));
-        erLayout(el, ctx, m, {
-          stepId: def.id, panel(p, api) {
-            if (!ctx.ro) p.appendChild(h('div.row', h('span.small.muted', def.id === 'L1' ? t('l.fromConceptual') : t('l.fromPrevious')), h('span.spacer'),
-              h('button.btn.small', { onclick: () => { UI.confirm(t('l.restartQ'), () => { delete w.logical[def.id]; ui[def.id] = { sel: null }; ctx.save(); ctx.rerender(); }); } }, '↺ ' + t('l.restart'))));
-            def.panel(p, api, m, st, ctx);
-            // manual edit
-            const sel = api.sel && api.sel.kind === 'entity' ? ERM.entity(m, api.sel.id) : null;
-            const selR = api.sel && api.sel.kind === 'rel' ? m.relationships.find((r) => r.id === api.sel.id) : null;
-            const det = h('details.card', { open: !!(sel || selR) }, h('summary', h('b', t('l.manual'))),
-              h('p.small.muted', t('l.manualHelp')),
-              entitySelect(m, sel, (id) => api.setSel(id ? { kind: 'entity', id } : null)));
-            if (sel) det.append(h('div.row', { style: { margin: '8px 0' } }, h('input', { value: sel.name, oninput: (e) => { sel.name = e.target.value; api.edited(); } })), attrEditor(sel.attrs, { onStruct: api.refresh, onEdit: api.edited, ro: ctx.ro }));
-            if (selR) det.append(h('div', { style: { marginTop: '8px' } }, relSentence(m, selR)), attrEditor(selR.attrs, { onStruct: api.refresh, onEdit: api.edited, allowSub: false, ro: ctx.ro }));
-            p.appendChild(det);
-          }
+        const x = lctx(ctx, def);
+        // n.1 the TIPs of the slides and how the step works; the operations of the trace where they help to decide
+        const ops = def.ops && opsOf(ctx).length ? h('details.lops', { open: true }, h('summary', h('b', t('ops.title'))), h('ol.small', opsOf(ctx).map((o) => h('li', o)))) : null;
+        el.appendChild(h('div.card', h('h3', t('l.tipsTitle', { n: def.num })), h('div.tip.tips', h('b', 'TIP'), h('ul', def.tips.map((k) => h('li', t(k)))),
+          h('div.small', t(def.help))), ops));
+        // n.2 the decisions
+        const todo = def.todo ? def.todo(x) : [];
+        const box = h('div');
+        def.decisions(box, x);
+        el.appendChild(h('div.card', h('h3', t('l.decTitle', { n: def.num, what: t(def.decTitle) })),
+          todo.length && !ctx.ro ? h('div.warnbox.small', { style: { marginBottom: '8px' } }, t('l.todoList', { n: todo.length, list: todo.slice(0, 8).join(', ') + (todo.length > 8 ? '…' : '') })) : null, box));
+        // n.3 the schema after the step
+        el.appendChild(h('h3.c5sub', t('l.schemaTitle', { n: def.num })));
+        const hidden = h('div');
+        x.lay = erLayout(el, ctx, x.m, {
+          stepId: def.id, panelAt: hidden, editable: !ctx.ro,
+          panel() {},
+          onSelect: (s) => openItem(s),
+          onMove: () => { x.m.entities.forEach((e) => { x.st.pos[e.id] = { x: e.x, y: e.y }; }); }
         });
+        const tools = el.querySelector('.er-tools');
+        if (tools && !ctx.ro) tools.append(h('button.wide.arr', { type: 'button', title: t('c6.arrangeTitle'), onclick: () => {
+          arrangeLinked(w, x.m); x.m.entities.forEach((e) => { x.st.pos[e.id] = { x: e.x, y: e.y }; }); x.save(); x.lay.api().refresh(); x.lay.diag.fit();
+        } }, t('c4.arrange')));
+        function openItem(s) {
+          if (ctx.ro) return;
+          const body = s && def.itemFor ? def.itemFor(s, x) : null;
+          if (!body) { if (ldecFw) { ldecFw.close(); ldecFw = null; } return; }
+          const el2 = s.kind === 'entity' ? ERM.entity(x.m, s.id) : s.kind === 'rel' ? x.m.relationships.find((r) => r.id === s.id) : null;
+          const title = el2 ? el2.name : t(def.decTitle);
+          if (ldecFw) ldecFw.close();
+          ldecFw = UI.floatWin('ldec', { title, iconName: 'pencil', className: 'relfw', label: t(def.decTitle), body: h('div.relwin.ldec', body),
+            buttons: [h('button.iconbtn', { type: 'button', title: t('ui.close'), 'aria-label': t('ui.close'), onclick: () => { ldecFw.close(); ldecFw = null; x.lay.api().setSel(null); } }, '✕')],
+            size: floatSize });
+          ldecFw.restore();
+        }
+        x.openItem = openItem;
+        const s0 = x.lay.api().sel;
+        if (s0) openItem(s0);
       }
     }));
   }
-  const decObj = (d) => (d && typeof d === 'object' ? d : { s: d });
-  const appliedCard = (st, fmt) => {
-    const done = Object.values(st.decisions).map(decObj).filter((d) => d.label);
-    return done.length ? h('div.card', h('h3', t('l.applied')), h('ul.small', done.map((d) => h('li', fmt(d))))) : null;
-  };
+  // what a logical page works with
+  function lctx(ctx, def) {
+    const w = ctx.work;
+    const st = ERM.lstate(w, def.id);
+    const key = (ctx.uiPrefix || '') + def.id + ':L';
+    const U = ui[key] = ui[key] || { open: {} };
+    const x = {
+      w, ctx, st, U, ro: !!ctx.ro, lay: null,
+      input: ERM.logicalInput(w, def.id),
+      m: ERM.logicalModel(w, def.id, { marked: true }),
+      save: () => ctx.save(),
+      redo: () => { ctx.save(); ctx.rerender(); },
+      dec: (id) => (st.decisions[id] = st.decisions[id] || {}),
+      select: (kind, id) => { if (x.lay) { x.lay.api().setSel({ kind, id }); if (x.openItem) x.openItem({ kind, id }); } }
+    };
+    x.color = (e) => { const y = termById(w, e.term) || termOfEntity(w, w.conceptual, ERM.entity(w.conceptual, e.id) || e); return y ? y.color : 'var(--line)'; };
+    return x;
+  }
+  const pickBtn = (x, kind, id) => (x.ro ? null : h('button.iconbtn.small', { type: 'button', title: t('l.showOnSchema'), 'aria-label': t('l.showOnSchema'), onclick: (e) => { e.preventDefault(); x.select(kind, id); } }, '⌖'));
 
+  /* L1 – redundant attributes */
+  function l1Row(x, o, a) {
+    const d = x.st.decisions[a.id] || {};
+    const set = (k, v) => { const dd = x.dec(a.id); dd[k] = v; if (k === 'derived' && v && !dd.action) dd.action = 'keep'; x.redo(); };
+    const row = h('div.ldecision' + (d.derived ? '.on' : ''),
+      h('label.row', h('input', { type: 'checkbox', checked: !!d.derived, disabled: x.ro, onchange: (e) => set('derived', e.target.checked) }),
+        h('span.t', a.name), h('span.small.muted', ` ${(a.sub || []).length ? t('txt.composite') : a.type || ''} ${ERM.card(a.min, a.max)}`), h('span.small.muted', ' · ' + t('l1.isDerivable'))));
+    if (d.derived) {
+      row.appendChild(radios('l1' + a.id, [['keep', t('l1.keep')], ['remove', t('l1.remove')], ['replace', t('l1.replace'), t('l1.replaceTitle')]], d.action || 'keep', (v) => set('action', v), x.ro));
+      if (d.action === 'replace') {
+        const r = d.repl = d.repl || { name: '', type: a.type, constraint: '' };
+        const ty = typeInput(r, () => x.save());
+        ty.addEventListener('change', () => x.redo());
+        row.appendChild(h('div.replrow', h('span.small.muted', t('l1.replaceWith')),
+          h('input.name', { value: r.name, placeholder: t('l1.replNamePh'), disabled: x.ro, oninput: (e) => { r.name = ERM.ident(e.target.value) || e.target.value; x.save(); }, onchange: () => x.redo() }),
+          ty, h('input', { value: r.constraint || '', placeholder: t('attr.constraintPh'), disabled: x.ro, oninput: (e) => { r.constraint = e.target.value; x.save(); } })));
+      }
+      row.appendChild(whyBox(x, x.dec(a.id), t('l1.whyPh')));
+    }
+    return row;
+  }
+  const l1Owner = (x, o) => h('div', o.attrs.length ? o.attrs.map((a) => l1Row(x, o, a)) : h('p.small.muted', t('c7.noAttrs')));
   logicalStep({
     id: 'L1', num: 'L1', ops: true,
-    slides: [S('s16.jpg'), S('s17.jpg'), S('s18.jpg'), S('s19.jpg')],
-    panel(p, api, m, st, ctx) {
-      const box = h('div.card', h('h3', t('l1.derivable')));
-      // an attribute replaced by another one: the new attribute follows it in its entity, marked with the id it replaces
-      const replOf = (list, it) => list.find((x) => x.replaces === it.id);
-      const replEditor = (na) => {
-        const consId = ERM.uid('cons');
-        const consList = h('datalist', { id: consId });
-        const fill = () => { consList.innerHTML = ''; constraintIdeas(na).forEach((v) => consList.appendChild(h('option', { value: v }))); };
-        fill();
-        if (!document.getElementById('sqltypes')) document.body.appendChild(h('datalist', { id: 'sqltypes' }, ERM.SQL_TYPES.map((x) => h('option', { value: x }))));
-        return h('div.replrow', h('span.small.muted', t('l1.replaceWith')),
-          h('input.name', { value: na.name, placeholder: t('attr.name'), oninput: (e) => { na.name = e.target.value; api.edited(); } }),
-          typeInput(na, api.edited, fill),
-          h('input', { list: consId, value: na.constraint || '', placeholder: t('attr.constraintPh'), oninput: (e) => { na.constraint = e.target.value; api.edited(); } }), consList);
-      };
-      const item = (label, it, list) => {
-        const choose = (mode) => {
-          const old = list ? replOf(list, it) : null;
-          if (mode !== 'replace' && old) list.splice(list.indexOf(old), 1);
-          it.removed = mode !== 'keep';
-          if (mode === 'replace') { it.replaced = true; if (!old) list.splice(list.indexOf(it) + 1, 0, ERM.newAttr(ERM.ident(t('l1.newAttr')), { type: it.type, min: it.min, max: it.max, replaces: it.id })); } else delete it.replaced;
-          api.refresh();
-        };
-        const mode = it.replaced && list && replOf(list, it) ? 'replace' : it.removed ? 'remove' : 'keep';
-        const why = h('textarea', { rows: 2, value: st.decisions[it.id] || '', placeholder: t('l1.whyPh'), oninput: (e) => { st.decisions[it.id] = e.target.value; ctx.save(); } });
-        return h('div.decision' + (it.derived ? '.applied' : ''),
-          h('label.row', h('input', { type: 'checkbox', checked: !!it.derived, onchange: (e) => { it.derived = e.target.checked; if (!it.derived) choose('keep'); else api.refresh(); } }), h('span.t', label), h('span.small.muted', t('l1.isDerivable'))),
-          it.derived ? h('div', { style: { marginTop: '6px' } },
-            h('div.radios', h('label', h('input', { type: 'radio', name: 'rd' + it.id, checked: mode === 'keep', onchange: () => choose('keep') }), t('l1.keep')),
-              h('label', h('input', { type: 'radio', name: 'rd' + it.id, checked: mode === 'remove', onchange: () => choose('remove') }), t('l1.remove')),
-              list ? h('label', { title: t('l1.replaceTitle') }, h('input', { type: 'radio', name: 'rd' + it.id, checked: mode === 'replace', onchange: () => choose('replace') }), t('l1.replace')) : null),
-            mode === 'replace' ? replEditor(replOf(list, it)) : null,
-            h('div', { style: { marginTop: '6px' } }, why)) : null);
-      };
-      m.entities.forEach((e) => {
-        const d = h('details', { open: e.attrs.some((a) => a.derived) }, h('summary', h('b', e.name), h('span.small.muted', ' · ' + t('l1.attrCount', { n: e.attrs.length }))));
-        e.attrs.filter((a) => !a.replaces).forEach((a) => d.appendChild(item(`${e.name}.${a.name}`, a, e.attrs)));
-        box.appendChild(d);
+    slides: [S('s16.jpg'), S('s18.jpg'), S('s19.jpg')],
+    tips: ['l1.tip1', 'l1.tip2', 'l1.tip3', 'l1.tip4', 'l1.tip5', 'l1.tip6'], help: 'l1.help', decTitle: 'l1.decTitle',
+    decisions(box, x) {
+      entityTree(x.input).forEach(({ e, depth }) => {
+        const n = e.attrs.filter((a) => (x.st.decisions[a.id] || {}).derived).length;
+        box.appendChild(lgroup(x, e.id, e.name, t('l1.attrCount', { n: e.attrs.length }) + (n ? ' · ' + t('l1.nDerived', { n }) : ''), h('div', pickBtn(x, 'entity', e.id), l1Owner(x, e)), { color: x.color(e), depth, open: n > 0 }));
       });
-      const dr = h('details', { open: m.relationships.some((r) => r.derived) }, h('summary', h('b', t('l1.relationships')), h('span.small.muted', ` · ${m.relationships.length}`)));
-      m.relationships.forEach((r) => {
-        dr.appendChild(item(`${r.name} (${r.ends.map((x) => (ERM.entity(m, x.entity) || {}).name).join('–')})`, r));
-        r.attrs.filter((a) => !a.replaces).forEach((a) => dr.appendChild(item(`${r.name}.${a.name}`, a, r.attrs)));
-      });
-      box.appendChild(dr);
-      p.appendChild(box);
-      p.appendChild(h('div.tip', t('l1.tip')));
+      const rels = x.input.relationships.filter((r) => r.attrs.length);
+      if (rels.length) box.appendChild(lgroup(x, 'rels', t('l1.relAttrs'), String(rels.length), h('div', rels.map((r) => h('div', h('div.small', h('b', ownerLabel(x.input, r))), l1Owner(x, r))))));
+    },
+    itemFor(s, x) {
+      const o = s.kind === 'entity' ? ERM.entity(x.input, s.id) : s.kind === 'rel' ? x.input.relationships.find((r) => r.id === s.id) : null;
+      return o && o.attrs.length ? l1Owner(x, o) : null;
     }
   });
 
+  /* L2 – redundant relationships: the candidates are the relationships in a cycle */
+  // another path between the two entities of r, without r (hierarchies count as links): the ids of its relationships
+  function altPath(m, r) {
+    if (r.ends.length !== 2 || r.ends[0].entity === r.ends[1].entity) return null;
+    const [a, b] = r.ends.map((e) => e.entity);
+    const edges = [];
+    m.relationships.forEach((z) => { if (z !== r && z.ends.length === 2 && z.ends[0].entity !== z.ends[1].entity) edges.push({ u: z.ends[0].entity, v: z.ends[1].entity, rel: z.id }); });
+    m.generalizations.forEach((g) => g.children.forEach((c) => edges.push({ u: g.parent, v: c, rel: null })));
+    const prev = { [a]: null }, q = [a];
+    while (q.length) {
+      const u = q.shift(); if (u === b) break;
+      edges.forEach((ed) => { [[ed.u, ed.v], [ed.v, ed.u]].forEach(([p, n]) => { if (p === u && !(n in prev)) { prev[n] = { from: u, rel: ed.rel }; q.push(n); } }); });
+    }
+    if (!(b in prev)) return null;
+    const path = []; for (let k = b; prev[k]; k = prev[k].from) if (prev[k].rel) path.unshift(prev[k].rel);
+    return path;
+  }
+  function l2Row(x, r, alt) {
+    const m = x.input, d = x.st.decisions[r.id] || {};
+    const set = (k, v) => { const dd = x.dec(r.id); dd[k] = v; if (k === 'derived' && v) { if (!dd.action) dd.action = 'keep'; if (!dd.path) dd.path = alt.slice(); } x.redo(); };
+    const nm = (id) => { const z = m.relationships.find((q) => q.id === id); return z ? z.name : '?'; };
+    const row = h('div.ldecision' + (d.derived ? '.on' : ''),
+      h('div.row', h('label.row', h('input', { type: 'checkbox', checked: !!d.derived, disabled: x.ro, onchange: (e) => set('derived', e.target.checked) }),
+        h('span.t', ownerLabel(m, r)), h('span.small.muted', ' · ' + t('l2.isDerivable'))), pickBtn(x, 'rel', r.id)),
+      h('div.small.muted', t('l2.cycle', { path: alt.map(nm).join(' → ') })));
+    if (d.derived) {
+      const path = d.path || alt;
+      const cands = m.relationships.filter((z) => z !== r && altPath(m, z));
+      row.append(h('div.small', t('l2.pathFrom')),
+        h('div.suggest', cands.map((z) => h('label.chip' + (path.includes(z.id) ? '.on' : ''), h('input', { type: 'checkbox', checked: path.includes(z.id), disabled: x.ro,
+          onchange: (e) => { const dd = x.dec(r.id); dd.path = e.target.checked ? [...path, z.id] : path.filter((y) => y !== z.id); x.redo(); } }), z.name))),
+        radios('l2' + r.id, [['keep', t('l1.keep')], ['remove', t('l1.remove')]], d.action || 'keep', (v) => set('action', v), x.ro),
+        whyBox(x, x.dec(r.id), t('l2.whyPh')));
+    }
+    return row;
+  }
   logicalStep({
-    id: 'L2', num: 'L2',
+    id: 'L2', num: 'L2', ops: true,
+    slides: [S('s17.jpg'), S('s18.jpg'), S('s19.jpg')],
+    tips: ['l2.tip1', 'l2.tip2', 'l2.tip3'], help: 'l2.help', decTitle: 'l2.decTitle',
+    decisions(box, x) {
+      const m = x.input;
+      const cands = m.relationships.map((r) => ({ r, alt: altPath(m, r) })).filter((c) => c.alt);
+      if (!cands.length) box.appendChild(h('p.small.muted', t('l2.noCycles')));
+      cands.forEach(({ r, alt }) => box.appendChild(l2Row(x, r, alt)));
+      const others = m.relationships.length - cands.length;
+      if (others) box.appendChild(h('p.small.muted', { style: { marginTop: '8px' } }, t('l2.others', { n: others })));
+    },
+    itemFor(s, x) {
+      if (s.kind !== 'rel') return null;
+      const r = x.input.relationships.find((z) => z.id === s.id); const alt = r && altPath(x.input, r);
+      return r ? (alt ? l2Row(x, r, alt) : h('p.small.muted', t('l2.notInCycle'))) : null;
+    }
+  });
+
+  /* L3 – hierarchies */
+  const recardOf = (x) => x.m.relationships.filter((r) => r.ends.some((e) => e.recard));
+  function l3Card(x, g) {
+    const m = x.input, d = x.st.decisions[g.id] || {};
+    const par = ERM.entity(m, g.parent), kids = g.children.map((c) => ERM.entity(m, c)).filter(Boolean);
+    const nrel = (e) => m.relationships.filter((r) => r.ends.some((z) => z.entity === e.id)).length;
+    const rows = [par, ...kids].map((e) => h('tr', h('td', e === par ? h('b', e.name) : '↳ ' + e.name), h('td', String(e.attrs.length)), h('td', String(nrel(e))), h('td', String(opsWith(x.ctx, e.name)))));
+    const set = (v) => { x.dec(g.id).s = v; x.redo(); };
+    const names = [...kids.map((k) => ERM.norm(k.name).replace(/ /g, '_')), ...(g.total ? [] : [ERM.norm(par.name).replace(/ /g, '_')])];
+    return h('div.ldecision' + (d.s ? '.on' : ''),
+      h('div.row', h('span.t', `${par.name} → ${kids.map((k) => k.name).join(', ')}`), ' ', h('span.badge-s', g.total ? t('c4.total') : t('c4.partial')), pickBtn(x, 'entity', par.id)),
+      h('div.scroll', h('table.grid.dom', h('thead', h('tr', h('th', t('l3.entity')), h('th', t('l3.nAttrs')), h('th', t('l3.nRels')), h('th', t('l3.nOps')))), h('tbody', rows))),
+      h('div.small.muted', t('l3.dominantHelp')),
+      radios('l3' + g.id, [['children-into-parent', t('l3.childrenIntoParent')], ['parent-into-children', t('l3.parentIntoChildren')]], d.s, set, x.ro),
+      d.s === 'children-into-parent' ? h('div.small.okline', t('l3.cipResult', { parent: par.name, type: ERM.names.type, values: names.map((v) => `'${v}'`).join(', ') })) : null,
+      d.s === 'parent-into-children' ? h('div.small.okline', t('l3.picResult', { parent: par.name, children: kids.map((k) => k.name).join(', ') })) : null,
+      d.s === 'parent-into-children' && !g.total ? h('div.warnbox.small', t('l3.partialWarn')) : null,
+      d.s ? whyBox(x, x.dec(g.id), t('l3.whyPh')) : null);
+  }
+  logicalStep({
+    id: 'L3', num: 'L3', ops: true,
     slides: [S('s20.jpg'), S('s21.jpg'), S('s22.jpg')],
-    panel(p, api, m, st) {
-      const card = h('div.card', h('h3', t('l2.toRemove')));
-      if (!m.generalizations.length) card.appendChild(h('p.small.muted', t('l2.none')));
-      m.generalizations.forEach((g) => {
-        const par = ERM.entity(m, g.parent); const kids = g.children.map((c) => ERM.entity(m, c)).filter(Boolean);
-        const label = `${par.name} → ${kids.map((k) => k.name).join(', ')}`;
-        const nrel = (e) => m.relationships.filter((r) => r.ends.some((x) => x.entity === e.id)).length;
-        const name = 'st' + g.id;
-        card.appendChild(h('div.decision',
-          h('div.t', label, ' ', h('span.badge-s', g.total ? t('c4.total') : t('c4.partial'))),
-          h('div.small.muted', [par, ...kids].map((e) => t('l2.counts', { name: e.name, a: e.attrs.length, r: nrel(e) })).join(' · ')),
-          h('div.radios', { style: { margin: '6px 0' } },
-            h('label', h('input', { type: 'radio', name, value: 'children-into-parent', checked: true }), t('l2.childrenIntoParent')),
-            h('label', h('input', { type: 'radio', name, value: 'parent-into-children' }), t('l2.parentIntoChildren'))),
-          h('button.btn.small.primary', {
-            onclick: (ev) => {
-              const s = ev.target.closest('.decision').querySelector('input:checked').value;
-              const apply = () => {
-                st.decisions[g.id] = { s, label };
-                if (s === 'children-into-parent') ERM.childrenIntoParent(m, g.id); else ERM.parentIntoChildren(m, g.id);
-                api.setSel(null); api.refresh(); api.diag.fit();
-              };
-              if (s === 'parent-into-children' && !g.total) UI.confirm(t('l2.partialWarn'), apply); else apply();
-            }
-          }, t('l.apply'))));
-      });
-      p.appendChild(card);
-      const ap = appliedCard(st, (d) => d.label + ': ' + t('strategy.' + d.s));
-      if (ap) p.appendChild(ap);
-      p.appendChild(h('div.tip', t('l2.tip')));
+    tips: ['l3.tip1', 'l3.tip2', 'l3.tip3', 'l3.tip4'], help: 'l3.help', decTitle: 'l3.decTitle',
+    todo(x) {
+      return [...x.input.generalizations.filter((g) => !(x.st.decisions[g.id] || {}).s).map((g) => (ERM.entity(x.input, g.parent) || {}).name),
+        ...recardOf(x).filter(noCard).map((r) => r.name)];
+    },
+    decisions(box, x) {
+      const gens = x.input.generalizations;
+      if (!gens.length) box.appendChild(h('p.small.muted', t('l3.none')));
+      gens.forEach((g) => box.appendChild(l3Card(x, g)));
+      const moved = recardOf(x);
+      if (moved.length) box.appendChild(lgroup(x, 'recard', t('l3.recardTitle'), String(moved.length), h('div', h('p.small.muted', t('l3.recardHelp')),
+        moved.map((r) => h('div.ldecision' + (noCard(r) ? '' : '.on'), h('div.row', h('span.t', ownerLabel(x.m, r)), pickBtn(x, 'rel', r.id)), cardEditor(x, r)))), { todo: moved.some(noCard) }));
+    },
+    itemFor(s, x) {
+      if (s.kind === 'gen') { const g = x.input.generalizations.find((z) => z.id === s.id); return g ? l3Card(x, g) : null; }
+      if (s.kind === 'entity') { const g = x.input.generalizations.find((z) => z.parent === s.id || z.children.includes(s.id)); return g ? l3Card(x, g) : null; }
+      if (s.kind === 'rel') { const r = recardOf(x).find((z) => z.id === s.id); return r ? h('div', h('p.small.muted', t('l3.recardHelp')), cardEditor(x, r)) : null; }
+      return null;
     }
   });
 
-  logicalStep({
-    id: 'L3', num: 'L3',
-    slides: [S('s23.jpg')],
-    panel(p, api, m, st) {
-      const card = h('div.card', h('h3', t('l3.composite')));
-      let n = 0;
-      ERM.owners(m).forEach((o) => o.attrs.filter((a) => (a.sub || []).length).forEach((a) => {
-        n++;
-        const label = `${o.name}.${a.name} (${a.sub.map((s) => s.name).join(', ')})`;
-        const nm = h('input', { value: a.name }), tp = h('input', { value: 'VARCHAR(255)', list: 'sqltypes' }), px = h('input', { value: a.name + '_' });
-        const r = h('div.radios', h('label', h('input', { type: 'radio', name: 'c' + a.id, value: 'merge', checked: true }), t('strategy.merge')), h('label', h('input', { type: 'radio', name: 'c' + a.id, value: 'split' }), t('strategy.split')));
-        card.appendChild(h('div.decision', h('div.t', label), r,
-          h('div.small', { style: { marginTop: '6px' } }, t('l3.mergeHelp')), h('div.row', nm, tp),
-          h('div.small', { style: { marginTop: '6px' } }, t('l3.splitHelp')), px,
-          h('div', { style: { marginTop: '8px' } }, h('button.btn.small.primary', {
-            onclick: () => {
-              const s = r.querySelector('input:checked').value;
-              st.decisions[a.id] = { s, label };
-              if (s === 'merge') ERM.compositeMerge(m, a.id, nm.value.trim(), tp.value.trim()); else ERM.compositeSplit(m, a.id, px.value);
-              api.refresh();
-            }
-          }, t('l.apply')))));
-      }));
-      if (!n) card.appendChild(h('p.small.muted', t('l3.none')));
-      p.appendChild(card);
-      const ap = appliedCard(st, (d) => d.label + ': ' + t('strategy.' + d.s));
-      if (ap) p.appendChild(ap);
+  /* L4 – composite attributes */
+  const composites = (m) => ERM.owners(m).flatMap((o) => o.attrs.filter((a) => (a.sub || []).length).map((a) => ({ o, a })));
+  function l4Card(x, o, a) {
+    const d = x.st.decisions[a.id] || {};
+    const set = (k, v) => { const dd = x.dec(a.id); dd[k] = v; if (k === 's' && v === 'merge' && !dd.name) { dd.name = a.name; dd.type = dd.type || 'VARCHAR(50)'; } if (k === 's' && v === 'split' && dd.prefix === undefined) dd.prefix = a.name + '_'; x.redo(); };
+    const card = h('div.ldecision' + (d.s ? '.on' : ''),
+      h('div.row', h('span.t', `${o.name}.${a.name}`), h('span.small.muted', ` (${a.sub.map((z) => z.name).join(', ')}) ${ERM.card(a.min, a.max)}`), pickBtn(x, o.ends ? 'rel' : 'entity', o.id)),
+      radios('l4' + a.id, [['merge', t('l4.merge')], ['split', t('l4.split')]], d.s, (v) => set('s', v), x.ro));
+    if (d.s === 'merge') {
+      const dd = x.dec(a.id);
+      const ty = typeInput(dd, () => x.save()); ty.addEventListener('change', () => x.redo());
+      card.appendChild(h('div.replrow', h('span.small.muted', t('l4.mergeInto')),
+        h('input.name', { value: dd.name || a.name, disabled: x.ro, oninput: (e) => { dd.name = ERM.ident(e.target.value) || e.target.value; x.save(); }, onchange: () => x.redo() }), ty, h('span')));
     }
-  });
-
+    if (d.s === 'split') {
+      const dd = x.dec(a.id);
+      card.appendChild(h('div.replrow', h('span.small.muted', t('l4.prefix')),
+        h('input.name', { value: dd.prefix, placeholder: t('l4.prefixPh'), disabled: x.ro, oninput: (e) => { dd.prefix = e.target.value; x.save(); }, onchange: () => x.redo() }),
+        h('span.small', '→ ' + a.sub.map((z) => (dd.prefix || '') + z.name).join(', ')), h('span')));
+    }
+    if (d.s) card.appendChild(whyBox(x, x.dec(a.id)));
+    return card;
+  }
   logicalStep({
     id: 'L4', num: 'L4',
-    slides: [S('s24.jpg'), S('s25.jpg')],
-    panel(p, api, m, st) {
-      const card = h('div.card', h('h3', t('l4.multivalued')));
-      let n = 0;
-      ERM.owners(m).forEach((o) => o.attrs.filter(ERM.isMulti).forEach((a) => {
-        n++;
-        const label = `${o.name}.${a.name} ${ERM.card(a.min, a.max)}`;
-        const en = h('input', { value: cap(a.name) }), rn = h('input', { value: t('l4.defaultRel') });
-        card.appendChild(h('div.decision', h('div.t', label),
-          h('div.ends', { style: { gridTemplateColumns: '1fr 1fr' } }, h('div', h('div.lbl', t('l4.newEntity')), en), h('div', h('div.lbl', t('rel.relationship')), rn)),
-          h('div', { style: { marginTop: '8px' } }, h('button.btn.small.primary', {
-            onclick: () => { st.decisions[a.id] = { s: en.value.trim(), label }; ERM.multiToEntity(m, a.id, en.value.trim(), rn.value.trim()); api.refresh(); }
-          }, t('l4.transform')))));
-      }));
-      if (!n) card.appendChild(h('p.small.muted', t('l4.none')));
-      p.appendChild(card);
-      const ap = appliedCard(st, (d) => t('l4.applied', { label: d.label, name: d.s }));
-      if (ap) p.appendChild(ap);
-      p.appendChild(h('div.tip', t('l4.tip')));
+    slides: [S('s23.jpg')],
+    tips: ['l4.tip1', 'l4.tip2', 'l4.tip3'], help: 'l4.help', decTitle: 'l4.decTitle',
+    todo: (x) => composites(x.input).filter(({ a }) => !(x.st.decisions[a.id] || {}).s).map(({ o, a }) => `${o.name}.${a.name}`),
+    decisions(box, x) {
+      const list = composites(x.input);
+      if (!list.length) box.appendChild(h('p.small.muted', t('l4.none')));
+      list.forEach(({ o, a }) => box.appendChild(l4Card(x, o, a)));
+    },
+    itemFor(s, x) {
+      const list = composites(x.input).filter(({ o }) => o.id === s.id);
+      return list.length ? h('div', list.map(({ o, a }) => l4Card(x, o, a))) : null;
     }
   });
 
+  /* L5 – multivalued attributes */
+  const multis = (m) => m.entities.flatMap((o) => o.attrs.filter((a) => ERM.isMulti(a)).map((a) => ({ o, a })));
+  function l5Card(x, o, a) {
+    const d = x.st.decisions[a.id] || {};
+    const card = h('div.ldecision' + (d.on ? '.on' : ''),
+      h('div.row', h('span.t', `${o.name}.${a.name}`), h('span.small.muted', ' ' + ERM.card(a.min, a.max)), pickBtn(x, 'entity', o.id)),
+      h('label.row', h('input', { type: 'checkbox', checked: !!d.on, disabled: x.ro, onchange: (e) => {
+        const dd = x.dec(a.id); dd.on = e.target.checked;
+        if (dd.on && !dd.entity) { dd.entity = a.name.charAt(0).toUpperCase() + a.name.slice(1); dd.attr = a.name; dd.rel = t('l5.defaultRel'); }
+        x.redo();
+      } }), t('l5.transform')));
+    if (d.on) {
+      const dd = x.dec(a.id);
+      const f = (k, label) => h('div', h('div.lbl', label), h('input', { value: dd[k] || '', disabled: x.ro, oninput: (e) => { dd[k] = k === 'entity' ? e.target.value : (ERM.ident(e.target.value) || e.target.value); x.save(); }, onchange: () => x.redo() }));
+      card.appendChild(h('div.ends', { style: { gridTemplateColumns: '1fr 1fr 1fr' } }, f('entity', t('l5.newEntity')), f('attr', t('l5.newAttr')), f('rel', t('rel.relationship'))));
+      const r = x.m.relationships.find((z) => z.id === 'mvr_' + a.id);
+      if (r) card.append(h('div.small.muted', t('l5.cardHelp')), cardEditor(x, r));
+      card.appendChild(whyBox(x, dd));
+    }
+    return card;
+  }
   logicalStep({
-    id: 'L5', num: 'L5', ops: true,
-    slides: [S('s26.jpg'), S('s26_1.jpg'), S('s26_2.jpg'), S('s26_3.jpg'), S('s26_4.jpg'), S('s26_5.jpg'), S('s27.jpg')],
-    panel(p, api, m, st) {
-      const card = h('div.card', h('h3', t('l5.identifiers')));
-      m.entities.forEach((e) => {
-        const groups = ERM.identGroups(e);
-        const keys = Object.keys(groups);
-        const issues = ERM.pkIssues(e);
-        const ok = e.pkChosen && keys.length === 1 && !issues.length;
-        const name = 'pk' + e.id;
-        const opts = keys.map((k, i) => h('label', h('input', { type: 'radio', name, value: k, checked: i === 0 }), groups[k].map((a) => a.name).join(' + ')));
-        opts.push(h('label', h('input', { type: 'radio', name, value: 'ID', checked: !keys.length }), t('l5.artificial')));
-        card.appendChild(h('div.decision' + (ok ? '.applied' : ''),
-          h('div.t', e.name, e.pkChosen ? h('span.small.muted', ' · ' + t('l5.key', { attrs: e.attrs.filter((a) => a.ident === 1).map((a) => a.name).join(' + ') })) : null),
-          issues.map((i) => h('div.issue.' + i.lvl, '• ' + t(i.key, i.vars))),
-          ok ? null : h('div', h('div.radios', { style: { margin: '6px 0' } }, opts),
-            h('button.btn.small.primary', {
-              onclick: (ev) => {
-                const v = ev.target.closest('.decision').querySelector('input:checked').value;
-                st.decisions[e.id] = { s: v, label: e.name };
-                ERM.choosePK(m, e.id, v); api.refresh();
-              }
-            }, t('l5.choose')))));
-      });
-      p.appendChild(card);
+    id: 'L5', num: 'L5',
+    slides: [S('s24.jpg'), S('s25.jpg')],
+    tips: ['l5.tip1', 'l5.tip2', 'l5.tip3'], help: 'l5.help', decTitle: 'l5.decTitle',
+    todo: (x) => multis(x.input).filter(({ a }) => !(x.st.decisions[a.id] || {}).on).map(({ o, a }) => `${o.name}.${a.name}`),
+    decisions(box, x) {
+      const list = multis(x.input);
+      if (!list.length) box.appendChild(h('p.small.muted', t('l5.none')));
+      list.forEach(({ o, a }) => box.appendChild(l5Card(x, o, a)));
+      const relMulti = x.input.relationships.flatMap((r) => r.attrs.filter((a) => ERM.isMulti(a)).map((a) => `${r.name}.${a.name}`));
+      if (relMulti.length) box.appendChild(h('div.warnbox.small', t('l5.onRelationship', { list: relMulti.join(', ') })));
+    },
+    itemFor(s, x) {
+      if (s.kind === 'entity' && s.id.startsWith('mv_')) { const f = multis(x.input).find(({ a }) => 'mv_' + a.id === s.id); return f ? l5Card(x, f.o, f.a) : null; }
+      if (s.kind === 'rel' && s.id.startsWith('mvr_')) { const f = multis(x.input).find(({ a }) => 'mvr_' + a.id === s.id); return f ? l5Card(x, f.o, f.a) : null; }
+      const list = multis(x.input).filter(({ o }) => o.id === s.id);
+      return list.length ? h('div', list.map(({ o, a }) => l5Card(x, o, a))) : null;
+    }
+  });
+
+  /* L6 – the primary key of each entity */
+  function l6Card(x, e) {
+    const groups = ERM.identGroups(e);
+    const cur = ERM.keyChoice(x.st, e), auto = cur && !(x.st.decisions[e.id] || {}).key;
+    const set = (v) => { x.dec(e.id).key = v; x.redo(); };
+    const chip = (v, label, info, bad) => h('button.kchip.pk' + (cur === v ? '.chosen' : '') + (bad ? '.bad' : ''), { type: 'button', disabled: x.ro || !!bad, title: bad || '', onclick: () => set(v) },
+      h('span', label), info ? h('span.small.muted', ' ' + info) : null);
+    const chips = Object.keys(groups).map((k) => {
+      const g = groups[k];
+      const nullable = g.some((a) => a.min === 0 || a.min === '0');
+      const uses = Math.max(...g.map((a) => opsWith(x.ctx, a.name)));
+      const info = [g.length > 2 ? t('l6.long', { n: g.length }) : null, uses ? t('l6.usedIn', { n: uses }) : null].filter(Boolean).join(' · ');
+      return chip(k, g.map((a) => a.name).join(' + '), info, nullable ? t('l6.nullable') : null);
+    });
+    chips.push(chip('ID', t('l6.artificial'), '', null));
+    return h('div.ldecision' + (cur ? '.on' : ''),
+      h('div.row', h('span.t', e.name), pickBtn(x, 'entity', e.id), cur ? h('span.small.okline', ' ' + (auto ? t('l6.auto') : '')) : null),
+      h('div.keys.l6keys', chips),
+      Object.keys(groups).length > 1 && cur ? h('div.small.muted', t('l6.othersUnique')) : null,
+      !Object.keys(groups).length ? h('div.small.muted', t('l6.noKey')) : null);
+  }
+  logicalStep({
+    id: 'L6', num: 'L6', ops: true,
+    slides: [S('s26.jpg'), S('s26_1.jpg'), S('s26_2.jpg'), S('s26_3.jpg'), S('s26_4.jpg'), S('s26_5.jpg')],
+    tips: ['l6.tip1', 'l6.tip2', 'l6.tip3', 'l6.tip4', 'l6.tip5'], help: 'l6.help', decTitle: 'l6.decTitle',
+    todo: (x) => x.input.entities.filter((e) => !ERM.keyChoice(x.st, e)).map((e) => e.name),
+    decisions(box, x) {
+      entityTree(x.input).forEach(({ e }) => box.appendChild(l6Card(x, e)));
+    },
+    itemFor(s, x) {
+      if (s.kind !== 'entity') return null;
+      const e = ERM.entity(x.input, s.id); return e ? l6Card(x, e) : null;
+    }
+  });
+
+  /* L7 – the logical schema (end of the logical design) */
+  step({
+    id: 'L7', group: 'logical', num: 'L7', info: true,
+    slides: [S('s27.jpg')],
+    render(el, ctx) {
+      const w = ctx.work;
+      if (!w.conceptual.entities.length) { el.appendChild(h('div.warnbox', t('l.needConceptual'))); return; }
+      const m = ERM.logicalModel(w, 'L6');
+      const sol = ctx.trace.solution;
+      schemaReview(el, ctx, w, m, { key: 'L7', doneTitle: t('l7.doneTitle'), doneText: t('l7.doneText'), solModel: sol ? () => ERM.logicalModel(ERM.clone(sol), 'L6') : null, unlocked: w.done.L6 });
     }
   });
 
@@ -1955,7 +2117,7 @@
       case 'C4': return JSON.stringify([m.entities.map((e) => lc(e.name)).sort(), m.generalizations.map((g) => [nm(g.parent), g.children.map(nm).sort(), !!g.total]).sort()]);
       case 'C5': return JSON.stringify(m.entities.map((e) => [lc(e.name), e.attrs.map(attrSig)]).sort());
       case 'C6': return JSON.stringify(m.relationships.map((r) => [lc(r.name), r.ends.map((x) => [nm(x.entity), x.min, x.max]), r.attrs.map(attrSig)]).sort());
-      default: { const L = (w.logical || {})[id]; return L ? JSON.stringify([modelSig(L.model), L.decisions || {}]) : ''; }
+      default: { if (!ERM.LSTEPS.includes(id)) return ''; const L = ERM.lstate(w, id); return JSON.stringify([modelSig(ERM.logicalModel(w, id)), L.decisions, L.cards]); }
     }
   }
   window.ERSteps = { stepSig, stepView, entityTree, specBlocks, closeFloats, STEPS, highlightText, attrText, attrData, colorOf, REL, structView, orderedTerms, termLabel, relSentence, kindLabel, ui };

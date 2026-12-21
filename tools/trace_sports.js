@@ -223,40 +223,38 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
     rel(n.teaches, instructor, 0, 'N', lesson, 1, '1');
     rel(n.tutoring, instructor, 0, 'N', instructor, 0, '1');
 
-    // logical design
+    // logical design: the decisions of each step; the schemas follow from them
     const byName = (mm, x) => mm.entities.find((e) => e.name === x);
     const attrOf = (e, x) => e.attrs.find((a) => a.name === x);
+    const cm = W.conceptual;
     {
-      const st = ERM.logicalState(W, 'L1'); const mm = st.model;
-      const age = attrOf(byName(mm, n.Member), n.age); age.derived = true; age.removed = true;
-      const fr = attrOf(byName(mm, n.Lesson), n.free); fr.derived = true; fr.removed = false;
-      st.decisions = { [age.id]: L.decisions.age, [fr.id]: L.decisions.free };
+      const d = ERM.lstate(W, 'L1').decisions;
+      d[attrOf(byName(cm, n.Member), n.age).id] = { derived: true, action: 'remove', why: L.decisions.age };
+      d[attrOf(byName(cm, n.Lesson), n.free).id] = { derived: true, action: 'keep', why: L.decisions.free };
     }
     {
-      const st = ERM.logicalState(W, 'L2'); const mm = st.model;
-      const gM = mm.generalizations.find((g) => byName(mm, n.Member).id === g.parent);
-      const gI = mm.generalizations.find((g) => byName(mm, n.Instructor).id === g.parent);
-      st.decisions = { [gM.id]: { s: 'children-into-parent', label: `${n.Member} → ${n.Minor}` }, [gI.id]: { s: 'children-into-parent', label: `${n.Instructor} → ${n.Employee}, ${n.Contractor}` } };
-      ERM.childrenIntoParent(mm, gM.id);
-      ERM.childrenIntoParent(mm, gI.id);
+      const d = ERM.lstate(W, 'L3').decisions;
+      cm.generalizations.forEach((g) => { d[g.id] = { s: 'children-into-parent' }; });
+      const L3 = ERM.logicalModel(W, 'L3', { marked: true }), st3 = ERM.lstate(W, 'L3');
+      L3.relationships.filter((r) => r.ends.some((e) => e.recard)).forEach((r) => {
+        const orig = cm.relationships.find((x) => x.id === r.id);
+        st3.cards[r.id] = r.ends.map((e, i) => (e.recard ? { min: 0, max: orig.ends[i].max } : {}));
+      });
     }
     {
-      const st = ERM.logicalState(W, 'L3'); const mm = st.model;
-      const a = attrOf(byName(mm, n.Member), n.address);
-      st.decisions = { [a.id]: { s: 'split', label: `${n.Member}.${n.address} (${n.street}, ${n.number}, ${n.postcode}, ${n.city})` } };
-      ERM.compositeSplit(mm, a.id, '');
+      const a = attrOf(byName(ERM.logicalInput(W, 'L4'), n.Member), n.address);
+      ERM.lstate(W, 'L4').decisions[a.id] = { s: 'split', prefix: '' };
     }
     {
-      const st = ERM.logicalState(W, 'L4'); const mm = st.model;
-      const q = attrOf(byName(mm, n.Instructor), n.qualification);
-      st.decisions = { [q.id]: { s: n.Qualification, label: `${n.Instructor}.${n.qualification} (1,N)` } };
-      ERM.multiToEntity(mm, q.id, n.Qualification, n.has);
-      const qe = byName(mm, n.Qualification); qe.x = 880; qe.y = 420; qe.attrs[0].name = n.qualName;
+      const q = attrOf(byName(ERM.logicalInput(W, 'L5'), n.Instructor), n.qualification);
+      const st = ERM.lstate(W, 'L5');
+      st.decisions[q.id] = { on: true, entity: n.Qualification, attr: n.qualName, rel: n.has };
+      st.pos['mv_' + q.id] = { x: 880, y: 420 };
     }
     {
-      const st = ERM.logicalState(W, 'L5'); const mm = st.model; st.decisions = {};
-      const pick = (x, c) => { const e = byName(mm, x); st.decisions[e.id] = { s: String(c), label: x }; ERM.choosePK(mm, e.id, c); };
-      pick(n.Member, 1); pick(n.Instructor, 1); pick(n.Course, 1); pick(n.Room, 1); pick(n.Lesson, 1); pick(n.Qualification, 'ID');
+      const d = ERM.lstate(W, 'L6').decisions, mm = ERM.logicalInput(W, 'L6');
+      [n.Member, n.Instructor, n.Course, n.Room, n.Lesson].forEach((x) => { d[byName(mm, x).id] = { key: '1' }; });
+      d[byName(mm, n.Qualification).id] = { key: 'ID' };
     }
     W.notes = L.notes;
     return { id: L.id, family: 'sports-centre', order: 1, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-16', solution: W };

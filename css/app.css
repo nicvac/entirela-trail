@@ -644,3 +644,30 @@ select.loosesel.chosen { border: 2px solid var(--ok); box-shadow: 0 0 0 2px var(
 .spech { font-size: 15px; margin: 14px 0 4px; }
 #print table.spec, .rsec table.spec { width: 100%; border-collapse: collapse; }
 .rsec table.spec td, .rsec table.spec th { border: 1px solid #ccc; }
+
+/* logical design: decisions entity by entity */
+.lgroup { border-left: 4px solid var(--c); padding: 8px 12px; margin-bottom: 8px; }
+.lgroup > summary { cursor: pointer; list-style: revert; }
+.lgroup[open] > summary { margin-bottom: 6px; }
+.lgroup.todo > summary .todo { color: var(--warn); font-weight: 700; }
+.ldecision { border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; margin: 6px 0; background: var(--panel); }
+.ldecision.on { border-color: var(--accent); background: var(--accent-soft); }
+.ldecision .t { font-weight: 700; }
+.ldecision .row { gap: 6px; align-items: center; flex-wrap: wrap; }
+.ldecision .radios { margin: 6px 0; }
+.ldecision textarea.why { width: 100%; margin-top: 6px; }
+.ldecision .suggest { margin: 4px 0; }
+.ldecision .lcard { margin-top: 6px; }
+.okline { color: var(--ok); margin: 4px 0; }
+.iconbtn.small { width: 24px; height: 24px; font-size: 14px; }
+table.grid.dom { width: auto; margin: 6px 0 2px; }
+table.grid.dom td, table.grid.dom th { padding: 3px 10px; font-size: 13px; text-align: center; }
+table.grid.dom td:first-child, table.grid.dom th:first-child { text-align: left; }
+.lops { margin-top: 8px; }
+.lops ol { margin: 4px 0 0; padding-left: 20px; }
+.l6keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.kchip.pk { border: 1.5px solid var(--line); background: var(--panel); border-radius: 999px; padding: 4px 12px; cursor: pointer; font: inherit; color: var(--ink); }
+.kchip.pk:hover:not(:disabled) { border-color: var(--accent); }
+.kchip.pk.chosen { border: 2px solid var(--ok); box-shadow: 0 0 0 2px var(--ok-soft); font-weight: 700; }
+.kchip.pk.bad { opacity: .55; cursor: not-allowed; text-decoration: line-through; }
+.relwin.ldec .ldecision { margin-top: 0; }

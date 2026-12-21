@@ -46,19 +46,50 @@
     });
     return out.join('\n');
   }
-  function decisionsText(L, stepId) {
+  // the decisions of a logical step, in words (the schema the step starts from gives the names)
+  function decisionsText(w, id) {
     const out = [];
-    Object.entries((L && L.decisions) || {}).forEach(([k, v]) => {
-      if (v && typeof v === 'object') {
-        if (stepId === 'L2' || stepId === 'L3') out.push(`- ${v.label}: ${t('strategy.' + v.s)}`);
-        else if (stepId === 'L4') out.push('- ' + t('l4.applied', { label: v.label, name: v.s }));
-        else if (stepId === 'L5') { const e = L.model.entities.find((x) => x.name === v.label); out.push(`- ${v.label}: ${t('l5.key', { attrs: e ? e.attrs.filter((a) => a.ident === 1).map((a) => a.name).join(' + ') : v.s })}`); }
-        else out.push(`- ${v.label}: ${v.s}`);
-      } else if (v) {
-        const f = ERM.findAttr(L.model, k); const o = !f && ERM.owners(L.model).find((x) => x.id === k);
-        out.push(`- ${f ? f.owner.name + '.' + f.attr.name : o ? o.name : '?'}: ${v}`);
-      }
-    });
+    const m = ERM.logicalInput(w, id), st = ERM.lstate(w, id), D = st.decisions;
+    const ent = (eid) => (ERM.entity(m, eid) || { name: '?' }).name;
+    const why = (d) => (d.why ? ` – ${d.why}` : '');
+    const attrs = () => ERM.owners(m).flatMap((o) => o.attrs.map((a) => ({ o, a })));
+    if (id === 'L1') {
+      attrs().forEach(({ o, a }) => {
+        const d = D[a.id]; if (!d || !d.derived) return;
+        const act = d.action === 'remove' ? t('txt.actRemoved') : d.action === 'replace' ? t('txt.actReplaced', { name: (d.repl || {}).name || '?', type: (d.repl || {}).type || '' }) : t('txt.actKept');
+        out.push(`- ${o.name}.${a.name}: ${t('txt.derivableW')}, ${act}${why(d)}`);
+      });
+    } else if (id === 'L2') {
+      m.relationships.forEach((r) => {
+        const d = D[r.id]; if (!d || !d.derived) return;
+        const path = (d.path || []).map((x) => (m.relationships.find((z) => z.id === x) || { name: '?' }).name).join(' → ');
+        out.push(`- ${r.name} (${r.ends.map((e) => ent(e.entity)).join(' – ')}): ${t('txt.fromPath', { path: path || '?' })}, ${d.action === 'remove' ? t('txt.actRemovedF') : t('txt.actKeptF')}${why(d)}`);
+      });
+    } else if (id === 'L3') {
+      m.generalizations.forEach((g) => {
+        const d = D[g.id] || {};
+        out.push(`- ${ent(g.parent)} → ${g.children.map(ent).join(', ')}: ${d.s ? t('l3.' + (d.s === 'children-into-parent' ? 'childrenIntoParent' : 'parentIntoChildren')) : t('txt.undecided')}${why(d)}`);
+      });
+    } else if (id === 'L4') {
+      attrs().filter(({ a }) => (a.sub || []).length).forEach(({ o, a }) => {
+        const d = D[a.id] || {};
+        out.push(`- ${o.name}.${a.name}: ${d.s === 'merge' ? t('txt.mergedInto', { name: d.name || a.name, type: d.type || '' }) : d.s === 'split' ? t('txt.splitPrefix', { p: d.prefix || '' }) : t('txt.undecided')}${why(d)}`);
+      });
+    } else if (id === 'L5') {
+      m.entities.forEach((o) => o.attrs.filter((a) => ERM.isMulti(a)).forEach((a) => {
+        const d = D[a.id] || {};
+        out.push(`- ${o.name}.${a.name} ${ERM.card(a.min, a.max)}: ${d.on ? t('txt.toEntity', { entity: d.entity, attr: d.attr, rel: d.rel }) : t('txt.undecided')}${why(d)}`);
+      }));
+    } else if (id === 'L6') {
+      m.entities.forEach((e) => {
+        const c = ERM.keyChoice(st, e), g = ERM.identGroups(e);
+        const auto = c && !(D[e.id] || {}).key ? ' ' + t('txt.pkAuto') : '';
+        out.push(`- ${e.name}: ${!c ? t('txt.undecided') : c === 'ID' ? t('l6.artificial') : t('txt.pk', { attrs: (g[c] || []).map((a) => a.name).join(' + ') })}${auto}`);
+      });
+    }
+    // the cardinalities defined again in this step
+    const cm = ERM.logicalModel(w, id);
+    Object.keys(st.cards).forEach((rid) => { const r = cm.relationships.find((z) => z.id === rid); if (r) out.push(`- ${r.name}: ${r.ends.map((e) => `${(ERM.entity(cm, e.entity) || {}).name} ${card(e)}`).join(' — ')}`); });
     return out.length ? out.join('\n') : t('txt.none');
   }
   function stepText(work, trace, id) {
@@ -101,9 +132,7 @@
     } else if (id === 'C6') {
       out.push(modelText(w.conceptual));
     } else if (ERM.LSTEPS.includes(id)) {
-      const L = w.logical[id];
-      if (!L) out.push(t('txt.notDone'));
-      else out.push(t('txt.decisions') + ':', decisionsText(L, id), '', t('txt.schemaAfter') + ':', modelText(L.model));
+      out.push(t('txt.decisions') + ':', decisionsText(w, id), '', t('txt.schemaAfter') + ':', modelText(ERM.logicalModel(w, id)));
     }
     return out.join('\n');
   }
@@ -171,12 +200,12 @@
       heading(t('ai.studentWork'), 12);
       para(stepText(mine, trace, id), { size: 9, mono: true });
       if (id === 'C6' || (id === 'C4' && !stepIds.includes('C6')) || (id === 'C5' && !stepIds.includes('C6'))) await image(mine.conceptual, t('ai.studentDiagram'), mine);
-      if (ERM.LSTEPS.includes(id) && mine.logical[id]) await image(mine.logical[id].model, t('ai.studentDiagram'), mine);
+      if (ERM.LSTEPS.includes(id)) await image(ERM.logicalModel(mine, id), t('ai.studentDiagram'), mine);
       heading(t('ai.reference'), 12);
       if ((sol.notes || {})[id]) para(t('ai.why') + ': ' + sol.notes[id], { size: 9, color: [18, 119, 95] });
       para(stepText(sol, trace, id), { size: 9, mono: true });
       if (id === 'C6' || (id === 'C4' && !stepIds.includes('C6')) || (id === 'C5' && !stepIds.includes('C6'))) await image(sol.conceptual, t('ai.referenceDiagram'), sol);
-      if (ERM.LSTEPS.includes(id) && sol.logical[id]) await image(sol.logical[id].model, t('ai.referenceDiagram'), sol);
+      if (ERM.LSTEPS.includes(id)) await image(ERM.logicalModel(sol, id), t('ai.referenceDiagram'), sol);
     }
     const name = `EntiRelaTrail_AI_${UI.slug(who.name || 'student')}_${UI.slug(trace.title)}${stepIds.length === 1 ? '_' + stepIds[0] : ''}.pdf`;
     doc.save(name);
@@ -316,9 +345,11 @@
     // step 7: the specification of every attribute, entity by entity
     if (work.conceptual.entities.length) sec('C7', ...ERSteps.specBlocks(work.conceptual));
     ERM.LSTEPS.forEach((id) => {
-      const L = work.logical[id]; if (!L) return;
-      sec(id, h('pre.rdec', decisionsText(L, id)), diag(L.model));
+      if (!work.conceptual.entities.length) return;
+      sec(id, h('pre.rdec', decisionsText(work, id)), diag(ERM.logicalModel(work, id)));
     });
+    // step L7: the specification of the logical schema
+    if (work.conceptual.entities.length) sec('L7', ...ERSteps.specBlocks(ERM.logicalModel(work, 'L6')));
     return root;
   }
   function showFullSolution(ctx) {

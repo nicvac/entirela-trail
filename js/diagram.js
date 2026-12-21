@@ -23,6 +23,9 @@
 .er-rel.sel .d-txt,.er-gen.sel .d-tri.total,.er-rlabel.sel .d-ltitle{fill:${v('sel')}}
 .er-rel.removed .d-line,.er-rel.removed .d-o{stroke:${v('removed')}}
 .er-rel.removed .d-txt,.er-rlabel.removed .d-ltitle{fill:${v('removed')}}
+.er-rel.added .d-line,.er-rel.added .d-o{stroke:${v('type')}}.er-rlabel.added .d-ltitle{fill:${v('type')}}.er-rlabel.added .d-lbg{stroke:${v('type')}}
+.er-rlabel.derived:not(.removed) .d-ltitle{fill:${v('derived')}}.er-rlabel.derived:not(.removed) .d-lbg{stroke:${v('derived')}}
+.er-ent.added .d-box{stroke:${v('type')};stroke-width:2.5}
 .d-lbg{fill:${v('label')};stroke:${v('rlabel')};stroke-width:1.2}
 .er-rlabel.sel .d-lbg{stroke:${v('sel')};stroke-width:2}
 .d-ltitle{fill:${v('rlabel')}}
@@ -268,7 +271,7 @@
         const key = [r.ends[0].entity, r.ends[1].entity].sort().join('|');
         const idx = pairCount[key] = (pairCount[key] || 0) + 1;
         const sel = isSel(r.id); const col = null;
-        const gr = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rel' + (sel ? ' sel' : '') + (r.removed ? ' removed' : '') }, gLines);
+        const gr = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rel' + (sel ? ' sel' : '') + (r.removed ? ' removed' : '') + (r.isNew ? ' added' : '') }, gLines);
         let lx, ly;
         if (a === b) {
           // recursive relationship: a loop over the top-right corner
@@ -305,7 +308,7 @@
       });
       function labelRel(r, x, y, col, anchor, side, ang, segLen) {
         const rot = typeof ang === 'number';
-        const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' + (isSel(r.id) ? ' sel' : '') + (r.removed ? ' removed' : ''), transform: rot ? `translate(${x},${y}) rotate(${ang})` : null }, gLabels);
+        const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' + (isSel(r.id) ? ' sel' : '') + (r.removed ? ' removed' : '') + (r.isNew ? ' added' : '') + (r.derived ? ' derived' : ''), transform: rot ? `translate(${x},${y}) rotate(${ang})` : null }, gLabels);
         if (rot) { x = 0; y = 0; }
         const lines = [r.name.toUpperCase()].concat(r.attrs.map((a) => '- ' + a.name + card(a) + (st.opts.showTypes && a.type ? ' : ' + a.type : '')));
         const w = Math.max(...lines.map((t, i) => measure(t, i ? 10.5 : 10, false))) + 8;
@@ -332,7 +335,7 @@
       m.entities.forEach((e) => {
         const b = boxes[e.id];
         const sel = isSel(e.id);
-        const g = el('g', { 'data-id': e.id, 'data-kind': 'entity', class: 'er-ent' + (sel ? ' sel' : '') + (e.removed ? ' removed' : ''), transform: `translate(${e.x},${e.y})` }, gBoxes);
+        const g = el('g', { 'data-id': e.id, 'data-kind': 'entity', class: 'er-ent' + (sel ? ' sel' : '') + (e.removed ? ' removed' : '') + (e.isNew ? ' added' : ''), transform: `translate(${e.x},${e.y})` }, gBoxes);
         const tint = (st.opts.colorOf && st.opts.colorOf(e)) || tintOf(e.name);
         el('rect', { x: -4, y: -4, width: b.w + 8, height: b.h + 8, rx: 7, class: 'd-ring' }, g);
         el('rect', { x: 0, y: 0, width: b.w, height: b.h, rx: 5, class: 'd-box', stroke: tint, filter: 'url(#er-sh)' }, g);
@@ -345,7 +348,7 @@
           const y = TITLE_H + 15 + i * LH;
           const a = l.a;
           let cls = 'd-a';
-          if (a.isType || a.isTipo) cls = 'd-a-type'; else if (a.from) cls = 'd-a-from'; else if (a.artificial) cls = 'd-a-art';
+          if (a.artificial) cls = 'd-a-art'; else if (a.isType || a.isTipo || a.isNew) cls = 'd-a-type'; else if (a.from) cls = 'd-a-from';
           if (a.derived) cls = 'd-a-der';
           if (a.removed || (l.parent && l.parent.removed)) cls = 'd-a-rem';
           const tx = el('text', { x: PAD + l.indent * 14, y, 'font-size': FS, class: cls }, g);

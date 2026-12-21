@@ -155,6 +155,8 @@
       pendingSave = () => { if (mode === 'author') Store.saveTrace(trace); else { checkLaterSteps(ctx.work); Store.saveWork(ctx.work); } };
       saveTimer = setTimeout(flushSave, 350);
     };
+    // what each step produced when the page opens: the first change already reopens the later steps
+    if (mode === 'student' && !ctx.ro && !ctx.work.sigs) checkLaterSteps(ctx.work);
     ctx.rerender = () => { const y = window.scrollY; drawWork(); window.scrollTo(0, y); };
     ctx.exportWork = () => exportWork(ctx);
     ctx.print = () => ERReview.printReport(ctx.work, trace, t('print.workTitle'), false, ctx.review ? ctx.reviewMeta : Store.student());
@@ -411,7 +413,8 @@
     if (id === 'C4') return s.conceptual.entities.length > 0;
     if (id === 'C5') return s.conceptual.entities.some((e) => e.attrs.length);
     if (id === 'C6') return s.conceptual.relationships.length > 0;
-    return !!(s.logical && s.logical[id]);
+    // the logical steps follow from the conceptual schema and the decisions of the solution
+    return ERM.LSTEPS.includes(id) && s.conceptual.entities.length > 0;
   }
   function passwordTool() {
     const a = h('input', { type: 'password', placeholder: t('admin.newPasswordPh') });

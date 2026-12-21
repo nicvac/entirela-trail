@@ -251,48 +251,46 @@ function build(lang) {
   rel(n.earnedIn, coin, 1, '1', game, 0, 'N');
   rel(n.playedIn, coin, 1, '1', vclass, 0, 'N');
 
-  // logical design
+  // logical design: the decisions of each step; the schemas follow from them
   const byName = (mm, x) => mm.entities.find((e) => e.name === x);
   const attrOf = (e, x) => e.attrs.find((a) => a.name === x);
+  const cm = W.conceptual;
   {
-    const st = ERM.logicalState(W, 'L1'); const mm = st.model;
-    const age = attrOf(byName(mm, n.Student), n.age); age.derived = true; age.removed = true;
-    const en = attrOf(byName(mm, n.VClass), n.enrolled); en.derived = true; en.removed = false;
-    st.decisions = { [age.id]: L.decisions.age, [en.id]: L.decisions.enrolled };
+    const d = ERM.lstate(W, 'L1').decisions;
+    d[attrOf(byName(cm, n.Student), n.age).id] = { derived: true, action: 'remove', why: L.decisions.age };
+    d[attrOf(byName(cm, n.VClass), n.enrolled).id] = { derived: true, action: 'keep', why: L.decisions.enrolled };
   }
   {
-    const st = ERM.logicalState(W, 'L2'); const mm = st.model;
-    const gU = mm.generalizations.find((g) => byName(mm, n.User).id === g.parent);
-    const gV = mm.generalizations.find((g) => byName(mm, n.Game).id === g.parent);
-    st.decisions = { [gU.id]: { s: 'parent-into-children', label: `${n.User} → ${n.Teacher}, ${n.Student}` }, [gV.id]: { s: 'children-into-parent', label: `${n.Game} → ${n.Premium}` } };
-    ERM.parentIntoChildren(mm, gU.id);
-    ERM.childrenIntoParent(mm, gV.id);
-    Object.assign(byName(mm, n.Teacher), { x: 40, y: 150 });
-    Object.assign(byName(mm, n.Student), { x: 400, y: 260 });
-  }
-  {
-    const st = ERM.logicalState(W, 'L3'); const mm = st.model; st.decisions = {};
-    [n.Teacher, n.Student].forEach((x) => {
-      const a = attrOf(byName(mm, x), n.address);
-      st.decisions[a.id] = { s: 'split', label: `${x}.${n.address} (${n.street}, ${n.number}, ${n.postcode}, ${n.city})` };
-      ERM.compositeSplit(mm, a.id, '');
+    const st = ERM.lstate(W, 'L3');
+    const gU = cm.generalizations.find((g) => byName(cm, n.User).id === g.parent);
+    const gV = cm.generalizations.find((g) => byName(cm, n.Game).id === g.parent);
+    st.decisions[gU.id] = { s: 'parent-into-children' };
+    st.decisions[gV.id] = { s: 'children-into-parent' };
+    st.pos[byName(cm, n.Teacher).id] = { x: 40, y: 150 };
+    st.pos[byName(cm, n.Student).id] = { x: 400, y: 260 };
+    const L3 = ERM.logicalModel(W, 'L3', { marked: true });
+    L3.relationships.filter((r) => r.ends.some((e) => e.recard)).forEach((r) => {
+      const orig = cm.relationships.find((x) => x.id === r.id) || cm.relationships.find((x) => r.id.startsWith(x.id + '_'));
+      st.cards[r.id] = r.ends.map((e, i) => (e.recard ? { min: orig.ends[i].min === '' ? 0 : orig.ends[i].min, max: orig.ends[i].max } : {}));
     });
   }
   {
-    const st = ERM.logicalState(W, 'L4'); const mm = st.model;
-    const tel = attrOf(byName(mm, n.Teacher), n.phone);
-    const img = attrOf(byName(mm, n.Game), n.image);
-    st.decisions = { [tel.id]: { s: n.Phone, label: `${n.Teacher}.${n.phone} (1,N)` }, [img.id]: { s: n.Image, label: `${n.Game}.${n.image} (0,3)` } };
-    ERM.multiToEntity(mm, tel.id, n.Phone, n.has);
-    ERM.multiToEntity(mm, img.id, n.Image, n.shows);
-    const ti = byName(mm, n.Phone); ti.x = 300; ti.y = 30; ti.attrs[0].name = n.phoneNumber;
-    const ii = byName(mm, n.Image); ii.x = 1180; ii.y = 740; ii.attrs[0].name = n.imageFile;
+    const mm = ERM.logicalInput(W, 'L4'), d = ERM.lstate(W, 'L4').decisions;
+    [n.Teacher, n.Student].forEach((x) => { d[attrOf(byName(mm, x), n.address).id] = { s: 'split', prefix: '' }; });
   }
   {
-    const st = ERM.logicalState(W, 'L5'); const mm = st.model; st.decisions = {};
-    const pick = (x, c) => { const e = byName(mm, x); st.decisions[e.id] = { s: String(c), label: x }; ERM.choosePK(mm, e.id, c); };
-    pick(n.Teacher, 1); pick(n.Student, 1); pick(n.VClass, 'ID'); pick(n.Game, 1);
-    pick(n.Topic, 1); pick(n.Coin, 1); pick(n.Phone, 1); pick(n.Image, 'ID');
+    const mm = ERM.logicalInput(W, 'L5'), st = ERM.lstate(W, 'L5');
+    const tel = attrOf(byName(mm, n.Teacher), n.phone);
+    const img = attrOf(byName(mm, n.Game), n.image);
+    st.decisions[tel.id] = { on: true, entity: n.Phone, attr: n.phoneNumber, rel: n.has };
+    st.decisions[img.id] = { on: true, entity: n.Image, attr: n.imageFile, rel: n.shows };
+    st.pos['mv_' + tel.id] = { x: 300, y: 30 };
+    st.pos['mv_' + img.id] = { x: 1180, y: 740 };
+  }
+  {
+    const d = ERM.lstate(W, 'L6').decisions, mm = ERM.logicalInput(W, 'L6');
+    [n.Teacher, n.Student, n.Game, n.Topic, n.Coin, n.Phone].forEach((x) => { d[byName(mm, x).id] = { key: '1' }; });
+    [n.VClass, n.Image].forEach((x) => { d[byName(mm, x).id] = { key: 'ID' }; });
   }
   W.notes = L.notes;
   return { id: L.id, family: 'educational-games-2023', order: 2, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-17', solution: W };
@@ -331,4 +329,4 @@ traces.forEach((x) => { const T = x.solution.terms; T.forEach((a) => (a.links ||
 fs.writeFileSync(path.join(__dirname, '..', 'traces', 'traces.js'),
   '/* Traces published in EntiRelaTrail. Generated by tools/build_traces.js; it can be replaced by the file downloaded from the teacher area. */\nwindow.ERT_TRACES = ' + JSON.stringify(traces, null, 1) + ';\n');
 traces.forEach((x) => console.log(x.lang, x.solution.highlights.length, 'underlines;', x.solution.attrMarks.length, 'attribute passages;', x.solution.conceptual.entities.length, 'entities;',
-  'L5 keys:', x.solution.logical.L5.model.entities.map((e) => e.name + '(' + e.attrs.filter((a) => a.ident === 1).map((a) => a.name) + ')').join(' ')));
+  'L6 keys:', ERM.logicalModel(x.solution, 'L6').entities.map((e) => e.name + '(' + e.attrs.filter((a) => a.ident === 1).map((a) => a.name) + ')').join(' ')));
