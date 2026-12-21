@@ -96,6 +96,9 @@
     pop: '<path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     dock: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M11 9l-3 3 3 3"/>',
     min: '<path d="M5 12h14"/>',
+    chevdown: '<path d="M6 9l6 6 6-6"/>',
+    chevup: '<path d="M6 15l6-6 6 6"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     restore: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
     slides: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 8h6M7 11h10"/>'
   };
@@ -183,10 +186,17 @@
       h('button.full', { type: 'button', onclick: fullScreen, title: t('slides.fullscreen') }, icon('expand'), t('slides.fullscreen')),
       count);
     const tools = h('span.slidetools',
-      onDetach ? h('button.btn.small.ghost', { type: 'button', title: t('slides.detachTitle'), onclick: () => onDetach(i) }, icon('pop'), t('slides.detach')) : null,
       onDownload ? h('button.btn.small.ghost', { type: 'button', title: t('slides.download'), onclick: (e) => onDownload(e.currentTarget) }, icon('download'), t('slides.downloadShort')) : null);
-    const d = h('details.slides', { open }, h('summary', t('slides.summary', { n: slides.length })),
+    // two clear buttons on the bar: expand / collapse, and open the slides in a new (floating) window
+    const stop = (e) => { e.preventDefault(); e.stopPropagation(); };
+    const toggleBtn = h('button.btn.small.sumbtn', { type: 'button', onclick: (e) => { stop(e); d.open = !d.open; } });
+    const sumActs = h('span.sumacts', toggleBtn,
+      onDetach ? h('button.btn.small.primary', { type: 'button', title: t('slides.detachTitle'), onclick: (e) => { stop(e); onDetach(i); } }, icon('pop'), t('slides.detach')) : null);
+    const d = h('details.slides', { open }, h('summary', h('span', t('slides.summary', { n: slides.length })), sumActs),
       h('div.slideview', stage, cap, h('div.slidefoot', slides.length > 1 ? thumbs : h('span'), tools)));
+    const drawToggle = () => { toggleBtn.innerHTML = ''; toggleBtn.append(icon(d.open ? 'chevup' : 'chevdown'), d.open ? t('slides.collapse') : t('slides.expand')); toggleBtn.setAttribute('aria-expanded', String(d.open)); };
+    d.addEventListener('toggle', drawToggle);
+    drawToggle();
     show(0);
     return d;
   }
@@ -245,7 +255,8 @@
       const up = () => { head.removeEventListener('pointermove', mv); head.removeEventListener('pointerup', up); head.removeEventListener('pointercancel', up); win.classList.remove('moving'); keep(); };
       head.addEventListener('pointermove', mv); head.addEventListener('pointerup', up); head.addEventListener('pointercancel', up);
     });
-    if (onDblTitle) head.addEventListener('dblclick', (e) => { if (!e.target.closest('button')) onDblTitle(); });
+    // a double click on the title bar runs the window's own action (the slides go back into the page) or reduces / expands it
+    head.addEventListener('dblclick', (e) => { if (e.target.closest('button')) return; if (onDblTitle) onDblTitle(); else setMin(!g.min); });
     grips.forEach((gr) => gr.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       const ed = gr.dataset.ed;

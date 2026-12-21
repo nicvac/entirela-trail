@@ -313,7 +313,7 @@ const HEAD = {
 };
 traces.forEach((x) => {
   const W = x.solution;
-  Object.values(W.structured).forEach((st) => {
+  Object.entries(W.structured).forEach(([tid, st]) => {
     let to = '';
     st.rels = [];
     (st.links || '').split('\n').map((l) => l.trim()).filter(Boolean).forEach((l) => {
@@ -321,7 +321,7 @@ traces.forEach((x) => {
         if (!HEAD[l] || !W.terms.some((y) => y.id === 't_' + HEAD[l])) throw new Error(`${x.id}: linked entity «${l}» not found`);
         to = 't_' + HEAD[l]; return;
       }
-      st.rels.push({ id: 'l' + (st.rels.length + 1) + to, to, name: l.replace(/^-\s*/, '') });
+      st.rels.push({ id: 'l' + (st.rels.length + 1) + '_' + tid + '_' + to, to, name: l.replace(/^-\s*/, '') });
     });
     delete st.data; delete st.links; st.v = 2;
   });

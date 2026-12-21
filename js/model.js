@@ -86,7 +86,7 @@
     m.relationships = m.relationships.filter((r) => !r.removed);
     ERM.owners(m).forEach((o) => {
       o.attrs = o.attrs.filter((a) => !a.removed);
-      o.attrs.forEach((a) => { delete a.derived; a.sub = (a.sub || []).filter((s) => !s.removed); });
+      o.attrs.forEach((a) => { delete a.derived; delete a.replaces; delete a.replaced; a.sub = (a.sub || []).filter((s) => !s.removed); });
       delete o.derived;
     });
     return m;

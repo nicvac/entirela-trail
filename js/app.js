@@ -68,6 +68,7 @@
     root.innerHTML = '';
     UI.slideWin.hide(); // the step page shows it again with its slides
     closeSolution(); // and the solution, if it was open
+    if (window.ERSteps && ERSteps.closeFloats) ERSteps.closeFloats(); // and the windows of a step (step 6)
     if (r[0] === 't' && r[1]) return stepPage('student', r[1], r[2] || 'INTRO');
     if (r[0] === 'a' && r[1]) { if (!Store.isAdmin()) return go('admin'); return stepPage('author', r[1], r[2] || 'C1'); }
     if (r[0] === 'r') { if (!App.review) return go('admin'); return stepPage('review', App.review.traceId, r[1] || 'INTRO'); }
@@ -95,7 +96,7 @@
     const nameIn = h('input', { value: st.name, placeholder: t('home.namePh'), oninput: save });
     const classIn = h('input', { value: st.className, placeholder: t('home.classPh'), style: { width: '150px' }, oninput: save });
     const traces = Store.studentTraces(I18n.lang).sort(byOrder);
-    const work = STEPS.filter((s) => s.group);
+    const work = STEPS.filter((s) => s.group && !s.info);
     // during a class test with hidden slides the slides cannot be downloaded either
     const slidesHidden = Store.studentTraces(I18n.lang).some((x) => x.exam && x.examHideSlides);
     root.append(topbar([h('button.btn.small', { onclick: () => go('admin') }, t('home.teacherArea'))]),
@@ -121,7 +122,7 @@
         })) : h('p.muted', t('home.noTraces')),
         h('div.row', { style: { marginTop: '22px' } }, h('button.btn', { onclick: importWork }, UI.icon('upload'), t('home.resume')))));
   }
-  const lastStep = (w) => { const s = STEPS.filter((x) => x.group && w.done[x.id]).pop(); if (!s) return 'C1'; const i = STEPS.indexOf(s); return (STEPS[i + 1] || s).id; };
+  const lastStep = (w) => { const s = STEPS.filter((x) => x.group && !x.info && w.done[x.id]).pop(); if (!s) return 'C1'; const i = STEPS.indexOf(s); return (STEPS[i + 1] || s).id; };
 
   /* ---------------------------- step page ---------------------------- */
   function getContext(mode, traceId) {
@@ -151,16 +152,17 @@
     ctx.save = () => {
       if (ctx.ro) return;
       clearTimeout(saveTimer);
-      pendingSave = () => { if (mode === 'author') Store.saveTrace(trace); else Store.saveWork(ctx.work); };
+      pendingSave = () => { if (mode === 'author') Store.saveTrace(trace); else { checkLaterSteps(ctx.work); Store.saveWork(ctx.work); } };
       saveTimer = setTimeout(flushSave, 350);
     };
     ctx.rerender = () => { const y = window.scrollY; drawWork(); window.scrollTo(0, y); };
     ctx.exportWork = () => exportWork(ctx);
     ctx.print = () => ERReview.printReport(ctx.work, trace, t('print.workTitle'), false, ctx.review ? ctx.reviewMeta : Store.student());
     ctx.fullSolution = () => ERReview.showFullSolution(ctx);
+    ctx.showSolution = () => showSolution(ctx, STEPS.find((s) => s.id === stepId));
     ctx.aiReview = (id) => {
       flushSave();
-      const ids = id ? [id] : STEPS.filter((s) => s.group && (mode === 'review' || ctx.work.done[s.id])).map((s) => s.id);
+      const ids = id ? [id] : STEPS.filter((s) => s.group && !s.info && (mode === 'review' || ctx.work.done[s.id])).map((s) => s.id);
       if (!ids.length) { UI.alert(t('ai.nothingDone')); return; }
       toast(t('ai.generating'));
       ERReview.aiReviewPDF(ctx, ids).catch((e) => { console.error(e); UI.alert(t('ai.error', { message: e.message })); });
@@ -179,9 +181,10 @@
     const side = h('nav.sidebar');
     let lastGroup = null, navCur = null;
     STEPS.forEach((s) => {
-      if (s.group && s.group !== lastGroup) { side.appendChild(h('h4', t('group.' + s.group))); lastGroup = s.group; }
+      if (s.group && s.group !== lastGroup) { side.appendChild(h('h4.grp-' + s.group, t('group.' + s.group))); lastGroup = s.group; }
       if (!s.group && lastGroup) { side.appendChild(h('h4', ' ')); lastGroup = null; }
-      const it = h('div.navitem', { class: (s.id === stp.id ? 'active' : '') + (ctx.work.done[s.id] ? ' done' : ''), onclick: () => go(link(s.id)) }, h('span.num', ctx.work.done[s.id] ? '✓' : s.num), s.short);
+      const re = (ctx.work.recheck || {})[s.id] && !ctx.work.done[s.id];
+      const it = h('div.navitem', { 'data-step': s.id, title: re ? t('ui.recheckTitle') : null, class: (s.id === stp.id ? 'active' : '') + (ctx.work.done[s.id] ? ' done' : '') + (re ? ' recheck' : ''), onclick: () => go(link(s.id)) }, h('span.num', ctx.work.done[s.id] ? '✓' : re ? '!' : s.num), s.short);
       if (s.id === stp.id) navCur = it;
       side.appendChild(it);
     });
@@ -209,6 +212,7 @@
       main.appendChild(h('div.card', { style: { marginBottom: '16px', borderLeft: '5px solid var(--green)' } }, h('h3', t('author.notesTitle')),
         h('textarea', { rows: 3, value: (ctx.work.notes || {})[stp.id] || '', placeholder: t('author.notesPh'), oninput: (e) => { ctx.work.notes = ctx.work.notes || {}; ctx.work.notes[stp.id] = e.target.value; ctx.save(); } })));
     }
+    if ((ctx.work.recheck || {})[stp.id] && !ctx.work.done[stp.id] && !ctx.ro) main.appendChild(h('div.warnbox', { style: { marginBottom: '14px' } }, '⚠ ', t('ui.recheck')));
     const workBox = h('div');
     main.appendChild(workBox);
     function drawWork() {
@@ -223,13 +227,21 @@
     const i = STEPS.indexOf(stp);
     const isDone = () => !!ctx.work.done[stp.id];
     const unlocked = () => mode === 'review' || isDone();
-    const solBtn = stp.group && ctx.canSolve ? h('button.btn.green.keep', { onclick: () => { if (unlocked()) showSolution(ctx, stp); } }, UI.icon('bulb'), t('ui.solution')) : null;
-    const aiBtn = stp.group && ctx.canReview ? h('button.btn.blue.keep', { onclick: () => { if (unlocked()) ctx.aiReview(stp.id); } }, UI.icon('ai'), t('ai.button')) : null;
-    const doneBtn = stp.group && !ctx.ro && !ctx.author ? h('button.btn.keep', {
+    // the steps that only show (the conceptual schema, the start of the logical design) have nothing to complete
+    const solBtn = stp.group && !stp.info && ctx.canSolve ? h('button.btn.green.keep', { onclick: () => { if (unlocked()) showSolution(ctx, stp); } }, UI.icon('bulb'), t('ui.solution')) : null;
+    const aiBtn = stp.group && !stp.info && ctx.canReview ? h('button.btn.blue.keep', { onclick: () => { if (unlocked()) ctx.aiReview(stp.id); } }, UI.icon('ai'), t('ai.button')) : null;
+    const doneBtn = stp.group && !stp.info && !ctx.ro && !ctx.author ? h('button.btn.keep', {
       onclick: () => {
-        ctx.work.done[stp.id] = !isDone(); ctx.save();
-        if (isDone()) toast(t('ui.stepDone')); else closeSolution();
-        refreshBar();
+        const toggle = () => {
+          ctx.work.done[stp.id] = !isDone();
+          if (isDone() && ctx.work.recheck) delete ctx.work.recheck[stp.id];
+          ctx.save();
+          if (isDone()) toast(t('ui.stepDone')); else closeSolution();
+          refreshBar();
+        };
+        // a step can ask before being marked as completed (e.g. relationships still without cardinality)
+        const ask = !isDone() && stp.beforeDone ? stp.beforeDone(ctx) : null;
+        if (ask) UI.confirm(ask, toggle, { yes: t('ui.markDoneAnyway'), no: t('ui.keepWorking') }); else toggle();
       }
     }) : null;
     function refreshBar() {
@@ -241,7 +253,7 @@
         doneBtn.textContent = isDone() ? '✓ ' + t('ui.completed') : t('ui.markDone');
         doneBtn.title = isDone() ? t('ui.undoDoneTitle') : '';
       }
-      if (navCur) { navCur.classList.toggle('done', isDone()); navCur.querySelector('.num').textContent = isDone() ? '✓' : stp.num; }
+      if (navCur) { navCur.classList.toggle('done', isDone()); if (isDone()) navCur.classList.remove('recheck'); navCur.querySelector('.num').textContent = isDone() ? '✓' : stp.num; }
     }
     const stepBtn = (k, back) => {
       const s2 = STEPS[k];
@@ -255,6 +267,30 @@
       stepBtn(i - 1, true), h('div.stepacts', mid), stepBtn(i + 1, false)));
     refreshBar();
     window.scrollTo(0, 0);
+  }
+
+  /* ---------------------------- later steps to check again ---------------------------- */
+  // when what a step produced changes, the later steps already completed go back to "to check again"
+  // (the steps that follow rebuild themselves from the earlier ones, but the student has to look at them again)
+  function checkLaterSteps(w) {
+    const order = STEPS.filter((s) => s.group && !s.info).map((s) => s.id);
+    let cur;
+    try { cur = Object.fromEntries(order.map((id) => [id, ERSteps.stepSig(w, id)])); } catch (e) { console.error(e); return; }
+    const prev = w.sigs;
+    w.sigs = cur;
+    if (!prev) return;
+    const first = order.findIndex((id) => prev[id] !== undefined && prev[id] !== cur[id]);
+    if (first < 0) return;
+    const undone = order.slice(first + 1).filter((id) => w.done[id]);
+    if (!undone.length) return;
+    w.recheck = w.recheck || {};
+    undone.forEach((id) => { w.done[id] = false; w.recheck[id] = true; });
+    // the side menu shows them at once
+    undone.forEach((id) => {
+      const it = document.querySelector(`.navitem[data-step="${id}"]`);
+      if (it) { it.classList.remove('done'); it.classList.add('recheck'); it.title = t('ui.recheckTitle'); it.querySelector('.num').textContent = '!'; }
+    });
+    toast(t('ui.recheckToast', { n: undone.length, list: undone.map((id) => (STEPS.find((s) => s.id === id) || {}).num).join(', ') }));
   }
 
   /* ---------------------------- solution of one step ---------------------------- */
@@ -326,13 +362,13 @@
     const tb = h('tbody', traces.map((x) => {
       const hidden = Store.isHidden(x.id) || x.published === false;
       const origin = x.origin === 'published' ? h('span.badge-s.builtin', t('admin.originPublished')) : h('span.badge-s.local', x.overrides ? t('admin.originModified') : t('admin.originLocal'));
-      const solSteps = STEPS.filter((s) => s.group && hasSolutionFor(x, s.id)).length;
+      const solSteps = STEPS.filter((s) => s.group && !s.info && hasSolutionFor(x, s.id)).length;
       const setFlag = (k) => (e) => { const c = JSON.parse(JSON.stringify(x)); c[k] = e.target.checked; Store.saveTrace(c); render(); };
       return h('tr',
         h('td', h('b', x.title), h('div.small.muted', x.source || '')),
         h('td.small', langName(x.lang || 'en')),
         h('td', origin, hidden ? h('span.badge-s', { style: { marginLeft: '4px' } }, t('admin.hidden')) : null),
-        h('td.small', x.solutionWithheld ? t('admin.solutionWithheld') : t('admin.solutionSteps', { n: solSteps, total: STEPS.filter((s) => s.group).length })),
+        h('td.small', x.solutionWithheld ? t('admin.solutionWithheld') : t('admin.solutionSteps', { n: solSteps, total: STEPS.filter((s) => s.group && !s.info).length })),
         h('td.small', h('label.row', { title: t('admin.examTitle') }, h('input', { type: 'checkbox', checked: !!x.exam, onchange: setFlag('exam') }), t('admin.exam')),
           x.exam ? h('label.row', h('input', { type: 'checkbox', checked: !!x.examHideSlides, onchange: setFlag('examHideSlides') }), t('admin.examHideSlides')) : null),
         h('td', h('div.row',

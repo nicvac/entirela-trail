@@ -127,7 +127,7 @@ window.ERT_TRACES = [
      "style": "solid",
      "parent": null,
      "description": "",
-     "synonyms": "Participant, Pupil, External student, Have failed",
+     "synonyms": "Participant, Pupil",
      "links": [
       "t_edition"
      ],
@@ -190,7 +190,7 @@ window.ERT_TRACES = [
      "style": "solid",
      "parent": null,
      "description": "Who teaches the courses (current and past)",
-     "synonyms": "External collaborator, Internal employee",
+     "synonyms": "",
      "links": [
       "t_edition"
      ],
@@ -224,12 +224,12 @@ window.ERT_TRACES = [
      "classifications": "with debt\nexternal",
      "rels": [
       {
-       "id": "l1t_edition",
+       "id": "l1_t_student_t_edition",
        "to": "t_edition",
        "name": "editions they are attending"
       },
       {
-       "id": "l2t_edition",
+       "id": "l2_t_student_t_edition",
        "to": "t_edition",
        "name": "editions they attended (final mark)"
       }
@@ -245,7 +245,7 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_course",
+       "id": "l1_t_edition_t_course",
        "to": "t_course",
        "name": "made up of"
       }
@@ -256,12 +256,12 @@ window.ERT_TRACES = [
      "classifications": "internal\nexternal",
      "rels": [
       {
-       "id": "l1t_edition",
+       "id": "l1_t_teacher_t_edition",
        "to": "t_edition",
        "name": "current edition"
       },
       {
-       "id": "l2t_edition",
+       "id": "l2_t_teacher_t_edition",
        "to": "t_edition",
        "name": "past edition"
       }
@@ -3038,7 +3038,7 @@ window.ERT_TRACES = [
     }
    },
    "notes": {
-    "C1": "As in slide 1: four main terms, each with a colour: Student (green, also the synonyms participants and pupils), Course (red), Edition (blue), Teacher (yellow). The classifications have the same colour and a different symbol (wavy underline): «have failed that subject» and «external» for Student, «employees» and «external collaborators» for Teacher. Only the main terms stay in the glossary: the words of the classifications are among the synonyms.",
+    "C1": "As in slide 1: four main terms, each with a colour: Student (green, also the synonyms participants and pupils), Course (red), Edition (blue), Teacher (yellow). The classifications have the same colour and a different symbol (wavy underline): «have failed that subject» and «external» for Student, «employees» and «external collaborators» for Teacher. Only the main terms stay in the glossary: the classifications are listed as special cases, not among the synonyms.",
     "C2": "The entities are the main terms Student, Course, Edition and Teacher, plus their classifications (With_debt, External; Internal, External). Edition is an entity: it has a list of properties (dates, place, number of participants) and the same level of abstraction as Course and Student. Name and phone instead have no properties of their own and are data of another concept: they are attributes.",
     "C3": "As in slide 3: for each term of the glossary classifications, data (secondary terms) and links, then read the original trace again (3.1). «School they come from» is data of the external students only; «final mark» is data of the link with the editions attended.",
     "C4": "As in slide 4: Student → With_debt, External and Teacher → Internal, External; both hierarchies are total (filled triangle).",
@@ -3180,7 +3180,7 @@ window.ERT_TRACES = [
      "style": "solid",
      "parent": null,
      "description": "",
-     "synonyms": "Partecipante, Alunno, Studente esterno, Hanno debito",
+     "synonyms": "Partecipante, Alunno",
      "links": [
       "t_edition"
      ],
@@ -3243,7 +3243,7 @@ window.ERT_TRACES = [
      "style": "solid",
      "parent": null,
      "description": "Chi tiene i corsi (attuali e passati)",
-     "synonyms": "Insegnante, Collaboratore esterno, Dipendente interno",
+     "synonyms": "Insegnante",
      "links": [
       "t_edition"
      ],
@@ -3277,12 +3277,12 @@ window.ERT_TRACES = [
      "classifications": "con debito\nesterni",
      "rels": [
       {
-       "id": "l1t_edition",
+       "id": "l1_t_student_t_edition",
        "to": "t_edition",
        "name": "edizioni che stanno frequentando"
       },
       {
-       "id": "l2t_edition",
+       "id": "l2_t_student_t_edition",
        "to": "t_edition",
        "name": "edizioni che hanno frequentato (voto finale)"
       }
@@ -3298,7 +3298,7 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_course",
+       "id": "l1_t_edition_t_course",
        "to": "t_course",
        "name": "composto da"
       }
@@ -3309,12 +3309,12 @@ window.ERT_TRACES = [
      "classifications": "interni\nesterni",
      "rels": [
       {
-       "id": "l1t_edition",
+       "id": "l1_t_teacher_t_edition",
        "to": "t_edition",
        "name": "edizione corrente"
       },
       {
-       "id": "l2t_edition",
+       "id": "l2_t_teacher_t_edition",
        "to": "t_edition",
        "name": "edizione passata"
       }
@@ -6091,7 +6091,7 @@ window.ERT_TRACES = [
     }
    },
    "notes": {
-    "C1": "Come nella slide 1: quattro termini principali, ognuno con un colore: Studente (verde, anche i sinonimi partecipanti e alunni), Corso (rosso), Edizione (blu), Docente (giallo). Le classificazioni hanno lo stesso colore e un simbolo diverso (sottolineatura ondulata): «hanno avuto il debito» ed «esterni» per Studente, «dipendenti» e «collaboratori esterni» per Docente. Nel glossario restano solo i termini principali: le parole delle classificazioni sono tra i sinonimi.",
+    "C1": "Come nella slide 1: quattro termini principali, ognuno con un colore: Studente (verde, anche i sinonimi partecipanti e alunni), Corso (rosso), Edizione (blu), Docente (giallo). Le classificazioni hanno lo stesso colore e un simbolo diverso (sottolineatura ondulata): «hanno avuto il debito» ed «esterni» per Studente, «dipendenti» e «collaboratori esterni» per Docente. Nel glossario restano solo i termini principali: le classificazioni stanno nei casi particolari, non tra i sinonimi.",
     "C2": "Le entità sono i termini principali Studente, Corso, Edizione e Docente, più le loro classificazioni (Con_debito, Esterno; Interno, Esterno). Edizione è un'entità: ha un elenco di proprietà (date, luogo, numero di partecipanti) e ha lo stesso livello di astrazione di Corso e Studente. Nome e telefono invece non hanno proprietà proprie e sono dati di un altro concetto: sono attributi.",
     "C3": "Come nella slide 3: per ogni termine del glossario classificazioni, dati (termini secondari) e collegamenti, poi si rilegge la traccia originale (3.1). «Scuola di provenienza» è un dato dei soli studenti esterni; «voto finale» è un dato del collegamento con le edizioni frequentate.",
     "C4": "Come nella slide 4: Studente → Con_debito, Esterno e Docente → Interno, Esterno; entrambe le gerarchie sono totali (triangolo pieno).",
@@ -6401,12 +6401,12 @@ window.ERT_TRACES = [
      "classifications": "minors",
      "rels": [
       {
-       "id": "l1t_course",
+       "id": "l1_t_member_t_course",
        "to": "t_course",
        "name": "courses they enrol in (enrolment date)"
       },
       {
-       "id": "l2t_lesson",
+       "id": "l2_t_member_t_lesson",
        "to": "t_lesson",
        "name": "lessons booked (date of the booking, turned up)"
       }
@@ -6417,12 +6417,12 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_member",
+       "id": "l1_t_course_t_member",
        "to": "t_member",
        "name": "members enrolled"
       },
       {
-       "id": "l2t_lesson",
+       "id": "l2_t_course_t_lesson",
        "to": "t_lesson",
        "name": "lessons of the course"
       }
@@ -6433,12 +6433,12 @@ window.ERT_TRACES = [
      "classifications": "employees\nexternal contractors",
      "rels": [
       {
-       "id": "l1t_lesson",
+       "id": "l1_t_instructor_t_lesson",
        "to": "t_lesson",
        "name": "lessons they teach"
       },
       {
-       "id": "l2t_instructor",
+       "id": "l2_t_instructor_t_instructor",
        "to": "t_instructor",
        "name": "experienced instructor acting as their tutor"
       }
@@ -6449,7 +6449,7 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_lesson",
+       "id": "l1_t_room_t_lesson",
        "to": "t_lesson",
        "name": "lessons held in the room"
       }
@@ -6460,22 +6460,22 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_course",
+       "id": "l1_t_lesson_t_course",
        "to": "t_course",
        "name": "course it belongs to"
       },
       {
-       "id": "l2t_room",
+       "id": "l2_t_lesson_t_room",
        "to": "t_room",
        "name": "room where it takes place"
       },
       {
-       "id": "l3t_instructor",
+       "id": "l3_t_lesson_t_instructor",
        "to": "t_instructor",
        "name": "instructor who teaches it"
       },
       {
-       "id": "l4t_member",
+       "id": "l4_t_lesson_t_member",
        "to": "t_member",
        "name": "members who book it"
       }
@@ -10580,12 +10580,12 @@ window.ERT_TRACES = [
      "classifications": "minorenni",
      "rels": [
       {
-       "id": "l1t_course",
+       "id": "l1_t_member_t_course",
        "to": "t_course",
        "name": "corsi a cui si iscrive (data di iscrizione)"
       },
       {
-       "id": "l2t_lesson",
+       "id": "l2_t_member_t_lesson",
        "to": "t_lesson",
        "name": "lezioni prenotate (data della prenotazione, presente)"
       }
@@ -10596,12 +10596,12 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_member",
+       "id": "l1_t_course_t_member",
        "to": "t_member",
        "name": "iscritti al corso"
       },
       {
-       "id": "l2t_lesson",
+       "id": "l2_t_course_t_lesson",
        "to": "t_lesson",
        "name": "lezioni del corso"
       }
@@ -10612,12 +10612,12 @@ window.ERT_TRACES = [
      "classifications": "dipendenti\ncollaboratori esterni",
      "rels": [
       {
-       "id": "l1t_lesson",
+       "id": "l1_t_instructor_t_lesson",
        "to": "t_lesson",
        "name": "lezioni che tiene"
       },
       {
-       "id": "l2t_instructor",
+       "id": "l2_t_instructor_t_instructor",
        "to": "t_instructor",
        "name": "istruttore esperto che gli fa da tutor"
       }
@@ -10628,7 +10628,7 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_lesson",
+       "id": "l1_t_room_t_lesson",
        "to": "t_lesson",
        "name": "lezioni che si svolgono nella sala"
       }
@@ -10639,22 +10639,22 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_course",
+       "id": "l1_t_lesson_t_course",
        "to": "t_course",
        "name": "corso di cui fa parte"
       },
       {
-       "id": "l2t_room",
+       "id": "l2_t_lesson_t_room",
        "to": "t_room",
        "name": "sala in cui si svolge"
       },
       {
-       "id": "l3t_instructor",
+       "id": "l3_t_lesson_t_instructor",
        "to": "t_instructor",
        "name": "istruttore che la tiene"
       },
       {
-       "id": "l4t_member",
+       "id": "l4_t_lesson_t_member",
        "to": "t_member",
        "name": "iscritti che la prenotano"
       }
@@ -14951,22 +14951,22 @@ window.ERT_TRACES = [
      "classifications": "teachers\nstudents",
      "rels": [
       {
-       "id": "l1t_vclass",
+       "id": "l1_t_user_t_vclass",
        "to": "t_vclass",
        "name": "classes created (teacher)"
       },
       {
-       "id": "l2t_vclass",
+       "id": "l2_t_user_t_vclass",
        "to": "t_vclass",
        "name": "classes they enrol in (student) (enrolment date)"
       },
       {
-       "id": "l3t_game",
+       "id": "l3_t_user_t_game",
        "to": "t_game",
        "name": "video games rated (student) (score, comment)"
       },
       {
-       "id": "l4t_coin",
+       "id": "l4_t_user_t_coin",
        "to": "t_coin",
        "name": "coins collected (student)"
       }
@@ -14977,22 +14977,22 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_user",
+       "id": "l1_t_vclass_t_user",
        "to": "t_user",
        "name": "teacher who creates it"
       },
       {
-       "id": "l2t_user",
+       "id": "l2_t_vclass_t_user",
        "to": "t_user",
        "name": "enrolled students"
       },
       {
-       "id": "l3t_game",
+       "id": "l3_t_vclass_t_game",
        "to": "t_game",
        "name": "video games included (date added)"
       },
       {
-       "id": "l4t_coin",
+       "id": "l4_t_vclass_t_coin",
        "to": "t_coin",
        "name": "coins collected in the class"
       }
@@ -15003,22 +15003,22 @@ window.ERT_TRACES = [
      "classifications": "premium",
      "rels": [
       {
-       "id": "l1t_topic",
+       "id": "l1_t_game_t_topic",
        "to": "t_topic",
        "name": "topics it is classified under"
       },
       {
-       "id": "l2t_game",
+       "id": "l2_t_game_t_game",
        "to": "t_game",
        "name": "video games it is a prerequisite of"
       },
       {
-       "id": "l3t_vclass",
+       "id": "l3_t_game_t_vclass",
        "to": "t_vclass",
        "name": "classes it is included in"
       },
       {
-       "id": "l4t_coin",
+       "id": "l4_t_game_t_coin",
        "to": "t_coin",
        "name": "coins collected in the game"
       }
@@ -15029,7 +15029,7 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_game",
+       "id": "l1_t_topic_t_game",
        "to": "t_game",
        "name": "video games classified"
       }
@@ -15040,17 +15040,17 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_user",
+       "id": "l1_t_coin_t_user",
        "to": "t_user",
        "name": "student who collects it"
       },
       {
-       "id": "l2t_game",
+       "id": "l2_t_coin_t_game",
        "to": "t_game",
        "name": "video game it is collected in"
       },
       {
-       "id": "l3t_vclass",
+       "id": "l3_t_coin_t_vclass",
        "to": "t_vclass",
        "name": "class in which the game is played"
       }
@@ -20199,22 +20199,22 @@ window.ERT_TRACES = [
      "classifications": "docenti\nstudenti",
      "rels": [
       {
-       "id": "l1t_vclass",
+       "id": "l1_t_user_t_vclass",
        "to": "t_vclass",
        "name": "classi create (docente)"
       },
       {
-       "id": "l2t_vclass",
+       "id": "l2_t_user_t_vclass",
        "to": "t_vclass",
        "name": "classi a cui si iscrive (studente) (data di iscrizione)"
       },
       {
-       "id": "l3t_game",
+       "id": "l3_t_user_t_game",
        "to": "t_game",
        "name": "videogiochi valutati (studente) (punteggio, commento)"
       },
       {
-       "id": "l4t_coin",
+       "id": "l4_t_user_t_coin",
        "to": "t_coin",
        "name": "monete raccolte (studente)"
       }
@@ -20225,22 +20225,22 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_user",
+       "id": "l1_t_vclass_t_user",
        "to": "t_user",
        "name": "docente che la crea"
       },
       {
-       "id": "l2t_user",
+       "id": "l2_t_vclass_t_user",
        "to": "t_user",
        "name": "studenti iscritti"
       },
       {
-       "id": "l3t_game",
+       "id": "l3_t_vclass_t_game",
        "to": "t_game",
        "name": "videogiochi inclusi (data di inserimento)"
       },
       {
-       "id": "l4t_coin",
+       "id": "l4_t_vclass_t_coin",
        "to": "t_coin",
        "name": "monete raccolte nella classe"
       }
@@ -20251,22 +20251,22 @@ window.ERT_TRACES = [
      "classifications": "premium",
      "rels": [
       {
-       "id": "l1t_topic",
+       "id": "l1_t_game_t_topic",
        "to": "t_topic",
        "name": "argomenti con cui è classificato"
       },
       {
-       "id": "l2t_game",
+       "id": "l2_t_game_t_game",
        "to": "t_game",
        "name": "videogiochi di cui è propedeutico"
       },
       {
-       "id": "l3t_vclass",
+       "id": "l3_t_game_t_vclass",
        "to": "t_vclass",
        "name": "classi in cui è incluso"
       },
       {
-       "id": "l4t_coin",
+       "id": "l4_t_game_t_coin",
        "to": "t_coin",
        "name": "monete raccolte nel gioco"
       }
@@ -20277,7 +20277,7 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_game",
+       "id": "l1_t_topic_t_game",
        "to": "t_game",
        "name": "videogiochi classificati"
       }
@@ -20288,17 +20288,17 @@ window.ERT_TRACES = [
      "classifications": "",
      "rels": [
       {
-       "id": "l1t_user",
+       "id": "l1_t_coin_t_user",
        "to": "t_user",
        "name": "studente che la raccoglie"
       },
       {
-       "id": "l2t_game",
+       "id": "l2_t_coin_t_game",
        "to": "t_game",
        "name": "videogioco in cui è raccolta"
       },
       {
-       "id": "l3t_vclass",
+       "id": "l3_t_coin_t_vclass",
        "to": "t_vclass",
        "name": "classe in cui è svolto il gioco"
       }

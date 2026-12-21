@@ -2,12 +2,14 @@
 (function () {
   'use strict';
   const { h } = UI;
-  const steps = () => ERSteps.STEPS.filter((s) => s.group);
+  const steps = () => ERSteps.STEPS.filter((s) => s.group && !s.info);
   const stepById = (id) => ERSteps.STEPS.find((s) => s.id === id);
   const CONCEPTUAL = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6'];
 
   /* ---------------- text version of a piece of work (read by the LLM) ---------------- */
-  const card = (a) => ERM.card(a.min, a.max);
+  // a cardinality not set yet (new relationships start without) is written as such, not as "(,)"
+  const blank = (v) => v === '' || v === undefined || v === null;
+  const card = (a) => (blank(a.min) || blank(a.max) ? t('txt.cardTodo') : ERM.card(a.min, a.max));
   function attrLine(a, indent) {
     const parts = [`${indent}- ${a.name}`];
     if ((a.sub || []).length) parts.push(t('txt.composite'));
@@ -39,7 +41,7 @@
     m.relationships.forEach((r) => {
       const [a, b] = r.ends;
       out.push(`- ${r.name}: ${name(a.entity)} ${card(a)} — ${name(b.entity)} ${card(b)}${r.derived ? ' ' + (r.removed ? t('txt.derivedRemoved') : t('txt.derivedKept')) : ''}`);
-      out.push('  ' + t('txt.readAs', { a: name(a.entity), ra: `${a.min}..${a.max}`, b: name(b.entity), rb: `${b.min}..${b.max}` }));
+      if (![a, b].some((x) => blank(x.min) || blank(x.max))) out.push('  ' + t('txt.readAs', { a: name(a.entity), ra: `${a.min}..${a.max}`, b: name(b.entity), rb: `${b.min}..${b.max}` }));
       r.attrs.forEach((x) => out.push(...attrLine(x, '    ')));
     });
     return out.join('\n');
@@ -79,20 +81,24 @@
       });
       const sent = ERM.sentences(trace.text);
       out.push(t('txt.coverage', { done: sent.filter((x, i) => w.coverage[i]).length, n: sent.length }));
+    } else if (id === 'C4') {
+      // the hierarchies only: attributes and relationships come in the next steps
+      const m = w.conceptual, name = (eid) => (ERM.entity(m, eid) || { name: '?' }).name;
+      out.push(t('txt.entities') + ': ' + (m.entities.map((e) => e.name).join(', ') || t('txt.none')), '', t('txt.hierarchies') + ':');
+      m.generalizations.forEach((g) => out.push(`- ${name(g.parent)} -> ${g.children.map(name).join(', ')} (${g.total ? t('c4.total') : t('c4.partial')})`));
+      if (!m.generalizations.length) out.push('- ' + t('txt.none'));
     } else if (id === 'C5') {
-      ERSteps.attrData(w);
-      out.push(t('txt.attrCatalog') + ':');
-      ERSteps.orderedTerms(w).concat([{ id: ERSteps.REL, name: t('c5.relPending'), kind: 'relationship' }]).forEach((o) => {
-        const list = w.attrCatalog.filter((a) => a.owner === o.id);
-        if (!list.length) return;
-        out.push(`- ${o.name} (${ERSteps.kindLabel(o.kind)}): ` + list.map((a) => {
-          const forms = [...new Set(w.attrMarks.filter((m) => m.attr === a.id).map((m) => trace.text.slice(m.start, m.end).replace(/\s+/g, ' ')))];
-          return a.name + (forms.length ? ' [' + forms.map((f) => '"' + f + '"').join(', ') + ']' : ' [' + t('txt.added') + ']') + (a.synonyms ? ' {' + a.synonyms + '}' : '');
-        }).join('; '));
+      // the attributes of each entity (they come from step 3) and its keys
+      const m = w.conceptual;
+      ERSteps.entityTree(m).forEach(({ e, depth }) => {
+        out.push(`${'  '.repeat(depth)}${t('txt.entity')} ${e.name}`);
+        e.attrs.forEach((a) => out.push(...attrLine(a, '  '.repeat(depth + 1))));
+        if (!e.attrs.length) out.push('  '.repeat(depth + 1) + t('txt.noAttributes'));
+        const keys = Object.values(ERM.identGroups(e)).map((g) => g.map((a) => a.name).join(' + '));
+        out.push('  '.repeat(depth + 1) + t('txt.keys') + ': ' + (keys.join('; ') || t('txt.none')));
       });
-      if (!w.attrCatalog.length) out.push(t('txt.none'));
-      out.push('', modelText(w.conceptual));
-    } else if (id === 'C4' || id === 'C6') {
+      if (!m.entities.length) out.push(t('txt.none'));
+    } else if (id === 'C6') {
       out.push(modelText(w.conceptual));
     } else if (ERM.LSTEPS.includes(id)) {
       const L = w.logical[id];
@@ -288,8 +294,9 @@
     };
     if (title) root.append(h('h1', title));
     sec('C1', ERSteps.highlightText(trace.text, work, {}),
-      h('table.grid', h('thead', h('tr', h('th', t('c1.colTerm')), h('th', t('c1.colDescription')), h('th', t('c1.colSynonyms')), h('th', t('c1.colLinks')))),
+      h('table.grid', h('thead', h('tr', h('th', t('c1.colTerm')), h('th', t('c1.colDescription')), h('th', t('c1.colSynonyms')), h('th', t('c1.colSpecial')), h('th', t('c1.colLinks')))),
         h('tbody', ERSteps.orderedTerms(work).map((x) => h('tr', h('td', ERSteps.termLabel(x)), h('td', x.description || ''), h('td', x.synonyms || ''),
+          h('td', work.terms.filter((y) => y.parent === x.id).map((y) => y.name).join(', ')),
           h('td', (x.links || []).map((l) => (work.terms.find((y) => y.id === l) || {}).name).filter(Boolean).join(', ')))))));
     sec('C2', h('ul', ERSteps.orderedTerms(work).map((x) => h('li', ERSteps.termLabel(x), ' → ', h('b', ERSteps.kindLabel(x.kind)), x.why ? ` (${x.why})` : ''))));
     sec('C3', ...ERM.entityTerms(work).filter((x) => !x.parent).map((x) => {
@@ -299,11 +306,15 @@
     }));
     const diag = (m) => { const box = h('div.rdiag'); setTimeout(() => { const d = ERDiagram.create(box, { editable: false, colorOf: ERSteps.colorOf(work, m) }); d.setModel(m); d.fit(); }, 0); return box; };
     const noteOnly = (id) => { const n = notes && (work.notes || {})[id]; if (n) root.append(h('section.rsec', h('h2', `${stepById(id).num} – ${stepById(id).title}`), h('div.solnote', h('b', t('sol.why') + ' '), n))); };
-    noteOnly('C4');
+    // step 4: the entities with their hierarchies, as the student placed them in that step
+    if (work.conceptual.generalizations.length) sec('C4', diag(ERSteps.stepView(work, 'c4pos', false)), h('pre.rdec', stepText(work, trace, 'C4')));
+    else noteOnly('C4');
     ERSteps.attrData(work);
-    if (work.attrCatalog.length) sec('C5', ERSteps.attrText(trace.text, work, {}), h('pre.rdec', stepText(work, trace, 'C5').split('\n\n')[0]));
+    if (work.conceptual.entities.some((e) => e.attrs.length)) sec('C5', ERSteps.attrText(trace.text, work, {}), h('pre.rdec', stepText(work, trace, 'C5')));
     else noteOnly('C5');
     sec('C6', diag(work.conceptual));
+    // step 7: the specification of every attribute, entity by entity
+    if (work.conceptual.entities.length) sec('C7', ...ERSteps.specBlocks(work.conceptual));
     ERM.LSTEPS.forEach((id) => {
       const L = work.logical[id]; if (!L) return;
       sec(id, h('pre.rdec', decisionsText(L, id)), diag(L.model));

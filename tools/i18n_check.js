@@ -8,7 +8,7 @@ const code = ['app.js', 'steps.js', 'review.js', 'ui.js', 'diagram.js', 'store.j
   .map((f) => fs.readFileSync(path.join(root, 'js', f), 'utf8')).join('\n');
 const used = new Set([...code.matchAll(/\bt\('([a-zA-Z0-9_.-]+)'/g)].map((m) => m[1]).filter((k) => !k.endsWith('.')));
 // keys built at run time
-const STEPS = ['INTRO', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'L1', 'L2', 'L3', 'L4', 'L5', 'END'];
+const STEPS = ['INTRO', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'LINTRO', 'L1', 'L2', 'L3', 'L4', 'L5', 'END'];
 STEPS.forEach((s) => ['title', 'short', 'task'].forEach((k) => used.add(`step.${s}.${k}`)));
 ['conceptual', 'logical'].forEach((g) => used.add('group.' + g));
 ['entity', 'relationship', 'attribute', 'derived'].forEach((k) => used.add('kind.' + k));

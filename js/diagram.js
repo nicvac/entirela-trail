@@ -4,10 +4,10 @@
   const NS = 'http://www.w3.org/2000/svg';
   const FONT = '"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif';
   const LH = 17, PAD = 8, TITLE_H = 25, FS = 13, FT = 13; // compact sizes: line height, padding, title bar, font sizes
-  const IDCOL = ['', '#e4572e', '#2e86de', '#17a589', '#8e44ad', '#d4a017', '#c0392b'];
+  const KEY_RED = '#d62828'; // key attributes, as in the slides
   // colours come from CSS variables (--d-*), so the schema follows the light/dark theme and printing;
   // an exported image always uses the light values below
-  const LIGHT = { paper: '#fdfefe', ink: '#17222d', ink2: '#4c5b69', sel: '#0c6c80', label: 'rgba(253,254,254,.94)', type: '#13806a', from: '#2e6fb0', art: '#7b52ae', derived: '#b8540b', removed: '#c23a3a', tint: '.16' };
+  const LIGHT = { paper: '#fdfefe', ink: '#17222d', ink2: '#4c5b69', sel: '#0c6c80', label: '#fdfefe', rlabel: '#9c2c6b', type: '#13806a', from: '#2e6fb0', art: '#7b52ae', derived: '#b8540b', removed: '#c23a3a', tint: '.16' };
   const CSS = (v) => `
 .d-box{fill:${v('paper')};stroke-width:1.8}
 .d-tint{fill-opacity:${v('tint')};stroke:none}
@@ -23,9 +23,9 @@
 .er-rel.sel .d-txt,.er-gen.sel .d-tri.total,.er-rlabel.sel .d-ltitle{fill:${v('sel')}}
 .er-rel.removed .d-line,.er-rel.removed .d-o{stroke:${v('removed')}}
 .er-rel.removed .d-txt,.er-rlabel.removed .d-ltitle{fill:${v('removed')}}
-.d-lbg{fill:${v('label')};stroke:none}
-.er-rlabel.sel .d-lbg{stroke:${v('sel')}}
-.d-ltitle{fill:${v('ink')}}
+.d-lbg{fill:${v('label')};stroke:${v('rlabel')};stroke-width:1.2}
+.er-rlabel.sel .d-lbg{stroke:${v('sel')};stroke-width:2}
+.d-ltitle{fill:${v('rlabel')}}
 .d-ltxt{fill:${v('ink2')}}
 .d-a{fill:${v('ink')}}.d-a-type{fill:${v('type')}}.d-a-from{fill:${v('from')}}.d-a-art{fill:${v('art')}}.d-a-der{fill:${v('derived')}}.d-a-rem{fill:${v('removed')}}
 .er-svg text{font-family:${FONT}}`;
@@ -85,19 +85,23 @@
     const n = { x: -u.y, y: u.x };
     const at = (d, k = 0) => ({ x: P.x + u.x * d + n.x * k, y: P.y + u.y * d + n.y * k });
     const line = (a, b) => el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: 'd-line', 'stroke-width': 2 }, g);
-    const many = String(max) !== '1';
-    if (many) {
+    // a cardinality not defined yet ('' : step 6 starts so) draws no symbol: just the line
+    const noMax = max === '' || max === undefined, noMin = min === '' || min === undefined;
+    if (noMax && noMin) return;
+    const many = !noMax && String(max) !== '1';
+    if (noMax) { /* only the minimum */ } else if (many) {
       const q = at(16);
       line(q, at(0, 9)); line(q, at(0, -9)); line(q, at(0));
       if (String(max) !== 'N') { const t = at(14, 14); el('text', { x: t.x, y: t.y + 5, 'font-size': 12, class: 'd-txt', 'text-anchor': 'middle' }, g).textContent = max; }
     } else line(at(9, 8), at(9, -8));
     const d = many ? 26 : 22;
+    if (noMin) return;
     if (String(min) === '0') el('circle', { cx: at(d).x, cy: at(d).y, r: 5, class: 'd-o', 'stroke-width': 2 }, g);
     else line(at(d - 2, 8), at(d - 2, -8));
   }
 
   function create(container, opts = {}) {
-    const st = { model: null, view: null, sel: null, opts: Object.assign({ editable: true, showTypes: false, showRemoved: true }, opts) };
+    const st = { model: null, view: null, sel: null, multi: new Set(), opts: Object.assign({ editable: true, showTypes: false, showRemoved: true }, opts) };
     injectCSS();
     container.classList.add('er-wrap');
     const svg = el('svg', { class: 'er-svg', tabindex: 0 });
@@ -129,20 +133,51 @@
     function fit() {
       const b = bounds();
       const r = container.clientWidth / Math.max(1, container.clientHeight);
-      if (b.w / b.h < r) { const nw = b.h * r; b.x -= (nw - b.w) / 2; b.w = nw; } else { const nh = b.w / r; b.y -= (nh - b.h) / 2; b.h = nh; }
+      // spare room goes to the sides, or below the schema: a short schema starts at the top of a tall area
+      if (b.w / b.h < r) { const nw = b.h * r; b.x -= (nw - b.w) / 2; b.w = nw; } else { const nh = b.w / r; b.y -= Math.min((nh - b.h) / 2, 30); b.h = nh; }
       st.view = b; applyView();
     }
     const toSvg = (ev) => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-    svg.addEventListener('wheel', (ev) => { ev.preventDefault(); const p = toSvg(ev); zoom(ev.deltaY > 0 ? 1.1 : 0.9, p.x, p.y); }, { passive: false });
+    // the mouse wheel (and two fingers on the trackpad) scrolls the main page; the schema moves by dragging it;
+    // the zoom is the trackpad pinch (a wheel event with ctrlKey, also Ctrl + wheel)
+    const at = (ev) => { try { return svg.getScreenCTM() ? toSvg(ev) : null; } catch (e) { return null; } };
+    container.addEventListener('wheel', (ev) => {
+      if (!st.view || !ev.ctrlKey || !ev.deltaY) return;
+      ev.preventDefault(); ev.stopPropagation();
+      
+      const p = at(ev);
+      zoom(Math.min(1.25, Math.max(0.8, Math.exp(ev.deltaY * 0.01))), p ? p.x : undefined, p ? p.y : undefined);
+    }, { passive: false });
+    // Safari on the Mac sends the pinch as gesture events
+    let gScale = 1;
+    container.addEventListener('gesturestart', (ev) => { ev.preventDefault(); gScale = 1; });
+    container.addEventListener('gesturechange', (ev) => {
+      ev.preventDefault();
+      const p = at(ev);
+      zoom(gScale / ev.scale, p ? p.x : undefined, p ? p.y : undefined); gScale = ev.scale;
+    });
 
     let drag = null;
+    // an entity moves with all its children (and their children); several selected entities move together
+    const isSel = (id) => st.sel === id || st.multi.has(id);
+    const movingGroup = (ent) => {
+      const m = st.model, out = new Set();
+      const start = st.multi.has(ent.id) && st.multi.size > 1 ? m.entities.filter((e) => st.multi.has(e.id)) : [ent];
+      const add = (e) => {
+        if (!e || out.has(e)) return;
+        out.add(e);
+        m.generalizations.filter((g) => g.parent === e.id).forEach((g) => g.children.forEach((c) => add(m.entities.find((x) => x.id === c))));
+      };
+      start.forEach(add);
+      return [...out].map((e) => ({ e, ox: e.x, oy: e.y }));
+    };
     svg.addEventListener('pointerdown', (ev) => {
       const hit = ev.target.closest('[data-id]');
       const p = toSvg(ev);
       if (hit) {
         const id = hit.getAttribute('data-id'), kind = hit.getAttribute('data-kind');
         const ent = kind === 'entity' ? st.model.entities.find((e) => e.id === id) : null;
-        drag = { id, kind, ent, sx: p.x, sy: p.y, ox: ent ? ent.x : 0, oy: ent ? ent.y : 0, moved: false };
+        drag = { id, kind, ent, group: ent ? movingGroup(ent) : [], toggle: ev.ctrlKey || ev.metaKey, sx: p.x, sy: p.y, moved: false };
       } else drag = { pan: true, sx: ev.clientX, sy: ev.clientY, v: Object.assign({}, st.view), moved: false };
       svg.setPointerCapture(ev.pointerId);
     });
@@ -157,15 +192,26 @@
         const p = toSvg(ev);
         const dx = p.x - drag.sx, dy = p.y - drag.sy;
         if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
-        if (drag.moved) { drag.ent.x = Math.round(drag.ox + dx); drag.ent.y = Math.round(drag.oy + dy); render(); }
+        if (drag.moved) { drag.group.forEach((o) => { o.e.x = Math.round(o.ox + dx); o.e.y = Math.round(o.oy + dy); }); render(); }
       }
     });
     svg.addEventListener('pointerup', () => {
       if (!drag) return;
       const d = drag; drag = null;
-      if (d.pan) { if (!d.moved) { st.sel = null; render(); st.opts.onSelect && st.opts.onSelect(null); } return; }
+      if (d.pan) { if (!d.moved) { st.sel = null; st.multi.clear(); render(); st.opts.onSelect && st.opts.onSelect(null); } return; }
       if (d.moved) { st.opts.onChange && st.opts.onChange('move'); return; }
-      st.sel = d.id; render();
+      if (d.toggle) {
+        // Ctrl / Cmd + click adds the element to the selection, or takes it out
+        if (st.sel) st.multi.add(st.sel);
+        if (st.multi.has(d.id)) st.multi.delete(d.id); else st.multi.add(d.id);
+        const last = [...st.multi].pop() || null;
+        st.sel = last; if (st.multi.size < 2) st.multi.clear();
+        render();
+        const kindOf = (id) => { const n = svg.querySelector(`[data-id="${id}"]`); return n ? n.getAttribute('data-kind') : null; };
+        st.opts.onSelect && st.opts.onSelect(last ? { kind: kindOf(last), id: last } : null);
+        return;
+      }
+      st.sel = d.id; st.multi.clear(); render();
       st.opts.onSelect && st.opts.onSelect({ kind: d.kind, id: d.id });
     });
 
@@ -176,6 +222,25 @@
       el('defs', {}, svg).innerHTML = '<filter id="er-sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".12"/></filter>';
       const boxes = {};
       m.entities.forEach((e) => { boxes[e.id] = Object.assign(boxSize(e, st.opts), { x: e.x, y: e.y }); });
+      // children of a hierarchy always stay below their parent: when the parent grows (a new attribute) the children
+      // move down together, so the triangle and the arcs never cross the boxes
+      const GEN_GAP = 56;
+      for (let pass = 0; pass < 5; pass++) {
+        let shifted = false;
+        m.generalizations.forEach((g) => {
+          const pb = boxes[g.parent]; if (!pb) return;
+          const kids = g.children.filter((c) => c !== g.parent && boxes[c]);
+          if (!kids.length) return;
+          const need = pb.y + pb.h + GEN_GAP;
+          const top = Math.min(...kids.map((c) => boxes[c].y));
+          if (top >= need) return;
+          const dy = Math.ceil(need - top);
+          kids.forEach((c) => { const e = m.entities.find((x) => x.id === c); boxes[c].y += dy; if (e) e.y = boxes[c].y; });
+          shifted = true;
+        });
+        if (!shifted) break;
+      }
+      m.entities.forEach((e) => { if (boxes[e.id]) e.y = boxes[e.id].y; });
       const gLines = el('g', {}, svg), gBoxes = el('g', {}, svg), gLabels = el('g', {}, svg);
       // hierarchies
       m.generalizations.forEach((g) => {
@@ -183,7 +248,7 @@
         const kids = g.children.map((c) => boxes[c]).filter(Boolean); if (!kids.length) return;
         const ax = pb.x + pb.w / 2, ay = pb.y + pb.h;
         const top = Math.min(...kids.map((k) => k.y));
-        const gg = el('g', { 'data-id': g.id, 'data-kind': 'gen', class: 'er-gen' + (st.sel === g.id ? ' sel' : '') }, gLines);
+        const gg = el('g', { 'data-id': g.id, 'data-kind': 'gen', class: 'er-gen' + (isSel(g.id) ? ' sel' : '') }, gLines);
         const col = null;
         el('polygon', { points: `${ax},${ay} ${ax - 11},${ay + 16} ${ax + 11},${ay + 16}`, class: 'd-tri' + (g.total ? ' total' : ''), 'stroke-width': 2 }, gg);
         if (top > ay + 40) {
@@ -202,7 +267,7 @@
         if (!a || !b) return;
         const key = [r.ends[0].entity, r.ends[1].entity].sort().join('|');
         const idx = pairCount[key] = (pairCount[key] || 0) + 1;
-        const sel = st.sel === r.id; const col = null;
+        const sel = isSel(r.id); const col = null;
         const gr = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rel' + (sel ? ' sel' : '') + (r.removed ? ' removed' : '') }, gLines);
         let lx, ly;
         if (a === b) {
@@ -232,17 +297,31 @@
         // next to an entity we draw the participation of the OTHER entity
         drawEnd(gr, pa, u, r.ends[1].min, r.ends[1].max, col);
         drawEnd(gr, pb, { x: -u.x, y: -u.y }, r.ends[0].min, r.ends[0].max, col);
-        labelRel(r, (pa.x + pb.x) / 2, (pa.y + pb.y) / 2, col, 'middle');
+        // the label sits on the middle of the line (opaque background, own colour, not bold) and turns with the line,
+        // always readable left to right
+        let ang = Math.atan2(pb.y - pa.y, pb.x - pa.x) * 180 / Math.PI;
+        if (ang > 90) ang -= 180; else if (ang < -90) ang += 180;
+        labelRel(r, (pa.x + pb.x) / 2, (pa.y + pb.y) / 2, col, 'middle', null, Math.round(ang * 10) / 10, Math.hypot(pb.x - pa.x, pb.y - pa.y));
       });
-      function labelRel(r, x, y, col, anchor) {
-        const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' + (st.sel === r.id ? ' sel' : '') + (r.removed ? ' removed' : '') }, gLabels);
+      function labelRel(r, x, y, col, anchor, side, ang, segLen) {
+        const rot = typeof ang === 'number';
+        const g = el('g', { 'data-id': r.id, 'data-kind': 'rel', class: 'er-rlabel' + (isSel(r.id) ? ' sel' : '') + (r.removed ? ' removed' : ''), transform: rot ? `translate(${x},${y}) rotate(${ang})` : null }, gLabels);
+        if (rot) { x = 0; y = 0; }
         const lines = [r.name.toUpperCase()].concat(r.attrs.map((a) => '- ' + a.name + card(a) + (st.opts.showTypes && a.type ? ' : ' + a.type : '')));
-        const w = Math.max(...lines.map((t, i) => measure(t, i ? 13 : 12, !i))) + 10;
-        const h = lines.length * 15 + 5;
+        const w = Math.max(...lines.map((t, i) => measure(t, i ? 10.5 : 10, false))) + 8;
+        const h = lines.length * 12 + 4;
+        if (side) {
+          // distance that keeps the whole box clear of the line and of the symbols drawn across it
+          const ext = (w / 2) * Math.abs(side.x) + (h / 2) * Math.abs(side.y) + 14;
+          x += side.x * ext; y += side.y * ext - h / 2 + 9;
+        } else if (anchor === 'middle') y += 9 - h / 2;
+        // a line too short to hold the label between the cardinality symbols (about 34 px at each end):
+        // the label moves beside the line, so the cardinalities stay visible
+        if (rot && segLen && segLen < w + 2 * 36) y -= h / 2 + 12;
         const x0 = anchor === 'middle' ? x - w / 2 : x;
-        el('rect', { x: x0, y: y - 11, width: w, height: h, rx: 5, class: 'd-lbg' }, g);
+        el('rect', { x: x0, y: y - 9, width: w, height: h, rx: 4, class: 'd-lbg' }, g);
         lines.forEach((t, i) => {
-          const tx = el('text', { x: x0 + 5, y: y + 1 + i * 15, 'font-size': i ? 12 : 11.5, class: i ? 'd-ltxt' : 'd-ltitle', 'font-weight': i ? 'normal' : 'bold', 'letter-spacing': i ? 0 : 0.5 }, g);
+          const tx = el('text', { x: x0 + 4, y: y + 1 + i * 12, 'font-size': i ? 10.5 : 10, class: i ? 'd-ltxt' : 'd-ltitle', 'font-weight': 'normal', 'letter-spacing': 0 }, g);
           tx.textContent = t;
           if (r.removed) tx.setAttribute('text-decoration', 'line-through');
           const ra = i ? r.attrs[i - 1] : null;
@@ -252,7 +331,7 @@
       // entities
       m.entities.forEach((e) => {
         const b = boxes[e.id];
-        const sel = st.sel === e.id;
+        const sel = isSel(e.id);
         const g = el('g', { 'data-id': e.id, 'data-kind': 'entity', class: 'er-ent' + (sel ? ' sel' : '') + (e.removed ? ' removed' : ''), transform: `translate(${e.x},${e.y})` }, gBoxes);
         const tint = (st.opts.colorOf && st.opts.colorOf(e)) || tintOf(e.name);
         el('rect', { x: -4, y: -4, width: b.w + 8, height: b.h + 8, rx: 7, class: 'd-ring' }, g);
@@ -261,6 +340,7 @@
         const t = el('text', { x: b.w / 2, y: 17, 'text-anchor': 'middle', 'font-size': FT, 'font-weight': 'bold', class: 'd-title', 'letter-spacing': 0.6 }, g);
         t.textContent = e.name.toUpperCase();
         if (b.lines.length) el('line', { x1: 0, y1: TITLE_H, x2: b.w, y2: TITLE_H, stroke: tint, 'stroke-width': 1.2 }, g);
+        const keyRows = {};
         b.lines.forEach((l, i) => {
           const y = TITLE_H + 15 + i * LH;
           const a = l.a;
@@ -271,14 +351,20 @@
           const tx = el('text', { x: PAD + l.indent * 14, y, 'font-size': FS, class: cls }, g);
           tx.textContent = l.text;
           if (a.removed) tx.setAttribute('text-decoration', 'line-through');
+          // identifiers, as in the slides: every key attribute underlined in red; a key of several attributes also
+          // gets a red bracket on the left that spans them
           const id = a.ident || (l.parent && l.parent.ident);
           if (id) {
             const nameStart = PAD + l.indent * 14 + measure(l.indent ? l.text.slice(0, 2) : '- ', FS);
             const nw = measure(a.name, FS);
-            el('line', { x1: nameStart, y1: y + 4, x2: nameStart + nw, y2: y + 4, stroke: IDCOL[id] || '#e4572e', 'stroke-width': 2.2 }, g);
-            if (id > 1) { const k = el('text', { x: nameStart + nw + 2, y: y - 6, 'font-size': 10, fill: IDCOL[id] || '#e4572e' }, g); k.textContent = id; }
+            el('line', { x1: nameStart, y1: y + 4, x2: nameStart + nw, y2: y + 4, stroke: KEY_RED, 'stroke-width': 2 }, g);
+            if (!l.indent) (keyRows[id] = keyRows[id] || []).push(y);
           }
           if (a.derived) { const k = el('text', { x: b.w - 8, y, 'font-size': 12, 'text-anchor': 'end', class: 'd-a-der' }, g); k.textContent = a.removed ? '✕' : '≡'; }
+        });
+        Object.values(keyRows).filter((ys) => ys.length > 1).forEach((ys, k) => {
+          const x = 3 - k * 4, y1 = Math.min(...ys) - 11, y2 = Math.max(...ys) + 5;
+          el('path', { d: `M${x + 4},${y1} H${x} V${y2} H${x + 4}`, fill: 'none', stroke: KEY_RED, 'stroke-width': 1.8 }, g);
         });
       });
     }
@@ -316,7 +402,7 @@
       toPNG,
       setModel(m, o = {}) { st.model = m; Object.assign(st.opts, o); render(); return st.api; },
       render, fit: () => { fit(); render(); },
-      select(id) { st.sel = id; render(); },
+      select(id) { st.sel = id; if (!st.multi.has(id)) st.multi.clear(); render(); },
       get selected() { return st.sel; },
       svg
     };

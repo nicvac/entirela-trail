@@ -14,12 +14,12 @@ I docenti possono essere dipendenti interni della scuola oppure collaboratori es
     // glossary of the slides: only the main terms (the future main entities). The classifications are terms of the
     // highlighting key only (same colour, wavy underline) and their words go among the synonyms of the main term.
     terms: {
-      student: ['Studente', 'Partecipante, Alunno, Studente esterno, Hanno debito', '', [{ w: 'partecipanti', nth: [0, 1] }, 'studenti', 'alunni']],
+      student: ['Studente', 'Partecipante, Alunno', '', [{ w: 'partecipanti', nth: [0, 1] }, 'studenti', 'alunni']],
       debt: ['Con_debito', '', '', ['hanno avuto il debito']],
       extStudent: ['Esterno', '', '', ['esterni']],
       course: ['Corso', '', 'Attività recupero', ['corsi', 'corso']],
       edition: ['Edizione', '', 'Singola attivazione del corso con proprie date', ['edizioni']],
-      teacher: ['Docente', 'Insegnante, Collaboratore esterno, Dipendente interno', 'Chi tiene i corsi (attuali e passati)', ['docenti', 'insegnanti']],
+      teacher: ['Docente', 'Insegnante', 'Chi tiene i corsi (attuali e passati)', ['docenti', 'insegnanti']],
       internal: ['Interno', '', '', ['dipendenti']],
       external: ['Esterno', '', '', ['collaboratori esterni']]
     },
@@ -42,7 +42,7 @@ I docenti possono essere dipendenti interni della scuola oppure collaboratori es
       count: 'Derivabile da operazioni di conteggio delle occorrenze (le partecipazioni). Eliminato.'
     },
     notes: {
-      C1: 'Come nella slide 1: quattro termini principali, ognuno con un colore: Studente (verde, anche i sinonimi partecipanti e alunni), Corso (rosso), Edizione (blu), Docente (giallo). Le classificazioni hanno lo stesso colore e un simbolo diverso (sottolineatura ondulata): «hanno avuto il debito» ed «esterni» per Studente, «dipendenti» e «collaboratori esterni» per Docente. Nel glossario restano solo i termini principali: le parole delle classificazioni sono tra i sinonimi.',
+      C1: 'Come nella slide 1: quattro termini principali, ognuno con un colore: Studente (verde, anche i sinonimi partecipanti e alunni), Corso (rosso), Edizione (blu), Docente (giallo). Le classificazioni hanno lo stesso colore e un simbolo diverso (sottolineatura ondulata): «hanno avuto il debito» ed «esterni» per Studente, «dipendenti» e «collaboratori esterni» per Docente. Nel glossario restano solo i termini principali: le classificazioni stanno nei casi particolari, non tra i sinonimi.',
       C2: 'Le entità sono i termini principali Studente, Corso, Edizione e Docente, più le loro classificazioni (Con_debito, Esterno; Interno, Esterno). Edizione è un\'entità: ha un elenco di proprietà (date, luogo, numero di partecipanti) e ha lo stesso livello di astrazione di Corso e Studente. Nome e telefono invece non hanno proprietà proprie e sono dati di un altro concetto: sono attributi.',
       C3: 'Come nella slide 3: per ogni termine del glossario classificazioni, dati (termini secondari) e collegamenti, poi si rilegge la traccia originale (3.1). «Scuola di provenienza» è un dato dei soli studenti esterni; «voto finale» è un dato del collegamento con le edizioni frequentate.',
       C4: 'Come nella slide 4: Studente → Con_debito, Esterno e Docente → Interno, Esterno; entrambe le gerarchie sono totali (triangolo pieno).',
@@ -65,12 +65,12 @@ For the teachers we will record the surname, the age and the place where they we
 Teachers can be internal employees of the school or external collaborators.`,
     operations: [],
     terms: {
-      student: ['Student', 'Participant, Pupil, External student, Have failed', '', [{ w: 'participants', nth: [0, 1] }, 'students', 'pupils']],
+      student: ['Student', 'Participant, Pupil', '', [{ w: 'participants', nth: [0, 1] }, 'students', 'pupils']],
       debt: ['With_debt', '', '', ['have failed that subject']],
       extStudent: ['External', '', '', ['external']],
       course: ['Course', '', 'Recovery activity', ['courses', 'course']],
       edition: ['Edition', '', 'Single run of the course with its own dates', ['editions']],
-      teacher: ['Teacher', 'External collaborator, Internal employee', 'Who teaches the courses (current and past)', ['teachers']],
+      teacher: ['Teacher', '', 'Who teaches the courses (current and past)', ['teachers']],
       internal: ['Internal', '', '', ['employees']],
       external: ['External', '', '', ['external collaborators']]
     },
@@ -92,7 +92,7 @@ Teachers can be internal employees of the school or external collaborators.`,
       count: 'Derivable by counting the occurrences (the attendances). Removed.'
     },
     notes: {
-      C1: 'As in slide 1: four main terms, each with a colour: Student (green, also the synonyms participants and pupils), Course (red), Edition (blue), Teacher (yellow). The classifications have the same colour and a different symbol (wavy underline): «have failed that subject» and «external» for Student, «employees» and «external collaborators» for Teacher. Only the main terms stay in the glossary: the words of the classifications are among the synonyms.',
+      C1: 'As in slide 1: four main terms, each with a colour: Student (green, also the synonyms participants and pupils), Course (red), Edition (blue), Teacher (yellow). The classifications have the same colour and a different symbol (wavy underline): «have failed that subject» and «external» for Student, «employees» and «external collaborators» for Teacher. Only the main terms stay in the glossary: the classifications are listed as special cases, not among the synonyms.',
       C2: 'The entities are the main terms Student, Course, Edition and Teacher, plus their classifications (With_debt, External; Internal, External). Edition is an entity: it has a list of properties (dates, place, number of participants) and the same level of abstraction as Course and Student. Name and phone instead have no properties of their own and are data of another concept: they are attributes.',
       C3: 'As in slide 3: for each term of the glossary classifications, data (secondary terms) and links, then read the original trace again (3.1). «School they come from» is data of the external students only; «final mark» is data of the link with the editions attended.',
       C4: 'As in slide 4: Student → With_debt, External and Teacher → Internal, External; both hierarchies are total (filled triangle).',
