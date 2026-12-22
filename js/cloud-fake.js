@@ -34,7 +34,7 @@
       },
       set: async (path, d, m = true) => { const all = read(); all[path] = m && all[path] ? merge(all[path], clone(d)) : clone(d); write(all); ping(); },
       del: async (path) => { const all = read(); delete all[path]; write(all); ping(); },
-      list: async (col, where) => list(col, where),
+      list: async (col, where) => { await new Promise((r) => setTimeout(r, 300)); return list(col, where); }, // slow, as the real one
       watchDoc: (path, cb) => { let last; const f = () => { const v = JSON.stringify(read()[path] || null); if (v !== last) { last = v; cb(JSON.parse(v)); } }; watchers.add(f); f(); return () => watchers.delete(f); },
       watchCol: (col, cb, where) => { let last; const f = () => { const l = list(col, where); const v = JSON.stringify(l); if (v !== last) { last = v; cb(l); } }; watchers.add(f); f(); return () => watchers.delete(f); },
       batch: async (writes) => { const all = read(); writes.forEach((w) => { if (w.del) delete all[w.path]; else all[w.path] = w.merge && all[w.path] ? merge(all[w.path], clone(w.data)) : clone(w.data); }); write(all); ping(); }

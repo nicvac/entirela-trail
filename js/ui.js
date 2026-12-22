@@ -46,11 +46,11 @@
     return { close, el: m };
   }
   // in-page dialogs instead of the browser's confirm() and alert()
-  function confirmBox(msg, onYes, { yes, no } = {}) {
+  function confirmBox(msg, onYes, { yes, no, onNo } = {}) {
     let md = null;
     md = modal(t('ui.confirmTitle'), h('p', { style: { fontSize: '16px', margin: '4px 0 0' } }, msg), {
       narrow: true,
-      actions: [h('button.btn', { onclick: () => md.close() }, no || t('ui.cancel')), h('button.btn.primary', { onclick: () => { md.close(); onYes(); } }, yes || t('ui.ok'))]
+      actions: [h('button.btn', { onclick: () => { md.close(); if (onNo) onNo(); } }, no || t('ui.cancel')), h('button.btn.primary', { onclick: () => { md.close(); onYes(); } }, yes || t('ui.ok'))]
     });
     return md;
   }

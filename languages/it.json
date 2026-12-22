@@ -747,6 +747,11 @@
   "cloud.unlockedTitle": "Il docente ha sbloccato questo passo",
   "cloud.unlocks": "Sblocchi",
   "cloud.workUpdated": "Caricata la versione più recente del lavoro, salvata online.",
-  "exam.bannerCloud": "Compito in classe: soluzione e revisione IA si sbloccano su richiesta al docente (serve l'accesso). Senza accesso, alla fine esporta il lavoro e consegnalo come file."
+  "exam.bannerCloud": "Compito in classe: soluzione e revisione IA si sbloccano su richiesta al docente (serve l'accesso). Senza accesso, alla fine esporta il lavoro e consegnalo come file.",
+  "cloud.examPublicSite": "Questa traccia è pubblicata con il sito insieme alla sua soluzione: gli studenti possono già leggerla. Va bene per una prova; per un compito vero usa una traccia nuova e nascosta.",
+  "cloud.examPublicCloud": "Questa traccia è visibile nella pagina degli studenti con la sua soluzione. Per un compito vero, prima premi «Nascondi».",
+  "cloud.anonWorks": "In questo browser ci sono lavori iniziati senza accesso: {list}. Sono tuoi? Se li prendi, per ogni traccia resta la copia più recente.",
+  "cloud.anonMine": "Sì, sono miei",
+  "cloud.anonNotMine": "No, lasciali"
  }
 }

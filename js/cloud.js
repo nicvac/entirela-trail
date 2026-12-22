@@ -84,6 +84,7 @@
   const soon = (p, ms = 5000) => Promise.race([p, new Promise((r, j) => setTimeout(() => j(new Error('timeout')), ms))]);
   async function setUser(u) {
     Cloud.user = u; Cloud.profile = null; Cloud.isTeacher = false;
+    Store.setUid(u ? u.uid : null);
     if (u) {
       const owner = !!OWNER && u.email === OWNER;
       try { Cloud.profile = await soon(db.get('users/' + u.uid)); } catch (e) { /* not readable yet */ }
@@ -150,8 +151,9 @@
     const w = pendingWorks[traceId]; delete pendingWorks[traceId];
     if (!w || !uid()) return Promise.resolve();
     const d = { json: JSON.stringify(w), updated: w.updated || new Date().toISOString(), done: countDone(w) };
-    if (isExamTrace(traceId) && Cloud.profile) Object.assign(d, { name: Cloud.profile.name, surname: Cloud.profile.surname, cls: Cloud.profile.cls, clsKey: Cloud.profile.clsKey, email: Cloud.user.email });
-    return db.set(workPath(traceId), d).catch((e) => console.warn('work not saved online', e.message));
+    const path = workPath(traceId);
+    return (isExamTrace(traceId) ? Cloud.joinExam(traceId.slice(2)) : Promise.resolve())
+      .then(() => db.set(path, d)).catch((e) => console.warn('work not saved online', e.message));
   }
   Cloud.pushWork = (work) => {
     if (!uid() || !work || !work.traceId) return;
@@ -205,10 +207,21 @@
     await db.batch(writes);
   };
   // the student signed in joins the test: the teacher sees who is working on it
-  Cloud.joinExam = async (tk) => {
-    if (!uid() || !Cloud.profile) return;
-    const p = Cloud.profile;
-    try { await db.set(`exams/${tk}/students/${uid()}`, { name: p.name, surname: p.surname, cls: p.cls, clsKey: p.clsKey, email: Cloud.user.email, joined: Date.now() }); } catch (e) { console.warn('join', e.message); }
+  // (once for each test; the class stays the one of the first time, as the security rules want, or the unlocks of
+  // another class could be taken by changing it)
+  const joined = {};
+  Cloud.joinExam = (tk) => {
+    if (!uid() || !Cloud.profile) return Promise.resolve(null);
+    const k = uid() + '/' + tk;
+    return joined[k] || (joined[k] = (async () => {
+      const p = Cloud.profile, path = `exams/${tk}/students/${uid()}`;
+      try {
+        const old = await db.get(path);
+        if (old && old.clsKey) return old.clsKey;
+        await db.set(path, { name: p.name, surname: p.surname, cls: p.cls, clsKey: p.clsKey, email: Cloud.user.email, joined: Date.now() });
+        return p.clsKey;
+      } catch (e) { console.warn('join', e.message); delete joined[k]; return p.clsKey; }
+    })());
   };
   Cloud.watchStudents = (tk, cb) => db.watchCol(`exams/${tk}/students`, (list) => cb(list.map((d) => Object.assign({ uid: d.id }, d.data))));
   Cloud.studentWork = async (tk, sid) => { const d = await db.get(`exams/${tk}/students/${sid}`); return d && d.json ? parse(d.json) : null; };
@@ -230,9 +243,9 @@
       cb(out);
     };
     const offs = [db.watchDoc(`exams/${tk}/grants/${uid()}`, (d) => { mine.own = d; merge(); })];
-    const ck = Cloud.profile && Cloud.profile.clsKey;
-    if (ck) offs.push(db.watchDoc(`exams/${tk}/classGrants/${ck}`, (d) => { mine.cls = d; merge(); }));
-    return () => offs.forEach((f) => f && f());
+    let off = false;
+    Cloud.joinExam(tk).then((ck) => { if (ck && !off) offs.push(db.watchDoc(`exams/${tk}/classGrants/${ck}`, (d) => { mine.cls = d; merge(); })); });
+    return () => { off = true; offs.forEach((f) => f && f()); };
   };
   Cloud.watchAllGrants = (tk, cb) => {
     const all = { students: {}, classes: {} };

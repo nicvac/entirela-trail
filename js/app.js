@@ -26,11 +26,19 @@
     Cloud.init().finally(() => {
       cloudSettled = true;
       render();
+      // signed in earlier but without name, surname and class (the window was closed): ask again
+      if (Cloud.needsProfile() && !Cloud.isTeacher && route()[0] !== 'x') profileDialog(() => offerAnonWorks(render, true)); else offerAnonWorks(render);
+      // drawing the page again closes the open windows: while the user is writing in one, wait for it to close
+      let waiting = null;
+      const redraw = () => {
+        clearTimeout(waiting);
+        if (document.querySelector('.modal')) waiting = setTimeout(redraw, 400); else render();
+      };
       Cloud.onChange((why) => {
         const r0 = route()[0];
         if (why === 'traces' && !['', 'admin'].includes(r0)) return;
         if (why === 'profile') return;
-        render();
+        redraw();
       });
     });
   }
@@ -73,15 +81,26 @@
     return h('button.btn.small.acct.on', { onclick: accountMenu, title: Cloud.user.email }, UI.icon('user'), h('span.lbl', who), Cloud.isTeacher ? h('span.badge-s.teacher', t('cloud.teacher')) : null);
   }
   async function signIn(after) {
+    flushSave(); // what was being written belongs to who was here before
     try { await Cloud.signIn(); } catch (e) {
       if (!/popup-closed|cancelled-popup/.test((e && e.code) || '')) UI.alert(t('cloud.signInError', { message: (e && e.message) || e }));
       return;
     }
-    if (Cloud.needsProfile()) profileDialog(after); else if (after) after(); else render();
+    // (a teacher has no class: name and class only from the account menu, or when opening a test as a student)
+    const next = () => { if (after) after(); else render(); };
+    if (Cloud.needsProfile() && !Cloud.isTeacher) profileDialog(() => offerAnonWorks(next, true)); else offerAnonWorks(next, true);
+  }
+  // work done here before signing in: on a shared computer it may be of someone else, so ask
+  function offerAnonWorks(after, always) {
+    const list = Cloud.user ? Store.anonWorks() : [];
+    if (!list.length) { if (always) after(); return; }
+    const titles = list.map((w) => (Store.getTrace(w.traceId) || {}).title).filter(Boolean).join(', ');
+    UI.confirm(t('cloud.anonWorks', { list: titles || list.length }), () => { Store.adoptAnonWorks(); after(); },
+      { yes: t('cloud.anonMine'), no: t('cloud.anonNotMine'), onNo: () => { Store.leaveAnonWorks(); if (always) after(); } });
   }
   function profileDialog(after) {
     const p = Cloud.profile || {};
-    const [first, ...rest] = (Cloud.user.name || '').split(' ');
+    const [first, ...rest] = (Cloud.user.name || Store.student().name || '').split(' ');
     const name = h('input', { value: p.name || first || '', placeholder: t('cloud.namePh') });
     const surname = h('input', { value: p.surname || rest.join(' '), placeholder: t('cloud.surnamePh') });
     const cls = h('input', { value: p.cls || Store.student().className || '', placeholder: t('cloud.classPh'), style: { width: '120px' } });
@@ -103,7 +122,7 @@
     { narrow: true, actions: [
       h('button.btn', { onclick: () => { md.close(); profileDialog(); } }, t('cloud.editProfile')),
       Cloud.isTeacher ? h('button.btn', { onclick: () => { md.close(); go('admin'); } }, t('home.teacherArea')) : null,
-      h('button.btn.danger', { onclick: async () => { md.close(); await Cloud.signOut(); toast(t('cloud.signedOut')); } }, t('cloud.signOut'))].filter(Boolean) });
+      h('button.btn.danger', { onclick: async () => { md.close(); flushSave(); await Cloud.signOut(); toast(t('cloud.signedOut')); } }, t('cloud.signOut'))].filter(Boolean) });
   }
 
   function themeButton() {
@@ -170,7 +189,11 @@
         h('div.hero',
           h('div', h('h1', { html: t('home.title') }),
             h('p', t('home.intro')),
-            h('div.card', h('div.row', h('b', t('home.who')), nameIn, classIn), h('div.small.muted', { style: { marginTop: '4px' } }, t('home.whoNote'))),
+            // signed in: name and class are those of the account
+            window.Cloud && Cloud.user
+              ? h('div.card', h('div.row', h('b', t('home.who')), h('span', Cloud.needsProfile() ? (Cloud.isTeacher ? Cloud.user.email : t('cloud.profileMissing')) : `${st.name} · ${st.className}`),
+                h('button.btn.small' + (Cloud.needsProfile() && !Cloud.isTeacher ? '.primary' : ''), { onclick: () => profileDialog() }, t('cloud.editProfile'))))
+              : h('div.card', h('div.row', h('b', t('home.who')), nameIn, classIn), h('div.small.muted', { style: { marginTop: '4px' } }, t('home.whoNote'))),
             slidesHidden ? null : h('div.row', { style: { marginTop: '10px' } }, h('button.btn', { onclick: (e) => ERReview.downloadSlides(e.currentTarget), title: t('slides.downloadTitle') }, UI.icon('download'), t('slides.download')))),
           h('img', { src: 'slides/s14.jpg', alt: t('home.imageAlt') })),
         h('h2', { style: { fontSize: '30px', margin: '10px 0 12px' } }, t('home.chooseTrace')),
@@ -381,6 +404,7 @@
       stepBtn(i - 1, true), h('div.stepacts', mid), stepBtn(i + 1, false)));
     refreshBar();
     // class test: what the teacher unlocked and what was already asked, live
+    if (cloudExam && Cloud.user && !Cloud.needsProfile()) Cloud.joinExam(tk);
     if (cloudExam && solBtn && Cloud.user) {
       pageOffs.push(Cloud.watchGrants(tk, (g) => { grants = g; refreshBar(); }));
       pageOffs.push(Cloud.watchMyRequests(tk, (list) => { asked = new Set(list.map((r) => r.step + '_' + r.kind)); refreshBar(); }));
@@ -562,7 +586,11 @@
     const radios = h('div.radios', [['open', t('cloud.modeOpen'), t('cloud.modeOpenHelp')], ['login', t('cloud.modeLogin'), t('cloud.modeLoginHelp')]].map(([v, l, help]) =>
       h('label', { style: { display: 'block', margin: '6px 0' } }, h('input', { type: 'radio', name: 'exmode', checked: v === mode, onchange: () => { mode = v; } }), ' ', h('b', l), h('div.small.muted', { style: { marginLeft: '22px' } }, help))));
     const hide = h('input', { type: 'checkbox' });
-    const md = modal([UI.icon('exam'), t('cloud.newExam') + ' – ' + x.title], h('div', h('p.small', t('cloud.newExamHelp')), radios,
+    // a trace on the students' page has its solution public: the unlocks of the test would protect nothing
+    const open = x.origin === 'published' || x.published !== false;
+    const md = modal([UI.icon('exam'), t('cloud.newExam') + ' – ' + x.title], h('div',
+      open ? h('div.warnbox', { style: { marginBottom: '8px' } }, '⚠ ', x.origin === 'published' || x.overrides ? t('cloud.examPublicSite') : t('cloud.examPublicCloud')) : null,
+      h('p.small', t('cloud.newExamHelp')), radios,
       h('label.row', { style: { marginTop: '8px' } }, hide, t('admin.examHideSlides'))), {
       narrow: true,
       actions: [h('button.btn.primary', { onclick: async (e) => {

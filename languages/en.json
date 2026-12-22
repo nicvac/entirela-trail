@@ -747,6 +747,11 @@
   "cloud.unlockedTitle": "The teacher unlocked this step",
   "cloud.unlocks": "Unlocks",
   "cloud.workUpdated": "Loaded the newest version of the work, saved online.",
-  "exam.bannerCloud": "Class test: solution and AI review are unlocked on request to the teacher (sign-in needed). Without signing in, at the end export the work and hand it in as a file."
+  "exam.bannerCloud": "Class test: solution and AI review are unlocked on request to the teacher (sign-in needed). Without signing in, at the end export the work and hand it in as a file.",
+  "cloud.examPublicSite": "This trace is published with the site together with its solution: students can already read it. Fine for a trial; for a real test use a new, hidden trace.",
+  "cloud.examPublicCloud": "This trace is on the students' page with its solution. For a real test, press «Hide» first.",
+  "cloud.anonWorks": "This browser has work started without signing in: {list}. Is it yours? If you take it, the newest copy of each trace is kept.",
+  "cloud.anonMine": "Yes, it is mine",
+  "cloud.anonNotMine": "No, leave it"
  }
 }
