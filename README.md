@@ -48,7 +48,8 @@ It also works by opening `index.html` directly from disk or from any web server.
 - Traces have a language: students see the traces in their language, otherwise the English ones.
 
 ## Teacher area (Google sign-in)
-- Open to the teachers only: the owner of the project (`ownerEmail` in `config.js`) and the accounts a teacher enables in **Teachers** (anyone who has signed in at least once).
+- Roles: who signs in is a **student**; the owner of the project (`ownerEmail` in `config.js` and `isOwner()` in `firestore.rules`) is the **administrator**; the **teachers** are the accounts promoted by the administrator or by another teacher.
+- **Users** (`#/admin/users`): every account that has signed in, with search and filters by class and role. Teachers can promote, only the administrator can turn a teacher back into a student.
 - **New trace**: title, language, text, required operations → **author mode**: do the steps yourself with the same tools; what you do becomes the solution. Each step has an explanation that students see with the solution. Traces created or changed here are saved on the cloud; the published ones are shown to everyone with their solution. **Download traces.js** still makes the static file of the site.
 - **Test** on a trace creates a **class test** and its link `#/x/<code>`:
   - *open*: whoever has the link sees the trace, signing in is optional; *with sign-in*: the trace is shown only after signing in;

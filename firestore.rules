@@ -5,7 +5,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function me() { return request.auth.uid; }
-    // the owner of the project is always a teacher; the other teachers are added by a teacher
+    function myEmail() { return request.auth.token.email.lower(); }
+    // the owner of the project is the administrator (always a teacher too); the other teachers are added by a teacher
     function isOwner() {
       return signedIn() && request.auth.token.email == 'nicola.vacca@gmail.com' && request.auth.token.email_verified == true;
     }
@@ -31,7 +32,9 @@ service cloud.firestore {
     // who signed in: name, surname, class (written by himself); the teachers read them to add other teachers
     match /users/{uid} {
       allow read: if signedIn() && (me() == uid || isTeacher());
-      allow write: if signedIn() && me() == uid;
+      // the email is the one of the account: nobody can pass for someone else to be made a teacher
+      allow create, update: if signedIn() && me() == uid && request.resource.data.get('email', '') == myEmail();
+      allow delete: if isOwner();
       // the work on the traces open to everyone, saved online
       match /works/{traceId} {
         allow read, write: if signedIn() && me() == uid;
@@ -39,7 +42,9 @@ service cloud.firestore {
     }
     match /teachers/{uid} {
       allow read: if signedIn() && (me() == uid || isTeacher());
-      allow write: if isTeacher();
+      // a teacher can add others (signing it with his email); only the administrator can change or remove them
+      allow create: if isOwner() || (isTeacher() && request.resource.data.get('addedBy', '') == myEmail());
+      allow update, delete: if isOwner();
     }
     // traces written in the teacher area: the published ones (with their solution) are open to everyone
     match /traces/{id} {
@@ -59,8 +64,9 @@ service cloud.firestore {
       // the students signed in and their work; the class cannot be changed afterwards (unlocks by class)
       match /students/{uid} {
         allow read: if signedIn() && (me() == uid || isTeacher());
-        allow create: if signedIn() && me() == uid;
-        allow update: if isTeacher() || (signedIn() && me() == uid && request.resource.data.get('clsKey', '') == resource.data.get('clsKey', ''));
+        allow create: if signedIn() && me() == uid && request.resource.data.get('email', '') == myEmail();
+        allow update: if isTeacher() || (signedIn() && me() == uid && request.resource.data.get('clsKey', '') == resource.data.get('clsKey', '')
+          && request.resource.data.get('email', '') == myEmail());
         allow delete: if isTeacher();
       }
       // requests to unlock a step: written by the student, answered by the teacher

@@ -12,7 +12,7 @@
   const OWNER = (CONF.ownerEmail || '').toLowerCase();
   const FAKE_KEY = 'entirelatrail:fakecloud';
   const listeners = new Set();
-  const Cloud = { available: false, user: null, profile: null, isTeacher: false, traces: [], ready: null };
+  const Cloud = { available: false, user: null, profile: null, isTeacher: false, isAdmin: false, traces: [], ready: null };
   let db = null;
 
   const loadScript = (src) => new Promise((res, rej) => {
@@ -83,16 +83,17 @@
   // the user signed in: profile and teacher role (each read waits a few seconds at most)
   const soon = (p, ms = 5000) => Promise.race([p, new Promise((r, j) => setTimeout(() => j(new Error('timeout')), ms))]);
   async function setUser(u) {
-    Cloud.user = u; Cloud.profile = null; Cloud.isTeacher = false;
+    Cloud.user = u; Cloud.profile = null; Cloud.isTeacher = Cloud.isAdmin = false;
     Store.setUid(u ? u.uid : null);
     if (u) {
-      const owner = !!OWNER && u.email === OWNER;
+      const owner = Cloud.isAdmin = !!OWNER && u.email === OWNER;
       try { Cloud.profile = await soon(db.get('users/' + u.uid)); } catch (e) { /* not readable yet */ }
       try { Cloud.isTeacher = owner || !!(await soon(db.get('teachers/' + u.uid))); } catch (e) { Cloud.isTeacher = owner; }
       // the owner of the project is a teacher from the first sign-in
       if (owner) db.set('teachers/' + u.uid, { email: u.email, name: u.name, at: Date.now() }).catch(() => {});
-      if (Cloud.profile) {
-        db.set('users/' + u.uid, { email: u.email, lastSeen: Date.now() }).catch(() => {});
+      // every account that signs in is registered, even without name and class yet: it can be found in the users page
+      db.set('users/' + u.uid, { email: u.email, displayName: u.name, lastSeen: Date.now() }).catch((e) => console.warn('user', e.message));
+      if (Cloud.profile && Cloud.profile.name) {
         Store.setStudent({ name: `${Cloud.profile.name || ''} ${Cloud.profile.surname || ''}`.trim(), className: Cloud.profile.cls || '' });
       }
     }
@@ -211,7 +212,7 @@
   // another class could be taken by changing it)
   const joined = {};
   Cloud.joinExam = (tk) => {
-    if (!uid() || !Cloud.profile) return Promise.resolve(null);
+    if (!uid() || Cloud.needsProfile()) return Promise.resolve(null);
     const k = uid() + '/' + tk;
     return joined[k] || (joined[k] = (async () => {
       const p = Cloud.profile, path = `exams/${tk}/students/${uid()}`;
@@ -267,10 +268,23 @@
   Cloud.denyRequest = (tk, rid) => db.del(`exams/${tk}/requests/${rid}`);
   Cloud.getSolution = async (tk, step) => { const d = await db.get(`exams/${tk}/sol/${step}`); return d && d.json ? parse(d.json) : null; };
 
-  /* ---------- teachers ---------- */
-  Cloud.listUsers = async () => (await db.list('users')).map((d) => Object.assign({ uid: d.id }, d.data));
-  Cloud.listTeachers = async () => (await db.list('teachers')).map((d) => Object.assign({ uid: d.id }, d.data));
+  /* ---------- users and roles: student, teacher, administrator (the owner of the project) ---------- */
+  Cloud.watchUsers = (cb) => {
+    let users = null, teachers = null;
+    const merge = () => {
+      if (!users || !teachers) return;
+      const all = new Map(users.map((d) => [d.id, Object.assign({}, d.data, { uid: d.id, role: 'student' })]));
+      teachers.forEach((d) => {
+        const u = all.get(d.id) || { uid: d.id, email: d.data.email, displayName: d.data.name };
+        all.set(d.id, Object.assign(u, { role: Cloud.isOwnerEmail(u.email) ? 'admin' : 'teacher', addedBy: d.data.addedBy }));
+      });
+      cb([...all.values()]);
+    };
+    const offs = [db.watchCol('users', (l) => { users = l; merge(); }), db.watchCol('teachers', (l) => { teachers = l; merge(); })];
+    return () => offs.forEach((f) => f && f());
+  };
   Cloud.addTeacher = (u) => db.set('teachers/' + u.uid, { email: u.email || '', name: `${u.name || ''} ${u.surname || ''}`.trim() || u.displayName || '', addedBy: Cloud.user.email, at: Date.now() }, false);
+  // only the administrator (see firestore.rules)
   Cloud.removeTeacher = (id) => db.del('teachers/' + id);
   Cloud.isOwnerEmail = (e) => !!OWNER && (e || '').toLowerCase() === OWNER;
 

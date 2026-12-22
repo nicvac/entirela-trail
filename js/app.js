@@ -78,7 +78,7 @@
     if (!Cloud.user) return h('button.btn.small.acct', { onclick: () => signIn(), title: t('cloud.signInTitle') }, UI.icon('user'), t('cloud.signIn'));
     const p = Cloud.profile || {};
     const who = p.name ? `${p.name} ${p.surname || ''}`.trim() + (p.cls ? ' · ' + p.cls : '') : Cloud.user.email;
-    return h('button.btn.small.acct.on', { onclick: accountMenu, title: Cloud.user.email }, UI.icon('user'), h('span.lbl', who), Cloud.isTeacher ? h('span.badge-s.teacher', t('cloud.teacher')) : null);
+    return h('button.btn.small.acct.on', { onclick: accountMenu, title: Cloud.user.email }, UI.icon('user'), h('span.lbl', who), Cloud.isTeacher ? h('span.badge-s.teacher', Cloud.isAdmin ? t('users.admin') : t('cloud.teacher')) : null);
   }
   async function signIn(after) {
     flushSave(); // what was being written belongs to who was here before
@@ -117,7 +117,7 @@
   }
   function accountMenu() {
     const md = modal([UI.icon('user'), t('cloud.account')], h('div',
-      h('p', h('b', Cloud.user.email), Cloud.isTeacher ? h('span.badge-s.teacher', { style: { marginLeft: '6px' } }, t('cloud.teacher')) : null),
+      h('p', h('b', Cloud.user.email), Cloud.isTeacher ? h('span.badge-s.teacher', { style: { marginLeft: '6px' } }, Cloud.isAdmin ? t('users.admin') : t('cloud.teacher')) : null),
       h('p.small.muted', t('cloud.accountHelp'))),
     { narrow: true, actions: [
       h('button.btn', { onclick: () => { md.close(); profileDialog(); } }, t('cloud.editProfile')),
@@ -157,7 +157,7 @@
     if (r[0] === 't' && r[1]) return stepPage('student', r[1], r[2] || 'INTRO');
     if (r[0] === 'a' && r[1]) { if (!Store.isAdmin()) return go('admin'); return stepPage('author', r[1], r[2] || 'C1'); }
     if (r[0] === 'r') { if (!App.review) return go('admin'); return stepPage('review', App.review.traceId, r[1] || 'INTRO'); }
-    if (r[0] === 'admin') return r[1] === 'x' && r[2] ? examPanel(r[2]) : adminPage();
+    if (r[0] === 'admin') return r[1] === 'x' && r[2] ? examPanel(r[2]) : r[1] === 'users' ? usersPage() : adminPage();
     if (r[0] === 'go' && r[1]) return openFamily(decodeURIComponent(r[1]));
     homePage();
   }
@@ -574,7 +574,8 @@
         h('button.btn', { onclick: importTrace }, UI.icon('upload'), t('admin.importTrace'))),
         h('p.small.muted', t('cloud.tracesHelp')),
         h('table.grid', h('thead', h('tr', h('th', t('admin.colTrace')), h('th', t('admin.colLanguage')), h('th', t('admin.colOrigin')), h('th', t('admin.colSolution')), h('th', t('admin.colActions')))), tb)),
-      teachersCard(),
+      h('div.card', h('h3', t('users.title')), h('p.small', Cloud.isAdmin ? t('users.helpAdmin') : t('users.helpTeacher')),
+        h('button.btn.primary', { onclick: () => go('admin/users') }, UI.icon('user'), t('users.open'))),
       h('div.card', h('h3', t('admin.publishTitle')), h('p', { html: t('admin.publishHelp') }),
         h('button.btn.blue', { onclick: () => download('traces.js', Store.exportLibraryJS(), 'text/javascript') }, UI.icon('download'), t('admin.downloadTraces'))),
       h('div.card', h('h3', t('admin.reviewTitle')), h('p', t('admin.reviewHelp')),
@@ -607,25 +608,50 @@
     });
     setTimeout(() => inp.select(), 50);
   }
-  // the teachers: a teacher can make teacher anyone who has already signed in once
-  function teachersCard() {
-    const box = h('div', h('p.small.muted', t('cloud.loading')));
-    const draw = async () => {
-      let users = [], teachers = [];
-      try { [users, teachers] = await Promise.all([Cloud.listUsers(), Cloud.listTeachers()]); } catch (e) { box.textContent = e.message; return; }
-      const tIds = new Set(teachers.map((x) => x.uid));
-      const sel = h('select', h('option', { value: '' }, t('cloud.pickUser')), users.filter((u) => !tIds.has(u.uid)).sort((a, b) => (a.surname || '').localeCompare(b.surname || '')).map((u) => h('option', { value: u.uid }, `${u.surname || ''} ${u.name || ''} · ${u.email || ''}${u.cls ? ' · ' + u.cls : ''}`)));
-      box.innerHTML = '';
-      box.append(h('table.grid', h('tbody', teachers.map((x) => h('tr', h('td', x.name || ''), h('td.small', x.email || ''),
-        h('td', Cloud.isOwnerEmail(x.email) ? h('span.small.muted', t('cloud.owner')) : x.uid === Cloud.user.uid ? h('span.small.muted', t('cloud.you')) :
-          h('button.btn.small.danger', { onclick: () => UI.confirm(t('cloud.removeTeacherQ', { email: x.email }), async () => { await Cloud.removeTeacher(x.uid); draw(); }) }, t('admin.delete'))))))),
-        h('div.row', { style: { marginTop: '8px' } }, sel, h('button.btn.small.primary', { onclick: async () => {
-          const u = users.find((y) => y.uid === sel.value); if (!u) return;
-          UI.confirm(t('cloud.addTeacherQ', { email: u.email }), async () => { await Cloud.addTeacher(u); toast(t('cloud.teacherAdded')); draw(); });
-        } }, t('cloud.addTeacher'))));
+  /* ---------------------------- users and roles ---------------------------- */
+  // who signs in is a student; a teacher can make others teachers; only the administrator can take the role away
+  function usersPage() {
+    root.appendChild(topbar([h('button.btn.small', { onclick: () => go('admin') }, '← ' + t('home.teacherArea'))], t('users.title')));
+    const page = h('div.admin');
+    root.appendChild(page);
+    if (!teacherGate(page)) return;
+    let users = null;
+    const f = { q: '', cls: '', role: '' };
+    const roleName = { student: t('users.student'), teacher: t('cloud.teacher'), admin: t('users.admin') };
+    const nameOf = (u) => (u.name || u.surname ? `${u.surname || ''} ${u.name || ''}`.trim() : u.displayName || '');
+    const count = h('span.small.muted'), body = h('tbody');
+    const clsSel = h('select', { 'aria-label': t('cloud.class'), onchange: (e) => { f.cls = e.target.value; draw(); } });
+    const roleSel = h('select', { 'aria-label': t('users.role'), onchange: (e) => { f.role = e.target.value; draw(); } }, h('option', { value: '' }, t('users.allRoles')), Object.keys(roleName).map((r) => h('option', { value: r }, roleName[r])));
+    const act = async (p, done) => { try { await p; toast(done); } catch (e) { UI.alert(t('cloud.saveError', { message: e.message })); } };
+    const action = (u) => {
+      if (u.role === 'student') return h('button.btn.small.primary', { onclick: () => UI.confirm(t('cloud.addTeacherQ', { email: u.email }), () => act(Cloud.addTeacher(u), t('cloud.teacherAdded'))) }, t('cloud.addTeacher'));
+      if (u.role === 'teacher' && Cloud.isAdmin) return h('button.btn.small.danger', { onclick: () => UI.confirm(t('users.demoteQ', { email: u.email }), () => act(Cloud.removeTeacher(u.uid), t('users.demoted'))) }, t('users.demote'));
+      return null;
     };
-    draw();
-    return h('div.card', h('h3', t('cloud.teachersTitle')), h('p.small', t('cloud.teachersHelp')), box);
+    function draw() {
+      if (!users) return;
+      const classes = [...new Map(users.filter((u) => u.clsKey).map((u) => [u.clsKey, u.cls])).entries()].sort();
+      clsSel.innerHTML = '';
+      clsSel.append(h('option', { value: '' }, t('users.allClasses')), ...classes.map(([k, l]) => h('option', { value: k, selected: k === f.cls }, l)));
+      const q = f.q.trim().toLowerCase();
+      const order = { admin: 0, teacher: 1, student: 2 };
+      const list = users.filter((u) => (!f.cls || u.clsKey === f.cls) && (!f.role || u.role === f.role) && (!q || `${nameOf(u)} ${u.email || ''}`.toLowerCase().includes(q)))
+        .sort((a, b) => order[a.role] - order[b.role] || (a.cls || '').localeCompare(b.cls || '') || nameOf(a).localeCompare(nameOf(b)));
+      count.textContent = t('users.count', { n: list.length, total: users.length });
+      body.innerHTML = '';
+      list.forEach((u) => body.append(h('tr', { 'data-uid': u.uid },
+        h('td', h('b', nameOf(u) || '—'), u.uid === Cloud.user.uid ? h('span.small.muted', ` (${t('cloud.you')})`) : null),
+        h('td.small', u.email || ''), h('td.small', u.cls || '—'),
+        h('td', h('span.badge-s' + (u.role === 'student' ? '' : '.teacher'), { style: { marginLeft: 0 } }, roleName[u.role]), u.role === 'teacher' && u.addedBy ? h('div.small.muted', t('users.addedBy', { email: u.addedBy })) : null),
+        h('td.small.muted', u.lastSeen ? new Date(u.lastSeen).toLocaleString(I18n.lang) : ''),
+        h('td', action(u)))));
+      if (!list.length) body.append(h('tr', h('td', { colspan: 6 }, h('span.small.muted', t('users.none')))));
+    }
+    page.append(h('div.card', h('h3', t('users.title')), h('p.small', Cloud.isAdmin ? t('users.helpAdmin') : t('users.helpTeacher')),
+      h('div.row', { style: { gap: '8px', flexWrap: 'wrap', margin: '8px 0' } },
+        h('input', { type: 'search', placeholder: t('users.search'), style: { minWidth: '240px' }, oninput: (e) => { f.q = e.target.value; draw(); } }), clsSel, roleSel, h('span.spacer'), count),
+      h('div.scroll', h('table.grid', h('thead', h('tr', h('th', t('cloud.name')), h('th', 'Email'), h('th', t('cloud.class')), h('th', t('users.role')), h('th', t('users.lastSeen')), h('th', t('admin.colActions')))), body))));
+    pageOffs.push(Cloud.watchUsers((l) => { users = l; draw(); }));
   }
 
   /* ---------------------------- one class test: students, requests, unlocks ---------------------------- */
