@@ -44,7 +44,14 @@
     const [r0, r1] = range || [0, text.length];
     const hs = work.highlights.filter((x) => x.end > r0 && x.start < r1).sort((a, b) => a.start - b.start);
     let pos = r0;
-    const seg = (s, e) => { if (e > s) box.appendChild(h('span', { 'data-start': s }, text.slice(s, e))); };
+    const head = ERM.opsHead(text);
+    const seg = (s, e) => {
+      if (e <= s) return;
+      // the title of the operations stands out from the text
+      const cut = head && [head[0], head[1]].find((x) => x > s && x < e);
+      if (cut) { seg(s, cut); seg(cut, e); return; }
+      box.appendChild(h('span' + (head && s >= head[0] && e <= head[1] ? '.opshead' : ''), { 'data-start': s }, text.slice(s, e)));
+    };
     hs.forEach((hl) => {
       const s = Math.max(hl.start, r0), e = Math.min(hl.end, r1);
       if (s < pos) return;
@@ -230,7 +237,8 @@
     const box = h('div.htext.attrtext');
     const termAt = new Array(text.length).fill(null), markAt = new Array(text.length).fill(null);
     // spans also break at the start of each sentence, so a whole sentence can be shown (step 3, links)
-    const cut = new Set(ERM.sentences(text).map((s) => s.start));
+    const cut = new Set(ERM.sentences(text).map((s) => s.start)), head = ERM.opsHead(text);
+    if (head) head.forEach((x) => cut.add(x));
     w.highlights.forEach((x) => { for (let i = x.start; i < x.end; i++) termAt[i] = x; });
     w.attrMarks.forEach((x) => { for (let i = x.start; i < x.end; i++) markAt[i] = x; });
     let i = 0;
@@ -244,7 +252,7 @@
       } else if (tm) {
         const x = termById(w, tm.term);
         box.appendChild(h('span.tm', { 'data-start': i, class: 's-' + (x ? x.style : 'solid'), title: x ? x.name : '', style: { '--c': x ? x.color : 'var(--muted)' } }, text.slice(i, j)));
-      } else box.appendChild(h('span', { 'data-start': i }, text.slice(i, j)));
+      } else box.appendChild(h('span' + (head && i >= head[0] && j <= head[1] ? '.opshead' : ''), { 'data-start': i }, text.slice(i, j)));
       i = j;
     }
     if (!editable) return box;
@@ -668,7 +676,7 @@
         const nt = h('input', { placeholder: t('c1.addTermPh') });
         el.append(h('div.c1grid',
           h('div', h('div.tip', { style: { marginBottom: '8px' } }, t('c1.tip')),
-            highlightText(ctx.trace.text, w, { editable: !ctx.ro, onChange: changed })),
+            highlightText(ERM.fullText(ctx.trace), w, { editable: !ctx.ro, onChange: changed })),
           h('div.card', h('h3', t('c1.terms')), w.terms.length ? legend : h('p.muted', t('c1.noTerms')),
             h('div.row', { style: { marginTop: '10px' } }, nt,
               h('button.btn.small', { onclick: () => { const v = nt.value.trim(); if (v) { newTerm(w, v, null); changed(); } } }, '+')))));
@@ -677,7 +685,7 @@
         orderedTerms(w).filter((x) => !x.parent || !termById(w, x.parent)).forEach((x) => {
           const kids = w.terms.filter((y) => y.parent === x.id);
           // the words of the classifications go in the column of the special cases, not among the synonyms
-          const forms = [...new Set(w.highlights.filter((y) => y.term === x.id).map((y) => ctx.trace.text.slice(y.start, y.end).toLowerCase()))]
+          const forms = [...new Set(w.highlights.filter((y) => y.term === x.id).map((y) => ERM.fullText(ctx.trace).slice(y.start, y.end).toLowerCase()))]
             .filter((f) => !ERM.sameName(f, x.name) && !(x.synonyms || '').split(/[,;]/).some((s) => s.trim() && ERM.sameName(s, f)));
           tb.appendChild(h('tr',
             h('td.tname', { 'data-tn': x.id }, termLabel(x)),
@@ -685,7 +693,7 @@
             h('td', oneLine(h('textarea', { rows: 1, value: x.synonyms || '', placeholder: t('c1.synonymsPh'), oninput: (e) => { x.synonyms = e.target.value; ctx.save(); } })),
               forms.length && !ctx.ro ? h('div.suggest', { style: { marginTop: '4px' } }, forms.map((f) => h('span.chip', { title: t('c1.addSynonym'), onclick: () => { x.synonyms = (x.synonyms ? x.synonyms + ', ' : '') + f; changed(); } }, '+ ' + f))) : null),
             h('td', kids.length ? h('div.special', kids.map((k) => {
-              const kf = [...new Set(w.highlights.filter((y) => y.term === k.id).map((y) => ctx.trace.text.slice(y.start, y.end).toLowerCase()))].filter((f) => !ERM.sameName(f, k.name));
+              const kf = [...new Set(w.highlights.filter((y) => y.term === k.id).map((y) => ERM.fullText(ctx.trace).slice(y.start, y.end).toLowerCase()))].filter((f) => !ERM.sameName(f, k.name));
               return h('div', h('span', { 'data-tn': k.id }, termLabel(k)), kf.length ? h('span.small.muted', ' · ' + kf.join(', ')) : null);
             })) : h('span.small.muted', '—')),
             h('td', h('div.suggest', w.terms.filter((y) => y.id !== x.id && !y.parent).map((y) => {
@@ -982,7 +990,7 @@
       if (!ents.length) { el.appendChild(h('div.warnbox', t('c3.needEntities'))); return; }
       const redo = () => { ctx.save(); ctx.rerender(); };
       // the data are marked in the text with the colour of their entity (the same passages of step 5)
-      const textBox = attrText(ctx.trace.text, w, { editable: !ctx.ro, onChange: redo });
+      const textBox = attrText(ERM.fullText(ctx.trace), w, { editable: !ctx.ro, onChange: redo });
       el.appendChild(h('div.card.c3text', h('h3', t('c3.textTitle')), ctx.ro ? null : h('div.tip', t('c3.textTip')), textBox));
       const grid = h('div.sgrid', { style: { marginTop: '12px' } });
       ents.forEach((x) => {
@@ -1016,7 +1024,7 @@
         // data
         const data = dataOf(w, x);
         const dataBox = h('div.c3data', data.length ? data.map(({ a, o }) => {
-          const forms = markForms(w, ctx.trace.text, a);
+          const forms = markForms(w, ERM.fullText(ctx.trace), a);
           return h('span.dchip', { 'data-f': 'a:' + a.id, style: { '--c': o.color }, class: 's-' + o.style, title: forms.length ? t('c5.inText', { forms: forms.join(', ') }) : t('c3.addedHere') },
             h('span.dn', a.name), o !== x ? h('span.kind', o.name) : null,
             ctx.ro ? null : h('button', { type: 'button', title: t('ui.delete'), 'aria-label': t('ui.delete'), onclick: () => { deleteAttrTerm(w, a.id); redo(); } }, '×'));
@@ -1037,7 +1045,7 @@
           h('label', t('c3.data')), dataBox, addData,
           linksLabel, relBox, addLinkBtn));
       });
-      const sent = ERM.sentences(ctx.trace.text);
+      const sent = ERM.traceSentences(ctx.trace);
       const done = sent.filter((x, i) => w.coverage[i]).length;
       // secondary terms (data) that belong to no entity: probably data of a relationship, decided in step 6
       const loose = unallocated(w);
@@ -1052,7 +1060,7 @@
       }
       const looseCard = h('div.card.c3loose', h('h3', t('c3.looseTitle', { n: loose.length })), h('div.small.muted', t('c3.looseTip')),
         h('div.c3data', { style: { marginTop: '6px' } }, loose.length ? loose.map((a) => {
-          const forms = markForms(w, ctx.trace.text, a);
+          const forms = markForms(w, ERM.fullText(ctx.trace), a);
           return h('span.dchip', { 'data-f': 'a:' + a.id, style: { '--c': pend.color }, class: 's-' + pend.style, title: forms.length ? t('c5.inText', { forms: forms.join(', ') }) : t('c3.addedHere') },
             h('span.dn', a.name),
             ctx.ro || !entOpts.length ? null : h('select.loosesel', { title: t('c3.looseMove'), onchange: (e) => { if (e.target.value) { a.owner = e.target.value; redo(); } } },
@@ -1063,7 +1071,7 @@
       sent.forEach((s, i) => {
         list.appendChild(h('div.sentence' + (w.coverage[i] ? '.ok' : ''),
           h('input', { type: 'checkbox', checked: !!w.coverage[i], style: { marginTop: '7px', width: '18px', height: '18px' }, onchange: (e) => { w.coverage[i] = e.target.checked; ctx.save(); ctx.rerender(); } }),
-          highlightText(ctx.trace.text, w, { range: [s.start, s.end], compact: true })));
+          highlightText(ERM.fullText(ctx.trace), w, { range: [s.start, s.end], compact: true })));
       });
       list.querySelectorAll('.htext').forEach((x) => { x.style.border = '0'; x.style.padding = '0'; x.style.background = 'transparent'; });
       el.append(grid, looseCard, h('div.card', { style: { marginTop: '16px' } },
@@ -1088,7 +1096,7 @@
         // a link: the sentences that name both entities (or their classifications); otherwise the other entity
         const A = termRanges(fam(p)), B = q ? termRanges(fam(q)) : [];
         const inS = (rs, s) => rs.some(([a, b]) => a < s.end && b > s.start);
-        const both = ERM.sentences(ctx.trace.text).filter((s) => inS(A, s) && inS(B, s)).map((s) => [s.start, s.end]);
+        const both = ERM.traceSentences(ctx.trace).filter((s) => inS(A, s) && inS(B, s)).map((s) => [s.start, s.end]);
         return both.length ? [both, true] : [B, false];
       };
       let focusEl = null;
@@ -1341,7 +1349,7 @@
       ui[k5] = ui[k5] || { open: true };
       const det = h('details.card.c5text', { open: ui[k5].open, ontoggle: () => { ui[k5].open = det.open; } }, h('summary', h('h3', t('c5.textTitle'))),
         h('div.small.muted', { style: { margin: '4px 0 8px' } }, t('c5.fromStep3')),
-        attrText(ctx.trace.text, w, { editable: false }),
+        attrText(ERM.fullText(ctx.trace), w, { editable: false }),
         h('div.legendbar', h('span', h('span.am', { style: { '--c': 'var(--accent)' } }, t('c5.legendAttr'))), h('span', h('span.tm', { style: { '--c': 'var(--muted)' } }, t('c5.legendTerm')))));
       el.appendChild(det);
       // the entity and its attributes: between 5.1 and 5.2, over the whole width
@@ -1481,7 +1489,7 @@
       el.appendChild(h('div.card.c6text', h('h3', t('c6.textTitle')), ctx.ro ? null : h('div.tip.tips', { style: { marginBottom: '8px' } },
         // the TIPs of the slides (6 – relationships), then how this step works
         h('b', 'TIP'), h('ul', [t('c6.tip1'), t('c6.tip2'), t('c6.tip3'), t('c6.tip4')].map((x) => h('li', x))),
-        h('div.small', t('c6.textTip'))), attrText(ctx.trace.text, w, { editable: false }),
+        h('div.small', t('c6.textTip'))), attrText(ERM.fullText(ctx.trace), w, { editable: false }),
         h('div.legendbar', h('span', h('span.tm', { style: { '--c': 'var(--muted)' } }, t('c5.legendTerm'))), h('span', h('span.am', { style: { '--c': 'var(--accent)' } }, t('c5.legendAttr'))))));
       // 6.2 the links of the structured text (the same rows of step 3): each one is a relationship of the schema
       const lents = ERM.entityTerms(w).filter((x) => !x.parent || !termById(w, x.parent));
@@ -1504,7 +1512,7 @@
           h('b', left ? t('c6.pendingTitle', { n: left }) : t('c6.pendingDone')), ' ', h('span', t('c6.pendingTip')),
           h('ul', list.map((a) => {
             const rs = relsHolding(m, a);
-            const forms = markForms(w, ctx.trace.text, a);
+            const forms = markForms(w, ERM.fullText(ctx.trace), a);
             return h('li', h('b', a.name), forms.length ? h('span.muted', ` («${forms.join('», «')}»)`) : null, ' ',
               // the current choice is the menu with the green border, showing its value: no label beside it
               !ctx.ro && (ents.length || m.relationships.length) ? [' ', h('select.loosesel' + (ents.some((x) => x.id === a.owner) ? '.chosen' : ''), { title: t('c6.pendingMove'), onchange: (e) => {
@@ -1632,12 +1640,12 @@
       h('button.btn.small.keep', { onclick: () => all(true) }, t('c7.openAll')), h('button.btn.small.keep', { onclick: () => all(false) }, t('c7.closeAll'))), list);
     el.appendChild(h('div.phaseend', UI.icon('check'), h('div', h('b', doneTitle), h('div.small', doneText))));
     // the comparison with the solution: once the last step of the phase is completed (the teacher always)
-    if (ctx.canSolve && ctx.showSolution && !ctx.uiPrefix && solModel) {
+    if (ctx.solOn && ctx.solOn(key) && !ctx.uiPrefix) {
       const ok = ctx.review || unlocked;
       const out = h('div');
       el.appendChild(h('div.card.cmpcard', h('div.row', { style: { gap: '10px', alignItems: 'center', flexWrap: 'wrap' } },
         h('h3', { style: { margin: 0, flex: 1 } }, t('c7.cmpTitle')),
-        h('button.btn.green.keep', { disabled: !ok, title: ok ? '' : (key === 'C7' ? t('c7.cmpNeedDone') : t('l7.cmpNeedDone')), onclick: () => { out.innerHTML = ''; out.appendChild(compareSchema(m, solModel())); ctx.showSolution(); } }, UI.icon('bulb'), t('c7.cmpButton'))),
+        h('button.btn.green.keep', { disabled: !ok, title: ok ? '' : (key === 'C7' ? t('c7.cmpNeedDone') : t('l7.cmpNeedDone')), onclick: async () => { const sol = await ctx.getSolution(key); if (!sol || !out.isConnected) return; out.innerHTML = ''; out.appendChild(compareSchema(m, solModel(ERM.clone(sol)))); ctx.showSolution(sol); } }, UI.icon('bulb'), t('c7.cmpButton'))),
         h('p.small.muted', ok ? t('c7.cmpHelp') : (key === 'C7' ? t('c7.cmpNeedDone') : t('l7.cmpNeedDone'))), out));
     }
   }
@@ -1647,7 +1655,7 @@
     render(el, ctx) {
       const w = attrData(ctx.work), m = w.conceptual;
       if (!ctx.ro) { syncSchema(w); syncAttrs(w); syncLinkRels(w); ctx.save(); }
-      schemaReview(el, ctx, w, m, { key: 'C7', doneTitle: t('c7.doneTitle'), doneText: t('c7.doneText'), solModel: () => ctx.trace.solution.conceptual, unlocked: ctx.work.done.C6 });
+      schemaReview(el, ctx, w, m, { key: 'C7', doneTitle: t('c7.doneTitle'), doneText: t('c7.doneText'), solModel: (sol) => sol.conceptual, unlocked: ctx.work.done.C6 });
     }
   });
 
@@ -2028,8 +2036,7 @@
       const w = ctx.work;
       if (!w.conceptual.entities.length) { el.appendChild(h('div.warnbox', t('l.needConceptual'))); return; }
       const m = ERM.logicalModel(w, 'L6');
-      const sol = ctx.trace.solution;
-      schemaReview(el, ctx, w, m, { key: 'L7', doneTitle: t('l7.doneTitle'), doneText: t('l7.doneText'), solModel: sol ? () => ERM.logicalModel(ERM.clone(sol), 'L6') : null, unlocked: w.done.L6 });
+      schemaReview(el, ctx, w, m, { key: 'L7', doneTitle: t('l7.doneTitle'), doneText: t('l7.doneText'), solModel: (sol) => ERM.logicalModel(sol, 'L6'), unlocked: w.done.L6 });
     }
   });
 
@@ -2040,11 +2047,14 @@
       const w = ctx.work;
       const list = STEPS.filter((s) => s.group).map((s) => h('li', { style: { color: w.done[s.id] ? 'var(--ok)' : 'var(--muted)' } }, UI.icon(w.done[s.id] ? 'check' : 'circle'), ' ', h('span', { style: { color: 'var(--ink)' } }, `${s.num} – ${s.title}`)));
       const actions = [h('button.btn.primary.keep', { onclick: () => ctx.exportWork() }, UI.icon('download'), t('end.export')), h('button.btn.keep', { onclick: () => ctx.print() }, UI.icon('print'), t('end.print'))];
-      if (ctx.canSolve) actions.push(h('button.btn.green.keep', { onclick: () => ctx.fullSolution() }, UI.icon('bulb'), t('end.fullSolution')));
-      if (ctx.canReview) actions.push(h('button.btn.blue.keep', { onclick: () => ctx.aiReview(null) }, UI.icon('ai'), t('end.aiReview')));
+      // the full solution when the teacher switched it on for every step, once they are all completed
+      const work = STEPS.filter((s) => s.group && !s.info), allDone = ctx.review || work.every((s) => w.done[s.id]);
+      const ai = !!ctx.aiOn && work.some((s) => ctx.aiOn(s.id));
+      if (ctx.solOn && work.every((s) => ctx.solOn(s.id))) actions.push(h('button.btn.green.keep', { disabled: !allDone, title: allDone ? '' : t('end.fullNeedDone'), onclick: () => ctx.fullSolution() }, UI.icon('bulb'), t('end.fullSolution')));
+      if (ai) actions.push(h('button.btn.blue.keep', { onclick: () => ctx.aiReview(null) }, UI.icon('ai'), t('end.aiReview')));
       el.append(h('div.card', h('h3', t('end.status')), h('ul', { style: { listStyle: 'none', paddingLeft: 0, lineHeight: 1.9 } }, list),
         h('div.row', { style: { marginTop: '10px' } }, actions),
-        ctx.canReview ? h('p.small.muted', { style: { marginTop: '10px' } }, t('end.aiHelp')) : null));
+        ai ? h('p.small.muted', { style: { marginTop: '10px' } }, t('end.aiHelp')) : null));
     }
   });
 

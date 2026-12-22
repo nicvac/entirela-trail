@@ -28,8 +28,9 @@
       signOut: async () => { localStorage.removeItem('ertfake:user'); if (authCb) await authCb(null); },
       get: async (path) => {
         const d = read()[path] || null;
-        // as the security rules: a test with sign-in cannot be read without signing in
-        if (d && /^exams\/[^/]+$/.test(path) && d.mode === 'login' && !user()) throw new Error('permission-denied');
+        // as the security rules: a student reads the solution of a step only while it is on
+        const m = path.match(/^exams\/([^/]+)\/sol\/(.+)$/), all = read(), e = m && all['exams/' + m[1]], u = user();
+        if (m && !(u && (u.email === (window.ERT_CONFIG || {}).ownerEmail || all['teachers/' + u.uid])) && !((e.sol || {})[m[2]] || (e.ai || {})[m[2]])) throw new Error('permission-denied');
         return clone(d);
       },
       set: async (path, d, m = true) => { const all = read(); all[path] = m && all[path] ? merge(all[path], clone(d)) : clone(d); write(all); ping(); },

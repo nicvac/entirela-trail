@@ -126,7 +126,7 @@ Teachers can be internal employees of the school or external collaborators.`,
       W.terms.push({ id: 't_' + k, name, color, style, parent: parent ? 't_' + parent : null, description, synonyms, links: links[k].map((x) => 't_' + x), kind });
       words[k] = ws;
     });
-    const TEXT = L.text;
+    const TEXT = ERM.fullText({ text: L.text, operations: L.operations, lang });
     const taken = new Array(TEXT.length).fill(false);
     const all = [];
     Object.entries(words).forEach(([k, ws]) => ws.forEach((w) => all.push(typeof w === 'string' ? { w, k } : Object.assign({ k }, w))));
@@ -146,7 +146,7 @@ Teachers can be internal employees of the school or external collaborators.`,
     });
     W.highlights.sort((a, b) => a.start - b.start);
     Object.entries(L.structured).forEach(([k, [classifications, data, lk]]) => { W.structured['t_' + k] = { classifications, data, links: lk }; });
-    ERM.sentences(TEXT).forEach((s, i) => { W.coverage[i] = true; });
+    ERM.traceSentences({ text: L.text, operations: L.operations, lang }).forEach((s, i) => { W.coverage[i] = true; });
 
     // conceptual schema of the slides (attributes and domains as written there)
     const m = W.conceptual;
@@ -233,6 +233,6 @@ Teachers can be internal employees of the school or external collaborators.`,
       [n.Student, n.Edition, n.Course, n.Teacher, n.Phone].forEach((x) => { d[byName(mm, x).id] = { key: '1' }; });
     }
     W.notes = L.notes;
-    return { id: L.id, family: 'summer-courses', order: 0, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-17', solution: W };
+    return { id: L.id, family: 'summer-courses', order: 0, lang, title: L.title, source: L.source, text: L.text, operations: L.operations, published: true, updated: '2026-12-17', solution: W };
   };
 };

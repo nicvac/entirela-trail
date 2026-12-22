@@ -68,7 +68,7 @@ Attraverso il numero di monete raccolte da uno studente in ciascun videogioco di
   notes: {
     C1: 'Cinque termini principali, ognuno con un colore: Utente, Classe virtuale, Videogioco (sinonimi gioco, educational game), Argomento, Moneta. Le classificazioni hanno lo stesso colore del termine e un simbolo diverso (sottolineatura ondulata): docenti e studenti (alunni) per Utente, premium per Videogioco; nel glossario finiscono tra i sinonimi. Feedback e classifica non sono termini principali: il feedback è un collegamento con dati propri tra studente e videogioco, la classifica si calcola.',
     C2: 'Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni (Docente, Studente; Premium). Moneta è un\'entità: ha dati propri (traguardo, data e ora) e lega studente, gioco e classe, che altrimenti sarebbero una relazione N-aria (da evitare). La classifica è un dato derivato: si ottiene contando le monete.',
-    C3: 'Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. Rileggendo la traccia (3.1) ogni frase deve trovare posto: per esempio «il codice può essere rigenerato» servirà al passo L5 per scartare codice_iscrizione come chiave.',
+    C3: 'Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. Rileggendo la traccia (3.1) ogni frase deve trovare posto: per esempio «il codice può essere rigenerato» servirà al passo L5 per scartare codice_iscrizione come chiave. Le operazioni richieste non aggiungono dati: si controlla che quelli che usano siano già nella traccia strutturata.',
     C4: 'Utente → Docente, Studente è TOTALE (triangolo pieno): ogni utente appartiene a una delle due categorie. Videogioco → Premium è PARZIALE (triangolo vuoto): ci sono giochi che non sono premium.',
     C5: 'Nel testo: la data di inserimento di un gioco in una classe, la data di iscrizione di uno studente a una classe, punteggio e commento del feedback non sono dati di un\'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di inclusione, iscrizione e feedback. «Recapiti telefonici» diventa l\'attributo telefono (1,N). L\'id di Moneta non è nella traccia: è un attributo artificiale. Nello schema: indirizzo è composto (via, civico, cap, citta); telefono (1,N) e immagine (0,3) sono multivalore; email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.',
     C6: 'Per le relazioni si usano sostantivi. Le monete collegano studente, gioco e classe: invece di una relazione ternaria si usa l\'entità Moneta con tre relazioni binarie in cui partecipa (1,1): raccolta, assegnazione, contesto. Propedeuticità è una relazione ricorsiva su Videogioco. Iscrizione, inclusione e feedback hanno attributi propri.',
@@ -134,7 +134,7 @@ From the number of coins collected by a student in each video game of a class, t
   notes: {
     C1: 'Five main terms, each with a colour: User, Virtual class, Video game (synonyms game, educational game), Topic, Coin. The classifications have the same colour as the term and a different symbol (wavy underline): teachers and students (pupils) for User, premium for Video game; in the glossary they go among the synonyms. Feedback and ranking are not main terms: feedback is a link with data of its own between student and video game, the ranking is computed.',
     C2: 'The entities are the main terms with a list of properties, plus their classifications (Teacher, Student; Premium). Coin is an entity: it has its own data (milestone, date and time) and links student, game and class, which would otherwise be an N-ary relationship (to be avoided). The ranking is derived data: it is obtained by counting the coins.',
-    C3: 'For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. Reading the trace again (3.1), every sentence must find a place: for example «the teacher can regenerate the code» will be used in step L5 to rule out enrolment_code as a key.',
+    C3: 'For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. Reading the trace again (3.1), every sentence must find a place: for example «the teacher can regenerate the code» will be used in step L5 to rule out enrolment_code as a key. The required operations add no data: check that the data they use are already in the structured text.',
     C4: 'User → Teacher, Student is TOTAL (filled triangle): every user belongs to one of the two categories. Video game → Premium is PARTIAL (empty triangle): some games are not premium.',
     C5: 'In the text: the date a game is added to a class, the date a student enrols in a class, score and comment of the feedback are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of inclusion, enrolment and feedback. «Phone numbers» becomes the attribute phone (1,N). The id of Coin is not in the trace: it is an artificial attribute. In the schema: address is composite (street, house_number, postcode, city); phone (1,N) and image (0,3) are multivalued; parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.',
     C6: 'Relationships are named with nouns. Coins link student, game and class: instead of a ternary relationship the Coin entity is used, with three binary relationships in which it takes part (1,1): collection, award, context. Prerequisite is a recursive relationship on Video game. Enrolment, inclusion and feedback have their own attributes.',
@@ -167,7 +167,7 @@ function build(lang) {
     words[k] = ws;
   });
   // underlines: every occurrence of the words of each term (longest first)
-  const TEXT = L.text;
+  const TEXT = ERM.fullText({ text: L.text, operations: L.operations, lang });
   const taken = new Array(TEXT.length).fill(false);
   const all = [];
   Object.entries(words).forEach(([k, ws]) => ws.forEach((w) => all.push({ w, k })));
@@ -185,7 +185,7 @@ function build(lang) {
   });
   W.highlights.sort((a, b) => a.start - b.start);
   Object.entries(L.structured).forEach(([k, [classifications, data, lk]]) => { W.structured['t_' + k] = { classifications, data, links: lk }; });
-  ERM.sentences(TEXT).forEach((s, i) => { W.coverage[i] = true; });
+  ERM.traceSentences({ text: L.text, operations: L.operations, lang }).forEach((s, i) => { W.coverage[i] = true; });
 
   // conceptual schema
   const m = W.conceptual;
@@ -293,7 +293,7 @@ function build(lang) {
     [n.VClass, n.Image].forEach((x) => { d[byName(mm, x).id] = { key: 'ID' }; });
   }
   W.notes = L.notes;
-  return { id: L.id, family: 'educational-games-2023', order: 2, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-17', solution: W };
+  return { id: L.id, family: 'educational-games-2023', order: 2, lang, title: L.title, source: L.source, text: L.text, operations: L.operations, published: true, updated: '2026-12-17', solution: W };
 }
 
 const SUMMER = require('./trace_summer.js')(ERM);

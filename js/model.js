@@ -303,7 +303,7 @@
     return k <= 0 ? ERM.purge(ERM.clone(work.conceptual || ERM.emptyModel())) : ERM.logicalModel(work, ERM.LSTEPS[k - 1]);
   };
   // The solution of a trace cut at one step: what that step and the earlier ones show, nothing of the later ones.
-  // Class tests keep one of these for each step on the cloud, readable only once the teacher unlocks that step.
+  // Assignments keep one of these for each step on the cloud, readable only while the teacher has that step switched on.
   ERM.SOL_STEPS = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7'];
   ERM.solutionUpTo = (work, step) => {
     const w = ERM.clone(work);
@@ -323,6 +323,30 @@
   ERM.sentences = (text) => {
     const out = []; const re = /[^.!?\n]+[.!?]*/g; let m;
     while ((m = re.exec(text))) { if (m[0].trim().length > 2) out.push({ start: m.index, end: m.index + m[0].length, text: m[0] }); }
+    return out;
+  };
+
+  // the required operations are part of the trace: the text the steps show is the text followed by the operations,
+  // one for each line. The title is in the language of the trace, so the passages underlined keep their place
+  const OPS_TITLE = { it: 'Operazioni richieste', en: 'Required operations' };
+  const opLines = (trace) => (trace.operations || []).map((o, i) => {
+    const x = String(o).replace(/\s*\n\s*/g, ' ').trim();
+    return /^[a-z]\s*[).]/i.test(x) ? x : `${i + 1}) ${x.replace(/^\d+\s*[).]\s*/, '')}`;
+  });
+  ERM.fullText = (trace) => {
+    const ops = opLines(trace);
+    return ops.length ? `${trace.text}\n\n${OPS_TITLE[trace.lang] || OPS_TITLE.en}:\n${ops.join('\n')}` : trace.text;
+  };
+  // where the title of the operations is in that text: [start, end], or null
+  ERM.opsHead = (text) => {
+    for (const x of Object.values(OPS_TITLE)) { const k = text.lastIndexOf(`\n\n${x}:\n`); if (k >= 0) return [k + 2, k + 3 + x.length]; }
+    return null;
+  };
+  // the sentences to check in step 3.1: those of the text, then the operations one by one
+  ERM.traceSentences = (trace) => {
+    const out = ERM.sentences(trace.text), ops = opLines(trace), full = ERM.fullText(trace);
+    let at = full.length - ops.join('\n').length;
+    ops.forEach((o) => { out.push({ start: at, end: at + o.length, text: o, op: true }); at += o.length + 1; });
     return out;
   };
 

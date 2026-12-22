@@ -13,29 +13,19 @@ service cloud.firestore {
     function isTeacher() {
       return isOwner() || (signedIn() && exists(/databases/$(database)/documents/teachers/$(request.auth.uid)));
     }
-    // a step of a class test is unlocked for the student, or for his class, for the solution or the AI review
-    function stepOn(data, step) {
-      return data.get('sol', {}).get(step, false) == true || data.get('ai', {}).get(step, false) == true;
-    }
-    function granted(token, step) {
-      let own = /databases/$(database)/documents/exams/$(token)/grants/$(request.auth.uid);
-      let student = /databases/$(database)/documents/exams/$(token)/students/$(request.auth.uid);
-      return signedIn() && (
-        (exists(own) && stepOn(get(own).data, step)) ||
-        (exists(student) && classOn(token, get(student).data.get('clsKey', ''), step)));
-    }
-    function classOn(token, clsKey, step) {
-      let cls = /databases/$(database)/documents/exams/$(token)/classGrants/$(clsKey);
-      return clsKey != '' && exists(cls) && stepOn(get(cls).data, step);
+    // the teacher switched a step of an assignment on: its solution, or its AI review (which needs the solution)
+    function stepOn(token, step) {
+      let exam = get(/databases/$(database)/documents/exams/$(token)).data;
+      return exam.get('sol', {}).get(step, false) == true || exam.get('ai', {}).get(step, false) == true;
     }
 
-    // who signed in: name, surname, class (written by himself); the teachers read them to add other teachers
+    // who signed in: name and surname (written by himself); the teachers read them to add other teachers
     match /users/{uid} {
       allow read: if signedIn() && (me() == uid || isTeacher());
       // the email is the one of the account: nobody can pass for someone else to be made a teacher
       allow create, update: if signedIn() && me() == uid && request.resource.data.get('email', '') == myEmail();
       allow delete: if isOwner();
-      // the work on the traces open to everyone, saved online
+      // the work on the sample traces saved online before the assignments existed
       match /works/{traceId} {
         allow read, write: if signedIn() && me() == uid;
       }
@@ -46,44 +36,28 @@ service cloud.firestore {
       allow create: if isOwner() || (isTeacher() && request.resource.data.get('addedBy', '') == myEmail());
       allow update, delete: if isOwner();
     }
-    // traces written in the teacher area: the published ones (with their solution) are open to everyone
+    // the teachers' archive: text and solution of the traces
     match /traces/{id} {
-      allow get, list: if resource.data.published == true || isTeacher();
-      allow write: if isTeacher();
+      allow read, write: if isTeacher();
     }
     function examExists(token) { return exists(/databases/$(database)/documents/exams/$(token)); }
-    // class tests: the link carries the token; "open" tests can be read without signing in
+    // assignments: who has the link (the token) reads the text and the settings, signed in or not; the exercises are
+    // listed on everyone's start page
     match /exams/{token} {
-      // (a deleted test answers "not there", so it can leave the start page of the students)
-      allow get: if resource == null || resource.data.mode == 'open' || signedIn();
-      allow list, write: if isTeacher();
+      allow get: if true;
+      allow list: if resource.data.published == true || isTeacher();
+      allow write: if isTeacher();
 
-      // the solution cut at each step: only the teachers and who has that step unlocked
+      // the solution cut at each step: the teachers, and everyone for the steps switched on
       match /sol/{step} {
-        allow read: if isTeacher() || granted(token, step);
-        allow write: if isTeacher();
+        allow get: if isTeacher() || stepOn(token, step);
+        allow list, write: if isTeacher();
       }
-      // the students signed in and their work; the class cannot be changed afterwards (unlocks by class)
+      // the students signed in who opened it, and their work
       match /students/{uid} {
         allow read: if signedIn() && (me() == uid || isTeacher());
-        allow create: if signedIn() && me() == uid && examExists(token) && request.resource.data.get('email', '') == myEmail();
-        allow update: if isTeacher() || (signedIn() && me() == uid && request.resource.data.get('clsKey', '') == resource.data.get('clsKey', '')
-          && request.resource.data.get('email', '') == myEmail());
+        allow create, update: if signedIn() && me() == uid && examExists(token) && request.resource.data.get('email', '') == myEmail();
         allow delete: if isTeacher();
-      }
-      // requests to unlock a step: written by the student, answered by the teacher
-      match /requests/{rid} {
-        allow create, update: if signedIn() && examExists(token) && request.resource.data.uid == me() && rid.matches(me() + '_.*');
-        allow read: if isTeacher() || (signedIn() && resource.data.uid == me());
-        allow delete: if isTeacher();
-      }
-      match /grants/{uid} {
-        allow read: if signedIn() && (me() == uid || isTeacher());
-        allow write: if isTeacher();
-      }
-      match /classGrants/{cls} {
-        allow read: if signedIn();
-        allow write: if isTeacher();
       }
     }
   }

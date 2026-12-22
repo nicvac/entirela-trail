@@ -96,7 +96,7 @@
     const w = work, out = [];
     if (id === 'C1') {
       ERSteps.orderedTerms(w).forEach((x) => {
-        const forms = [...new Set(w.highlights.filter((y) => y.term === x.id).map((y) => trace.text.slice(y.start, y.end)))];
+        const forms = [...new Set(w.highlights.filter((y) => y.term === x.id).map((y) => ERM.fullText(trace).slice(y.start, y.end)))];
         out.push(`- ${x.name}${x.parent ? ' [' + t('txt.specOf', { name: (w.terms.find((y) => y.id === x.parent) || {}).name }) + ']' : ''}: ${t('txt.underlined')} ${forms.map((f) => '"' + f + '"').join(', ') || '—'}`);
         out.push(`  ${t('c1.colDescription')}: ${x.description || '—'} | ${t('c1.colSynonyms')}: ${x.synonyms || '—'} | ${t('c1.colLinks')}: ${(x.links || []).map((l) => (w.terms.find((y) => y.id === l) || {}).name).filter(Boolean).join(', ') || '—'}`);
       });
@@ -110,7 +110,7 @@
         const l = (v) => v.join('; ') || '—';
         out.push(`${x.name}`, `  ${t('c3.classifications')}: ${l(s.classifications)}`, `  ${t('c3.data')}: ${l(s.data)}`, `  ${t('c3.links')}: ${l(s.links)}`);
       });
-      const sent = ERM.sentences(trace.text);
+      const sent = ERM.traceSentences(trace);
       out.push(t('txt.coverage', { done: sent.filter((x, i) => w.coverage[i]).length, n: sent.length }));
     } else if (id === 'C4') {
       // the hierarchies only: attributes and relationships come in the next steps
@@ -184,12 +184,11 @@
     const trace = ctx.trace, mine = ctx.work, sol = trace.solution;
 
     para(t('ai.pdfTitle'), { size: 18, bold: true, gap: 1 });
-    para(`${trace.title} · ${who.name || '—'} ${who.className || ''} · ${new Date().toLocaleDateString(I18n.lang)}`, { size: 10, color: [123, 135, 150], gap: 4 });
+    para(`${trace.title} · ${who.name || '—'} · ${new Date().toLocaleDateString(I18n.lang)}`, { size: 10, color: [123, 135, 150], gap: 4 });
     heading(t('ai.instructionsTitle'));
     para(t('ai.instructions', { language: (I18n.packs[I18n.lang] || {}).name || 'English' }));
     heading(t('ai.traceTitle'));
-    para(trace.text);
-    if ((trace.operations || []).length) { para(t('ops.title') + ':', { bold: true, gap: 1 }); para(trace.operations.map((o, i) => `${i + 1}. ${o}`).join('\n')); }
+    para(ERM.fullText(trace));
 
     for (const id of stepIds) {
       const s = stepById(id);
@@ -322,7 +321,7 @@
       root.append(h('section.rsec', h('h2', `${s.num} – ${s.title}`), n ? h('div.solnote', h('b', t('sol.why') + ' '), n) : null, ...kids));
     };
     if (title) root.append(h('h1', title));
-    sec('C1', ERSteps.highlightText(trace.text, work, {}),
+    sec('C1', ERSteps.highlightText(ERM.fullText(trace), work, {}),
       h('table.grid', h('thead', h('tr', h('th', t('c1.colTerm')), h('th', t('c1.colDescription')), h('th', t('c1.colSynonyms')), h('th', t('c1.colSpecial')), h('th', t('c1.colLinks')))),
         h('tbody', ERSteps.orderedTerms(work).map((x) => h('tr', h('td', ERSteps.termLabel(x)), h('td', x.description || ''), h('td', x.synonyms || ''),
           h('td', work.terms.filter((y) => y.parent === x.id).map((y) => y.name).join(', ')),
@@ -339,7 +338,7 @@
     if (work.conceptual.generalizations.length) sec('C4', diag(ERSteps.stepView(work, 'c4pos', false)), h('pre.rdec', stepText(work, trace, 'C4')));
     else noteOnly('C4');
     ERSteps.attrData(work);
-    if (work.conceptual.entities.some((e) => e.attrs.length)) sec('C5', ERSteps.attrText(trace.text, work, {}), h('pre.rdec', stepText(work, trace, 'C5')));
+    if (work.conceptual.entities.some((e) => e.attrs.length)) sec('C5', ERSteps.attrText(ERM.fullText(trace), work, {}), h('pre.rdec', stepText(work, trace, 'C5')));
     else noteOnly('C5');
     sec('C6', diag(work.conceptual));
     // step 7: the specification of every attribute, entity by entity
@@ -364,7 +363,7 @@
     pr.style.cssText = 'display:block;position:absolute;left:-20000px;top:0;width:1000px';
     document.body.appendChild(pr);
     pr.append(h('h1', trace.title), title ? h('h2', title) : null,
-      who ? h('p', h('b', t('print.student') + ': '), `${who.name || '—'}   `, h('b', t('print.class') + ': '), `${who.className || '—'}   `, h('b', t('print.date') + ': '), new Date().toLocaleDateString(I18n.lang)) : null,
+      who ? h('p', h('b', t('print.student') + ': '), `${who.name || '—'}   `, h('b', t('print.date') + ': '), new Date().toLocaleDateString(I18n.lang)) : null,
       reportView(work, trace, { notes }));
     setTimeout(() => { pr.style.cssText = ''; window.print(); }, 500);
   }

@@ -56,7 +56,7 @@ Il candidato, fatte le opportune ipotesi aggiuntive, sviluppi: 1. un'analisi del
     notes: {
       C1: 'Cinque termini principali, ognuno con un colore: Iscritto (sinonimo socio), Corso, Istruttore, Sala, Lezione. Le classificazioni hanno lo stesso colore del termine e un simbolo diverso (sottolineatura ondulata): «minorenni» per Iscritto, «dipendenti» e «collaboratori esterni» per Istruttore; nel glossario finiscono tra i sinonimi. Prenotazione e tutor non sono termini principali: sono collegamenti tra entità e si scrivono tra i collegamenti della traccia strutturata.',
       C2: "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni. Lezione è un'entità: ha dati propri (data e ora, posti liberi) e lega corso, sala e istruttore, che altrimenti sarebbero una relazione N-aria (da evitare). Le qualifiche non hanno proprietà proprie e dipendono dall'istruttore: sono un attributo (multivalore).",
-      C3: "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta.",
+      C3: "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta. Le operazioni richieste non aggiungono dati: si controlla che quelli che usano siano già nella traccia strutturata.",
       C4: 'Istruttore → Dipendente, Collaboratore esterno è TOTALE: ogni istruttore è di uno dei due tipi. Iscritto → Minorenne è PARZIALE: gli iscritti maggiorenni non sono in nessun figlio.',
       C5: "Nel testo: la data di iscrizione, la data della prenotazione e «se il socio si è poi presentato» (presente) non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di iscrizione e prenotazione; nominativo e telefono del genitore appartengono a Minorenne. L'id di Lezione non è nella traccia: è un attributo artificiale. Nello schema: Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
       C6: 'Per le relazioni si usano sostantivi. Lezione si collega a Corso (programmazione), Sala (svolgimento) e Istruttore (docenza) con tre relazioni binarie in cui partecipa (1,1), al posto di una relazione N-aria. Iscrizione e prenotazione hanno attributi propri. Tutoraggio è ricorsiva: un istruttore fa da tutor a 0..N istruttori, un istruttore ha al massimo un tutor (0,1).',
@@ -119,7 +119,7 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
     notes: {
       C1: 'Five main terms, each with a colour: Member, Course, Instructor, Room, Lesson. The classifications have the same colour as the term and a different symbol (wavy underline): «minors» for Member, «employees» and «external contractors» for Instructor; in the glossary they go among the synonyms. Booking and tutor are not main terms: they are links between entities and are written among the links of the structured text.',
       C2: 'The entities are the main terms with a list of properties, plus their classifications. Lesson is an entity: it has its own data (date and time, free places) and links course, room and instructor, which would otherwise be an N-ary relationship (to be avoided). Qualifications have no properties of their own and depend on the instructor: they are a (multivalued) attribute.',
-      C3: 'For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. The last sentence (requests to the candidate) holds no data: tick it as read.',
+      C3: 'For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. The last sentence (requests to the candidate) holds no data: tick it as read. The required operations add no data: check that the data they use are already in the structured text.',
       C4: 'Instructor → Employee, External contractor is TOTAL: every instructor is one of the two types. Member → Minor is PARTIAL: adult members are in no child.',
       C5: 'In the text: the enrolment date, the date of the booking and «whether the member then turned up» (turned_up) are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of enrolment and booking; the name and phone number of a parent belong to Minor. The id of Lesson is not in the trace: it is an artificial attribute. In the schema: Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.',
       C6: 'Relationships are named with nouns. Lesson is linked to Course (scheduling), Room (location) and Instructor (teaching) by three binary relationships in which it takes part (1,1), instead of an N-ary relationship. Enrolment and booking have their own attributes. Tutoring is recursive: an instructor is the tutor of 0..N instructors, an instructor has at most one tutor (0,1).',
@@ -149,7 +149,7 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
       W.terms.push({ id: 't_' + k, name, color, style, parent: parent ? 't_' + parent : null, description, synonyms, links: links[k].map((x) => 't_' + x), kind });
       words[k] = ws;
     });
-    const TEXT = L.text;
+    const TEXT = ERM.fullText({ text: L.text, operations: L.operations, lang });
     const taken = new Array(TEXT.length).fill(false);
     const all = [];
     Object.entries(words).forEach(([k, ws]) => ws.forEach((w) => all.push({ w, k })));
@@ -167,7 +167,7 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
     });
     W.highlights.sort((a, b) => a.start - b.start);
     Object.entries(L.structured).forEach(([k, [classifications, data, lk]]) => { W.structured['t_' + k] = { classifications, data, links: lk }; });
-    ERM.sentences(TEXT).forEach((s, i) => { W.coverage[i] = true; });
+    ERM.traceSentences({ text: L.text, operations: L.operations, lang }).forEach((s, i) => { W.coverage[i] = true; });
 
     // conceptual schema
     const m = W.conceptual;
@@ -257,6 +257,6 @@ The candidate, after making any appropriate additional assumptions, develops: 1.
       d[byName(mm, n.Qualification).id] = { key: 'ID' };
     }
     W.notes = L.notes;
-    return { id: L.id, family: 'sports-centre', order: 1, lang, title: L.title, source: L.source, text: TEXT, operations: L.operations, published: true, updated: '2026-12-16', solution: W };
+    return { id: L.id, family: 'sports-centre', order: 1, lang, title: L.title, source: L.source, text: L.text, operations: L.operations, published: true, updated: '2026-12-16', solution: W };
   };
 };

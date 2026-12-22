@@ -279,139 +279,139 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cSfx",
+     "id": "cShb",
      "name": "student_number",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSfz",
+     "id": "cShd",
      "name": "tax_code",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSg1",
+     "id": "cShf",
      "name": "surname",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSg3",
+     "id": "cShh",
      "name": "age",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSg5",
+     "id": "cShj",
      "name": "sex",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSg7",
+     "id": "cShl",
      "name": "class",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSg9",
+     "id": "cShn",
      "name": "section",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSgb",
+     "id": "cShp",
      "name": "phone",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSgd",
+     "id": "cShr",
      "name": "mark",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSgf",
+     "id": "cSht",
      "name": "previous_school",
      "owner": "t_extStudent",
      "synonyms": ""
     },
     {
-     "id": "cSgh",
+     "id": "cShv",
      "name": "code",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSgj",
+     "id": "cShx",
      "name": "title",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSgl",
+     "id": "cShz",
      "name": "class",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSgn",
+     "id": "cSi1",
      "name": "place",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSgp",
+     "id": "cSi3",
      "name": "start_date",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSgr",
+     "id": "cSi5",
      "name": "end_date",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSgt",
+     "id": "cSi7",
      "name": "participants_count",
      "owner": "t_edition",
      "synonyms": "number of participants"
     },
     {
-     "id": "cSgv",
+     "id": "cSi9",
      "name": "id",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSgw",
+     "id": "cSia",
      "name": "surname",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSgy",
+     "id": "cSic",
      "name": "age",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSh0",
+     "id": "cSie",
      "name": "place_of_birth",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSh2",
+     "id": "cSig",
      "name": "phone_numbers",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSh4",
+     "id": "cSii",
      "name": "id",
      "owner": "t_teacher",
      "synonyms": ""
@@ -419,130 +419,130 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mSfy",
+     "id": "mShc",
      "start": 288,
      "end": 302,
-     "attr": "cSfx"
+     "attr": "cShb"
     },
     {
-     "id": "mSg0",
+     "id": "mShe",
      "start": 328,
      "end": 336,
-     "attr": "cSfz"
+     "attr": "cShd"
     },
     {
-     "id": "mSg2",
+     "id": "mShg",
      "start": 342,
      "end": 349,
-     "attr": "cSg1"
+     "attr": "cShf"
     },
     {
-     "id": "mSg4",
+     "id": "mShi",
      "start": 355,
      "end": 358,
-     "attr": "cSg3"
+     "attr": "cShh"
     },
     {
-     "id": "mSg6",
+     "id": "mShk",
      "start": 364,
      "end": 367,
-     "attr": "cSg5"
+     "attr": "cShj"
     },
     {
-     "id": "mSg8",
+     "id": "mShm",
      "start": 373,
      "end": 378,
-     "attr": "cSg7"
+     "attr": "cShl"
     },
     {
-     "id": "mSga",
+     "id": "mSho",
      "start": 383,
      "end": 390,
-     "attr": "cSg9"
+     "attr": "cShn"
     },
     {
-     "id": "mSgc",
+     "id": "mShq",
      "start": 411,
      "end": 423,
-     "attr": "cSgb"
+     "attr": "cShp"
     },
     {
-     "id": "mSge",
+     "id": "mShs",
      "start": 479,
      "end": 489,
-     "attr": "cSgd"
+     "attr": "cShr"
     },
     {
-     "id": "mSgg",
+     "id": "mShu",
      "start": 498,
      "end": 519,
-     "attr": "cSgf"
+     "attr": "cSht"
     },
     {
-     "id": "mSgi",
+     "id": "mShw",
      "start": 540,
      "end": 544,
-     "attr": "cSgh"
+     "attr": "cShv"
     },
     {
-     "id": "mSgk",
+     "id": "mShy",
      "start": 548,
      "end": 553,
-     "attr": "cSgj"
+     "attr": "cShx"
     },
     {
-     "id": "mSgm",
+     "id": "mSi0",
      "start": 557,
      "end": 562,
-     "attr": "cSgl"
+     "attr": "cShz"
     },
     {
-     "id": "mSgo",
+     "id": "mSi2",
      "start": 584,
      "end": 589,
-     "attr": "cSgn"
+     "attr": "cSi1"
     },
     {
-     "id": "mSgq",
+     "id": "mSi4",
      "start": 661,
      "end": 666,
-     "attr": "cSgp"
+     "attr": "cSi3"
     },
     {
-     "id": "mSgs",
+     "id": "mSi6",
      "start": 671,
      "end": 680,
-     "attr": "cSgr"
+     "attr": "cSi5"
     },
     {
-     "id": "mSgu",
+     "id": "mSi8",
      "start": 685,
      "end": 708,
-     "attr": "cSgt"
+     "attr": "cSi7"
     },
     {
-     "id": "mSgx",
+     "id": "mSib",
      "start": 746,
      "end": 753,
-     "attr": "cSgw"
+     "attr": "cSia"
     },
     {
-     "id": "mSgz",
+     "id": "mSid",
      "start": 759,
      "end": 762,
-     "attr": "cSgy"
+     "attr": "cSic"
     },
     {
-     "id": "mSh1",
+     "id": "mSif",
      "start": 771,
      "end": 797,
-     "attr": "cSh0"
+     "attr": "cSie"
     },
     {
-     "id": "mSh3",
+     "id": "mSih",
      "start": 885,
      "end": 898,
-     "attr": "cSh2"
+     "attr": "cSig"
     }
    ],
    "conceptual": {
@@ -1365,139 +1365,139 @@ window.ERT_TRACES = [
    },
    "attrCatalog": [
     {
-     "id": "cSh5",
+     "id": "cSij",
      "name": "matricola",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSh7",
+     "id": "cSil",
      "name": "cf",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSh9",
+     "id": "cSin",
      "name": "cognome",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShb",
+     "id": "cSip",
      "name": "eta",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShd",
+     "id": "cSir",
      "name": "sesso",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShf",
+     "id": "cSit",
      "name": "classe",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShh",
+     "id": "cSiv",
      "name": "sezione",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShj",
+     "id": "cSix",
      "name": "telefono",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cShl",
+     "id": "cSiz",
      "name": "voto",
      "owner": "__rel",
      "synonyms": "giudizio finale"
     },
     {
-     "id": "cShn",
+     "id": "cSj1",
      "name": "scuola_prov",
      "owner": "t_extStudent",
      "synonyms": ""
     },
     {
-     "id": "cShp",
+     "id": "cSj3",
      "name": "codice",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cShr",
+     "id": "cSj5",
      "name": "titolo",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSht",
+     "id": "cSj7",
      "name": "classe",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cShv",
+     "id": "cSj9",
      "name": "luogo",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cShx",
+     "id": "cSjb",
      "name": "data_inizio",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cShz",
+     "id": "cSjd",
      "name": "data_fine",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSi1",
+     "id": "cSjf",
      "name": "numero_partecipanti",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSi3",
+     "id": "cSjh",
      "name": "id",
      "owner": "t_edition",
      "synonyms": ""
     },
     {
-     "id": "cSi4",
+     "id": "cSji",
      "name": "cognome",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSi6",
+     "id": "cSjk",
      "name": "eta",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSi8",
+     "id": "cSjm",
      "name": "luogo_di_nascita",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSia",
+     "id": "cSjo",
      "name": "recapiti_telefonici",
      "owner": "t_teacher",
      "synonyms": ""
     },
     {
-     "id": "cSic",
+     "id": "cSjq",
      "name": "id",
      "owner": "t_teacher",
      "synonyms": ""
@@ -1505,130 +1505,130 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mSh6",
+     "id": "mSik",
      "start": 316,
      "end": 325,
-     "attr": "cSh5"
+     "attr": "cSij"
     },
     {
-     "id": "mSh8",
+     "id": "mSim",
      "start": 352,
      "end": 366,
-     "attr": "cSh7"
+     "attr": "cSil"
     },
     {
-     "id": "mSha",
+     "id": "mSio",
      "start": 371,
      "end": 378,
-     "attr": "cSh9"
+     "attr": "cSin"
     },
     {
-     "id": "mShc",
+     "id": "mSiq",
      "start": 382,
      "end": 385,
-     "attr": "cShb"
+     "attr": "cSip"
     },
     {
-     "id": "mShe",
+     "id": "mSis",
      "start": 390,
      "end": 395,
-     "attr": "cShd"
+     "attr": "cSir"
     },
     {
-     "id": "mShg",
+     "id": "mSiu",
      "start": 400,
      "end": 406,
-     "attr": "cShf"
+     "attr": "cSit"
     },
     {
-     "id": "mShi",
+     "id": "mSiw",
      "start": 412,
      "end": 419,
-     "attr": "cShh"
+     "attr": "cSiv"
     },
     {
-     "id": "mShk",
+     "id": "mSiy",
      "start": 440,
      "end": 458,
-     "attr": "cShj"
+     "attr": "cSix"
     },
     {
-     "id": "mShm",
+     "id": "mSj0",
      "start": 516,
      "end": 531,
-     "attr": "cShl"
+     "attr": "cSiz"
     },
     {
-     "id": "mSho",
+     "id": "mSj2",
      "start": 537,
      "end": 558,
-     "attr": "cShn"
+     "attr": "cSj1"
     },
     {
-     "id": "mShq",
+     "id": "mSj4",
      "start": 577,
      "end": 583,
-     "attr": "cShp"
+     "attr": "cSj3"
     },
     {
-     "id": "mShs",
+     "id": "mSj6",
      "start": 588,
      "end": 594,
-     "attr": "cShr"
+     "attr": "cSj5"
     },
     {
-     "id": "mShu",
+     "id": "mSj8",
      "start": 600,
      "end": 606,
-     "attr": "cSht"
+     "attr": "cSj7"
     },
     {
-     "id": "mShw",
+     "id": "mSja",
      "start": 635,
      "end": 640,
-     "attr": "cShv"
+     "attr": "cSj9"
     },
     {
-     "id": "mShy",
+     "id": "mSjc",
      "start": 693,
      "end": 707,
-     "attr": "cShx"
+     "attr": "cSjb"
     },
     {
-     "id": "mSi0",
+     "id": "mSje",
      "start": 710,
      "end": 714,
-     "attr": "cShz"
+     "attr": "cSjd"
     },
     {
-     "id": "mSi2",
+     "id": "mSjg",
      "start": 717,
      "end": 739,
-     "attr": "cSi1"
+     "attr": "cSjf"
     },
     {
-     "id": "mSi5",
+     "id": "mSjj",
      "start": 786,
      "end": 793,
-     "attr": "cSi4"
+     "attr": "cSji"
     },
     {
-     "id": "mSi7",
+     "id": "mSjl",
      "start": 797,
      "end": 800,
-     "attr": "cSi6"
+     "attr": "cSjk"
     },
     {
-     "id": "mSi9",
+     "id": "mSjn",
      "start": 806,
      "end": 826,
-     "attr": "cSi8"
+     "attr": "cSjm"
     },
     {
-     "id": "mSib",
+     "id": "mSjp",
      "start": 913,
      "end": 932,
-     "attr": "cSia"
+     "attr": "cSjo"
     }
    ],
    "conceptual": {
@@ -2195,61 +2195,61 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hS4j",
+     "id": "hS4m",
      "start": 60,
      "end": 67,
      "term": "t_course"
     },
     {
-     "id": "hS4n",
+     "id": "hS4q",
      "start": 92,
      "end": 99,
      "term": "t_lesson"
     },
     {
-     "id": "hS4f",
+     "id": "hS4h",
      "start": 105,
      "end": 112,
      "term": "t_member"
     },
     {
-     "id": "hS4p",
+     "id": "hS4u",
      "start": 173,
      "end": 179,
      "term": "t_member"
     },
     {
-     "id": "hS4g",
+     "id": "hS4i",
      "start": 384,
      "end": 391,
      "term": "t_member"
     },
     {
-     "id": "hS4r",
+     "id": "hS4w",
      "start": 400,
      "end": 406,
      "term": "t_minor"
     },
     {
-     "id": "hS4k",
+     "id": "hS4n",
      "start": 490,
      "end": 497,
      "term": "t_course"
     },
     {
-     "id": "hS4h",
+     "id": "hS4j",
      "start": 624,
      "end": 631,
      "term": "t_member"
     },
     {
-     "id": "hS4l",
+     "id": "hS4o",
      "start": 645,
      "end": 652,
      "term": "t_course"
     },
     {
-     "id": "hS4s",
+     "id": "hS4x",
      "start": 695,
      "end": 701,
      "term": "t_course"
@@ -2273,7 +2273,7 @@ window.ERT_TRACES = [
      "term": "t_instructor"
     },
     {
-     "id": "hS4e",
+     "id": "hS4g",
      "start": 890,
      "end": 899,
      "term": "t_employee"
@@ -2297,25 +2297,25 @@ window.ERT_TRACES = [
      "term": "t_instructor"
     },
     {
-     "id": "hS4w",
+     "id": "hS54",
      "start": 1153,
      "end": 1158,
      "term": "t_room"
     },
     {
-     "id": "hS4u",
+     "id": "hS51",
      "start": 1224,
      "end": 1230,
      "term": "t_lesson"
     },
     {
-     "id": "hS4t",
+     "id": "hS4y",
      "start": 1236,
      "end": 1242,
      "term": "t_course"
     },
     {
-     "id": "hS4x",
+     "id": "hS55",
      "start": 1260,
      "end": 1264,
      "term": "t_room"
@@ -2327,34 +2327,88 @@ window.ERT_TRACES = [
      "term": "t_instructor"
     },
     {
-     "id": "hS4i",
+     "id": "hS4k",
      "start": 1324,
      "end": 1331,
      "term": "t_member"
     },
     {
-     "id": "hS4o",
+     "id": "hS4r",
      "start": 1341,
      "end": 1348,
      "term": "t_lesson"
     },
     {
-     "id": "hS4m",
+     "id": "hS4p",
      "start": 1356,
      "end": 1363,
      "term": "t_course"
     },
     {
-     "id": "hS4q",
+     "id": "hS4v",
      "start": 1452,
      "end": 1458,
      "term": "t_member"
     },
     {
-     "id": "hS4v",
+     "id": "hS52",
      "start": 1484,
      "end": 1490,
      "term": "t_lesson"
+    },
+    {
+     "id": "hS4s",
+     "start": 1780,
+     "end": 1787,
+     "term": "t_lesson"
+    },
+    {
+     "id": "hS4z",
+     "start": 1793,
+     "end": 1799,
+     "term": "t_course"
+    },
+    {
+     "id": "hS56",
+     "start": 1816,
+     "end": 1820,
+     "term": "t_room"
+    },
+    {
+     "id": "hS4e",
+     "start": 1825,
+     "end": 1835,
+     "term": "t_instructor"
+    },
+    {
+     "id": "hS53",
+     "start": 1877,
+     "end": 1883,
+     "term": "t_lesson"
+    },
+    {
+     "id": "hS4l",
+     "start": 1934,
+     "end": 1941,
+     "term": "t_member"
+    },
+    {
+     "id": "hS50",
+     "start": 1956,
+     "end": 1962,
+     "term": "t_course"
+    },
+    {
+     "id": "hS4t",
+     "start": 2004,
+     "end": 2011,
+     "term": "t_lesson"
+    },
+    {
+     "id": "hS4f",
+     "start": 2027,
+     "end": 2037,
+     "term": "t_instructor"
     }
    ],
    "terms": [
@@ -2566,221 +2620,226 @@ window.ERT_TRACES = [
     "13": true,
     "14": true,
     "15": true,
-    "16": true
+    "16": true,
+    "17": true,
+    "18": true,
+    "19": true,
+    "20": true,
+    "21": true
    },
    "attrCatalog": [
     {
-     "id": "cSid",
+     "id": "cSjr",
      "name": "card_number",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSif",
+     "id": "cSjt",
      "name": "tax_code",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSih",
+     "id": "cSjv",
      "name": "first_name",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSij",
+     "id": "cSjx",
      "name": "last_name",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSil",
+     "id": "cSjz",
      "name": "birth_date",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSin",
+     "id": "cSk1",
      "name": "age",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSip",
+     "id": "cSk3",
      "name": "address",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSir",
+     "id": "cSk5",
      "name": "street",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSit",
+     "id": "cSk7",
      "name": "house_number",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSiv",
+     "id": "cSk9",
      "name": "postcode",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSix",
+     "id": "cSkb",
      "name": "city",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSiz",
+     "id": "cSkd",
      "name": "email",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSj1",
+     "id": "cSkf",
      "name": "parent_name",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSj3",
+     "id": "cSkh",
      "name": "parent_phone",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSj5",
+     "id": "cSkj",
      "name": "code",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSj7",
+     "id": "cSkl",
      "name": "name",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSj9",
+     "id": "cSkn",
      "name": "level",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSjb",
+     "id": "cSkp",
      "name": "description",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSjd",
+     "id": "cSkr",
      "name": "enrolment_date",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSjf",
+     "id": "cSkt",
      "name": "staff_number",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSjh",
+     "id": "cSkv",
      "name": "tax_code",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSjj",
+     "id": "cSkx",
      "name": "first_name",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSjl",
+     "id": "cSkz",
      "name": "last_name",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSjn",
+     "id": "cSl1",
      "name": "qualification",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSjp",
+     "id": "cSl3",
      "name": "hire_date",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSjr",
+     "id": "cSl5",
      "name": "monthly_salary",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSjt",
+     "id": "cSl7",
      "name": "vat_number",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSjv",
+     "id": "cSl9",
      "name": "hourly_rate",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSjx",
+     "id": "cSlb",
      "name": "number",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSjz",
+     "id": "cSld",
      "name": "name",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSk1",
+     "id": "cSlf",
      "name": "capacity",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSk3",
+     "id": "cSlh",
      "name": "starts_at",
      "owner": "t_lesson",
      "synonyms": "date and time"
     },
     {
-     "id": "cSk5",
+     "id": "cSlj",
      "name": "free_places",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSk7",
+     "id": "cSll",
      "name": "id",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSk8",
+     "id": "cSlm",
      "name": "booking_date",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSka",
+     "id": "cSlo",
      "name": "turned_up",
      "owner": "__rel",
      "synonyms": ""
@@ -2788,226 +2847,226 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mSie",
+     "id": "mSjs",
      "start": 151,
      "end": 162,
-     "attr": "cSid"
-    },
-    {
-     "id": "mSig",
-     "start": 209,
-     "end": 217,
-     "attr": "cSif"
-    },
-    {
-     "id": "mSii",
-     "start": 223,
-     "end": 233,
-     "attr": "cSih"
-    },
-    {
-     "id": "mSik",
-     "start": 239,
-     "end": 248,
-     "attr": "cSij"
-    },
-    {
-     "id": "mSim",
-     "start": 254,
-     "end": 267,
-     "attr": "cSil"
-    },
-    {
-     "id": "mSio",
-     "start": 273,
-     "end": 276,
-     "attr": "cSin"
-    },
-    {
-     "id": "mSiq",
-     "start": 282,
-     "end": 289,
-     "attr": "cSip"
-    },
-    {
-     "id": "mSis",
-     "start": 302,
-     "end": 308,
-     "attr": "cSir"
-    },
-    {
-     "id": "mSiu",
-     "start": 310,
-     "end": 322,
-     "attr": "cSit"
-    },
-    {
-     "id": "mSiw",
-     "start": 324,
-     "end": 332,
-     "attr": "cSiv"
-    },
-    {
-     "id": "mSiy",
-     "start": 337,
-     "end": 341,
-     "attr": "cSix"
-    },
-    {
-     "id": "mSj0",
-     "start": 351,
-     "end": 356,
-     "attr": "cSiz"
-    },
-    {
-     "id": "mSj2",
-     "start": 411,
-     "end": 415,
-     "attr": "cSj1"
-    },
-    {
-     "id": "mSj4",
-     "start": 420,
-     "end": 432,
-     "attr": "cSj3"
-    },
-    {
-     "id": "mSj6",
-     "start": 546,
-     "end": 550,
-     "attr": "cSj5"
-    },
-    {
-     "id": "mSj8",
-     "start": 554,
-     "end": 558,
-     "attr": "cSj7"
-    },
-    {
-     "id": "mSja",
-     "start": 562,
-     "end": 567,
-     "attr": "cSj9"
-    },
-    {
-     "id": "mSjc",
-     "start": 611,
-     "end": 622,
-     "attr": "cSjb"
-    },
-    {
-     "id": "mSje",
-     "start": 671,
-     "end": 685,
-     "attr": "cSjd"
-    },
-    {
-     "id": "mSjg",
-     "start": 732,
-     "end": 744,
-     "attr": "cSjf"
-    },
-    {
-     "id": "mSji",
-     "start": 750,
-     "end": 758,
-     "attr": "cSjh"
-    },
-    {
-     "id": "mSjk",
-     "start": 764,
-     "end": 774,
-     "attr": "cSjj"
-    },
-    {
-     "id": "mSjm",
-     "start": 780,
-     "end": 789,
-     "attr": "cSjl"
-    },
-    {
-     "id": "mSjo",
-     "start": 806,
-     "end": 820,
-     "attr": "cSjn"
-    },
-    {
-     "id": "mSjq",
-     "start": 928,
-     "end": 937,
-     "attr": "cSjp"
-    },
-    {
-     "id": "mSjs",
-     "start": 946,
-     "end": 960,
      "attr": "cSjr"
     },
     {
      "id": "mSju",
-     "start": 1011,
-     "end": 1021,
+     "start": 209,
+     "end": 217,
      "attr": "cSjt"
     },
     {
      "id": "mSjw",
-     "start": 1030,
-     "end": 1041,
+     "start": 223,
+     "end": 233,
      "attr": "cSjv"
     },
     {
      "id": "mSjy",
-     "start": 1180,
-     "end": 1186,
+     "start": 239,
+     "end": 248,
      "attr": "cSjx"
     },
     {
      "id": "mSk0",
-     "start": 1190,
-     "end": 1194,
+     "start": 254,
+     "end": 267,
      "attr": "cSjz"
     },
     {
      "id": "mSk2",
-     "start": 1201,
-     "end": 1217,
+     "start": 273,
+     "end": 276,
      "attr": "cSk1"
     },
     {
      "id": "mSk4",
-     "start": 1277,
-     "end": 1290,
+     "start": 282,
+     "end": 289,
      "attr": "cSk3"
     },
     {
-     "id": "mSk9",
+     "id": "mSk6",
+     "start": 302,
+     "end": 308,
+     "attr": "cSk5"
+    },
+    {
+     "id": "mSk8",
+     "start": 310,
+     "end": 322,
+     "attr": "cSk7"
+    },
+    {
+     "id": "mSka",
+     "start": 324,
+     "end": 332,
+     "attr": "cSk9"
+    },
+    {
+     "id": "mSkc",
+     "start": 337,
+     "end": 341,
+     "attr": "cSkb"
+    },
+    {
+     "id": "mSke",
+     "start": 351,
+     "end": 356,
+     "attr": "cSkd"
+    },
+    {
+     "id": "mSkg",
+     "start": 411,
+     "end": 415,
+     "attr": "cSkf"
+    },
+    {
+     "id": "mSki",
+     "start": 420,
+     "end": 432,
+     "attr": "cSkh"
+    },
+    {
+     "id": "mSkk",
+     "start": 546,
+     "end": 550,
+     "attr": "cSkj"
+    },
+    {
+     "id": "mSkm",
+     "start": 554,
+     "end": 558,
+     "attr": "cSkl"
+    },
+    {
+     "id": "mSko",
+     "start": 562,
+     "end": 567,
+     "attr": "cSkn"
+    },
+    {
+     "id": "mSkq",
+     "start": 611,
+     "end": 622,
+     "attr": "cSkp"
+    },
+    {
+     "id": "mSks",
+     "start": 671,
+     "end": 685,
+     "attr": "cSkr"
+    },
+    {
+     "id": "mSku",
+     "start": 732,
+     "end": 744,
+     "attr": "cSkt"
+    },
+    {
+     "id": "mSkw",
+     "start": 750,
+     "end": 758,
+     "attr": "cSkv"
+    },
+    {
+     "id": "mSky",
+     "start": 764,
+     "end": 774,
+     "attr": "cSkx"
+    },
+    {
+     "id": "mSl0",
+     "start": 780,
+     "end": 789,
+     "attr": "cSkz"
+    },
+    {
+     "id": "mSl2",
+     "start": 806,
+     "end": 820,
+     "attr": "cSl1"
+    },
+    {
+     "id": "mSl4",
+     "start": 928,
+     "end": 937,
+     "attr": "cSl3"
+    },
+    {
+     "id": "mSl6",
+     "start": 946,
+     "end": 960,
+     "attr": "cSl5"
+    },
+    {
+     "id": "mSl8",
+     "start": 1011,
+     "end": 1021,
+     "attr": "cSl7"
+    },
+    {
+     "id": "mSla",
+     "start": 1030,
+     "end": 1041,
+     "attr": "cSl9"
+    },
+    {
+     "id": "mSlc",
+     "start": 1180,
+     "end": 1186,
+     "attr": "cSlb"
+    },
+    {
+     "id": "mSle",
+     "start": 1190,
+     "end": 1194,
+     "attr": "cSld"
+    },
+    {
+     "id": "mSlg",
+     "start": 1201,
+     "end": 1217,
+     "attr": "cSlf"
+    },
+    {
+     "id": "mSli",
+     "start": 1277,
+     "end": 1290,
+     "attr": "cSlh"
+    },
+    {
+     "id": "mSln",
      "start": 1419,
      "end": 1435,
-     "attr": "cSk8"
+     "attr": "cSlm"
     },
     {
-     "id": "mSkb",
+     "id": "mSlp",
      "start": 1440,
      "end": 1473,
-     "attr": "cSka"
+     "attr": "cSlo"
     },
     {
-     "id": "mSk6",
+     "id": "mSlk",
      "start": 1495,
      "end": 1522,
-     "attr": "cSk5"
+     "attr": "cSlj"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eS5a",
+      "id": "eS5j",
       "name": "Member",
       "x": 30,
       "y": 30,
       "attrs": [
        {
-        "id": "aS4y",
+        "id": "aS57",
         "name": "card_number",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -3017,7 +3076,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS4z",
+        "id": "aS58",
         "name": "tax_code",
         "type": "CHAR(16)",
         "constraint": "",
@@ -3027,7 +3086,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS50",
+        "id": "aS59",
         "name": "first_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -3037,7 +3096,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS51",
+        "id": "aS5a",
         "name": "last_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -3047,7 +3106,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS52",
+        "id": "aS5b",
         "name": "birth_date",
         "type": "DATE",
         "constraint": "",
@@ -3057,7 +3116,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS53",
+        "id": "aS5c",
         "name": "age",
         "type": "INT",
         "constraint": "BETWEEN 6 AND 110",
@@ -3067,7 +3126,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS58",
+        "id": "aS5h",
         "name": "address",
         "type": "",
         "constraint": "",
@@ -3076,7 +3135,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aS54",
+          "id": "aS5d",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -3086,7 +3145,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS55",
+          "id": "aS5e",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -3096,7 +3155,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS56",
+          "id": "aS5f",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "",
@@ -3106,7 +3165,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS57",
+          "id": "aS5g",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -3118,7 +3177,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "aS59",
+        "id": "aS5i",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -3130,13 +3189,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5d",
+      "id": "eS5m",
       "name": "Minor",
       "x": 40,
       "y": 420,
       "attrs": [
        {
-        "id": "aS5b",
+        "id": "aS5k",
         "name": "parent_name",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -3146,7 +3205,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5c",
+        "id": "aS5l",
         "name": "parent_phone",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -3158,13 +3217,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5i",
+      "id": "eS5r",
       "name": "Course",
       "x": 430,
       "y": 40,
       "attrs": [
        {
-        "id": "aS5e",
+        "id": "aS5n",
         "name": "code",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -3174,7 +3233,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5f",
+        "id": "aS5o",
         "name": "name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -3184,7 +3243,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5g",
+        "id": "aS5p",
         "name": "level",
         "type": "VARCHAR(12)",
         "constraint": "IN ('beginner','intermediate','advanced')",
@@ -3194,7 +3253,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5h",
+        "id": "aS5q",
         "name": "description",
         "type": "TEXT",
         "constraint": "",
@@ -3206,13 +3265,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5m",
+      "id": "eS5v",
       "name": "Lesson",
       "x": 440,
       "y": 330,
       "attrs": [
        {
-        "id": "aS5j",
+        "id": "aS5s",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -3222,7 +3281,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5k",
+        "id": "aS5t",
         "name": "starts_at",
         "type": "DATETIME",
         "constraint": "",
@@ -3232,7 +3291,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5l",
+        "id": "aS5u",
         "name": "free_places",
         "type": "INT",
         "constraint": ">= 0",
@@ -3244,13 +3303,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5q",
+      "id": "eS5z",
       "name": "Room",
       "x": 450,
       "y": 580,
       "attrs": [
        {
-        "id": "aS5n",
+        "id": "aS5w",
         "name": "number",
         "type": "SMALLINT",
         "constraint": "",
@@ -3260,7 +3319,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5o",
+        "id": "aS5x",
         "name": "name",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -3270,7 +3329,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5p",
+        "id": "aS5y",
         "name": "capacity",
         "type": "INT",
         "constraint": "> 0",
@@ -3282,13 +3341,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5w",
+      "id": "eS65",
       "name": "Instructor",
       "x": 820,
       "y": 40,
       "attrs": [
        {
-        "id": "aS5r",
+        "id": "aS60",
         "name": "staff_number",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -3298,7 +3357,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5s",
+        "id": "aS61",
         "name": "tax_code",
         "type": "CHAR(16)",
         "constraint": "",
@@ -3308,7 +3367,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5t",
+        "id": "aS62",
         "name": "first_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -3318,7 +3377,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5u",
+        "id": "aS63",
         "name": "last_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -3328,7 +3387,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5v",
+        "id": "aS64",
         "name": "qualification",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -3340,13 +3399,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS5z",
+      "id": "eS68",
       "name": "Employee",
       "x": 760,
       "y": 360,
       "attrs": [
        {
-        "id": "aS5x",
+        "id": "aS66",
         "name": "hire_date",
         "type": "DATE",
         "constraint": "",
@@ -3356,7 +3415,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS5y",
+        "id": "aS67",
         "name": "monthly_salary",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -3368,13 +3427,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS62",
+      "id": "eS6b",
       "name": "External contractor",
       "x": 990,
       "y": 360,
       "attrs": [
        {
-        "id": "aS60",
+        "id": "aS69",
         "name": "vat_number",
         "type": "CHAR(11)",
         "constraint": "",
@@ -3384,7 +3443,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS61",
+        "id": "aS6a",
         "name": "hourly_rate",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -3398,42 +3457,42 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gS63",
-      "parent": "eS5a",
+      "id": "gS6c",
+      "parent": "eS5j",
       "children": [
-       "eS5d"
+       "eS5m"
       ],
       "total": false
      },
      {
-      "id": "gS64",
-      "parent": "eS5w",
+      "id": "gS6d",
+      "parent": "eS65",
       "children": [
-       "eS5z",
-       "eS62"
+       "eS68",
+       "eS6b"
       ],
       "total": true
      }
     ],
     "relationships": [
      {
-      "id": "rS66",
+      "id": "rS6f",
       "name": "enrolment",
       "ends": [
        {
-        "entity": "eS5a",
+        "entity": "eS5j",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS5i",
+        "entity": "eS5r",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS65",
+        "id": "aS6e",
         "name": "enrolment_date",
         "type": "DATE",
         "constraint": "",
@@ -3445,23 +3504,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS69",
+      "id": "rS6i",
       "name": "booking",
       "ends": [
        {
-        "entity": "eS5a",
+        "entity": "eS5j",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS5m",
+        "entity": "eS5v",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS67",
+        "id": "aS6g",
         "name": "booking_date",
         "type": "DATE",
         "constraint": "",
@@ -3471,7 +3530,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS68",
+        "id": "aS6h",
         "name": "turned_up",
         "type": "BOOLEAN",
         "constraint": "",
@@ -3483,16 +3542,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS6a",
+      "id": "rS6j",
       "name": "scheduling",
       "ends": [
        {
-        "entity": "eS5m",
+        "entity": "eS5v",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eS5i",
+        "entity": "eS5r",
         "min": 0,
         "max": "N"
        }
@@ -3500,16 +3559,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS6b",
+      "id": "rS6k",
       "name": "location",
       "ends": [
        {
-        "entity": "eS5m",
+        "entity": "eS5v",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eS5q",
+        "entity": "eS5z",
         "min": 0,
         "max": "N"
        }
@@ -3517,16 +3576,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS6c",
+      "id": "rS6l",
       "name": "teaching",
       "ends": [
        {
-        "entity": "eS5w",
+        "entity": "eS65",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS5m",
+        "entity": "eS5v",
         "min": 1,
         "max": "1"
        }
@@ -3534,16 +3593,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS6d",
+      "id": "rS6m",
       "name": "tutoring",
       "ends": [
        {
-        "entity": "eS5w",
+        "entity": "eS65",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS5w",
+        "entity": "eS65",
         "min": 0,
         "max": "1"
        }
@@ -3555,12 +3614,12 @@ window.ERT_TRACES = [
    "logical": {
     "L1": {
      "decisions": {
-      "aS53": {
+      "aS5c": {
        "derived": true,
        "action": "remove",
        "why": "Derivable from birth_date (same entity). Removed: the age changes every year."
       },
-      "aS5l": {
+      "aS5u": {
        "derived": true,
        "action": "keep",
        "why": "Derivable: room capacity minus the number of bookings of the lesson. Kept: operation b runs at every booking, so it is better not to recompute it (more memory, less time)."
@@ -3571,10 +3630,10 @@ window.ERT_TRACES = [
     },
     "L3": {
      "decisions": {
-      "gS63": {
+      "gS6c": {
        "s": "children-into-parent"
       },
-      "gS64": {
+      "gS6d": {
        "s": "children-into-parent"
       }
      },
@@ -3588,7 +3647,7 @@ window.ERT_TRACES = [
     },
     "L4": {
      "decisions": {
-      "aS58": {
+      "aS5h": {
        "s": "split",
        "prefix": ""
       }
@@ -3598,7 +3657,7 @@ window.ERT_TRACES = [
     },
     "L5": {
      "decisions": {
-      "aS5v": {
+      "aS64": {
        "on": true,
        "entity": "Qualification",
        "attr": "name",
@@ -3607,7 +3666,7 @@ window.ERT_TRACES = [
      },
      "cards": {},
      "pos": {
-      "mv_aS5v": {
+      "mv_aS64": {
        "x": 880,
        "y": 420
       }
@@ -3615,22 +3674,22 @@ window.ERT_TRACES = [
     },
     "L6": {
      "decisions": {
-      "eS5a": {
+      "eS5j": {
        "key": "1"
       },
-      "eS5w": {
+      "eS65": {
        "key": "1"
       },
-      "eS5i": {
+      "eS5r": {
        "key": "1"
       },
-      "eS5q": {
+      "eS5z": {
        "key": "1"
       },
-      "eS5m": {
+      "eS5v": {
        "key": "1"
       },
-      "mv_aS5v": {
+      "mv_aS64": {
        "key": "ID"
       }
      },
@@ -3641,7 +3700,7 @@ window.ERT_TRACES = [
    "notes": {
     "C1": "Five main terms, each with a colour: Member, Course, Instructor, Room, Lesson. The classifications have the same colour as the term and a different symbol (wavy underline): «minors» for Member, «employees» and «external contractors» for Instructor; in the glossary they go among the synonyms. Booking and tutor are not main terms: they are links between entities and are written among the links of the structured text.",
     "C2": "The entities are the main terms with a list of properties, plus their classifications. Lesson is an entity: it has its own data (date and time, free places) and links course, room and instructor, which would otherwise be an N-ary relationship (to be avoided). Qualifications have no properties of their own and depend on the instructor: they are a (multivalued) attribute.",
-    "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. The last sentence (requests to the candidate) holds no data: tick it as read.",
+    "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. The last sentence (requests to the candidate) holds no data: tick it as read. The required operations add no data: check that the data they use are already in the structured text.",
     "C4": "Instructor → Employee, External contractor is TOTAL: every instructor is one of the two types. Member → Minor is PARTIAL: adult members are in no child.",
     "C5": "In the text: the enrolment date is data neither of the member nor of the course but of their relationship: it is marked as «to be assigned to a relationship» and in step 6 it goes to the relationship between member and course. The same holds for the booking date and «whether the member then turned up» (turned_up), which go to the relationship between member and lesson. The parent's name and phone number belong to Minor member. The id of Lesson is not in the trace: it is an added attribute. In the text: the enrolment date, the date of the booking and «whether the member then turned up» (turned_up) are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of enrolment and booking; the name and phone number of a parent belong to Minor. The id of Lesson is not in the trace: it is an artificial attribute. In the schema: Member has two identifiers (card_number and tax_code): in the conceptual model both are marked. address is composite; qualification is multivalued (1,N); email is optional (0,1). Lesson has no natural identifier: an artificial id is added.",
     "C6": "Relationships are named with nouns. Lesson is linked to Course (scheduling), Room (location) and Instructor (teaching) by three binary relationships in which it takes part (1,1), instead of an N-ary relationship. Enrolment and booking have their own attributes. Tutoring is recursive: an instructor is the tutor of 0..N instructors, an instructor has at most one tutor (0,1).",
@@ -3677,166 +3736,220 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hS77",
+     "id": "hS7m",
      "start": 70,
      "end": 75,
      "term": "t_course"
     },
     {
-     "id": "hS71",
+     "id": "hS7d",
      "start": 100,
      "end": 107,
      "term": "t_lesson"
     },
     {
-     "id": "hS6x",
+     "id": "hS78",
      "start": 113,
      "end": 121,
      "term": "t_member"
     },
     {
-     "id": "hS75",
+     "id": "hS7k",
      "start": 181,
      "end": 186,
      "term": "t_member"
     },
     {
-     "id": "hS6y",
+     "id": "hS79",
      "start": 369,
      "end": 377,
      "term": "t_member"
     },
     {
-     "id": "hS6w",
+     "id": "hS77",
      "start": 378,
      "end": 387,
      "term": "t_minor"
     },
     {
-     "id": "hS78",
+     "id": "hS7n",
      "start": 478,
      "end": 483,
      "term": "t_course"
     },
     {
-     "id": "hS6z",
+     "id": "hS7a",
      "start": 620,
      "end": 628,
      "term": "t_member"
     },
     {
-     "id": "hS79",
+     "id": "hS7o",
      "start": 645,
      "end": 650,
      "term": "t_course"
     },
     {
-     "id": "hS7b",
+     "id": "hS7q",
      "start": 715,
      "end": 720,
      "term": "t_course"
     },
     {
-     "id": "hS6p",
+     "id": "hS6y",
      "start": 726,
      "end": 736,
      "term": "t_instructor"
     },
     {
-     "id": "hS6r",
+     "id": "hS70",
      "start": 825,
      "end": 835,
      "term": "t_instructor"
     },
     {
-     "id": "hS6q",
+     "id": "hS6z",
      "start": 869,
      "end": 879,
      "term": "t_instructor"
     },
     {
-     "id": "hS6v",
+     "id": "hS76",
      "start": 885,
      "end": 895,
      "term": "t_employee"
     },
     {
-     "id": "hS6o",
+     "id": "hS6x",
      "start": 983,
      "end": 1004,
      "term": "t_contractor"
     },
     {
-     "id": "hS6s",
+     "id": "hS71",
      "start": 1069,
      "end": 1079,
      "term": "t_instructor"
     },
     {
-     "id": "hS6t",
+     "id": "hS72",
      "start": 1115,
      "end": 1125,
      "term": "t_instructor"
     },
     {
-     "id": "hS7d",
+     "id": "hS7u",
      "start": 1158,
      "end": 1162,
      "term": "t_room"
     },
     {
-     "id": "hS73",
+     "id": "hS7h",
      "start": 1228,
      "end": 1235,
      "term": "t_lesson"
     },
     {
-     "id": "hS7c",
+     "id": "hS7r",
      "start": 1242,
      "end": 1247,
      "term": "t_course"
     },
     {
-     "id": "hS7e",
+     "id": "hS7v",
      "start": 1265,
      "end": 1269,
      "term": "t_room"
     },
     {
-     "id": "hS6u",
+     "id": "hS73",
      "start": 1314,
      "end": 1324,
      "term": "t_instructor"
     },
     {
-     "id": "hS70",
+     "id": "hS7b",
      "start": 1330,
      "end": 1338,
      "term": "t_member"
     },
     {
-     "id": "hS72",
+     "id": "hS7e",
      "start": 1352,
      "end": 1359,
      "term": "t_lesson"
     },
     {
-     "id": "hS7a",
+     "id": "hS7p",
      "start": 1364,
      "end": 1369,
      "term": "t_course"
     },
     {
-     "id": "hS76",
+     "id": "hS7l",
      "start": 1460,
      "end": 1465,
      "term": "t_member"
     },
     {
-     "id": "hS74",
+     "id": "hS7i",
      "start": 1496,
      "end": 1503,
      "term": "t_lesson"
+    },
+    {
+     "id": "hS7f",
+     "start": 1823,
+     "end": 1830,
+     "term": "t_lesson"
+    },
+    {
+     "id": "hS7s",
+     "start": 1837,
+     "end": 1842,
+     "term": "t_course"
+    },
+    {
+     "id": "hS7w",
+     "start": 1865,
+     "end": 1869,
+     "term": "t_room"
+    },
+    {
+     "id": "hS74",
+     "start": 1872,
+     "end": 1882,
+     "term": "t_instructor"
+    },
+    {
+     "id": "hS7j",
+     "start": 1927,
+     "end": 1934,
+     "term": "t_lesson"
+    },
+    {
+     "id": "hS7c",
+     "start": 2003,
+     "end": 2011,
+     "term": "t_member"
+    },
+    {
+     "id": "hS7t",
+     "start": 2017,
+     "end": 2022,
+     "term": "t_course"
+    },
+    {
+     "id": "hS7g",
+     "start": 2062,
+     "end": 2069,
+     "term": "t_lesson"
+    },
+    {
+     "id": "hS75",
+     "start": 2088,
+     "end": 2098,
+     "term": "t_instructor"
     }
    ],
    "terms": [
@@ -4048,221 +4161,226 @@ window.ERT_TRACES = [
     "13": true,
     "14": true,
     "15": true,
-    "16": true
+    "16": true,
+    "17": true,
+    "18": true,
+    "19": true,
+    "20": true,
+    "21": true
    },
    "attrCatalog": [
     {
-     "id": "cSkc",
+     "id": "cSlq",
      "name": "numero_tessera",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSke",
+     "id": "cSls",
      "name": "codice_fiscale",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSkg",
+     "id": "cSlu",
      "name": "nome",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSki",
+     "id": "cSlw",
      "name": "cognome",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSkk",
+     "id": "cSly",
      "name": "data_nascita",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSkm",
+     "id": "cSm0",
      "name": "eta",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSko",
+     "id": "cSm2",
      "name": "indirizzo",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSkq",
+     "id": "cSm4",
      "name": "via",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSks",
+     "id": "cSm6",
      "name": "civico",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSku",
+     "id": "cSm8",
      "name": "cap",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSkw",
+     "id": "cSma",
      "name": "citta",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSky",
+     "id": "cSmc",
      "name": "email",
      "owner": "t_member",
      "synonyms": ""
     },
     {
-     "id": "cSl0",
+     "id": "cSme",
      "name": "nominativo_genitore",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSl2",
+     "id": "cSmg",
      "name": "telefono_genitore",
      "owner": "t_minor",
      "synonyms": ""
     },
     {
-     "id": "cSl4",
+     "id": "cSmi",
      "name": "codice",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSl6",
+     "id": "cSmk",
      "name": "nome",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSl8",
+     "id": "cSmm",
      "name": "livello",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSla",
+     "id": "cSmo",
      "name": "descrizione",
      "owner": "t_course",
      "synonyms": ""
     },
     {
-     "id": "cSlc",
+     "id": "cSmq",
      "name": "data_iscrizione",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSle",
+     "id": "cSms",
      "name": "matricola",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSlg",
+     "id": "cSmu",
      "name": "codice_fiscale",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSli",
+     "id": "cSmw",
      "name": "nome",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSlk",
+     "id": "cSmy",
      "name": "cognome",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSlm",
+     "id": "cSn0",
      "name": "qualifica",
      "owner": "t_instructor",
      "synonyms": ""
     },
     {
-     "id": "cSlo",
+     "id": "cSn2",
      "name": "data_assunzione",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSlq",
+     "id": "cSn4",
      "name": "stipendio_mensile",
      "owner": "t_employee",
      "synonyms": ""
     },
     {
-     "id": "cSls",
+     "id": "cSn6",
      "name": "partita_iva",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSlu",
+     "id": "cSn8",
      "name": "tariffa_oraria",
      "owner": "t_contractor",
      "synonyms": ""
     },
     {
-     "id": "cSlw",
+     "id": "cSna",
      "name": "numero",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSly",
+     "id": "cSnc",
      "name": "nome",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSm0",
+     "id": "cSne",
      "name": "capienza",
      "owner": "t_room",
      "synonyms": ""
     },
     {
-     "id": "cSm2",
+     "id": "cSng",
      "name": "data_ora",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSm4",
+     "id": "cSni",
      "name": "posti_liberi",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSm6",
+     "id": "cSnk",
      "name": "id",
      "owner": "t_lesson",
      "synonyms": ""
     },
     {
-     "id": "cSm7",
+     "id": "cSnl",
      "name": "data_prenotazione",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSm9",
+     "id": "cSnn",
      "name": "presente",
      "owner": "__rel",
      "synonyms": ""
@@ -4270,226 +4388,226 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mSkd",
+     "id": "mSlr",
      "start": 154,
      "end": 171,
-     "attr": "cSkc"
-    },
-    {
-     "id": "mSkf",
-     "start": 211,
-     "end": 225,
-     "attr": "cSke"
-    },
-    {
-     "id": "mSkh",
-     "start": 230,
-     "end": 234,
-     "attr": "cSkg"
-    },
-    {
-     "id": "mSkj",
-     "start": 239,
-     "end": 246,
-     "attr": "cSki"
-    },
-    {
-     "id": "mSkl",
-     "start": 251,
-     "end": 266,
-     "attr": "cSkk"
-    },
-    {
-     "id": "mSkn",
-     "start": 270,
-     "end": 273,
-     "attr": "cSkm"
-    },
-    {
-     "id": "mSkp",
-     "start": 277,
-     "end": 286,
-     "attr": "cSko"
-    },
-    {
-     "id": "mSkr",
-     "start": 300,
-     "end": 303,
-     "attr": "cSkq"
-    },
-    {
-     "id": "mSkt",
-     "start": 305,
-     "end": 318,
-     "attr": "cSks"
-    },
-    {
-     "id": "mSkv",
-     "start": 320,
-     "end": 323,
-     "attr": "cSku"
-    },
-    {
-     "id": "mSkx",
-     "start": 326,
-     "end": 331,
-     "attr": "cSkw"
-    },
-    {
-     "id": "mSkz",
-     "start": 337,
-     "end": 342,
-     "attr": "cSky"
-    },
-    {
-     "id": "mSl1",
-     "start": 411,
-     "end": 421,
-     "attr": "cSl0"
-    },
-    {
-     "id": "mSl3",
-     "start": 427,
-     "end": 435,
-     "attr": "cSl2"
-    },
-    {
-     "id": "mSl5",
-     "start": 539,
-     "end": 545,
-     "attr": "cSl4"
-    },
-    {
-     "id": "mSl7",
-     "start": 550,
-     "end": 554,
-     "attr": "cSl6"
-    },
-    {
-     "id": "mSl9",
-     "start": 559,
-     "end": 566,
-     "attr": "cSl8"
-    },
-    {
-     "id": "mSlb",
-     "start": 603,
-     "end": 614,
-     "attr": "cSla"
-    },
-    {
-     "id": "mSld",
-     "start": 686,
-     "end": 704,
-     "attr": "cSlc"
-    },
-    {
-     "id": "mSlf",
-     "start": 747,
-     "end": 756,
-     "attr": "cSle"
-    },
-    {
-     "id": "mSlh",
-     "start": 761,
-     "end": 775,
-     "attr": "cSlg"
-    },
-    {
-     "id": "mSlj",
-     "start": 780,
-     "end": 784,
-     "attr": "cSli"
-    },
-    {
-     "id": "mSll",
-     "start": 789,
-     "end": 796,
-     "attr": "cSlk"
-    },
-    {
-     "id": "mSln",
-     "start": 809,
-     "end": 819,
-     "attr": "cSlm"
-    },
-    {
-     "id": "mSlp",
-     "start": 933,
-     "end": 951,
-     "attr": "cSlo"
-    },
-    {
-     "id": "mSlr",
-     "start": 957,
-     "end": 974,
      "attr": "cSlq"
     },
     {
      "id": "mSlt",
-     "start": 1031,
-     "end": 1042,
+     "start": 211,
+     "end": 225,
      "attr": "cSls"
     },
     {
      "id": "mSlv",
-     "start": 1048,
-     "end": 1062,
+     "start": 230,
+     "end": 234,
      "attr": "cSlu"
     },
     {
      "id": "mSlx",
-     "start": 1183,
-     "end": 1189,
+     "start": 239,
+     "end": 246,
      "attr": "cSlw"
     },
     {
      "id": "mSlz",
-     "start": 1194,
-     "end": 1198,
+     "start": 251,
+     "end": 266,
      "attr": "cSly"
     },
     {
      "id": "mSm1",
-     "start": 1205,
-     "end": 1221,
+     "start": 270,
+     "end": 273,
      "attr": "cSm0"
     },
     {
      "id": "mSm3",
-     "start": 1284,
-     "end": 1294,
+     "start": 277,
+     "end": 286,
      "attr": "cSm2"
     },
     {
-     "id": "mSm8",
+     "id": "mSm5",
+     "start": 300,
+     "end": 303,
+     "attr": "cSm4"
+    },
+    {
+     "id": "mSm7",
+     "start": 305,
+     "end": 318,
+     "attr": "cSm6"
+    },
+    {
+     "id": "mSm9",
+     "start": 320,
+     "end": 323,
+     "attr": "cSm8"
+    },
+    {
+     "id": "mSmb",
+     "start": 326,
+     "end": 331,
+     "attr": "cSma"
+    },
+    {
+     "id": "mSmd",
+     "start": 337,
+     "end": 342,
+     "attr": "cSmc"
+    },
+    {
+     "id": "mSmf",
+     "start": 411,
+     "end": 421,
+     "attr": "cSme"
+    },
+    {
+     "id": "mSmh",
+     "start": 427,
+     "end": 435,
+     "attr": "cSmg"
+    },
+    {
+     "id": "mSmj",
+     "start": 539,
+     "end": 545,
+     "attr": "cSmi"
+    },
+    {
+     "id": "mSml",
+     "start": 550,
+     "end": 554,
+     "attr": "cSmk"
+    },
+    {
+     "id": "mSmn",
+     "start": 559,
+     "end": 566,
+     "attr": "cSmm"
+    },
+    {
+     "id": "mSmp",
+     "start": 603,
+     "end": 614,
+     "attr": "cSmo"
+    },
+    {
+     "id": "mSmr",
+     "start": 686,
+     "end": 704,
+     "attr": "cSmq"
+    },
+    {
+     "id": "mSmt",
+     "start": 747,
+     "end": 756,
+     "attr": "cSms"
+    },
+    {
+     "id": "mSmv",
+     "start": 761,
+     "end": 775,
+     "attr": "cSmu"
+    },
+    {
+     "id": "mSmx",
+     "start": 780,
+     "end": 784,
+     "attr": "cSmw"
+    },
+    {
+     "id": "mSmz",
+     "start": 789,
+     "end": 796,
+     "attr": "cSmy"
+    },
+    {
+     "id": "mSn1",
+     "start": 809,
+     "end": 819,
+     "attr": "cSn0"
+    },
+    {
+     "id": "mSn3",
+     "start": 933,
+     "end": 951,
+     "attr": "cSn2"
+    },
+    {
+     "id": "mSn5",
+     "start": 957,
+     "end": 974,
+     "attr": "cSn4"
+    },
+    {
+     "id": "mSn7",
+     "start": 1031,
+     "end": 1042,
+     "attr": "cSn6"
+    },
+    {
+     "id": "mSn9",
+     "start": 1048,
+     "end": 1062,
+     "attr": "cSn8"
+    },
+    {
+     "id": "mSnb",
+     "start": 1183,
+     "end": 1189,
+     "attr": "cSna"
+    },
+    {
+     "id": "mSnd",
+     "start": 1194,
+     "end": 1198,
+     "attr": "cSnc"
+    },
+    {
+     "id": "mSnf",
+     "start": 1205,
+     "end": 1221,
+     "attr": "cSne"
+    },
+    {
+     "id": "mSnh",
+     "start": 1284,
+     "end": 1294,
+     "attr": "cSng"
+    },
+    {
+     "id": "mSnm",
      "start": 1426,
      "end": 1451,
-     "attr": "cSm7"
+     "attr": "cSnl"
     },
     {
-     "id": "mSma",
+     "id": "mSno",
      "start": 1454,
      "end": 1485,
-     "attr": "cSm9"
+     "attr": "cSnn"
     },
     {
-     "id": "mSm5",
+     "id": "mSnj",
      "start": 1542,
      "end": 1571,
-     "attr": "cSm4"
+     "attr": "cSni"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eS7r",
+      "id": "eS89",
       "name": "Iscritto",
       "x": 30,
       "y": 30,
       "attrs": [
        {
-        "id": "aS7f",
+        "id": "aS7x",
         "name": "numero_tessera",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -4499,7 +4617,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7g",
+        "id": "aS7y",
         "name": "codice_fiscale",
         "type": "CHAR(16)",
         "constraint": "",
@@ -4509,7 +4627,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7h",
+        "id": "aS7z",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -4519,7 +4637,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7i",
+        "id": "aS80",
         "name": "cognome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -4529,7 +4647,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7j",
+        "id": "aS81",
         "name": "data_nascita",
         "type": "DATE",
         "constraint": "",
@@ -4539,7 +4657,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7k",
+        "id": "aS82",
         "name": "eta",
         "type": "INT",
         "constraint": "BETWEEN 6 AND 110",
@@ -4549,7 +4667,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7p",
+        "id": "aS87",
         "name": "indirizzo",
         "type": "",
         "constraint": "",
@@ -4558,7 +4676,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aS7l",
+          "id": "aS83",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -4568,7 +4686,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7m",
+          "id": "aS84",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -4578,7 +4696,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7n",
+          "id": "aS85",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "",
@@ -4588,7 +4706,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aS7o",
+          "id": "aS86",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -4600,7 +4718,7 @@ window.ERT_TRACES = [
         ]
        },
        {
-        "id": "aS7q",
+        "id": "aS88",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -4612,13 +4730,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS7u",
+      "id": "eS8c",
       "name": "Minorenne",
       "x": 40,
       "y": 420,
       "attrs": [
        {
-        "id": "aS7s",
+        "id": "aS8a",
         "name": "nominativo_genitore",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -4628,7 +4746,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7t",
+        "id": "aS8b",
         "name": "telefono_genitore",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -4640,13 +4758,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS7z",
+      "id": "eS8h",
       "name": "Corso",
       "x": 430,
       "y": 40,
       "attrs": [
        {
-        "id": "aS7v",
+        "id": "aS8d",
         "name": "codice",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -4656,7 +4774,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7w",
+        "id": "aS8e",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -4666,7 +4784,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7x",
+        "id": "aS8f",
         "name": "livello",
         "type": "VARCHAR(12)",
         "constraint": "IN ('base','intermedio','avanzato')",
@@ -4676,7 +4794,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS7y",
+        "id": "aS8g",
         "name": "descrizione",
         "type": "TEXT",
         "constraint": "",
@@ -4688,13 +4806,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS83",
+      "id": "eS8l",
       "name": "Lezione",
       "x": 440,
       "y": 330,
       "attrs": [
        {
-        "id": "aS80",
+        "id": "aS8i",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -4704,7 +4822,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS81",
+        "id": "aS8j",
         "name": "data_ora",
         "type": "DATETIME",
         "constraint": "",
@@ -4714,7 +4832,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS82",
+        "id": "aS8k",
         "name": "posti_liberi",
         "type": "INT",
         "constraint": ">= 0",
@@ -4726,13 +4844,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS87",
+      "id": "eS8p",
       "name": "Sala",
       "x": 450,
       "y": 580,
       "attrs": [
        {
-        "id": "aS84",
+        "id": "aS8m",
         "name": "numero",
         "type": "SMALLINT",
         "constraint": "",
@@ -4742,7 +4860,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS85",
+        "id": "aS8n",
         "name": "nome",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -4752,7 +4870,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS86",
+        "id": "aS8o",
         "name": "capienza",
         "type": "INT",
         "constraint": "> 0",
@@ -4764,13 +4882,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS8d",
+      "id": "eS8v",
       "name": "Istruttore",
       "x": 820,
       "y": 40,
       "attrs": [
        {
-        "id": "aS88",
+        "id": "aS8q",
         "name": "matricola",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -4780,7 +4898,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS89",
+        "id": "aS8r",
         "name": "codice_fiscale",
         "type": "CHAR(16)",
         "constraint": "",
@@ -4790,7 +4908,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS8a",
+        "id": "aS8s",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -4800,7 +4918,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS8b",
+        "id": "aS8t",
         "name": "cognome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -4810,7 +4928,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS8c",
+        "id": "aS8u",
         "name": "qualifica",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -4822,13 +4940,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS8g",
+      "id": "eS8y",
       "name": "Dipendente",
       "x": 760,
       "y": 360,
       "attrs": [
        {
-        "id": "aS8e",
+        "id": "aS8w",
         "name": "data_assunzione",
         "type": "DATE",
         "constraint": "",
@@ -4838,7 +4956,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS8f",
+        "id": "aS8x",
         "name": "stipendio_mensile",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -4850,13 +4968,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eS8j",
+      "id": "eS91",
       "name": "Collaboratore esterno",
       "x": 990,
       "y": 360,
       "attrs": [
        {
-        "id": "aS8h",
+        "id": "aS8z",
         "name": "partita_iva",
         "type": "CHAR(11)",
         "constraint": "",
@@ -4866,7 +4984,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS8i",
+        "id": "aS90",
         "name": "tariffa_oraria",
         "type": "DECIMAL(8,2)",
         "constraint": "> 0",
@@ -4880,42 +4998,42 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gS8k",
-      "parent": "eS7r",
+      "id": "gS92",
+      "parent": "eS89",
       "children": [
-       "eS7u"
+       "eS8c"
       ],
       "total": false
      },
      {
-      "id": "gS8l",
-      "parent": "eS8d",
+      "id": "gS93",
+      "parent": "eS8v",
       "children": [
-       "eS8g",
-       "eS8j"
+       "eS8y",
+       "eS91"
       ],
       "total": true
      }
     ],
     "relationships": [
      {
-      "id": "rS8n",
+      "id": "rS95",
       "name": "iscrizione",
       "ends": [
        {
-        "entity": "eS7r",
+        "entity": "eS89",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS7z",
+        "entity": "eS8h",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS8m",
+        "id": "aS94",
         "name": "data_iscrizione",
         "type": "DATE",
         "constraint": "",
@@ -4927,23 +5045,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS8q",
+      "id": "rS98",
       "name": "prenotazione",
       "ends": [
        {
-        "entity": "eS7r",
+        "entity": "eS89",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS83",
+        "entity": "eS8l",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aS8o",
+        "id": "aS96",
         "name": "data_prenotazione",
         "type": "DATE",
         "constraint": "",
@@ -4953,7 +5071,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aS8p",
+        "id": "aS97",
         "name": "presente",
         "type": "BOOLEAN",
         "constraint": "",
@@ -4965,16 +5083,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rS8r",
+      "id": "rS99",
       "name": "programmazione",
       "ends": [
        {
-        "entity": "eS83",
+        "entity": "eS8l",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eS7z",
+        "entity": "eS8h",
         "min": 0,
         "max": "N"
        }
@@ -4982,16 +5100,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS8s",
+      "id": "rS9a",
       "name": "svolgimento",
       "ends": [
        {
-        "entity": "eS83",
+        "entity": "eS8l",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eS87",
+        "entity": "eS8p",
         "min": 0,
         "max": "N"
        }
@@ -4999,16 +5117,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS8t",
+      "id": "rS9b",
       "name": "docenza",
       "ends": [
        {
-        "entity": "eS8d",
+        "entity": "eS8v",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS83",
+        "entity": "eS8l",
         "min": 1,
         "max": "1"
        }
@@ -5016,16 +5134,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rS8u",
+      "id": "rS9c",
       "name": "tutoraggio",
       "ends": [
        {
-        "entity": "eS8d",
+        "entity": "eS8v",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eS8d",
+        "entity": "eS8v",
         "min": 0,
         "max": "1"
        }
@@ -5037,12 +5155,12 @@ window.ERT_TRACES = [
    "logical": {
     "L1": {
      "decisions": {
-      "aS7k": {
+      "aS82": {
        "derived": true,
        "action": "remove",
        "why": "Derivabile da data_nascita (stessa entità). Eliminata: l'età cambia ogni anno."
       },
-      "aS82": {
+      "aS8k": {
        "derived": true,
        "action": "keep",
        "why": "Derivabile: capienza della sala meno il numero di prenotazioni della lezione. Mantenuto: l'operazione b si esegue a ogni prenotazione, conviene non ricalcolarlo (più memoria, meno tempo)."
@@ -5053,10 +5171,10 @@ window.ERT_TRACES = [
     },
     "L3": {
      "decisions": {
-      "gS8k": {
+      "gS92": {
        "s": "children-into-parent"
       },
-      "gS8l": {
+      "gS93": {
        "s": "children-into-parent"
       }
      },
@@ -5070,7 +5188,7 @@ window.ERT_TRACES = [
     },
     "L4": {
      "decisions": {
-      "aS7p": {
+      "aS87": {
        "s": "split",
        "prefix": ""
       }
@@ -5080,7 +5198,7 @@ window.ERT_TRACES = [
     },
     "L5": {
      "decisions": {
-      "aS8c": {
+      "aS8u": {
        "on": true,
        "entity": "Qualifica",
        "attr": "nome",
@@ -5089,7 +5207,7 @@ window.ERT_TRACES = [
      },
      "cards": {},
      "pos": {
-      "mv_aS8c": {
+      "mv_aS8u": {
        "x": 880,
        "y": 420
       }
@@ -5097,22 +5215,22 @@ window.ERT_TRACES = [
     },
     "L6": {
      "decisions": {
-      "eS7r": {
+      "eS89": {
        "key": "1"
       },
-      "eS8d": {
+      "eS8v": {
        "key": "1"
       },
-      "eS7z": {
+      "eS8h": {
        "key": "1"
       },
-      "eS87": {
+      "eS8p": {
        "key": "1"
       },
-      "eS83": {
+      "eS8l": {
        "key": "1"
       },
-      "mv_aS8c": {
+      "mv_aS8u": {
        "key": "ID"
       }
      },
@@ -5123,7 +5241,7 @@ window.ERT_TRACES = [
    "notes": {
     "C1": "Cinque termini principali, ognuno con un colore: Iscritto (sinonimo socio), Corso, Istruttore, Sala, Lezione. Le classificazioni hanno lo stesso colore del termine e un simbolo diverso (sottolineatura ondulata): «minorenni» per Iscritto, «dipendenti» e «collaboratori esterni» per Istruttore; nel glossario finiscono tra i sinonimi. Prenotazione e tutor non sono termini principali: sono collegamenti tra entità e si scrivono tra i collegamenti della traccia strutturata.",
     "C2": "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni. Lezione è un'entità: ha dati propri (data e ora, posti liberi) e lega corso, sala e istruttore, che altrimenti sarebbero una relazione N-aria (da evitare). Le qualifiche non hanno proprietà proprie e dipendono dall'istruttore: sono un attributo (multivalore).",
-    "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta.",
+    "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. L'ultima frase (richieste al candidato) non contiene dati: si spunta come letta. Le operazioni richieste non aggiungono dati: si controlla che quelli che usano siano già nella traccia strutturata.",
     "C4": "Istruttore → Dipendente, Collaboratore esterno è TOTALE: ogni istruttore è di uno dei due tipi. Iscritto → Minorenne è PARZIALE: gli iscritti maggiorenni non sono in nessun figlio.",
     "C5": "Nel testo: la data di iscrizione non è un dato dell'iscritto né del corso ma della loro relazione: si segna come «da assegnare a una relazione» e al passo 6 va nella relazione tra iscritto e corso. Lo stesso vale per la data della prenotazione e «se il socio si è poi presentato» (presente), che vanno nella relazione tra iscritto e lezione. «Nominativo» e «telefono» del genitore appartengono a Iscritto minorenne. L'id di Lezione non è nella traccia: è un attributo aggiunto. Nel testo: la data di iscrizione, la data della prenotazione e «se il socio si è poi presentato» (presente) non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di iscrizione e prenotazione; nominativo e telefono del genitore appartengono a Minorenne. L'id di Lezione non è nella traccia: è un attributo artificiale. Nello schema: Iscritto ha due identificatori (numero_tessera e codice_fiscale): nel modello concettuale si indicano entrambi. indirizzo è composto; qualifica è multivalore (1,N); email è opzionale (0,1). Lezione non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Per le relazioni si usano sostantivi. Lezione si collega a Corso (programmazione), Sala (svolgimento) e Istruttore (docenza) con tre relazioni binarie in cui partecipa (1,1), al posto di una relazione N-aria. Iscrizione e prenotazione hanno attributi propri. Tutoraggio è ricorsiva: un istruttore fa da tutor a 0..N istruttori, un istruttore ha al massimo un tutor (0,1).",
@@ -5161,352 +5279,448 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hS95",
+     "id": "hS9n",
      "start": 52,
      "end": 69,
      "term": "t_game"
     },
     {
-     "id": "hS98",
+     "id": "hS9s",
      "start": 79,
      "end": 90,
      "term": "t_game"
     },
     {
-     "id": "hSa3",
+     "id": "hSav",
      "start": 159,
      "end": 164,
      "term": "t_user"
     },
     {
-     "id": "hS9i",
+     "id": "hSa4",
      "start": 192,
      "end": 200,
      "term": "t_teacher"
     },
     {
-     "id": "hS9k",
+     "id": "hSa6",
      "start": 204,
      "end": 212,
      "term": "t_student"
     },
     {
-     "id": "hSai",
+     "id": "hSbf",
      "start": 219,
      "end": 223,
      "term": "t_user"
     },
     {
-     "id": "hSaj",
+     "id": "hSbg",
      "start": 276,
      "end": 280,
      "term": "t_user"
     },
     {
-     "id": "hS9j",
+     "id": "hSa5",
      "start": 483,
      "end": 491,
      "term": "t_teacher"
     },
     {
-     "id": "hSa1",
+     "id": "hSat",
      "start": 539,
      "end": 545,
      "term": "t_student"
     },
     {
-     "id": "hS9p",
+     "id": "hSae",
      "start": 639,
      "end": 646,
      "term": "t_teacher"
     },
     {
-     "id": "hS96",
+     "id": "hS9o",
      "start": 688,
      "end": 703,
      "term": "t_vclass"
     },
     {
-     "id": "hSa5",
+     "id": "hSax",
      "start": 778,
      "end": 783,
      "term": "t_vclass"
     },
     {
-     "id": "hS9q",
+     "id": "hSaf",
      "start": 877,
      "end": 884,
      "term": "t_teacher"
     },
     {
-     "id": "hS9l",
+     "id": "hSa7",
      "start": 903,
      "end": 911,
      "term": "t_student"
     },
     {
-     "id": "hS9r",
+     "id": "hSag",
      "start": 917,
      "end": 924,
      "term": "t_teacher"
     },
     {
-     "id": "hSa6",
+     "id": "hSay",
      "start": 971,
      "end": 976,
      "term": "t_vclass"
     },
     {
-     "id": "hS9m",
+     "id": "hSa8",
      "start": 1000,
      "end": 1008,
      "term": "t_student"
     },
     {
-     "id": "hS99",
+     "id": "hS9t",
      "start": 1075,
      "end": 1086,
      "term": "t_game"
     },
     {
-     "id": "hSa2",
+     "id": "hSau",
      "start": 1133,
      "end": 1139,
      "term": "t_topic"
     },
     {
-     "id": "hS9e",
+     "id": "hS9y",
      "start": 1225,
      "end": 1235,
      "term": "t_game"
     },
     {
-     "id": "hSaf",
+     "id": "hSba",
      "start": 1346,
      "end": 1351,
      "term": "t_coin"
     },
     {
-     "id": "hSak",
+     "id": "hSbh",
      "start": 1381,
      "end": 1385,
      "term": "t_game"
     },
     {
-     "id": "hSac",
+     "id": "hSb5",
      "start": 1415,
      "end": 1420,
      "term": "t_game"
     },
     {
-     "id": "hSa0",
+     "id": "hSas",
      "start": 1425,
      "end": 1432,
      "term": "t_premium"
     },
     {
-     "id": "hSad",
+     "id": "hSb6",
      "start": 1515,
      "end": 1520,
      "term": "t_game"
     },
     {
-     "id": "hS9f",
+     "id": "hS9z",
      "start": 1555,
      "end": 1565,
      "term": "t_game"
     },
     {
-     "id": "hS9a",
+     "id": "hS9u",
      "start": 1597,
      "end": 1608,
      "term": "t_game"
     },
     {
-     "id": "hS9s",
+     "id": "hSah",
      "start": 1678,
      "end": 1685,
      "term": "t_teacher"
     },
     {
-     "id": "hS9b",
+     "id": "hS9v",
      "start": 1709,
      "end": 1720,
      "term": "t_game"
     },
     {
-     "id": "hS97",
+     "id": "hS9p",
      "start": 1772,
      "end": 1787,
      "term": "t_vclass"
     },
     {
-     "id": "hSal",
+     "id": "hSbi",
      "start": 1811,
      "end": 1815,
      "term": "t_game"
     },
     {
-     "id": "hSa7",
+     "id": "hSaz",
      "start": 1833,
      "end": 1838,
      "term": "t_vclass"
     },
     {
-     "id": "hS9v",
+     "id": "hSal",
      "start": 1852,
      "end": 1859,
      "term": "t_student"
     },
     {
-     "id": "hS9z",
+     "id": "hSap",
      "start": 1874,
      "end": 1881,
      "term": "t_vclass"
     },
     {
-     "id": "hSa8",
+     "id": "hSb0",
      "start": 1990,
      "end": 1995,
      "term": "t_vclass"
     },
     {
-     "id": "hSa4",
+     "id": "hSaw",
      "start": 2000,
      "end": 2005,
      "term": "t_student"
     },
     {
-     "id": "hS9c",
+     "id": "hS9w",
      "start": 2029,
      "end": 2040,
      "term": "t_game"
     },
     {
-     "id": "hS9t",
+     "id": "hSai",
      "start": 2057,
      "end": 2064,
      "term": "t_teacher"
     },
     {
-     "id": "hS9g",
+     "id": "hSa0",
      "start": 2079,
      "end": 2089,
      "term": "t_game"
     },
     {
-     "id": "hS9w",
+     "id": "hSam",
      "start": 2095,
      "end": 2102,
      "term": "t_student"
     },
     {
-     "id": "hSag",
+     "id": "hSbb",
      "start": 2112,
      "end": 2117,
      "term": "t_coin"
     },
     {
-     "id": "hSap",
+     "id": "hSbn",
      "start": 2181,
      "end": 2185,
      "term": "t_coin"
     },
     {
-     "id": "hSaq",
+     "id": "hSbo",
      "start": 2255,
      "end": 2259,
      "term": "t_coin"
     },
     {
-     "id": "hS9x",
+     "id": "hSan",
      "start": 2295,
      "end": 2302,
      "term": "t_student"
     },
     {
-     "id": "hSam",
+     "id": "hSbj",
      "start": 2308,
      "end": 2312,
      "term": "t_game"
     },
     {
-     "id": "hSa9",
+     "id": "hSb1",
      "start": 2318,
      "end": 2323,
      "term": "t_vclass"
     },
     {
-     "id": "hSan",
+     "id": "hSbk",
      "start": 2337,
      "end": 2341,
      "term": "t_game"
     },
     {
-     "id": "hS9n",
+     "id": "hSa9",
      "start": 2428,
      "end": 2436,
      "term": "t_student"
     },
     {
-     "id": "hS9d",
+     "id": "hS9x",
      "start": 2468,
      "end": 2479,
      "term": "t_game"
     },
     {
-     "id": "hSah",
+     "id": "hSbc",
      "start": 2569,
      "end": 2574,
      "term": "t_coin"
     },
     {
-     "id": "hS9y",
+     "id": "hSao",
      "start": 2590,
      "end": 2597,
      "term": "t_student"
     },
     {
-     "id": "hS9h",
+     "id": "hSa1",
      "start": 2606,
      "end": 2616,
      "term": "t_game"
     },
     {
-     "id": "hSaa",
+     "id": "hSb2",
      "start": 2622,
      "end": 2627,
      "term": "t_vclass"
     },
     {
-     "id": "hSao",
+     "id": "hSbl",
      "start": 2671,
      "end": 2675,
      "term": "t_game"
     },
     {
-     "id": "hSae",
+     "id": "hSb7",
      "start": 2716,
      "end": 2721,
      "term": "t_game"
     },
     {
-     "id": "hSab",
+     "id": "hSb3",
      "start": 2729,
      "end": 2734,
      "term": "t_vclass"
     },
     {
-     "id": "hS9u",
+     "id": "hSaj",
      "start": 2746,
      "end": 2753,
      "term": "t_teacher"
     },
     {
-     "id": "hS9o",
+     "id": "hSaa",
      "start": 2775,
      "end": 2783,
      "term": "t_student"
+    },
+    {
+     "id": "hSb8",
+     "start": 2925,
+     "end": 2930,
+     "term": "t_game"
+    },
+    {
+     "id": "hSab",
+     "start": 2981,
+     "end": 2989,
+     "term": "t_student"
+    },
+    {
+     "id": "hS9q",
+     "start": 2995,
+     "end": 3008,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSbd",
+     "start": 3016,
+     "end": 3021,
+     "term": "t_coin"
+    },
+    {
+     "id": "hSbm",
+     "start": 3043,
+     "end": 3047,
+     "term": "t_game"
+    },
+    {
+     "id": "hSac",
+     "start": 3075,
+     "end": 3083,
+     "term": "t_student"
+    },
+    {
+     "id": "hS9r",
+     "start": 3089,
+     "end": 3102,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSbe",
+     "start": 3110,
+     "end": 3115,
+     "term": "t_coin"
+    },
+    {
+     "id": "hSb9",
+     "start": 3137,
+     "end": 3142,
+     "term": "t_game"
+    },
+    {
+     "id": "hSb4",
+     "start": 3150,
+     "end": 3155,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSaq",
+     "start": 3170,
+     "end": 3177,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSa2",
+     "start": 3192,
+     "end": 3202,
+     "term": "t_game"
+    },
+    {
+     "id": "hSak",
+     "start": 3232,
+     "end": 3239,
+     "term": "t_teacher"
+    },
+    {
+     "id": "hSar",
+     "start": 3267,
+     "end": 3274,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSad",
+     "start": 3303,
+     "end": 3311,
+     "term": "t_student"
+    },
+    {
+     "id": "hSa3",
+     "start": 3384,
+     "end": 3394,
+     "term": "t_game"
     }
    ],
    "terms": [
@@ -5751,227 +5965,234 @@ window.ERT_TRACES = [
     "17": true,
     "18": true,
     "19": true,
-    "20": true
+    "20": true,
+    "21": true,
+    "22": true,
+    "23": true,
+    "24": true,
+    "25": true,
+    "26": true,
+    "27": true
    },
    "attrCatalog": [
     {
-     "id": "cSmb",
+     "id": "cSnp",
      "name": "username",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmd",
+     "id": "cSnr",
      "name": "email",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmf",
+     "id": "cSnt",
      "name": "password",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmh",
+     "id": "cSnv",
      "name": "first_name",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmj",
+     "id": "cSnx",
      "name": "last_name",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSml",
+     "id": "cSnz",
      "name": "birth_date",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmn",
+     "id": "cSo1",
      "name": "address",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmp",
+     "id": "cSo3",
      "name": "street",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmr",
+     "id": "cSo5",
      "name": "house_number",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmt",
+     "id": "cSo7",
      "name": "postcode",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmv",
+     "id": "cSo9",
      "name": "city",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSmx",
+     "id": "cSob",
      "name": "phone",
      "owner": "t_teacher",
      "synonyms": "phone number"
     },
     {
-     "id": "cSmz",
+     "id": "cSod",
      "name": "tax_code",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSn1",
+     "id": "cSof",
      "name": "age",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSn3",
+     "id": "cSoh",
      "name": "parent_email",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSn5",
+     "id": "cSoj",
      "name": "name",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSn7",
+     "id": "cSol",
      "name": "subject",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSn9",
+     "id": "cSon",
      "name": "creation_date",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSnb",
+     "id": "cSop",
      "name": "enrolment_code",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSnd",
+     "id": "cSor",
      "name": "enrolled_count",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSnf",
+     "id": "cSot",
      "name": "name",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSnh",
+     "id": "cSov",
      "name": "description",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSnj",
+     "id": "cSox",
      "name": "code",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSnl",
+     "id": "cSoz",
      "name": "title",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSnn",
+     "id": "cSp1",
      "name": "short_description",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSnp",
+     "id": "cSp3",
      "name": "long_description",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSnr",
+     "id": "cSp5",
      "name": "max_coins",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSnt",
+     "id": "cSp7",
      "name": "image",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSnv",
+     "id": "cSp9",
      "name": "licence_cost",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSnx",
+     "id": "cSpb",
      "name": "expiry_date",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSnz",
+     "id": "cSpd",
      "name": "added_on",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSo1",
+     "id": "cSpf",
      "name": "enrolment_date",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSo3",
+     "id": "cSph",
      "name": "milestone_number",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSo5",
+     "id": "cSpj",
      "name": "collected_at",
      "owner": "t_coin",
      "synonyms": "date and time"
     },
     {
-     "id": "cSo7",
+     "id": "cSpl",
      "name": "id",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSo8",
+     "id": "cSpm",
      "name": "score",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSoa",
+     "id": "cSpo",
      "name": "comment",
      "owner": "__rel",
      "synonyms": ""
@@ -5979,232 +6200,232 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mSmc",
+     "id": "mSnq",
      "start": 305,
      "end": 313,
-     "attr": "cSmb"
-    },
-    {
-     "id": "mSme",
-     "start": 322,
-     "end": 327,
-     "attr": "cSmd"
-    },
-    {
-     "id": "mSmg",
-     "start": 346,
-     "end": 354,
-     "attr": "cSmf"
-    },
-    {
-     "id": "mSmi",
-     "start": 360,
-     "end": 370,
-     "attr": "cSmh"
-    },
-    {
-     "id": "mSmk",
-     "start": 376,
-     "end": 385,
-     "attr": "cSmj"
-    },
-    {
-     "id": "mSmm",
-     "start": 391,
-     "end": 404,
-     "attr": "cSml"
-    },
-    {
-     "id": "mSmo",
-     "start": 413,
-     "end": 425,
-     "attr": "cSmn"
-    },
-    {
-     "id": "mSmq",
-     "start": 438,
-     "end": 444,
-     "attr": "cSmp"
-    },
-    {
-     "id": "mSms",
-     "start": 446,
-     "end": 458,
-     "attr": "cSmr"
-    },
-    {
-     "id": "mSmu",
-     "start": 460,
-     "end": 468,
-     "attr": "cSmt"
-    },
-    {
-     "id": "mSmw",
-     "start": 473,
-     "end": 477,
-     "attr": "cSmv"
-    },
-    {
-     "id": "mSmy",
-     "start": 504,
-     "end": 517,
-     "attr": "cSmx"
-    },
-    {
-     "id": "mSn0",
-     "start": 571,
-     "end": 579,
-     "attr": "cSmz"
-    },
-    {
-     "id": "mSn2",
-     "start": 585,
-     "end": 588,
-     "attr": "cSn1"
-    },
-    {
-     "id": "mSn4",
-     "start": 615,
-     "end": 632,
-     "attr": "cSn3"
-    },
-    {
-     "id": "mSn6",
-     "start": 726,
-     "end": 730,
-     "attr": "cSn5"
-    },
-    {
-     "id": "mSn8",
-     "start": 737,
-     "end": 744,
-     "attr": "cSn7"
-    },
-    {
-     "id": "mSna",
-     "start": 813,
-     "end": 826,
-     "attr": "cSn9"
-    },
-    {
-     "id": "mSnc",
-     "start": 835,
-     "end": 849,
-     "attr": "cSnb"
-    },
-    {
-     "id": "mSne",
-     "start": 981,
-     "end": 1008,
-     "attr": "cSnd"
-    },
-    {
-     "id": "mSng",
-     "start": 1190,
-     "end": 1194,
-     "attr": "cSnf"
-    },
-    {
-     "id": "mSni",
-     "start": 1201,
-     "end": 1218,
-     "attr": "cSnh"
-    },
-    {
-     "id": "mSnk",
-     "start": 1242,
-     "end": 1246,
-     "attr": "cSnj"
-    },
-    {
-     "id": "mSnm",
-     "start": 1250,
-     "end": 1255,
-     "attr": "cSnl"
-    },
-    {
-     "id": "mSno",
-     "start": 1259,
-     "end": 1276,
-     "attr": "cSnn"
-    },
-    {
-     "id": "mSnq",
-     "start": 1306,
-     "end": 1322,
      "attr": "cSnp"
     },
     {
      "id": "mSns",
-     "start": 1328,
-     "end": 1351,
+     "start": 322,
+     "end": 327,
      "attr": "cSnr"
     },
     {
      "id": "mSnu",
-     "start": 1402,
-     "end": 1408,
+     "start": 346,
+     "end": 354,
      "attr": "cSnt"
     },
     {
      "id": "mSnw",
-     "start": 1448,
-     "end": 1467,
+     "start": 360,
+     "end": 370,
      "attr": "cSnv"
     },
     {
      "id": "mSny",
-     "start": 1476,
-     "end": 1487,
+     "start": 376,
+     "end": 385,
      "attr": "cSnx"
     },
     {
      "id": "mSo0",
-     "start": 1793,
-     "end": 1838,
+     "start": 391,
+     "end": 404,
      "attr": "cSnz"
     },
     {
      "id": "mSo2",
-     "start": 1952,
-     "end": 1966,
+     "start": 413,
+     "end": 425,
      "attr": "cSo1"
     },
     {
      "id": "mSo4",
-     "start": 2358,
-     "end": 2389,
+     "start": 438,
+     "end": 444,
      "attr": "cSo3"
     },
     {
      "id": "mSo6",
-     "start": 2399,
-     "end": 2426,
+     "start": 446,
+     "end": 458,
      "attr": "cSo5"
     },
     {
-     "id": "mSo9",
-     "start": 2491,
-     "end": 2496,
-     "attr": "cSo8"
+     "id": "mSo8",
+     "start": 460,
+     "end": 468,
+     "attr": "cSo7"
     },
     {
-     "id": "mSob",
+     "id": "mSoa",
+     "start": 473,
+     "end": 477,
+     "attr": "cSo9"
+    },
+    {
+     "id": "mSoc",
+     "start": 504,
+     "end": 517,
+     "attr": "cSob"
+    },
+    {
+     "id": "mSoe",
+     "start": 571,
+     "end": 579,
+     "attr": "cSod"
+    },
+    {
+     "id": "mSog",
+     "start": 585,
+     "end": 588,
+     "attr": "cSof"
+    },
+    {
+     "id": "mSoi",
+     "start": 615,
+     "end": 632,
+     "attr": "cSoh"
+    },
+    {
+     "id": "mSok",
+     "start": 726,
+     "end": 730,
+     "attr": "cSoj"
+    },
+    {
+     "id": "mSom",
+     "start": 737,
+     "end": 744,
+     "attr": "cSol"
+    },
+    {
+     "id": "mSoo",
+     "start": 813,
+     "end": 826,
+     "attr": "cSon"
+    },
+    {
+     "id": "mSoq",
+     "start": 835,
+     "end": 849,
+     "attr": "cSop"
+    },
+    {
+     "id": "mSos",
+     "start": 981,
+     "end": 1008,
+     "attr": "cSor"
+    },
+    {
+     "id": "mSou",
+     "start": 1190,
+     "end": 1194,
+     "attr": "cSot"
+    },
+    {
+     "id": "mSow",
+     "start": 1201,
+     "end": 1218,
+     "attr": "cSov"
+    },
+    {
+     "id": "mSoy",
+     "start": 1242,
+     "end": 1246,
+     "attr": "cSox"
+    },
+    {
+     "id": "mSp0",
+     "start": 1250,
+     "end": 1255,
+     "attr": "cSoz"
+    },
+    {
+     "id": "mSp2",
+     "start": 1259,
+     "end": 1276,
+     "attr": "cSp1"
+    },
+    {
+     "id": "mSp4",
+     "start": 1306,
+     "end": 1322,
+     "attr": "cSp3"
+    },
+    {
+     "id": "mSp6",
+     "start": 1328,
+     "end": 1351,
+     "attr": "cSp5"
+    },
+    {
+     "id": "mSp8",
+     "start": 1402,
+     "end": 1408,
+     "attr": "cSp7"
+    },
+    {
+     "id": "mSpa",
+     "start": 1448,
+     "end": 1467,
+     "attr": "cSp9"
+    },
+    {
+     "id": "mSpc",
+     "start": 1476,
+     "end": 1487,
+     "attr": "cSpb"
+    },
+    {
+     "id": "mSpe",
+     "start": 1793,
+     "end": 1838,
+     "attr": "cSpd"
+    },
+    {
+     "id": "mSpg",
+     "start": 1952,
+     "end": 1966,
+     "attr": "cSpf"
+    },
+    {
+     "id": "mSpi",
+     "start": 2358,
+     "end": 2389,
+     "attr": "cSph"
+    },
+    {
+     "id": "mSpk",
+     "start": 2399,
+     "end": 2426,
+     "attr": "cSpj"
+    },
+    {
+     "id": "mSpn",
+     "start": 2491,
+     "end": 2496,
+     "attr": "cSpm"
+    },
+    {
+     "id": "mSpp",
      "start": 2515,
      "end": 2522,
-     "attr": "cSoa"
+     "attr": "cSpo"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eSb2",
+      "id": "eSc0",
       "name": "User",
       "x": 260,
       "y": 20,
       "attrs": [
        {
-        "id": "aSar",
+        "id": "aSbp",
         "name": "username",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -6214,7 +6435,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSas",
+        "id": "aSbq",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "LIKE '%@%'",
@@ -6224,7 +6445,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSat",
+        "id": "aSbr",
         "name": "password",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -6234,7 +6455,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSau",
+        "id": "aSbs",
         "name": "first_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -6244,7 +6465,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSav",
+        "id": "aSbt",
         "name": "last_name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -6254,7 +6475,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSaw",
+        "id": "aSbu",
         "name": "birth_date",
         "type": "DATE",
         "constraint": "",
@@ -6264,7 +6485,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb1",
+        "id": "aSbz",
         "name": "address",
         "type": "",
         "constraint": "",
@@ -6273,7 +6494,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aSax",
+          "id": "aSbv",
           "name": "street",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -6283,7 +6504,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSay",
+          "id": "aSbw",
           "name": "house_number",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -6293,7 +6514,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSaz",
+          "id": "aSbx",
           "name": "postcode",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -6303,7 +6524,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSb0",
+          "id": "aSby",
           "name": "city",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -6317,13 +6538,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSb4",
+      "id": "eSc2",
       "name": "Teacher",
       "x": 60,
       "y": 370,
       "attrs": [
        {
-        "id": "aSb3",
+        "id": "aSc1",
         "name": "phone",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -6335,13 +6556,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSb8",
+      "id": "eSc6",
       "name": "Student",
       "x": 400,
       "y": 370,
       "attrs": [
        {
-        "id": "aSb5",
+        "id": "aSc3",
         "name": "tax_code",
         "type": "CHAR(16)",
         "constraint": "",
@@ -6351,7 +6572,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb6",
+        "id": "aSc4",
         "name": "age",
         "type": "INT",
         "constraint": "BETWEEN 10 AND 25",
@@ -6361,7 +6582,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSb7",
+        "id": "aSc5",
         "name": "parent_email",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -6373,13 +6594,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbe",
+      "id": "eScc",
       "name": "Virtual class",
       "x": 40,
       "y": 620,
       "attrs": [
        {
-        "id": "aSb9",
+        "id": "aSc7",
         "name": "enrolment_code",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -6389,7 +6610,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSba",
+        "id": "aSc8",
         "name": "name",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -6399,7 +6620,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbb",
+        "id": "aSc9",
         "name": "subject",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -6409,7 +6630,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbc",
+        "id": "aSca",
         "name": "creation_date",
         "type": "DATE",
         "constraint": "",
@@ -6419,7 +6640,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbd",
+        "id": "aScb",
         "name": "enrolled_count",
         "type": "INT",
         "constraint": ">= 0",
@@ -6431,13 +6652,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbi",
+      "id": "eScg",
       "name": "Coin",
       "x": 290,
       "y": 780,
       "attrs": [
        {
-        "id": "aSbf",
+        "id": "aScd",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -6447,7 +6668,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbg",
+        "id": "aSce",
         "name": "milestone_number",
         "type": "INT",
         "constraint": "> 0",
@@ -6457,7 +6678,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbh",
+        "id": "aScf",
         "name": "collected_at",
         "type": "DATETIME",
         "constraint": "",
@@ -6469,13 +6690,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbp",
+      "id": "eScn",
       "name": "Video game",
       "x": 840,
       "y": 460,
       "attrs": [
        {
-        "id": "aSbj",
+        "id": "aSch",
         "name": "code",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -6485,7 +6706,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbk",
+        "id": "aSci",
         "name": "title",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -6495,7 +6716,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbl",
+        "id": "aScj",
         "name": "short_description",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -6505,7 +6726,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbm",
+        "id": "aSck",
         "name": "long_description",
         "type": "TEXT",
         "constraint": "",
@@ -6515,7 +6736,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbn",
+        "id": "aScl",
         "name": "max_coins",
         "type": "INT",
         "constraint": "> 0",
@@ -6525,7 +6746,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbo",
+        "id": "aScm",
         "name": "image",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -6537,13 +6758,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbs",
+      "id": "eScq",
       "name": "Premium",
       "x": 850,
       "y": 760,
       "attrs": [
        {
-        "id": "aSbq",
+        "id": "aSco",
         "name": "licence_cost",
         "type": "DECIMAL(8,2)",
         "constraint": ">= 0",
@@ -6553,7 +6774,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbr",
+        "id": "aScp",
         "name": "expiry_date",
         "type": "DATE",
         "constraint": "",
@@ -6565,13 +6786,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSbv",
+      "id": "eSct",
       "name": "Topic",
       "x": 1180,
       "y": 480,
       "attrs": [
        {
-        "id": "aSbt",
+        "id": "aScr",
         "name": "name",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -6581,7 +6802,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSbu",
+        "id": "aScs",
         "name": "description",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -6595,35 +6816,35 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gSbw",
-      "parent": "eSb2",
+      "id": "gScu",
+      "parent": "eSc0",
       "children": [
-       "eSb4",
-       "eSb8"
+       "eSc2",
+       "eSc6"
       ],
       "total": true
      },
      {
-      "id": "gSbx",
-      "parent": "eSbp",
+      "id": "gScv",
+      "parent": "eScn",
       "children": [
-       "eSbs"
+       "eScq"
       ],
       "total": false
      }
     ],
     "relationships": [
      {
-      "id": "rSby",
+      "id": "rScw",
       "name": "creation",
       "ends": [
        {
-        "entity": "eSb4",
+        "entity": "eSc2",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbe",
+        "entity": "eScc",
         "min": 1,
         "max": "1"
        }
@@ -6631,23 +6852,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSc0",
+      "id": "rScy",
       "name": "enrolment",
       "ends": [
        {
-        "entity": "eSb8",
+        "entity": "eSc6",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbe",
+        "entity": "eScc",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSbz",
+        "id": "aScx",
         "name": "enrolment_date",
         "type": "DATE",
         "constraint": "",
@@ -6659,23 +6880,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSc2",
+      "id": "rSd0",
       "name": "inclusion",
       "ends": [
        {
-        "entity": "eSbe",
+        "entity": "eScc",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbp",
+        "entity": "eScn",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSc1",
+        "id": "aScz",
         "name": "added_on",
         "type": "DATE",
         "constraint": "",
@@ -6687,16 +6908,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSc3",
+      "id": "rSd1",
       "name": "classification",
       "ends": [
        {
-        "entity": "eSbp",
+        "entity": "eScn",
         "min": 1,
         "max": "N"
        },
        {
-        "entity": "eSbv",
+        "entity": "eSct",
         "min": 0,
         "max": "N"
        }
@@ -6704,16 +6925,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSc4",
+      "id": "rSd2",
       "name": "prerequisite",
       "ends": [
        {
-        "entity": "eSbp",
+        "entity": "eScn",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbp",
+        "entity": "eScn",
         "min": 0,
         "max": "N"
        }
@@ -6721,23 +6942,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSc7",
+      "id": "rSd5",
       "name": "feedback",
       "ends": [
        {
-        "entity": "eSb8",
+        "entity": "eSc6",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbp",
+        "entity": "eScn",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSc5",
+        "id": "aSd3",
         "name": "score",
         "type": "INT",
         "constraint": "BETWEEN 1 AND 5",
@@ -6747,7 +6968,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSc6",
+        "id": "aSd4",
         "name": "comment",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -6759,16 +6980,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSc8",
+      "id": "rSd6",
       "name": "collection",
       "ends": [
        {
-        "entity": "eSb8",
+        "entity": "eSc6",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSbi",
+        "entity": "eScg",
         "min": 1,
         "max": "1"
        }
@@ -6776,16 +6997,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSc9",
+      "id": "rSd7",
       "name": "award",
       "ends": [
        {
-        "entity": "eSbi",
+        "entity": "eScg",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSbp",
+        "entity": "eScn",
         "min": 0,
         "max": "N"
        }
@@ -6793,16 +7014,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSca",
+      "id": "rSd8",
       "name": "context",
       "ends": [
        {
-        "entity": "eSbi",
+        "entity": "eScg",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSbe",
+        "entity": "eScc",
         "min": 0,
         "max": "N"
        }
@@ -6814,12 +7035,12 @@ window.ERT_TRACES = [
    "logical": {
     "L1": {
      "decisions": {
-      "aSb6": {
+      "aSc4": {
        "derived": true,
        "action": "remove",
        "why": "Derivable from birth_date (attribute of the same entity). Removed: the age changes every year, the date of birth is stable."
       },
-      "aSbd": {
+      "aScb": {
        "derived": true,
        "action": "keep",
        "why": "Derivable by counting the occurrences of «enrolment». Kept: the «teacher's home page» operation uses it very many times, so it is better not to recompute it every time (more memory, less time)."
@@ -6830,20 +7051,20 @@ window.ERT_TRACES = [
     },
     "L3": {
      "decisions": {
-      "gSbw": {
+      "gScu": {
        "s": "parent-into-children"
       },
-      "gSbx": {
+      "gScv": {
        "s": "children-into-parent"
       }
      },
      "cards": {},
      "pos": {
-      "eSb4": {
+      "eSc2": {
        "x": 40,
        "y": 150
       },
-      "eSb8": {
+      "eSc6": {
        "x": 400,
        "y": 260
       }
@@ -6856,11 +7077,11 @@ window.ERT_TRACES = [
     },
     "L4": {
      "decisions": {
-      "aSb1_eSb4": {
+      "aSbz_eSc2": {
        "s": "split",
        "prefix": ""
       },
-      "aSb1_eSb8": {
+      "aSbz_eSc6": {
        "s": "split",
        "prefix": ""
       }
@@ -6870,13 +7091,13 @@ window.ERT_TRACES = [
     },
     "L5": {
      "decisions": {
-      "aSb3": {
+      "aSc1": {
        "on": true,
        "entity": "Phone",
        "attr": "number",
        "rel": "has"
       },
-      "aSbo": {
+      "aScm": {
        "on": true,
        "entity": "Image",
        "attr": "file_path",
@@ -6885,11 +7106,11 @@ window.ERT_TRACES = [
      },
      "cards": {},
      "pos": {
-      "mv_aSb3": {
+      "mv_aSc1": {
        "x": 300,
        "y": 30
       },
-      "mv_aSbo": {
+      "mv_aScm": {
        "x": 1180,
        "y": 740
       }
@@ -6897,28 +7118,28 @@ window.ERT_TRACES = [
     },
     "L6": {
      "decisions": {
-      "eSb4": {
+      "eSc2": {
        "key": "1"
       },
-      "eSb8": {
+      "eSc6": {
        "key": "1"
       },
-      "eSbp": {
+      "eScn": {
        "key": "1"
       },
-      "eSbv": {
+      "eSct": {
        "key": "1"
       },
-      "eSbi": {
+      "eScg": {
        "key": "1"
       },
-      "mv_aSb3": {
+      "mv_aSc1": {
        "key": "1"
       },
-      "eSbe": {
+      "eScc": {
        "key": "ID"
       },
-      "mv_aSbo": {
+      "mv_aScm": {
        "key": "ID"
       }
      },
@@ -6929,7 +7150,7 @@ window.ERT_TRACES = [
    "notes": {
     "C1": "Five main terms, each with a colour: User, Virtual class, Video game (synonyms game, educational game), Topic, Coin. The classifications have the same colour as the term and a different symbol (wavy underline): teachers and students (pupils) for User, premium for Video game; in the glossary they go among the synonyms. Feedback and ranking are not main terms: feedback is a link with data of its own between student and video game, the ranking is computed.",
     "C2": "The entities are the main terms with a list of properties, plus their classifications (Teacher, Student; Premium). Coin is an entity: it has its own data (milestone, date and time) and links student, game and class, which would otherwise be an N-ary relationship (to be avoided). The ranking is derived data: it is obtained by counting the coins.",
-    "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. Reading the trace again (3.1), every sentence must find a place: for example «the teacher can regenerate the code» will be used in step L5 to rule out enrolment_code as a key.",
+    "C3": "For each main term: classifications, data (also those of only one classification, with the classification in brackets) and links, with the data of the link in brackets. Reading the trace again (3.1), every sentence must find a place: for example «the teacher can regenerate the code» will be used in step L5 to rule out enrolment_code as a key. The required operations add no data: check that the data they use are already in the structured text.",
     "C4": "User → Teacher, Student is TOTAL (filled triangle): every user belongs to one of the two categories. Video game → Premium is PARTIAL (empty triangle): some games are not premium.",
     "C5": "In the text: the date a game is added to a class and the date a student enrols in a class are not data of a single entity: they are marked as «to be assigned to a relationship» and in step 6 they go to the relationships between class and video game and between student and class. The same holds for score and comment, which go to the relationship between student and video game. «Phone numbers» becomes the phone attribute (1,N). The id of Coin is not in the trace: it is an added attribute. In the text: the date a game is added to a class, the date a student enrols in a class, score and comment of the feedback are not data of an entity but of the link between two entities: they are marked «to be assigned to a relationship» and in step 6 they become attributes of inclusion, enrolment and feedback. «Phone numbers» becomes the attribute phone (1,N). The id of Coin is not in the trace: it is an artificial attribute. In the schema: address is composite (street, house_number, postcode, city); phone (1,N) and image (0,3) are multivalued; parent_email is optional (0,1). User has two identifiers (username, email) and Student adds a third one (tax_code): in the conceptual model they are all marked. Coin has no natural identifier: an artificial id is added.",
     "C6": "Relationships are named with nouns. Coins link student, game and class: instead of a ternary relationship the Coin entity is used, with three binary relationships in which it takes part (1,1): collection, award, context. Prerequisite is a recursive relationship on Video game. Enrolment, inclusion and feedback have their own attributes.",
@@ -6967,352 +7188,448 @@ window.ERT_TRACES = [
    "updated": null,
    "highlights": [
     {
-     "id": "hScj",
+     "id": "hSdh",
      "start": 68,
      "end": 85,
      "term": "t_game"
     },
     {
-     "id": "hScm",
+     "id": "hSdm",
      "start": 94,
      "end": 105,
      "term": "t_game"
     },
     {
-     "id": "hSdf",
+     "id": "hSel",
      "start": 183,
      "end": 189,
      "term": "t_user"
     },
     {
-     "id": "hSd6",
+     "id": "hSeb",
      "start": 213,
      "end": 220,
      "term": "t_teacher"
     },
     {
-     "id": "hScx",
+     "id": "hSdz",
      "start": 228,
      "end": 236,
      "term": "t_student"
     },
     {
-     "id": "hSdg",
+     "id": "hSem",
      "start": 243,
      "end": 249,
      "term": "t_user"
     },
     {
-     "id": "hSdh",
+     "id": "hSen",
      "start": 301,
      "end": 307,
      "term": "t_user"
     },
     {
-     "id": "hSd7",
+     "id": "hSec",
      "start": 494,
      "end": 501,
      "term": "t_teacher"
     },
     {
-     "id": "hSdi",
+     "id": "hSeo",
      "start": 557,
      "end": 563,
      "term": "t_student"
     },
     {
-     "id": "hSd8",
+     "id": "hSed",
      "start": 660,
      "end": 667,
      "term": "t_teacher"
     },
     {
-     "id": "hSck",
+     "id": "hSdi",
      "start": 729,
      "end": 744,
      "term": "t_vclass"
     },
     {
-     "id": "hSdl",
+     "id": "hSet",
      "start": 839,
      "end": 845,
      "term": "t_vclass"
     },
     {
-     "id": "hSd9",
+     "id": "hSee",
      "start": 935,
      "end": 942,
      "term": "t_teacher"
     },
     {
-     "id": "hScy",
+     "id": "hSe0",
      "start": 966,
      "end": 974,
      "term": "t_student"
     },
     {
-     "id": "hSda",
+     "id": "hSef",
      "start": 1012,
      "end": 1019,
      "term": "t_teacher"
     },
     {
-     "id": "hSdm",
+     "id": "hSeu",
      "start": 1051,
      "end": 1057,
      "term": "t_vclass"
     },
     {
-     "id": "hScz",
+     "id": "hSe1",
      "start": 1093,
      "end": 1101,
      "term": "t_student"
     },
     {
-     "id": "hScn",
+     "id": "hSdn",
      "start": 1157,
      "end": 1168,
      "term": "t_game"
     },
     {
-     "id": "hScw",
+     "id": "hSdy",
      "start": 1216,
      "end": 1225,
      "term": "t_topic"
     },
     {
-     "id": "hScs",
+     "id": "hSds",
      "start": 1341,
      "end": 1351,
      "term": "t_game"
     },
     {
-     "id": "hSdv",
+     "id": "hSf6",
      "start": 1473,
      "end": 1479,
      "term": "t_coin"
     },
     {
-     "id": "hSe0",
+     "id": "hSfd",
      "start": 1532,
      "end": 1537,
      "term": "t_game"
     },
     {
-     "id": "hSds",
+     "id": "hSf1",
      "start": 1568,
      "end": 1574,
      "term": "t_game"
     },
     {
-     "id": "hSde",
+     "id": "hSek",
      "start": 1580,
      "end": 1587,
      "term": "t_premium"
     },
     {
-     "id": "hSdt",
+     "id": "hSf2",
      "start": 1685,
      "end": 1691,
      "term": "t_game"
     },
     {
-     "id": "hSct",
+     "id": "hSdt",
      "start": 1730,
      "end": 1740,
      "term": "t_game"
     },
     {
-     "id": "hSco",
+     "id": "hSdo",
      "start": 1774,
      "end": 1785,
      "term": "t_game"
     },
     {
-     "id": "hSdb",
+     "id": "hSeg",
      "start": 1852,
      "end": 1859,
      "term": "t_teacher"
     },
     {
-     "id": "hScp",
+     "id": "hSdp",
      "start": 1886,
      "end": 1897,
      "term": "t_game"
     },
     {
-     "id": "hScl",
+     "id": "hSdj",
      "start": 1941,
      "end": 1956,
      "term": "t_vclass"
     },
     {
-     "id": "hSe1",
+     "id": "hSfe",
      "start": 1989,
      "end": 1994,
      "term": "t_game"
     },
     {
-     "id": "hSdn",
+     "id": "hSev",
      "start": 2018,
      "end": 2024,
      "term": "t_vclass"
     },
     {
-     "id": "hSd2",
+     "id": "hSe7",
      "start": 2030,
      "end": 2038,
      "term": "t_student"
     },
     {
-     "id": "hSdk",
+     "id": "hSeq",
      "start": 2055,
      "end": 2061,
      "term": "t_vclass"
     },
     {
-     "id": "hSdo",
+     "id": "hSew",
      "start": 2183,
      "end": 2189,
      "term": "t_vclass"
     },
     {
-     "id": "hSdj",
+     "id": "hSep",
      "start": 2192,
      "end": 2198,
      "term": "t_student"
     },
     {
-     "id": "hScq",
+     "id": "hSdq",
      "start": 2215,
      "end": 2226,
      "term": "t_game"
     },
     {
-     "id": "hSdc",
+     "id": "hSeh",
      "start": 2240,
      "end": 2247,
      "term": "t_teacher"
     },
     {
-     "id": "hScu",
+     "id": "hSdu",
      "start": 2262,
      "end": 2272,
      "term": "t_game"
     },
     {
-     "id": "hSd3",
+     "id": "hSe8",
      "start": 2277,
      "end": 2285,
      "term": "t_student"
     },
     {
-     "id": "hSdw",
+     "id": "hSf7",
      "start": 2318,
      "end": 2324,
      "term": "t_coin"
     },
     {
-     "id": "hSdy",
+     "id": "hSfb",
      "start": 2368,
      "end": 2374,
      "term": "t_coin"
     },
     {
-     "id": "hSdz",
+     "id": "hSfc",
      "start": 2459,
      "end": 2465,
      "term": "t_coin"
     },
     {
-     "id": "hSd4",
+     "id": "hSe9",
      "start": 2492,
      "end": 2500,
      "term": "t_student"
     },
     {
-     "id": "hSe2",
+     "id": "hSff",
      "start": 2505,
      "end": 2510,
      "term": "t_game"
     },
     {
-     "id": "hSdp",
+     "id": "hSex",
      "start": 2515,
      "end": 2521,
      "term": "t_vclass"
     },
     {
-     "id": "hSe3",
+     "id": "hSfg",
      "start": 2532,
      "end": 2537,
      "term": "t_game"
     },
     {
-     "id": "hSd0",
+     "id": "hSe2",
      "start": 2625,
      "end": 2633,
      "term": "t_student"
     },
     {
-     "id": "hScr",
+     "id": "hSdr",
      "start": 2675,
      "end": 2686,
      "term": "t_game"
     },
     {
-     "id": "hSdx",
+     "id": "hSf8",
      "start": 2791,
      "end": 2797,
      "term": "t_coin"
     },
     {
-     "id": "hSd5",
+     "id": "hSea",
      "start": 2814,
      "end": 2822,
      "term": "t_student"
     },
     {
-     "id": "hScv",
+     "id": "hSdv",
      "start": 2834,
      "end": 2844,
      "term": "t_game"
     },
     {
-     "id": "hSdq",
+     "id": "hSey",
      "start": 2852,
      "end": 2858,
      "term": "t_vclass"
     },
     {
-     "id": "hSe4",
+     "id": "hSfh",
      "start": 2899,
      "end": 2904,
      "term": "t_game"
     },
     {
-     "id": "hSdu",
+     "id": "hSf3",
      "start": 2954,
      "end": 2960,
      "term": "t_game"
     },
     {
-     "id": "hSdr",
+     "id": "hSez",
      "start": 2967,
      "end": 2973,
      "term": "t_vclass"
     },
     {
-     "id": "hSdd",
+     "id": "hSei",
      "start": 2982,
      "end": 2989,
      "term": "t_teacher"
     },
     {
-     "id": "hSd1",
+     "id": "hSe3",
      "start": 3029,
      "end": 3037,
      "term": "t_student"
+    },
+    {
+     "id": "hSf4",
+     "start": 3179,
+     "end": 3185,
+     "term": "t_game"
+    },
+    {
+     "id": "hSe4",
+     "start": 3248,
+     "end": 3256,
+     "term": "t_student"
+    },
+    {
+     "id": "hSdk",
+     "start": 3264,
+     "end": 3279,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSf9",
+     "start": 3293,
+     "end": 3299,
+     "term": "t_coin"
+    },
+    {
+     "id": "hSfi",
+     "start": 3321,
+     "end": 3326,
+     "term": "t_game"
+    },
+    {
+     "id": "hSe5",
+     "start": 3357,
+     "end": 3365,
+     "term": "t_student"
+    },
+    {
+     "id": "hSdl",
+     "start": 3373,
+     "end": 3388,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSfa",
+     "start": 3402,
+     "end": 3408,
+     "term": "t_coin"
+    },
+    {
+     "id": "hSf5",
+     "start": 3429,
+     "end": 3435,
+     "term": "t_game"
+    },
+    {
+     "id": "hSf0",
+     "start": 3442,
+     "end": 3448,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSer",
+     "start": 3463,
+     "end": 3469,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSdw",
+     "start": 3498,
+     "end": 3508,
+     "term": "t_game"
+    },
+    {
+     "id": "hSej",
+     "start": 3535,
+     "end": 3542,
+     "term": "t_teacher"
+    },
+    {
+     "id": "hSes",
+     "start": 3561,
+     "end": 3567,
+     "term": "t_vclass"
+    },
+    {
+     "id": "hSe6",
+     "start": 3585,
+     "end": 3593,
+     "term": "t_student"
+    },
+    {
+     "id": "hSdx",
+     "start": 3694,
+     "end": 3704,
+     "term": "t_game"
     }
    ],
    "terms": [
@@ -7557,227 +7874,234 @@ window.ERT_TRACES = [
     "17": true,
     "18": true,
     "19": true,
-    "20": true
+    "20": true,
+    "21": true,
+    "22": true,
+    "23": true,
+    "24": true,
+    "25": true,
+    "26": true,
+    "27": true
    },
    "attrCatalog": [
     {
-     "id": "cSoc",
+     "id": "cSpq",
      "name": "username",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSoe",
+     "id": "cSps",
      "name": "email",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSog",
+     "id": "cSpu",
      "name": "password",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSoi",
+     "id": "cSpw",
      "name": "nome",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSok",
+     "id": "cSpy",
      "name": "cognome",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSom",
+     "id": "cSq0",
      "name": "data_nascita",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSoo",
+     "id": "cSq2",
      "name": "indirizzo",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSoq",
+     "id": "cSq4",
      "name": "via",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSos",
+     "id": "cSq6",
      "name": "civico",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSou",
+     "id": "cSq8",
      "name": "cap",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSow",
+     "id": "cSqa",
      "name": "citta",
      "owner": "t_user",
      "synonyms": ""
     },
     {
-     "id": "cSoy",
+     "id": "cSqc",
      "name": "telefono",
      "owner": "t_teacher",
      "synonyms": "recapito telefonico"
     },
     {
-     "id": "cSp0",
+     "id": "cSqe",
      "name": "codice_fiscale",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSp2",
+     "id": "cSqg",
      "name": "eta",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSp4",
+     "id": "cSqi",
      "name": "email_genitore",
      "owner": "t_student",
      "synonyms": ""
     },
     {
-     "id": "cSp6",
+     "id": "cSqk",
      "name": "nome",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSp8",
+     "id": "cSqm",
      "name": "materia",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSpa",
+     "id": "cSqo",
      "name": "data_creazione",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSpc",
+     "id": "cSqq",
      "name": "codice_iscrizione",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSpe",
+     "id": "cSqs",
      "name": "numero_iscritti",
      "owner": "t_vclass",
      "synonyms": ""
     },
     {
-     "id": "cSpg",
+     "id": "cSqu",
      "name": "nome",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSpi",
+     "id": "cSqw",
      "name": "descrizione",
      "owner": "t_topic",
      "synonyms": ""
     },
     {
-     "id": "cSpk",
+     "id": "cSqy",
      "name": "codice",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpm",
+     "id": "cSr0",
      "name": "titolo",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpo",
+     "id": "cSr2",
      "name": "descrizione_breve",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpq",
+     "id": "cSr4",
      "name": "descrizione_estesa",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSps",
+     "id": "cSr6",
      "name": "monete_max",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpu",
+     "id": "cSr8",
      "name": "immagine",
      "owner": "t_game",
      "synonyms": ""
     },
     {
-     "id": "cSpw",
+     "id": "cSra",
      "name": "costo_licenza",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSpy",
+     "id": "cSrc",
      "name": "data_scadenza",
      "owner": "t_premium",
      "synonyms": ""
     },
     {
-     "id": "cSq0",
+     "id": "cSre",
      "name": "data_inserimento",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSq2",
+     "id": "cSrg",
      "name": "data_iscrizione",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSq4",
+     "id": "cSri",
      "name": "numero_traguardo",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSq6",
+     "id": "cSrk",
      "name": "data_ora",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSq8",
+     "id": "cSrm",
      "name": "id",
      "owner": "t_coin",
      "synonyms": ""
     },
     {
-     "id": "cSq9",
+     "id": "cSrn",
      "name": "punteggio",
      "owner": "__rel",
      "synonyms": ""
     },
     {
-     "id": "cSqb",
+     "id": "cSrp",
      "name": "commento",
      "owner": "__rel",
      "synonyms": ""
@@ -7785,232 +8109,232 @@ window.ERT_TRACES = [
    ],
    "attrMarks": [
     {
-     "id": "mSod",
+     "id": "mSpr",
      "start": 326,
      "end": 334,
-     "attr": "cSoc"
-    },
-    {
-     "id": "mSof",
-     "start": 339,
-     "end": 344,
-     "attr": "cSoe"
-    },
-    {
-     "id": "mSoh",
-     "start": 367,
-     "end": 375,
-     "attr": "cSog"
-    },
-    {
-     "id": "mSoj",
-     "start": 380,
-     "end": 384,
-     "attr": "cSoi"
-    },
-    {
-     "id": "mSol",
-     "start": 389,
-     "end": 396,
-     "attr": "cSok"
-    },
-    {
-     "id": "mSon",
-     "start": 401,
-     "end": 416,
-     "attr": "cSom"
-    },
-    {
-     "id": "mSop",
-     "start": 421,
-     "end": 443,
-     "attr": "cSoo"
-    },
-    {
-     "id": "mSor",
-     "start": 457,
-     "end": 460,
-     "attr": "cSoq"
-    },
-    {
-     "id": "mSot",
-     "start": 462,
-     "end": 475,
-     "attr": "cSos"
-    },
-    {
-     "id": "mSov",
-     "start": 477,
-     "end": 480,
-     "attr": "cSou"
-    },
-    {
-     "id": "mSox",
-     "start": 483,
-     "end": 488,
-     "attr": "cSow"
-    },
-    {
-     "id": "mSoz",
-     "start": 530,
-     "end": 549,
-     "attr": "cSoy"
-    },
-    {
-     "id": "mSp1",
-     "start": 581,
-     "end": 595,
-     "attr": "cSp0"
-    },
-    {
-     "id": "mSp3",
-     "start": 599,
-     "end": 602,
-     "attr": "cSp2"
-    },
-    {
-     "id": "mSp5",
-     "start": 630,
-     "end": 650,
-     "attr": "cSp4"
-    },
-    {
-     "id": "mSp7",
-     "start": 772,
-     "end": 776,
-     "attr": "cSp6"
-    },
-    {
-     "id": "mSp9",
-     "start": 786,
-     "end": 807,
-     "attr": "cSp8"
-    },
-    {
-     "id": "mSpb",
-     "start": 870,
-     "end": 887,
-     "attr": "cSpa"
-    },
-    {
-     "id": "mSpd",
-     "start": 893,
-     "end": 910,
-     "attr": "cSpc"
-    },
-    {
-     "id": "mSpf",
-     "start": 1080,
-     "end": 1110,
-     "attr": "cSpe"
-    },
-    {
-     "id": "mSph",
-     "start": 1302,
-     "end": 1306,
-     "attr": "cSpg"
-    },
-    {
-     "id": "mSpj",
-     "start": 1313,
-     "end": 1330,
-     "attr": "cSpi"
-    },
-    {
-     "id": "mSpl",
-     "start": 1369,
-     "end": 1375,
-     "attr": "cSpk"
-    },
-    {
-     "id": "mSpn",
-     "start": 1380,
-     "end": 1386,
-     "attr": "cSpm"
-    },
-    {
-     "id": "mSpp",
-     "start": 1392,
-     "end": 1409,
-     "attr": "cSpo"
-    },
-    {
-     "id": "mSpr",
-     "start": 1440,
-     "end": 1458,
      "attr": "cSpq"
     },
     {
      "id": "mSpt",
-     "start": 1463,
-     "end": 1488,
+     "start": 339,
+     "end": 344,
      "attr": "cSps"
     },
     {
      "id": "mSpv",
-     "start": 1551,
-     "end": 1559,
+     "start": 367,
+     "end": 375,
      "attr": "cSpu"
     },
     {
      "id": "mSpx",
-     "start": 1624,
-     "end": 1651,
+     "start": 380,
+     "end": 384,
      "attr": "cSpw"
     },
     {
      "id": "mSpz",
-     "start": 1657,
-     "end": 1673,
+     "start": 389,
+     "end": 396,
      "attr": "cSpy"
     },
     {
      "id": "mSq1",
-     "start": 1974,
-     "end": 2011,
+     "start": 401,
+     "end": 416,
      "attr": "cSq0"
     },
     {
      "id": "mSq3",
-     "start": 2139,
-     "end": 2157,
+     "start": 421,
+     "end": 443,
      "attr": "cSq2"
     },
     {
      "id": "mSq5",
-     "start": 2557,
-     "end": 2587,
+     "start": 457,
+     "end": 460,
      "attr": "cSq4"
     },
     {
      "id": "mSq7",
-     "start": 2592,
-     "end": 2604,
+     "start": 462,
+     "end": 475,
      "attr": "cSq6"
     },
     {
-     "id": "mSqa",
-     "start": 2705,
-     "end": 2714,
-     "attr": "cSq9"
+     "id": "mSq9",
+     "start": 477,
+     "end": 480,
+     "attr": "cSq8"
     },
     {
-     "id": "mSqc",
+     "id": "mSqb",
+     "start": 483,
+     "end": 488,
+     "attr": "cSqa"
+    },
+    {
+     "id": "mSqd",
+     "start": 530,
+     "end": 549,
+     "attr": "cSqc"
+    },
+    {
+     "id": "mSqf",
+     "start": 581,
+     "end": 595,
+     "attr": "cSqe"
+    },
+    {
+     "id": "mSqh",
+     "start": 599,
+     "end": 602,
+     "attr": "cSqg"
+    },
+    {
+     "id": "mSqj",
+     "start": 630,
+     "end": 650,
+     "attr": "cSqi"
+    },
+    {
+     "id": "mSql",
+     "start": 772,
+     "end": 776,
+     "attr": "cSqk"
+    },
+    {
+     "id": "mSqn",
+     "start": 786,
+     "end": 807,
+     "attr": "cSqm"
+    },
+    {
+     "id": "mSqp",
+     "start": 870,
+     "end": 887,
+     "attr": "cSqo"
+    },
+    {
+     "id": "mSqr",
+     "start": 893,
+     "end": 910,
+     "attr": "cSqq"
+    },
+    {
+     "id": "mSqt",
+     "start": 1080,
+     "end": 1110,
+     "attr": "cSqs"
+    },
+    {
+     "id": "mSqv",
+     "start": 1302,
+     "end": 1306,
+     "attr": "cSqu"
+    },
+    {
+     "id": "mSqx",
+     "start": 1313,
+     "end": 1330,
+     "attr": "cSqw"
+    },
+    {
+     "id": "mSqz",
+     "start": 1369,
+     "end": 1375,
+     "attr": "cSqy"
+    },
+    {
+     "id": "mSr1",
+     "start": 1380,
+     "end": 1386,
+     "attr": "cSr0"
+    },
+    {
+     "id": "mSr3",
+     "start": 1392,
+     "end": 1409,
+     "attr": "cSr2"
+    },
+    {
+     "id": "mSr5",
+     "start": 1440,
+     "end": 1458,
+     "attr": "cSr4"
+    },
+    {
+     "id": "mSr7",
+     "start": 1463,
+     "end": 1488,
+     "attr": "cSr6"
+    },
+    {
+     "id": "mSr9",
+     "start": 1551,
+     "end": 1559,
+     "attr": "cSr8"
+    },
+    {
+     "id": "mSrb",
+     "start": 1624,
+     "end": 1651,
+     "attr": "cSra"
+    },
+    {
+     "id": "mSrd",
+     "start": 1657,
+     "end": 1673,
+     "attr": "cSrc"
+    },
+    {
+     "id": "mSrf",
+     "start": 1974,
+     "end": 2011,
+     "attr": "cSre"
+    },
+    {
+     "id": "mSrh",
+     "start": 2139,
+     "end": 2157,
+     "attr": "cSrg"
+    },
+    {
+     "id": "mSrj",
+     "start": 2557,
+     "end": 2587,
+     "attr": "cSri"
+    },
+    {
+     "id": "mSrl",
+     "start": 2592,
+     "end": 2604,
+     "attr": "cSrk"
+    },
+    {
+     "id": "mSro",
+     "start": 2705,
+     "end": 2714,
+     "attr": "cSrn"
+    },
+    {
+     "id": "mSrq",
      "start": 2732,
      "end": 2740,
-     "attr": "cSqb"
+     "attr": "cSrp"
     }
    ],
    "conceptual": {
     "entities": [
      {
-      "id": "eSeg",
+      "id": "eSfu",
       "name": "Utente",
       "x": 260,
       "y": 20,
       "attrs": [
        {
-        "id": "aSe5",
+        "id": "aSfj",
         "name": "username",
         "type": "VARCHAR(30)",
         "constraint": "",
@@ -8020,7 +8344,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSe6",
+        "id": "aSfk",
         "name": "email",
         "type": "VARCHAR(100)",
         "constraint": "LIKE '%@%'",
@@ -8030,7 +8354,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSe7",
+        "id": "aSfl",
         "name": "password",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -8040,7 +8364,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSe8",
+        "id": "aSfm",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -8050,7 +8374,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSe9",
+        "id": "aSfn",
         "name": "cognome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -8060,7 +8384,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSea",
+        "id": "aSfo",
         "name": "data_nascita",
         "type": "DATE",
         "constraint": "",
@@ -8070,7 +8394,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSef",
+        "id": "aSft",
         "name": "indirizzo",
         "type": "",
         "constraint": "",
@@ -8079,7 +8403,7 @@ window.ERT_TRACES = [
         "ident": 0,
         "sub": [
          {
-          "id": "aSeb",
+          "id": "aSfp",
           "name": "via",
           "type": "VARCHAR(100)",
           "constraint": "",
@@ -8089,7 +8413,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSec",
+          "id": "aSfq",
           "name": "civico",
           "type": "VARCHAR(10)",
           "constraint": "",
@@ -8099,7 +8423,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSed",
+          "id": "aSfr",
           "name": "cap",
           "type": "CHAR(5)",
           "constraint": "GLOB '[0-9][0-9][0-9][0-9][0-9]'",
@@ -8109,7 +8433,7 @@ window.ERT_TRACES = [
           "sub": []
          },
          {
-          "id": "aSee",
+          "id": "aSfs",
           "name": "citta",
           "type": "VARCHAR(50)",
           "constraint": "",
@@ -8123,13 +8447,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSei",
+      "id": "eSfw",
       "name": "Docente",
       "x": 60,
       "y": 370,
       "attrs": [
        {
-        "id": "aSeh",
+        "id": "aSfv",
         "name": "telefono",
         "type": "VARCHAR(15)",
         "constraint": "",
@@ -8141,13 +8465,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSem",
+      "id": "eSg0",
       "name": "Studente",
       "x": 400,
       "y": 370,
       "attrs": [
        {
-        "id": "aSej",
+        "id": "aSfx",
         "name": "codice_fiscale",
         "type": "CHAR(16)",
         "constraint": "",
@@ -8157,7 +8481,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSek",
+        "id": "aSfy",
         "name": "eta",
         "type": "INT",
         "constraint": "BETWEEN 10 AND 25",
@@ -8167,7 +8491,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSel",
+        "id": "aSfz",
         "name": "email_genitore",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -8179,13 +8503,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSes",
+      "id": "eSg6",
       "name": "Classe virtuale",
       "x": 40,
       "y": 620,
       "attrs": [
        {
-        "id": "aSen",
+        "id": "aSg1",
         "name": "codice_iscrizione",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -8195,7 +8519,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSeo",
+        "id": "aSg2",
         "name": "nome",
         "type": "VARCHAR(20)",
         "constraint": "",
@@ -8205,7 +8529,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSep",
+        "id": "aSg3",
         "name": "materia",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -8215,7 +8539,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSeq",
+        "id": "aSg4",
         "name": "data_creazione",
         "type": "DATE",
         "constraint": "",
@@ -8225,7 +8549,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSer",
+        "id": "aSg5",
         "name": "numero_iscritti",
         "type": "INT",
         "constraint": ">= 0",
@@ -8237,13 +8561,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSew",
+      "id": "eSga",
       "name": "Moneta",
       "x": 290,
       "y": 780,
       "attrs": [
        {
-        "id": "aSet",
+        "id": "aSg7",
         "name": "id",
         "type": "INT",
         "constraint": "AUTO_INCREMENT",
@@ -8253,7 +8577,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSeu",
+        "id": "aSg8",
         "name": "numero_traguardo",
         "type": "INT",
         "constraint": "> 0",
@@ -8263,7 +8587,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSev",
+        "id": "aSg9",
         "name": "data_ora",
         "type": "DATETIME",
         "constraint": "",
@@ -8275,13 +8599,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSf3",
+      "id": "eSgh",
       "name": "Videogioco",
       "x": 840,
       "y": 460,
       "attrs": [
        {
-        "id": "aSex",
+        "id": "aSgb",
         "name": "codice",
         "type": "VARCHAR(10)",
         "constraint": "",
@@ -8291,7 +8615,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSey",
+        "id": "aSgc",
         "name": "titolo",
         "type": "VARCHAR(100)",
         "constraint": "",
@@ -8301,7 +8625,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSez",
+        "id": "aSgd",
         "name": "descrizione_breve",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -8311,7 +8635,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf0",
+        "id": "aSge",
         "name": "descrizione_estesa",
         "type": "TEXT",
         "constraint": "",
@@ -8321,7 +8645,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf1",
+        "id": "aSgf",
         "name": "monete_max",
         "type": "INT",
         "constraint": "> 0",
@@ -8331,7 +8655,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf2",
+        "id": "aSgg",
         "name": "immagine",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -8343,13 +8667,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSf6",
+      "id": "eSgk",
       "name": "Premium",
       "x": 850,
       "y": 760,
       "attrs": [
        {
-        "id": "aSf4",
+        "id": "aSgi",
         "name": "costo_licenza",
         "type": "DECIMAL(8,2)",
         "constraint": ">= 0",
@@ -8359,7 +8683,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf5",
+        "id": "aSgj",
         "name": "data_scadenza",
         "type": "DATE",
         "constraint": "",
@@ -8371,13 +8695,13 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "eSf9",
+      "id": "eSgn",
       "name": "Argomento",
       "x": 1180,
       "y": 480,
       "attrs": [
        {
-        "id": "aSf7",
+        "id": "aSgl",
         "name": "nome",
         "type": "VARCHAR(50)",
         "constraint": "",
@@ -8387,7 +8711,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSf8",
+        "id": "aSgm",
         "name": "descrizione",
         "type": "VARCHAR(255)",
         "constraint": "",
@@ -8401,35 +8725,35 @@ window.ERT_TRACES = [
     ],
     "generalizations": [
      {
-      "id": "gSfa",
-      "parent": "eSeg",
+      "id": "gSgo",
+      "parent": "eSfu",
       "children": [
-       "eSei",
-       "eSem"
+       "eSfw",
+       "eSg0"
       ],
       "total": true
      },
      {
-      "id": "gSfb",
-      "parent": "eSf3",
+      "id": "gSgp",
+      "parent": "eSgh",
       "children": [
-       "eSf6"
+       "eSgk"
       ],
       "total": false
      }
     ],
     "relationships": [
      {
-      "id": "rSfc",
+      "id": "rSgq",
       "name": "creazione",
       "ends": [
        {
-        "entity": "eSei",
+        "entity": "eSfw",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSes",
+        "entity": "eSg6",
         "min": 1,
         "max": "1"
        }
@@ -8437,23 +8761,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSfe",
+      "id": "rSgs",
       "name": "iscrizione",
       "ends": [
        {
-        "entity": "eSem",
+        "entity": "eSg0",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSes",
+        "entity": "eSg6",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSfd",
+        "id": "aSgr",
         "name": "data_iscrizione",
         "type": "DATE",
         "constraint": "",
@@ -8465,23 +8789,23 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSfg",
+      "id": "rSgu",
       "name": "inclusione",
       "ends": [
        {
-        "entity": "eSes",
+        "entity": "eSg6",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSf3",
+        "entity": "eSgh",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSff",
+        "id": "aSgt",
         "name": "data_inserimento",
         "type": "DATE",
         "constraint": "",
@@ -8493,16 +8817,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSfh",
+      "id": "rSgv",
       "name": "classificazione",
       "ends": [
        {
-        "entity": "eSf3",
+        "entity": "eSgh",
         "min": 1,
         "max": "N"
        },
        {
-        "entity": "eSf9",
+        "entity": "eSgn",
         "min": 0,
         "max": "N"
        }
@@ -8510,16 +8834,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSfi",
+      "id": "rSgw",
       "name": "propedeuticita",
       "ends": [
        {
-        "entity": "eSf3",
+        "entity": "eSgh",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSf3",
+        "entity": "eSgh",
         "min": 0,
         "max": "N"
        }
@@ -8527,23 +8851,23 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSfl",
+      "id": "rSgz",
       "name": "feedback",
       "ends": [
        {
-        "entity": "eSem",
+        "entity": "eSg0",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSf3",
+        "entity": "eSgh",
         "min": 0,
         "max": "N"
        }
       ],
       "attrs": [
        {
-        "id": "aSfj",
+        "id": "aSgx",
         "name": "punteggio",
         "type": "INT",
         "constraint": "BETWEEN 1 AND 5",
@@ -8553,7 +8877,7 @@ window.ERT_TRACES = [
         "sub": []
        },
        {
-        "id": "aSfk",
+        "id": "aSgy",
         "name": "commento",
         "type": "VARCHAR(160)",
         "constraint": "",
@@ -8565,16 +8889,16 @@ window.ERT_TRACES = [
       ]
      },
      {
-      "id": "rSfm",
+      "id": "rSh0",
       "name": "raccolta",
       "ends": [
        {
-        "entity": "eSem",
+        "entity": "eSg0",
         "min": 0,
         "max": "N"
        },
        {
-        "entity": "eSew",
+        "entity": "eSga",
         "min": 1,
         "max": "1"
        }
@@ -8582,16 +8906,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSfn",
+      "id": "rSh1",
       "name": "assegnazione",
       "ends": [
        {
-        "entity": "eSew",
+        "entity": "eSga",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSf3",
+        "entity": "eSgh",
         "min": 0,
         "max": "N"
        }
@@ -8599,16 +8923,16 @@ window.ERT_TRACES = [
       "attrs": []
      },
      {
-      "id": "rSfo",
+      "id": "rSh2",
       "name": "contesto",
       "ends": [
        {
-        "entity": "eSew",
+        "entity": "eSga",
         "min": 1,
         "max": "1"
        },
        {
-        "entity": "eSes",
+        "entity": "eSg6",
         "min": 0,
         "max": "N"
        }
@@ -8620,12 +8944,12 @@ window.ERT_TRACES = [
    "logical": {
     "L1": {
      "decisions": {
-      "aSek": {
+      "aSfy": {
        "derived": true,
        "action": "remove",
        "why": "Derivabile da data_nascita (attributo della stessa entità). Eliminato: l'età cambia ogni anno, la data di nascita è stabile."
       },
-      "aSer": {
+      "aSg5": {
        "derived": true,
        "action": "keep",
        "why": "Derivabile contando le occorrenze di «iscrizione». Mantenuto: l'operazione «home del docente» lo usa moltissime volte, conviene non ricalcolarlo ogni volta (più memoria, meno tempo)."
@@ -8636,20 +8960,20 @@ window.ERT_TRACES = [
     },
     "L3": {
      "decisions": {
-      "gSfa": {
+      "gSgo": {
        "s": "parent-into-children"
       },
-      "gSfb": {
+      "gSgp": {
        "s": "children-into-parent"
       }
      },
      "cards": {},
      "pos": {
-      "eSei": {
+      "eSfw": {
        "x": 40,
        "y": 150
       },
-      "eSem": {
+      "eSg0": {
        "x": 400,
        "y": 260
       }
@@ -8662,11 +8986,11 @@ window.ERT_TRACES = [
     },
     "L4": {
      "decisions": {
-      "aSef_eSei": {
+      "aSft_eSfw": {
        "s": "split",
        "prefix": ""
       },
-      "aSef_eSem": {
+      "aSft_eSg0": {
        "s": "split",
        "prefix": ""
       }
@@ -8676,13 +9000,13 @@ window.ERT_TRACES = [
     },
     "L5": {
      "decisions": {
-      "aSeh": {
+      "aSfv": {
        "on": true,
        "entity": "Telefono",
        "attr": "numero",
        "rel": "possiede"
       },
-      "aSf2": {
+      "aSgg": {
        "on": true,
        "entity": "Immagine",
        "attr": "percorso_file",
@@ -8691,11 +9015,11 @@ window.ERT_TRACES = [
      },
      "cards": {},
      "pos": {
-      "mv_aSeh": {
+      "mv_aSfv": {
        "x": 300,
        "y": 30
       },
-      "mv_aSf2": {
+      "mv_aSgg": {
        "x": 1180,
        "y": 740
       }
@@ -8703,28 +9027,28 @@ window.ERT_TRACES = [
     },
     "L6": {
      "decisions": {
-      "eSei": {
+      "eSfw": {
        "key": "1"
       },
-      "eSem": {
+      "eSg0": {
        "key": "1"
       },
-      "eSf3": {
+      "eSgh": {
        "key": "1"
       },
-      "eSf9": {
+      "eSgn": {
        "key": "1"
       },
-      "eSew": {
+      "eSga": {
        "key": "1"
       },
-      "mv_aSeh": {
+      "mv_aSfv": {
        "key": "1"
       },
-      "eSes": {
+      "eSg6": {
        "key": "ID"
       },
-      "mv_aSf2": {
+      "mv_aSgg": {
        "key": "ID"
       }
      },
@@ -8735,7 +9059,7 @@ window.ERT_TRACES = [
    "notes": {
     "C1": "Cinque termini principali, ognuno con un colore: Utente, Classe virtuale, Videogioco (sinonimi gioco, educational game), Argomento, Moneta. Le classificazioni hanno lo stesso colore del termine e un simbolo diverso (sottolineatura ondulata): docenti e studenti (alunni) per Utente, premium per Videogioco; nel glossario finiscono tra i sinonimi. Feedback e classifica non sono termini principali: il feedback è un collegamento con dati propri tra studente e videogioco, la classifica si calcola.",
     "C2": "Le entità sono i termini principali con un elenco di proprietà, più le loro classificazioni (Docente, Studente; Premium). Moneta è un'entità: ha dati propri (traguardo, data e ora) e lega studente, gioco e classe, che altrimenti sarebbero una relazione N-aria (da evitare). La classifica è un dato derivato: si ottiene contando le monete.",
-    "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. Rileggendo la traccia (3.1) ogni frase deve trovare posto: per esempio «il codice può essere rigenerato» servirà al passo L5 per scartare codice_iscrizione come chiave.",
+    "C3": "Per ogni termine principale: classificazioni, dati (anche quelli di una sola classificazione, con la classificazione tra parentesi) e collegamenti, con i dati del collegamento tra parentesi. Rileggendo la traccia (3.1) ogni frase deve trovare posto: per esempio «il codice può essere rigenerato» servirà al passo L5 per scartare codice_iscrizione come chiave. Le operazioni richieste non aggiungono dati: si controlla che quelli che usano siano già nella traccia strutturata.",
     "C4": "Utente → Docente, Studente è TOTALE (triangolo pieno): ogni utente appartiene a una delle due categorie. Videogioco → Premium è PARZIALE (triangolo vuoto): ci sono giochi che non sono premium.",
     "C5": "Nel testo: la data di inserimento di un gioco in una classe e la data di iscrizione di uno studente a una classe non sono dati di una sola entità: si segnano come «da assegnare a una relazione» e al passo 6 vanno nelle relazioni tra classe e videogioco e tra studente e classe. Lo stesso vale per punteggio e commento, che vanno nella relazione tra studente e videogioco. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo aggiunto. Nel testo: la data di inserimento di un gioco in una classe, la data di iscrizione di uno studente a una classe, punteggio e commento del feedback non sono dati di un'entità ma del legame tra due entità: si segnano «da assegnare a una relazione» e nel passo 6 diventano attributi di inclusione, iscrizione e feedback. «Recapiti telefonici» diventa l'attributo telefono (1,N). L'id di Moneta non è nella traccia: è un attributo artificiale. Nello schema: indirizzo è composto (via, civico, cap, citta); telefono (1,N) e immagine (0,3) sono multivalore; email_genitore è opzionale (0,1). Utente ha due identificatori (username, email) e Studente ne aggiunge un terzo (codice_fiscale): nel modello concettuale si indicano tutti. Moneta non ha un identificatore naturale: si introduce un id artificiale.",
     "C6": "Per le relazioni si usano sostantivi. Le monete collegano studente, gioco e classe: invece di una relazione ternaria si usa l'entità Moneta con tre relazioni binarie in cui partecipa (1,1): raccolta, assegnazione, contesto. Propedeuticità è una relazione ricorsiva su Videogioco. Iscrizione, inclusione e feedback hanno attributi propri.",
