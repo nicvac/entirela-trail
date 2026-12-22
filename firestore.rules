@@ -51,9 +51,11 @@ service cloud.firestore {
       allow get, list: if resource.data.published == true || isTeacher();
       allow write: if isTeacher();
     }
+    function examExists(token) { return exists(/databases/$(database)/documents/exams/$(token)); }
     // class tests: the link carries the token; "open" tests can be read without signing in
     match /exams/{token} {
-      allow get: if resource.data.mode == 'open' || signedIn();
+      // (a deleted test answers "not there", so it can leave the start page of the students)
+      allow get: if resource == null || resource.data.mode == 'open' || signedIn();
       allow list, write: if isTeacher();
 
       // the solution cut at each step: only the teachers and who has that step unlocked
@@ -64,14 +66,14 @@ service cloud.firestore {
       // the students signed in and their work; the class cannot be changed afterwards (unlocks by class)
       match /students/{uid} {
         allow read: if signedIn() && (me() == uid || isTeacher());
-        allow create: if signedIn() && me() == uid && request.resource.data.get('email', '') == myEmail();
+        allow create: if signedIn() && me() == uid && examExists(token) && request.resource.data.get('email', '') == myEmail();
         allow update: if isTeacher() || (signedIn() && me() == uid && request.resource.data.get('clsKey', '') == resource.data.get('clsKey', '')
           && request.resource.data.get('email', '') == myEmail());
         allow delete: if isTeacher();
       }
       // requests to unlock a step: written by the student, answered by the teacher
       match /requests/{rid} {
-        allow create, update: if signedIn() && request.resource.data.uid == me() && rid.matches(me() + '_.*');
+        allow create, update: if signedIn() && examExists(token) && request.resource.data.uid == me() && rid.matches(me() + '_.*');
         allow read: if isTeacher() || (signedIn() && resource.data.uid == me());
         allow delete: if isTeacher();
       }

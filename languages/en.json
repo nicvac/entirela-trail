@@ -663,7 +663,7 @@
   "cloud.connecting": "Connecting…",
   "cloud.createExam": "Create the test",
   "cloud.deleteExam": "Delete the test",
-  "cloud.deleteExamQ": "Delete the test with the work, the requests and the unlocks? This cannot be undone.",
+  "cloud.deleteExamQ": "Delete the test with the work, the requests and the unlocks? It also leaves the start page of the students. This cannot be undone.",
   "cloud.deny": "Refuse",
   "cloud.editProfile": "Change name and class",
   "cloud.examCreated": "Test created. Give this link to the students:",
@@ -764,6 +764,9 @@
   "users.addedBy": "promoted by {email}",
   "users.demote": "Back to student",
   "users.demoted": "Account turned back into a student.",
-  "users.demoteQ": "Turn {email} back into a student? They will no longer enter the teacher area; the tests and traces they created stay."
+  "users.demoteQ": "Turn {email} back into a student? They will no longer enter the teacher area; the tests and traces they created stay.",
+  "exam.gone": "The teacher deleted this test. If you still have to hand it in, open it and export the work.",
+  "exam.remove": "Remove",
+  "exam.removeQ": "Remove the test and the work from this browser? This cannot be undone."
  }
 }

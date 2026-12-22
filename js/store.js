@@ -45,8 +45,21 @@
     oldLibrary() { return get(K.lib, []); },
     clearOldLibrary() { try { localStorage.removeItem(K.lib); } catch (e) { /* ignore */ } },
     // class tests opened from their link
-    exams() { return Object.values(get(K.exams, {})).filter((t) => t.examMode !== 'login' || Store.uid()).map((t) => Object.assign({}, t, { origin: 'exam' })); },
+    exams() { return Object.values(get(K.exams, {})).filter((t) => (t.examMode !== 'login' || Store.uid()) && (!t.gone || Store.loadWork(t.id))).map((t) => Object.assign({}, t, { origin: 'exam' })); },
     cacheExam(t) { const all = get(K.exams, {}); all[t.id] = t; set(K.exams, all); },
+    // a test the teacher deleted: it leaves this browser. The work of who did not sign in may still have to be handed in
+    // as a file: the test then stays, marked, until the student removes it
+    examGone(id, keepWork) {
+      // the copies of every account that used this computer: the online ones went with the test
+      try {
+        Object.keys(localStorage).filter((k) => k.startsWith(K.uwork) && k.endsWith(':' + id) && !(keepWork && k === workKey(id))).forEach((k) => localStorage.removeItem(k));
+        if (!keepWork && !Store.uid()) localStorage.removeItem(K.work + id);
+      } catch (e) { /* ignore */ }
+      let anon = null;
+      try { anon = localStorage.getItem(K.work + id); } catch (e) { /* ignore */ }
+      const all = get(K.exams, {});
+      if ((anon || (keepWork && Store.loadWork(id))) && all[id]) { all[id].gone = true; set(K.exams, all); } else Store.forgetExam(id);
+    },
     forgetExam(id) { const all = get(K.exams, {}); delete all[id]; set(K.exams, all); },
     allTraces() {
       const map = new Map();

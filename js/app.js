@@ -202,14 +202,32 @@
           const done = w ? work.filter((s) => w.done[s.id]).length : 0;
           return h('div.tcard',
             h('h3', x.title), h('div.small.muted', x.source || ''),
-            x.exam ? h('div', h('span.badge-s.exam', UI.icon('exam'), t('exam.badge'))) : null,
+            x.exam ? h('div', h('span.badge-s.exam', UI.icon('exam'), t('exam.badge')), x.gone ? h('div.warnbox.small', { style: { marginTop: '6px' } }, t('exam.gone')) : null) : null,
             h('div.ex', x.text),
             h('div.meter', work.map((s) => h('i', { class: w && w.done[s.id] ? 'on' : '', title: s.title }))),
             h('div.small.muted', w ? t('home.progress', { done, n: work.length }) : t('home.notStarted')),
             h('div.row', h('button.btn.primary', { onclick: () => go(`t/${x.id}/${w ? lastStep(w) : 'INTRO'}`) }, w ? t('home.continue') : t('home.start')),
-              w ? h('button.btn.small.ghost.danger', { onclick: () => UI.confirm(t('home.restartQ'), () => { Store.resetWork(x.id); render(); }) }, t('home.restart')) : null));
+              x.gone ? h('button.btn.small.ghost.danger', { onclick: () => UI.confirm(t('exam.removeQ'), () => { Store.examGone(x.id, false); render(); }) }, t('exam.remove'))
+                : w ? h('button.btn.small.ghost.danger', { onclick: () => UI.confirm(t('home.restartQ'), () => { Store.resetWork(x.id); render(); }) }, t('home.restart')) : null));
         })) : h('p.muted', t('home.noTraces')),
         h('div.row', { style: { marginTop: '22px' } }, h('button.btn', { onclick: importWork }, UI.icon('upload'), t('home.resume')))));
+    tidyExams();
+  }
+  // the class tests opened in this browser that the teacher deleted leave the start page
+  async function tidyExams() {
+    if (!window.Cloud || !Cloud.available) return;
+    const who = Store.uid();
+    let changed = false;
+    for (const x of Store.exams().filter((e) => e.examToken && !(e.gone && !Cloud.user))) {
+      const ex = await Cloud.getExam(x.examToken);
+      if (Store.uid() !== who) return;
+      if (ex !== null) continue; // still there, or no answer: nothing changes
+      const w = Store.loadWork(x.id);
+      const keep = !!w && Object.values(w.done || {}).some(Boolean) && (!Cloud.user || Cloud.needsProfile());
+      if (x.gone && keep) continue;
+      Store.examGone(x.id, keep); changed = true;
+    }
+    if (changed && !route()[0] && !document.querySelector('.modal')) render();
   }
   const lastStep = (w) => { const s = STEPS.filter((x) => x.group && !x.info && w.done[x.id]).pop(); if (!s) return 'C1'; const i = STEPS.indexOf(s); return (STEPS[i + 1] || s).id; };
 

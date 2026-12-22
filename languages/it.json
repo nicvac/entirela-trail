@@ -663,7 +663,7 @@
   "cloud.connecting": "Collegamento in corso…",
   "cloud.createExam": "Crea il compito",
   "cloud.deleteExam": "Elimina il compito",
-  "cloud.deleteExamQ": "Eliminare il compito con i lavori, le richieste e gli sblocchi? Non si può annullare.",
+  "cloud.deleteExamQ": "Eliminare il compito con i lavori, le richieste e gli sblocchi? Sparisce anche dalla pagina iniziale degli studenti. Non si può annullare.",
   "cloud.deny": "Rifiuta",
   "cloud.editProfile": "Modifica nome e classe",
   "cloud.examCreated": "Compito creato. Passa questo link agli studenti:",
@@ -764,6 +764,9 @@
   "users.addedBy": "promosso da {email}",
   "users.demote": "Riporta a studente",
   "users.demoted": "Account riportato a studente.",
-  "users.demoteQ": "Riportare {email} a studente? Non potrà più entrare nell'area docente; compiti e tracce che ha creato restano."
+  "users.demoteQ": "Riportare {email} a studente? Non potrà più entrare nell'area docente; compiti e tracce che ha creato restano.",
+  "exam.gone": "Il docente ha eliminato questo compito. Se devi ancora consegnarlo, aprilo ed esporta il lavoro.",
+  "exam.remove": "Rimuovi",
+  "exam.removeQ": "Rimuovere il compito e il lavoro da questo browser? Non si può annullare."
  }
 }
