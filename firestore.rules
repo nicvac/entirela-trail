@@ -1,0 +1,82 @@
+rules_version = '2';
+// EntiRelaTrail — security rules of the Firestore database (project entirela-trail).
+// Paste them in the Firebase console: Firestore Database > Rules > Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    // the owner of the project is always a teacher; the other teachers are added by a teacher
+    function isOwner() {
+      return signedIn() && request.auth.token.email == 'nicola.vacca@gmail.com' && request.auth.token.email_verified == true;
+    }
+    function isTeacher() {
+      return isOwner() || (signedIn() && exists(/databases/$(database)/documents/teachers/$(request.auth.uid)));
+    }
+    // a step of a class test is unlocked for the student, or for his class, for the solution or the AI review
+    function stepOn(data, step) {
+      return data.get('sol', {}).get(step, false) == true || data.get('ai', {}).get(step, false) == true;
+    }
+    function granted(token, step) {
+      let own = /databases/$(database)/documents/exams/$(token)/grants/$(request.auth.uid);
+      let student = /databases/$(database)/documents/exams/$(token)/students/$(request.auth.uid);
+      return signedIn() && (
+        (exists(own) && stepOn(get(own).data, step)) ||
+        (exists(student) && classOn(token, get(student).data.get('clsKey', ''), step)));
+    }
+    function classOn(token, clsKey, step) {
+      let cls = /databases/$(database)/documents/exams/$(token)/classGrants/$(clsKey);
+      return clsKey != '' && exists(cls) && stepOn(get(cls).data, step);
+    }
+
+    // who signed in: name, surname, class (written by himself); the teachers read them to add other teachers
+    match /users/{uid} {
+      allow read: if signedIn() && (me() == uid || isTeacher());
+      allow write: if signedIn() && me() == uid;
+      // the work on the traces open to everyone, saved online
+      match /works/{traceId} {
+        allow read, write: if signedIn() && me() == uid;
+      }
+    }
+    match /teachers/{uid} {
+      allow read: if signedIn() && (me() == uid || isTeacher());
+      allow write: if isTeacher();
+    }
+    // traces written in the teacher area: the published ones (with their solution) are open to everyone
+    match /traces/{id} {
+      allow get, list: if resource.data.published == true || isTeacher();
+      allow write: if isTeacher();
+    }
+    // class tests: the link carries the token; "open" tests can be read without signing in
+    match /exams/{token} {
+      allow get: if resource.data.mode == 'open' || signedIn();
+      allow list, write: if isTeacher();
+
+      // the solution cut at each step: only the teachers and who has that step unlocked
+      match /sol/{step} {
+        allow read: if isTeacher() || granted(token, step);
+        allow write: if isTeacher();
+      }
+      // the students signed in and their work; the class cannot be changed afterwards (unlocks by class)
+      match /students/{uid} {
+        allow read: if signedIn() && (me() == uid || isTeacher());
+        allow create: if signedIn() && me() == uid;
+        allow update: if isTeacher() || (signedIn() && me() == uid && request.resource.data.get('clsKey', '') == resource.data.get('clsKey', ''));
+        allow delete: if isTeacher();
+      }
+      // requests to unlock a step: written by the student, answered by the teacher
+      match /requests/{rid} {
+        allow create, update: if signedIn() && request.resource.data.uid == me() && rid.matches(me() + '_.*');
+        allow read: if isTeacher() || (signedIn() && resource.data.uid == me());
+        allow delete: if isTeacher();
+      }
+      match /grants/{uid} {
+        allow read: if signedIn() && (me() == uid || isTeacher());
+        allow write: if isTeacher();
+      }
+      match /classGrants/{cls} {
+        allow read: if signedIn();
+        allow write: if isTeacher();
+      }
+    }
+  }
+}

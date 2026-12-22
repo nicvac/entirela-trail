@@ -1,16 +1,17 @@
 # EntiRelaTrail
 
-Database design step by step: a static web app (HTML + JavaScript, nothing to install) that guides students through the path of the course slides, from the text of a trace to the logical schema.
+Database design step by step: a web app (HTML + JavaScript, nothing to install) that guides students through the path of the course slides, from the text of a trace to the logical schema. It works as a static site; signing in with Google (Firebase) is optional for students and adds the work saved online, class tests with protected solutions and the teacher area.
 
 | Phase | Step | Tool |
 |---|---|---|
 | Conceptual | 1 Glossary | colour underlining (one colour per main term, same colour with a wavy underline = classification), glossary of the main terms with description, synonyms (classifications included) and links |
 | | 2 Entities | classification of the terms (entity / relationship / attribute / derived data) |
 | | 3 Structured text | classifications; data marked in the text with the colour of their entity (shared with step 5) or added by hand; links as rows (linked entity + name) + 3.1 coverage check sentence by sentence |
-| | 4 Hierarchies | E-R editor: entities, total/partial hierarchies |
-| | 5 Attributes | 5.1 attributes in the text: passages marked with the colour of their entity or relationship, synonyms, attributes not in the trace · 5.2 in the schema: domain (SQL type + constraint), cardinality, composite attributes, identifiers |
-| | 6 Relationships | binary/recursive relationships with attributes, cardinalities (crow's foot), N-ary relationship → entity |
-| Logical | L1–L5 | redundancies, removing hierarchies, composite attributes, multivalued attributes, choice of identifiers |
+| | 4 Hierarchies | entities and hierarchies drawn from steps 2–3; total/partial by clicking the triangle |
+| | 5 Attributes | attributes from step 3, domain (SQL type + constraint), cardinality, composite attributes, keys (composite keys with the red bracket, artificial ID) |
+| | 6 Relationships | the links of the structured text become relationships; cardinalities to define (crow's foot), N-ary tool |
+| | 7 Conceptual schema | diagram, specification of every attribute by entity, comparison with the solution |
+| Logical | L1–L7 | redundant attributes, redundant relationships (cycles), hierarchies, composite attributes, multivalued attributes, primary keys, logical schema; every step works out its schema from the previous one and the student's decisions |
 
 Every step shows the slides (original images, in Italian), the task, the tool and:
 - **Step bar** – always visible at the bottom: previous step, **Solution**, **AI review**, **Mark as completed**, next step. Marking a step as completed does not move to the next step; pressing it again removes the completion.
@@ -46,21 +47,32 @@ It also works by opening `index.html` directly from disk or from any web server.
 - `node tools/i18n_check.js` lists, for each language file, missing and unused strings.
 - Traces have a language: students see the traces in their language, otherwise the English ones.
 
-## Teacher area
-- Login from **Teacher area**. Initial password: `marconi-erlab` (change it from the teacher area and paste the generated line into `config.js`).
-- **New trace**: title, language, text, required operations → **author mode**: do the steps yourself with the same tools; what you do becomes the solution. Each step has an explanation that students see with the solution.
-- Traces created or changed stay in the teacher's browser. To publish them for everyone: **Download traces.js** and replace `traces/traces.js` in the repository.
-- **Class test**: tick it on a trace (optionally hide the slides). Students see no solution and cannot ask for the AI review. In the downloaded `traces.js` the trace is published **without its solution**; the solution stays in the teacher's browser, where the teacher opens the handed-in work, sees the solution and creates the AI-review PDFs. After the test, untick and publish again.
-- **Open student's work**: load the `.json` exported by a student to see it read-only, with solution and AI-review PDF.
+## Teacher area (Google sign-in)
+- Open to the teachers only: the owner of the project (`ownerEmail` in `config.js`) and the accounts a teacher enables in **Teachers** (anyone who has signed in at least once).
+- **New trace**: title, language, text, required operations → **author mode**: do the steps yourself with the same tools; what you do becomes the solution. Each step has an explanation that students see with the solution. Traces created or changed here are saved on the cloud; the published ones are shown to everyone with their solution. **Download traces.js** still makes the static file of the site.
+- **Test** on a trace creates a **class test** and its link `#/x/<code>`:
+  - *open*: whoever has the link sees the trace, signing in is optional; *with sign-in*: the trace is shown only after signing in;
+  - the solution is kept on the cloud cut step by step: a student reads a step only after the teacher unlocks it, for the solution or the AI review;
+  - the page of the test shows the unlock requests (unlock for the student, for the whole class, refuse), the unlocks by class and by student, the students signed in with their progress and **Open work**;
+  - students who do not sign in do the test all the same and hand in the work file.
+- **Open a work**: load the `.json` exported by a student to see it read-only, with solution and AI-review PDF.
 
 ## Students
-- Work is saved automatically in the browser (localStorage).
-- **Export** produces the `.json` file to hand in; **Import** resumes the work on another computer; **Print** produces a summary.
+- Work is saved automatically in the browser (localStorage); **Export** produces the `.json` file to hand in, **Import** resumes it, **Print** produces a summary.
+- **Sign in** (optional, any Google account): name, surname and class the first time; the work is saved online too and the newest copy wins on every computer.
+
+## Firebase
+- Project `entirela-trail` (Spark plan, Firestore in eur3, Google sign-in, authorised domain `nicvac.github.io`).
+- The web configuration is in `config.js` (public by design); the protection is in `firestore.rules`, to publish from the Firebase console (*Firestore → Rules → Publish*) after every change.
+- The Firebase library is served with the site from `js/vendor/` (npm package `firebase` 10.14.1, Apache-2.0).
+- Without a connection to Firebase the app works as the static version.
+- Automatic tests use a cloud simulated in the browser (`js/cloud-fake.js`, enabled with `localStorage['entirelatrail:fakecloud'] = '1'`).
 
 ## Structure
 ```
 index.html             application page
-config.js              app name, fingerprint of the teacher password
+config.js              app name, owner of the project, Firebase web configuration
+firestore.rules        security rules of the Firestore database
 languages/*.json       language files
 traces/traces.js       published traces (with solutions, except class tests)
 slides/                theory slides (extracted from the PDF, split slides joined)
@@ -70,11 +82,10 @@ js/diagram.js          graphical E-R editor (SVG)
 js/steps.js            the steps of the path
 js/review.js           full solution, printable summary, AI-review PDF
 js/app.js              navigation, teacher area, export
-js/store.js            storage (to be replaced for Firebase)
+js/store.js            storage: published traces, cloud traces, class tests, the student's work
+js/cloud.js            Firebase: sign-in, work online, class tests, unlocks, teachers
+js/vendor/             Firebase library (Apache-2.0)
 vendor/jspdf.umd.min.js  PDF library (MIT)
 fonts/, js/fontdata.js   Atkinson Hyperlegible and JetBrains Mono fonts (SIL OFL)
 tools/build_languages.js, tools/i18n_check.js, tools/build_traces.js (+ trace_summer.js, trace_sports.js)
 ```
-
-## Firebase (next phase)
-All data access goes through `js/store.js` (`allTraces`, `studentTraces`, `getTrace`, `saveTrace`, `deleteTrace`, `loadWork`, `saveWork`). Moving to Firebase means re-implementing these methods on Firestore and replacing the password login with Firebase Authentication. With a backend, the solution of class tests can stay on the server.

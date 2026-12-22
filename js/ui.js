@@ -34,8 +34,8 @@
     const t = h('div.toast', msg); document.body.appendChild(t);
     setTimeout(() => t.remove(), ms);
   }
-  function modal(title, body, { narrow = false, actions = [] } = {}) {
-    const close = () => { m.remove(); document.removeEventListener('keydown', onKey); };
+  function modal(title, body, { narrow = false, actions = [], onClose = null } = {}) {
+    const close = () => { m.remove(); document.removeEventListener('keydown', onKey); if (onClose) onClose(); };
     const onKey = (e) => { if (e.key === 'Escape') close(); };
     const m = h('div.modal', { onclick: (e) => { if (e.target === m) close(); } },
       h('div.box' + (narrow ? '.narrow' : ''),

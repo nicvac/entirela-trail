@@ -671,3 +671,13 @@ table.grid.dom td:first-child, table.grid.dom th:first-child { text-align: left;
 .kchip.pk.chosen { border: 2px solid var(--ok); box-shadow: 0 0 0 2px var(--ok-soft); font-weight: 700; }
 .kchip.pk.bad { opacity: .55; cursor: not-allowed; text-decoration: line-through; }
 .relwin.ldec .ldecision { margin-top: 0; }
+
+/* cloud: account, class tests, unlocks */
+.btn.acct .lbl { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.acct.on { border-color: var(--accent); }
+.badge-s.teacher { background: var(--accent-soft); color: var(--accent); margin-left: 4px; }
+.stepbar .btn.locked { opacity: .9; border-style: dashed; }
+.unlockgrid .kchip.pk.small { padding: 2px 8px; font-size: 12px; min-width: 34px; }
+.clsrow { border-top: 1px solid var(--line); padding: 8px 0; }
+.clsrow:first-child { border-top: 0; }
+.clsrow > b { display: block; margin-bottom: 2px; }

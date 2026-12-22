@@ -302,6 +302,23 @@
     const k = ERM.LSTEPS.indexOf(step);
     return k <= 0 ? ERM.purge(ERM.clone(work.conceptual || ERM.emptyModel())) : ERM.logicalModel(work, ERM.LSTEPS[k - 1]);
   };
+  // The solution of a trace cut at one step: what that step and the earlier ones show, nothing of the later ones.
+  // Class tests keep one of these for each step on the cloud, readable only once the teacher unlocks that step.
+  ERM.SOL_STEPS = ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7'];
+  ERM.solutionUpTo = (work, step) => {
+    const w = ERM.clone(work);
+    const k = ERM.SOL_STEPS.indexOf(step);
+    const upTo = (id) => ERM.SOL_STEPS.indexOf(id) <= k;
+    w.done = {}; delete w.sigs; delete w.recheck;
+    w.notes = Object.fromEntries(Object.entries(w.notes || {}).filter(([id]) => upTo(id)));
+    if (!upTo('C2')) w.terms.forEach((x) => { delete x.kind; });
+    if (!upTo('C3')) { w.structured = {}; w.attrCatalog = []; w.attrMarks = []; }
+    if (!upTo('C4')) w.conceptual = ERM.emptyModel();
+    if (!upTo('C5')) w.conceptual.entities.forEach((e) => { e.attrs = []; });
+    if (!upTo('C6')) w.conceptual.relationships = [];
+    w.logical = Object.fromEntries(Object.entries(w.logical || {}).filter(([id]) => upTo(id)));
+    return w;
+  };
   ERM.entityTerms = (work) => work.terms.filter((t) => t.kind === 'entity');
   ERM.sentences = (text) => {
     const out = []; const re = /[^.!?\n]+[.!?]*/g; let m;

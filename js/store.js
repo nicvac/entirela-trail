@@ -1,9 +1,11 @@
 /* EntiRelaTrail — storage.
-   Static version: published traces (traces/traces.js) + the browser's local library (localStorage).
-   To move to Firebase, replace this object keeping the same methods. */
+   Traces: those published with the site (traces/traces.js), those written in the teacher area (on the cloud, see
+   cloud.js) and the class tests opened from a link (kept in this browser). The student's work is kept in this browser
+   and, when signed in, online too. */
 (function () {
   'use strict';
-  const K = { lib: 'entirelatrail:library', hidden: 'entirelatrail:hidden', work: 'entirelatrail:work:', student: 'entirelatrail:student', admin: 'entirelatrail:admin' };
+  const t_ = (k, v) => (window.t ? window.t(k, v) : k);
+  const K = { lib: 'entirelatrail:library', hidden: 'entirelatrail:hidden', work: 'entirelatrail:work:', student: 'entirelatrail:student', exams: 'entirelatrail:exams' };
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { UI.toast(t('ui.storageError', { message: e.message })); return false; } };
   const strip = (t) => { const c = JSON.parse(JSON.stringify(t)); delete c.origin; delete c.overrides; return c; };
@@ -11,39 +13,47 @@
   const Store = {
     /* --- traces --- */
     published() { return (window.ERT_TRACES || []).map((t) => Object.assign({}, t, { origin: 'published' })); },
-    local() { return get(K.lib, []).map((t) => Object.assign({}, t, { origin: 'local' })); },
+    // the traces written in the teacher area, on the cloud
+    local() { return ((window.Cloud && Cloud.traces) || []).map((t) => Object.assign({}, t, { origin: 'local' })); },
+    // traces still in this browser from before the cloud (the teacher area offers to copy them)
+    oldLibrary() { return get(K.lib, []); },
+    clearOldLibrary() { try { localStorage.removeItem(K.lib); } catch (e) { /* ignore */ } },
+    // class tests opened from their link
+    exams() { return Object.values(get(K.exams, {})).map((t) => Object.assign({}, t, { origin: 'exam' })); },
+    cacheExam(t) { const all = get(K.exams, {}); all[t.id] = t; set(K.exams, all); },
+    forgetExam(id) { const all = get(K.exams, {}); delete all[id]; set(K.exams, all); },
     allTraces() {
       const map = new Map();
       Store.published().forEach((t) => map.set(t.id, t));
       Store.local().forEach((t) => map.set(t.id, Object.assign(t, { overrides: map.has(t.id) })));
+      Store.exams().forEach((t) => map.set(t.id, t));
       return [...map.values()];
     },
     // traces offered to students: those in the current language, otherwise the English ones
     studentTraces(lang) {
       const hidden = get(K.hidden, []);
-      const ok = Store.allTraces().filter((t) => !hidden.includes(t.id) && t.published !== false);
+      const ok = Store.allTraces().filter((t) => !hidden.includes(t.id) && t.published !== false && t.origin !== 'exam');
       const mine = ok.filter((t) => (t.lang || 'en') === lang);
-      return mine.length ? mine : ok.filter((t) => (t.lang || 'en') === 'en');
+      // the class tests the student opened, whatever their language
+      return (mine.length ? mine : ok.filter((t) => (t.lang || 'en') === 'en')).concat(Store.exams());
     },
     getTrace(id) { return Store.allTraces().find((t) => t.id === id) || null; },
+    // the teacher area writes on the cloud: a trace published with the site and changed there becomes a cloud copy
     saveTrace(trace) {
-      const lib = get(K.lib, []);
       const t = strip(trace);
       t.updated = new Date().toISOString().slice(0, 10);
-      const i = lib.findIndex((x) => x.id === t.id);
-      if (i >= 0) lib[i] = t; else lib.push(t);
-      return set(K.lib, lib);
+      if (!window.Cloud || !Cloud.isTeacher) { UI.toast(t_('cloud.teacherOnly')); return false; }
+      Cloud.saveTrace(t);
+      return true;
     },
-    deleteTrace(id) {
-      set(K.lib, get(K.lib, []).filter((t) => t.id !== id));
-      if (Store.published().some((t) => t.id === id)) { const h = get(K.hidden, []); if (!h.includes(id)) h.push(id); set(K.hidden, h); }
-    },
-    unhide(id) { set(K.hidden, get(K.hidden, []).filter((x) => x !== id)); },
+    deleteTrace(id) { return Cloud.deleteTrace(id); },
+    // hiding a trace published with the site: a cloud copy marked as not published
+    hide(trace) { const c = strip(trace); c.published = false; return Store.saveTrace(c); },
     isHidden(id) { return get(K.hidden, []).includes(id); },
     // file to publish on the website (replaces traces/traces.js).
     // Traces in class-test mode are published WITHOUT their solution.
     exportLibraryJS() {
-      const list = Store.allTraces().filter((t) => !Store.isHidden(t.id)).map((t) => {
+      const list = Store.allTraces().filter((t) => t.origin !== 'exam' && t.published !== false && !Store.isHidden(t.id)).map((t) => {
         const c = strip(t);
         if (c.exam) { c.solution = null; c.solutionWithheld = true; }
         return c;
@@ -53,14 +63,20 @@
 
     /* --- student work --- */
     loadWork(traceId) { return get(K.work + traceId, null); },
-    saveWork(work) { work.updated = new Date().toISOString(); return set(K.work + work.traceId, work); },
+    saveWork(work) {
+      work.updated = new Date().toISOString();
+      const ok = set(K.work + work.traceId, work);
+      if (window.Cloud && Cloud.user) Cloud.pushWork(work);
+      return ok;
+    },
+    // a copy that came from the cloud: kept as it is, with its own date
+    saveWorkCopy(work) { return set(K.work + work.traceId, work); },
     resetWork(traceId) { try { localStorage.removeItem(K.work + traceId); } catch (e) { /* ignore */ } },
     student() { return get(K.student, { name: '', className: '' }); },
     setStudent(s) { set(K.student, s); },
 
     /* --- teacher --- */
-    isAdmin() { try { return sessionStorage.getItem(K.admin) === '1'; } catch (e) { return false; } },
-    setAdmin(v) { try { if (v) sessionStorage.setItem(K.admin, '1'); else sessionStorage.removeItem(K.admin); } catch (e) { /* ignore */ } }
+    isAdmin() { return !!(window.Cloud && Cloud.isTeacher); }
   };
   window.Store = Store;
 })();

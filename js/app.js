@@ -20,6 +20,20 @@
   };
   window.addEventListener('hashchange', render);
   window.addEventListener('DOMContentLoaded', render);
+  // the cloud starts in the background; once it answers (and at every sign-in or sign-out) the page is drawn again
+  let cloudSettled = !window.Cloud;
+  if (window.Cloud) {
+    Cloud.init().finally(() => {
+      cloudSettled = true;
+      render();
+      Cloud.onChange((why) => {
+        const r0 = route()[0];
+        if (why === 'traces' && !['', 'admin'].includes(r0)) return;
+        if (why === 'profile') return;
+        render();
+      });
+    });
+  }
 
   function languageButton() {
     return h('button.btn.small', { onclick: languageDialog, title: t('ui.language') }, UI.icon('globe'), I18n.lang.toUpperCase());
@@ -46,9 +60,52 @@
     return h('div.topbar',
       h('div.brand', { onclick: () => go(''), title: t('ui.home') }, logo.firstChild, h('b', APP)),
       h('div.trace', traceTitle),
-      st.name ? h('div.who', UI.icon('user'), `${st.name}${st.className ? ' · ' + st.className : ''}`) : null,
-      ...extra, languageButton(), themeButton());
+      st.name && !(window.Cloud && Cloud.user) ? h('div.who', UI.icon('user'), `${st.name}${st.className ? ' · ' + st.className : ''}`) : null,
+      ...extra, accountButton(), languageButton(), themeButton());
   }
+  /* ---------------------------- sign-in (cloud) ---------------------------- */
+  // signing in is optional: without it the app works as before, with the work in the browser and in files
+  function accountButton() {
+    if (!window.Cloud || !Cloud.available) return null;
+    if (!Cloud.user) return h('button.btn.small.acct', { onclick: () => signIn(), title: t('cloud.signInTitle') }, UI.icon('user'), t('cloud.signIn'));
+    const p = Cloud.profile || {};
+    const who = p.name ? `${p.name} ${p.surname || ''}`.trim() + (p.cls ? ' · ' + p.cls : '') : Cloud.user.email;
+    return h('button.btn.small.acct.on', { onclick: accountMenu, title: Cloud.user.email }, UI.icon('user'), h('span.lbl', who), Cloud.isTeacher ? h('span.badge-s.teacher', t('cloud.teacher')) : null);
+  }
+  async function signIn(after) {
+    try { await Cloud.signIn(); } catch (e) {
+      if (!/popup-closed|cancelled-popup/.test((e && e.code) || '')) UI.alert(t('cloud.signInError', { message: (e && e.message) || e }));
+      return;
+    }
+    if (Cloud.needsProfile()) profileDialog(after); else if (after) after(); else render();
+  }
+  function profileDialog(after) {
+    const p = Cloud.profile || {};
+    const [first, ...rest] = (Cloud.user.name || '').split(' ');
+    const name = h('input', { value: p.name || first || '', placeholder: t('cloud.namePh') });
+    const surname = h('input', { value: p.surname || rest.join(' '), placeholder: t('cloud.surnamePh') });
+    const cls = h('input', { value: p.cls || Store.student().className || '', placeholder: t('cloud.classPh'), style: { width: '120px' } });
+    const save = async () => {
+      if (!name.value.trim() || !surname.value.trim() || !cls.value.trim()) { toast(t('cloud.profileMissing')); return; }
+      try { await Cloud.saveProfile({ name: name.value, surname: surname.value, cls: cls.value }); } catch (e) { UI.alert(t('cloud.saveError', { message: e.message })); return; }
+      md.close();
+      if (after) after(); else render();
+    };
+    const md = modal([UI.icon('user'), t('cloud.profileTitle')], h('div', h('p.small', t('cloud.profileHelp', { email: Cloud.user.email })),
+      h('div.formgrid', h('label', t('cloud.name')), name, h('label', t('cloud.surname')), surname, h('label', t('cloud.class')), cls)),
+      { narrow: true, actions: [h('button.btn.primary', { onclick: save }, t('ui.save'))] });
+    setTimeout(() => name.focus(), 50);
+  }
+  function accountMenu() {
+    const md = modal([UI.icon('user'), t('cloud.account')], h('div',
+      h('p', h('b', Cloud.user.email), Cloud.isTeacher ? h('span.badge-s.teacher', { style: { marginLeft: '6px' } }, t('cloud.teacher')) : null),
+      h('p.small.muted', t('cloud.accountHelp'))),
+    { narrow: true, actions: [
+      h('button.btn', { onclick: () => { md.close(); profileDialog(); } }, t('cloud.editProfile')),
+      Cloud.isTeacher ? h('button.btn', { onclick: () => { md.close(); go('admin'); } }, t('home.teacherArea')) : null,
+      h('button.btn.danger', { onclick: async () => { md.close(); await Cloud.signOut(); toast(t('cloud.signedOut')); } }, t('cloud.signOut'))].filter(Boolean) });
+  }
+
   function themeButton() {
     const b = h('button.btn.small.theme', { type: 'button', title: t('ui.themeTitle'), 'aria-label': t('ui.themeTitle') });
     const draw = () => { const dark = UI.theme.get() === 'dark'; b.innerHTML = ''; b.append(UI.icon(dark ? 'sun' : 'moon'), h('span.lbl', dark ? t('ui.themeLight') : t('ui.themeDark'))); };
@@ -59,7 +116,9 @@
 
   /* ====================================================================== */
   UI.slideWin.onDock = () => render();
+  let pageOffs = [];
   function render() {
+    pageOffs.splice(0).forEach((f) => { try { f(); } catch (e) { /* ignore */ } });
     flushSave();
     applyLanguage();
     document.querySelectorAll('.pop,.modal,.lightbox').forEach((p) => p.remove());
@@ -69,10 +128,17 @@
     UI.slideWin.hide(); // the step page shows it again with its slides
     closeSolution(); // and the solution, if it was open
     if (window.ERSteps && ERSteps.closeFloats) ERSteps.closeFloats(); // and the windows of a step (step 6)
+    // the teacher area, the class tests and the traces written there need the cloud: wait for it the first time
+    const needsCloud = ['admin', 'a', 'x'].includes(r[0]) || (r[0] === 't' && r[1] && !Store.getTrace(r[1]));
+    if (needsCloud && window.Cloud && !cloudSettled) {
+      root.append(topbar(), h('div.card', { style: { maxWidth: '460px', margin: '60px auto', textAlign: 'center' } }, t('cloud.connecting')));
+      return;
+    }
+    if (r[0] === 'x' && r[1]) return openExam(r[1]);
     if (r[0] === 't' && r[1]) return stepPage('student', r[1], r[2] || 'INTRO');
     if (r[0] === 'a' && r[1]) { if (!Store.isAdmin()) return go('admin'); return stepPage('author', r[1], r[2] || 'C1'); }
     if (r[0] === 'r') { if (!App.review) return go('admin'); return stepPage('review', App.review.traceId, r[1] || 'INTRO'); }
-    if (r[0] === 'admin') return adminPage();
+    if (r[0] === 'admin') return r[1] === 'x' && r[2] ? examPanel(r[2]) : adminPage();
     if (r[0] === 'go' && r[1]) return openFamily(decodeURIComponent(r[1]));
     homePage();
   }
@@ -126,19 +192,20 @@
 
   /* ---------------------------- step page ---------------------------- */
   function getContext(mode, traceId) {
-    const trace = Store.getTrace(traceId);
+    const trace = (mode === 'review' && App.reviewTrace) || Store.getTrace(traceId);
     if (!trace) return null;
     if (mode === 'author') {
       App.author = App.author && App.author.id === traceId ? App.author : JSON.parse(JSON.stringify(trace));
       App.author.solution = App.author.solution || ERM.emptyWork(traceId);
       return { trace: App.author, work: App.author.solution, author: true, ro: false };
     }
-    if (mode === 'review') return { trace, work: App.review, ro: true, review: true, reviewMeta: App.reviewMeta };
+    if (mode === 'review') return { trace: App.reviewTrace || trace, work: App.review, ro: true, review: true, reviewMeta: App.reviewMeta };
     return { trace, work: Store.loadWork(traceId) || ERM.emptyWork(traceId), ro: false };
   }
 
   function stepPage(mode, traceId, stepId) {
     const ctx = getContext(mode, traceId);
+    if (!ctx && /^x-/.test(traceId)) return location.replace('#/x/' + traceId.slice(2));
     if (!ctx) { toast(t('ui.traceNotFound')); return go(''); }
     const trace = ctx.trace;
     const stp = STEPS.find((s) => s.id === stepId) || STEPS[0];
@@ -146,6 +213,8 @@
     const link = (id) => mode === 'review' ? `r/${id}` : `${base}/${traceId}/${id}`;
     const hasSolution = !!(trace.solution && !trace.solutionWithheld);
     const exam = !!trace.exam && mode === 'student';
+    // a class test opened from its link: solution and AI review are unlocked by the teacher, on request
+    const cloudExam = exam && !!trace.examToken && !!(window.Cloud && Cloud.available);
     // the solution is shown to students only outside class tests; the teacher always sees it
     ctx.canSolve = hasSolution && (mode === 'review' || !exam) && mode !== 'author';
     ctx.canReview = ctx.canSolve;
@@ -157,6 +226,17 @@
     };
     // what each step produced when the page opens: the first change already reopens the later steps
     if (mode === 'student' && !ctx.ro && !ctx.work.sigs) checkLaterSteps(ctx.work);
+    // signed in: the newest copy of the work wins, this browser's or the online one
+    if (mode === 'student' && window.Cloud && Cloud.user) {
+      const here = location.hash;
+      Cloud.pullWork(traceId).then((remote) => {
+        const local = Store.loadWork(traceId);
+        if (remote && (!local || (remote.updated || '') > (local.updated || ''))) {
+          Store.saveWorkCopy(remote);
+          if (location.hash === here) { toast(t('cloud.workUpdated')); render(); }
+        } else if (local && (!remote || (local.updated || '') > (remote.updated || ''))) Cloud.pushWork(local);
+      });
+    }
     ctx.rerender = () => { const y = window.scrollY; drawWork(); window.scrollTo(0, y); };
     ctx.exportWork = () => exportWork(ctx);
     ctx.print = () => ERReview.printReport(ctx.work, trace, t('print.workTitle'), false, ctx.review ? ctx.reviewMeta : Store.student());
@@ -177,7 +257,7 @@
     root.appendChild(topbar(extra, trace.title));
     if (mode === 'author') root.appendChild(h('div.author-banner', UI.icon('pencil'), t('author.banner')));
     if (mode === 'review') root.appendChild(h('div.review-banner', UI.icon('eye'), t('review.banner', { name: (App.reviewMeta && App.reviewMeta.name) || t('review.student'), className: (App.reviewMeta && App.reviewMeta.className) || '' })));
-    if (exam) root.appendChild(h('div.exam-banner', UI.icon('exam'), t('exam.banner')));
+    if (exam) root.appendChild(h('div.exam-banner', UI.icon('exam'), trace.examToken ? t('exam.bannerCloud') : t('exam.banner')));
 
     // side menu
     const side = h('nav.sidebar');
@@ -230,8 +310,30 @@
     const isDone = () => !!ctx.work.done[stp.id];
     const unlocked = () => mode === 'review' || isDone();
     // the steps that only show (the conceptual schema, the start of the logical design) have nothing to complete
-    const solBtn = stp.group && !stp.info && ctx.canSolve ? h('button.btn.green.keep', { onclick: () => { if (unlocked()) showSolution(ctx, stp); } }, UI.icon('bulb'), t('ui.solution')) : null;
-    const aiBtn = stp.group && !stp.info && ctx.canReview ? h('button.btn.blue.keep', { onclick: () => { if (unlocked()) ctx.aiReview(stp.id); } }, UI.icon('ai'), t('ai.button')) : null;
+    let solBtn = stp.group && !stp.info && ctx.canSolve ? h('button.btn.green.keep', { onclick: () => { if (unlocked()) showSolution(ctx, stp); } }, UI.icon('bulb'), t('ui.solution')) : null;
+    let aiBtn = stp.group && !stp.info && ctx.canReview ? h('button.btn.blue.keep', { onclick: () => { if (unlocked()) ctx.aiReview(stp.id); } }, UI.icon('ai'), t('ai.button')) : null;
+    // class test: the two buttons ask the teacher to unlock; once unlocked they open the solution kept on the cloud
+    let grants = { sol: {}, ai: {} }, asked = new Set();
+    const tk = trace.examToken;
+    const unlockedBy = (kind) => !!grants[kind][stp.id];
+    const cloudAction = async (kind) => {
+      if (!isDone()) return;
+      if (!Cloud.user) { UI.confirm(t('cloud.needSignIn'), () => signIn()); return; }
+      if (Cloud.needsProfile()) { profileDialog(); return; }
+      if (!unlockedBy(kind)) {
+        try { await Cloud.requestUnlock(tk, stp.id, kind); asked.add(stp.id + '_' + kind); refreshBar(); toast(t('cloud.requestSent')); } catch (e) { UI.alert(t('cloud.saveError', { message: e.message })); }
+        return;
+      }
+      let sol;
+      try { sol = await Cloud.getSolution(tk, stp.id); } catch (e) { UI.alert(t('cloud.solutionError', { message: e.message })); return; }
+      if (!sol) { UI.alert(t('cloud.solutionError', { message: '—' })); return; }
+      if (kind === 'sol') showSolution(ctx, stp, sol);
+      else { flushSave(); toast(t('ai.generating')); ERReview.aiReviewPDF(Object.assign({}, ctx, { trace: Object.assign({}, trace, { solution: sol }) }), [stp.id]).catch((e) => { console.error(e); UI.alert(t('ai.error', { message: e.message })); }); }
+    };
+    if (cloudExam && stp.group && !stp.info) {
+      solBtn = h('button.btn.green.keep', { onclick: () => cloudAction('sol') }, UI.icon('bulb'), h('span.lbl', t('ui.solution')));
+      aiBtn = h('button.btn.blue.keep', { onclick: () => cloudAction('ai') }, UI.icon('ai'), h('span.lbl', t('ai.button')));
+    }
     const doneBtn = stp.group && !stp.info && !ctx.ro && !ctx.author ? h('button.btn.keep', {
       onclick: () => {
         const toggle = () => {
@@ -248,8 +350,18 @@
     }) : null;
     function refreshBar() {
       const ok = unlocked();
-      if (solBtn) { solBtn.disabled = !ok; solBtn.title = ok ? t('sol.openTitle') : t('sol.needDone'); }
-      if (aiBtn) { aiBtn.disabled = !ok; aiBtn.title = ok ? t('ai.buttonTitle') : t('ai.needDone'); }
+      if (cloudExam && solBtn) {
+        [[solBtn, 'sol', t('ui.solution'), t('cloud.askSolution')], [aiBtn, 'ai', t('ai.button'), t('cloud.askAi')]].forEach(([b, kind, open, ask]) => {
+          const on = unlockedBy(kind), waiting = !on && asked.has(stp.id + '_' + kind);
+          b.querySelector('.lbl').textContent = on ? open : waiting ? t('cloud.requested') : ask;
+          b.disabled = !isDone() || waiting;
+          b.classList.toggle('locked', !on);
+          b.title = !isDone() ? t('cloud.needDoneFirst') : on ? t('cloud.unlockedTitle') : waiting ? t('cloud.requestedTitle') : t('cloud.askTitle');
+        });
+      } else {
+        if (solBtn) { solBtn.disabled = !ok; solBtn.title = ok ? t('sol.openTitle') : t('sol.needDone'); }
+        if (aiBtn) { aiBtn.disabled = !ok; aiBtn.title = ok ? t('ai.buttonTitle') : t('ai.needDone'); }
+      }
       if (doneBtn) {
         doneBtn.className = 'btn keep' + (isDone() ? ' isdone' : ' primary');
         doneBtn.textContent = isDone() ? '✓ ' + t('ui.completed') : t('ui.markDone');
@@ -268,6 +380,11 @@
     main.appendChild(h('div.stepbar', { role: 'toolbar', 'aria-label': t('ui.stepActions') },
       stepBtn(i - 1, true), h('div.stepacts', mid), stepBtn(i + 1, false)));
     refreshBar();
+    // class test: what the teacher unlocked and what was already asked, live
+    if (cloudExam && solBtn && Cloud.user) {
+      pageOffs.push(Cloud.watchGrants(tk, (g) => { grants = g; refreshBar(); }));
+      pageOffs.push(Cloud.watchMyRequests(tk, (list) => { asked = new Set(list.map((r) => r.step + '_' + r.kind)); refreshBar(); }));
+    }
     window.scrollTo(0, 0);
   }
 
@@ -300,8 +417,8 @@
   // compared quickly; it closes when the student moves to another step
   let solFw = null;
   function closeSolution() { if (solFw) { solFw.close(); solFw = null; } }
-  function showSolution(ctx, stp) {
-    const sol = JSON.parse(JSON.stringify(ctx.trace.solution));
+  function showSolution(ctx, stp, fromCloud) {
+    const sol = JSON.parse(JSON.stringify(fromCloud || ctx.trace.solution));
     const sc = { trace: ctx.trace, work: sol, ro: true, save() {}, uiPrefix: 'SOL_', rerender() {} };
     const note = (sol.notes || {})[stp.id];
     const area = h('fieldset.ro', { disabled: true });
@@ -343,57 +460,234 @@
     if (Store.loadWork(x.id)) UI.confirm(t('ui.replaceWorkQ', { title: x.title }), doIt); else doIt();
   }
 
+  /* ---------------------------- class test from its link ---------------------------- */
+  // #/x/<token>: the test is read from the cloud (open tests without signing in), kept in this browser and opened
+  async function openExam(tk) {
+    const box = h('div.card', { style: { maxWidth: '520px', margin: '60px auto' } }, t('cloud.openingExam'));
+    root.append(topbar(), box);
+    if (!window.Cloud || !Cloud.available) { box.textContent = t('cloud.unavailableExam'); return; }
+    const ex = await Cloud.getExam(tk);
+    if (route()[1] !== tk) return;
+    if (!ex || ex.denied) {
+      box.innerHTML = '';
+      if (!Cloud.user) box.append(h('h3', t('cloud.examLoginTitle')), h('p', t('cloud.examLogin')), h('button.btn.primary', { onclick: () => signIn(() => render()) }, UI.icon('user'), t('cloud.signIn')));
+      else box.append(h('h3', t('cloud.examNotFound')), h('p.small.muted', t('cloud.examNotFoundHelp')));
+      return;
+    }
+    Store.cacheExam(ex.trace);
+    if (Cloud.user && Cloud.needsProfile()) { profileDialog(() => render()); return; }
+    if (Cloud.user) await Cloud.joinExam(tk);
+    const w = Store.loadWork(ex.trace.id);
+    location.replace('#/t/' + ex.trace.id + '/' + (w ? lastStep(w) : 'INTRO'));
+  }
+  const examLink = (tk) => location.origin + location.pathname + '#/x/' + tk;
+
   /* ---------------------------- teacher area ---------------------------- */
+  // the teacher signs in with Google: the owner of the project and the accounts a teacher adds
+  function teacherGate(page) {
+    if (!window.Cloud || !Cloud.available) { page.append(h('div.card', { style: { maxWidth: '520px', margin: '40px auto' } }, h('h3', t('admin.login')), h('p', t('cloud.unavailableTeacher')))); return false; }
+    if (!Cloud.user) {
+      page.append(h('div.card', { style: { maxWidth: '520px', margin: '40px auto' } }, h('h3', t('admin.login')), h('p', t('cloud.teacherLogin')),
+        h('button.btn.primary', { onclick: () => signIn(() => render()) }, UI.icon('user'), t('cloud.signIn'))));
+      return false;
+    }
+    if (!Cloud.isTeacher) {
+      page.append(h('div.card', { style: { maxWidth: '520px', margin: '40px auto' } }, h('h3', t('cloud.notTeacherTitle')), h('p', t('cloud.notTeacher', { email: Cloud.user.email }))));
+      return false;
+    }
+    return true;
+  }
   function adminPage() {
     root.appendChild(topbar([h('button.btn.small', { onclick: () => go('') }, t('admin.studentPage'))], t('home.teacherArea')));
     const page = h('div.admin');
     root.appendChild(page);
-    if (!Store.isAdmin()) {
-      const pw = h('input', { type: 'password', placeholder: t('admin.passwordPh'), onkeydown: (e) => { if (e.key === 'Enter') login(); } });
-      const login = async () => {
-        const hash = await UI.sha256(pw.value);
-        if (hash === CFG.adminPasswordSha256) { Store.setAdmin(true); render(); } else toast(t('admin.wrongPassword'));
-      };
-      page.append(h('div.card', { style: { maxWidth: '460px', margin: '40px auto' } }, h('h3', t('admin.login')), h('div.row', pw, h('button.btn.primary', { onclick: login }, t('admin.enter'))),
-        h('p.small.muted', t('admin.loginNote'))));
-      setTimeout(() => pw.focus(), 50);
-      return;
-    }
+    if (!teacherGate(page)) return;
     const langName = (c) => (I18n.packs[c] && I18n.packs[c].name) || c;
-    const traces = Store.allTraces().sort((a, b) => byOrder(a, b) || (a.lang || '').localeCompare(b.lang || ''));
+    const traces = Store.allTraces().filter((x) => x.origin !== 'exam').sort((a, b) => byOrder(a, b) || (a.lang || '').localeCompare(b.lang || ''));
     const tb = h('tbody', traces.map((x) => {
-      const hidden = Store.isHidden(x.id) || x.published === false;
-      const origin = x.origin === 'published' ? h('span.badge-s.builtin', t('admin.originPublished')) : h('span.badge-s.local', x.overrides ? t('admin.originModified') : t('admin.originLocal'));
+      const hidden = x.published === false;
+      const origin = x.origin === 'published' ? h('span.badge-s.builtin', t('admin.originPublished')) : h('span.badge-s.local', x.overrides ? t('admin.originModified') : t('admin.originCloud'));
       const solSteps = STEPS.filter((s) => s.group && !s.info && hasSolutionFor(x, s.id)).length;
-      const setFlag = (k) => (e) => { const c = JSON.parse(JSON.stringify(x)); c[k] = e.target.checked; Store.saveTrace(c); render(); };
       return h('tr',
         h('td', h('b', x.title), h('div.small.muted', x.source || '')),
         h('td.small', langName(x.lang || 'en')),
         h('td', origin, hidden ? h('span.badge-s', { style: { marginLeft: '4px' } }, t('admin.hidden')) : null),
         h('td.small', x.solutionWithheld ? t('admin.solutionWithheld') : t('admin.solutionSteps', { n: solSteps, total: STEPS.filter((s) => s.group && !s.info).length })),
-        h('td.small', h('label.row', { title: t('admin.examTitle') }, h('input', { type: 'checkbox', checked: !!x.exam, onchange: setFlag('exam') }), t('admin.exam')),
-          x.exam ? h('label.row', h('input', { type: 'checkbox', checked: !!x.examHideSlides, onchange: setFlag('examHideSlides') }), t('admin.examHideSlides')) : null),
         h('td', h('div.row',
+          h('button.btn.small.primary', { disabled: !!x.solutionWithheld, onclick: () => examDialog(x), title: t('cloud.newExamTitle') }, UI.icon('exam'), t('cloud.newExam')),
           h('button.btn.small', { disabled: !!x.solutionWithheld, title: x.solutionWithheld ? t('admin.withheldNote') : '', onclick: () => { App.author = null; go(`a/${x.id}/C1`); } }, UI.icon('pencil'), t('ui.solution')),
           h('button.btn.small', { onclick: () => showLink(x), title: t('admin.linkTitle') }, UI.icon('link'), t('admin.link')),
           h('button.btn.small', { onclick: () => traceForm(x) }, t('admin.text')),
           h('button.btn.small', { onclick: () => download(`trace_${slug(x.title)}.json`, JSON.stringify(Object.assign({ type: 'entirelatrail-trace' }, strip(x)), null, 1)) }, UI.icon('download'), 'JSON'),
-          hidden ? h('button.btn.small', { onclick: () => { Store.unhide(x.id); if (x.published === false) { const c = strip(x); c.published = true; Store.saveTrace(c); } render(); } }, t('admin.show'))
-            : h('button.btn.small', { onclick: () => { if (x.origin === 'published' && !x.overrides) Store.deleteTrace(x.id); else { const c = strip(x); c.published = false; Store.saveTrace(c); } render(); } }, t('admin.hide')),
-          x.origin === 'local' ? h('button.btn.small.danger', { onclick: () => UI.confirm(x.overrides ? t('admin.restoreQ') : t('admin.deleteQ', { title: x.title }), () => { Store.deleteTrace(x.id); if (x.overrides) Store.unhide(x.id); render(); }) }, x.overrides ? t('admin.restore') : t('ui.delete')) : null)));
+          hidden ? h('button.btn.small', { onclick: () => { const c = strip(x); c.published = true; Store.saveTrace(c); render(); } }, t('admin.show'))
+            : h('button.btn.small', { onclick: () => { Store.hide(x); render(); } }, t('admin.hide')),
+          x.origin === 'local' ? h('button.btn.small.danger', { onclick: () => UI.confirm(x.overrides ? t('admin.restoreQ') : t('admin.deleteQ', { title: x.title }), async () => { await Store.deleteTrace(x.id); render(); }) }, x.overrides ? t('admin.restore') : t('admin.delete')) : null)));
     }));
+    // the class tests, live
+    const exams = h('div', h('p.small.muted', t('cloud.loading')));
+    pageOffs.push(Cloud.watchExams((list) => {
+      exams.innerHTML = '';
+      if (!list.length) { exams.append(h('p.small.muted', t('cloud.noExams'))); return; }
+      list.sort((a, b) => (b.created || 0) - (a.created || 0));
+      exams.append(h('table.grid', h('thead', h('tr', h('th', t('admin.colTrace')), h('th', t('cloud.colMode')), h('th', t('cloud.colCreated')), h('th', t('admin.colActions')))),
+        h('tbody', list.map((e) => h('tr',
+          h('td', h('b', e.title || '?'), h('div.small.muted', e.ownerEmail || '')),
+          h('td.small', e.mode === 'open' ? t('cloud.modeOpen') : t('cloud.modeLogin')),
+          h('td.small', e.created ? new Date(e.created).toLocaleString(I18n.lang) : ''),
+          h('td', h('div.row',
+            h('button.btn.small.primary', { onclick: () => go('admin/x/' + e.token) }, t('cloud.openExam')),
+            h('button.btn.small', { onclick: () => copyLinkDialog(e.title, examLink(e.token)) }, UI.icon('link'), t('admin.link')))))))));
+    }));
+    const old = Store.oldLibrary();
     page.append(
-      h('div.row', { style: { marginBottom: '14px' } }, h('h1', { style: { fontSize: '38px' } }, t('home.teacherArea')), h('span.spacer'), h('button.btn.small', { onclick: () => { Store.setAdmin(false); render(); } }, t('ui.exit'))),
+      h('div.row', { style: { marginBottom: '14px' } }, h('h1', { style: { fontSize: '38px' } }, t('home.teacherArea')), h('span.spacer'), h('span.small.muted', Cloud.user.email)),
+      old.length ? h('div.card', { style: { borderLeft: '5px solid var(--warn)' } }, h('h3', t('cloud.oldLibraryTitle')), h('p.small', t('cloud.oldLibrary', { n: old.length })),
+        h('div.row', h('button.btn.primary', { onclick: async () => { old.forEach((x) => Store.saveTrace(x)); Store.clearOldLibrary(); toast(t('cloud.oldLibraryCopied', { n: old.length })); render(); } }, t('cloud.oldLibraryCopy')),
+          h('button.btn.small.ghost', { onclick: () => UI.confirm(t('cloud.oldLibraryForgetQ'), () => { Store.clearOldLibrary(); render(); }) }, t('cloud.oldLibraryForget')))) : null,
+      h('div.card', h('div.row', h('h3', t('cloud.examsTitle'))), h('p.small', t('cloud.examsHelp')), exams),
       h('div.card', h('div.row', h('h3', t('admin.traces')), h('span.spacer'),
         h('button.btn.primary', { onclick: () => traceForm(null) }, '+ ' + t('admin.newTrace')),
         h('button.btn', { onclick: importTrace }, UI.icon('upload'), t('admin.importTrace'))),
-        h('table.grid', h('thead', h('tr', h('th', t('admin.colTrace')), h('th', t('admin.colLanguage')), h('th', t('admin.colOrigin')), h('th', t('admin.colSolution')), h('th', t('admin.colExam')), h('th', t('admin.colActions')))), tb)),
-      h('div.card', h('h3', t('admin.examTitleCard')), h('div', { html: t('admin.examHelp') })),
+        h('p.small.muted', t('cloud.tracesHelp')),
+        h('table.grid', h('thead', h('tr', h('th', t('admin.colTrace')), h('th', t('admin.colLanguage')), h('th', t('admin.colOrigin')), h('th', t('admin.colSolution')), h('th', t('admin.colActions')))), tb)),
+      teachersCard(),
       h('div.card', h('h3', t('admin.publishTitle')), h('p', { html: t('admin.publishHelp') }),
         h('button.btn.blue', { onclick: () => download('traces.js', Store.exportLibraryJS(), 'text/javascript') }, UI.icon('download'), t('admin.downloadTraces'))),
       h('div.card', h('h3', t('admin.reviewTitle')), h('p', t('admin.reviewHelp')),
-        h('button.btn', { onclick: openReview }, UI.icon('upload'), t('admin.openWork'))),
-      h('div.card', h('h3', t('admin.passwordTitle')), h('p.small', { html: t('admin.passwordHelp') }), passwordTool()));
+        h('button.btn', { onclick: openReview }, UI.icon('upload'), t('admin.openWork'))));
+  }
+  // a new class test from a trace: open to everyone with the link, or only to who signs in
+  function examDialog(x) {
+    let mode = 'open';
+    const radios = h('div.radios', [['open', t('cloud.modeOpen'), t('cloud.modeOpenHelp')], ['login', t('cloud.modeLogin'), t('cloud.modeLoginHelp')]].map(([v, l, help]) =>
+      h('label', { style: { display: 'block', margin: '6px 0' } }, h('input', { type: 'radio', name: 'exmode', checked: v === mode, onchange: () => { mode = v; } }), ' ', h('b', l), h('div.small.muted', { style: { marginLeft: '22px' } }, help))));
+    const hide = h('input', { type: 'checkbox' });
+    const md = modal([UI.icon('exam'), t('cloud.newExam') + ' – ' + x.title], h('div', h('p.small', t('cloud.newExamHelp')), radios,
+      h('label.row', { style: { marginTop: '8px' } }, hide, t('admin.examHideSlides'))), {
+      narrow: true,
+      actions: [h('button.btn.primary', { onclick: async (e) => {
+        e.currentTarget.disabled = true;
+        try { const tk = await Cloud.createExam(x, { mode, hideSlides: hide.checked }); md.close(); copyLinkDialog(x.title, examLink(tk), t('cloud.examCreated')); } catch (err) { e.currentTarget.disabled = false; UI.alert(t('cloud.saveError', { message: err.message })); }
+      } }, t('cloud.createExam'))]
+    });
+  }
+  function copyLinkDialog(title, url, note) {
+    const inp = h('input', { value: url, readonly: true, style: { width: '100%' }, onclick: (e) => e.target.select() });
+    UI.modal([UI.icon('link'), t('admin.link') + ' – ' + title], h('div', note ? h('p', note) : null, h('p.small', t('cloud.examLinkHelp')), inp), {
+      narrow: true,
+      actions: [h('button.btn.primary', { onclick: () => { try { navigator.clipboard.writeText(url).then(() => toast(t('admin.linkCopied')), () => inp.select()); } catch (e) { inp.select(); } } }, t('admin.copy'))]
+    });
+    setTimeout(() => inp.select(), 50);
+  }
+  // the teachers: a teacher can make teacher anyone who has already signed in once
+  function teachersCard() {
+    const box = h('div', h('p.small.muted', t('cloud.loading')));
+    const draw = async () => {
+      let users = [], teachers = [];
+      try { [users, teachers] = await Promise.all([Cloud.listUsers(), Cloud.listTeachers()]); } catch (e) { box.textContent = e.message; return; }
+      const tIds = new Set(teachers.map((x) => x.uid));
+      const sel = h('select', h('option', { value: '' }, t('cloud.pickUser')), users.filter((u) => !tIds.has(u.uid)).sort((a, b) => (a.surname || '').localeCompare(b.surname || '')).map((u) => h('option', { value: u.uid }, `${u.surname || ''} ${u.name || ''} · ${u.email || ''}${u.cls ? ' · ' + u.cls : ''}`)));
+      box.innerHTML = '';
+      box.append(h('table.grid', h('tbody', teachers.map((x) => h('tr', h('td', x.name || ''), h('td.small', x.email || ''),
+        h('td', Cloud.isOwnerEmail(x.email) ? h('span.small.muted', t('cloud.owner')) : x.uid === Cloud.user.uid ? h('span.small.muted', t('cloud.you')) :
+          h('button.btn.small.danger', { onclick: () => UI.confirm(t('cloud.removeTeacherQ', { email: x.email }), async () => { await Cloud.removeTeacher(x.uid); draw(); }) }, t('admin.delete'))))))),
+        h('div.row', { style: { marginTop: '8px' } }, sel, h('button.btn.small.primary', { onclick: async () => {
+          const u = users.find((y) => y.uid === sel.value); if (!u) return;
+          UI.confirm(t('cloud.addTeacherQ', { email: u.email }), async () => { await Cloud.addTeacher(u); toast(t('cloud.teacherAdded')); draw(); });
+        } }, t('cloud.addTeacher'))));
+    };
+    draw();
+    return h('div.card', h('h3', t('cloud.teachersTitle')), h('p.small', t('cloud.teachersHelp')), box);
+  }
+
+  /* ---------------------------- one class test: students, requests, unlocks ---------------------------- */
+  const UNLOCK_STEPS = () => STEPS.filter((s) => s.group && !s.info);
+  function examPanel(tk) {
+    root.appendChild(topbar([h('button.btn.small', { onclick: () => go('admin') }, '← ' + t('home.teacherArea'))], t('cloud.examTitle')));
+    const page = h('div.admin');
+    root.appendChild(page);
+    if (!teacherGate(page)) return;
+    const head = h('div'), reqBox = h('div'), clsBox = h('div'), stuBox = h('div');
+    let exam = null, students = [], requests = [], grants = { students: {}, classes: {} };
+    page.append(head,
+      h('div.card', h('h3', t('cloud.requestsTitle')), reqBox),
+      h('div.card', h('h3', t('cloud.classUnlockTitle')), h('p.small.muted', t('cloud.classUnlockHelp')), clsBox),
+      h('div.card', h('h3', t('cloud.studentsTitle')), h('p.small.muted', t('cloud.studentsHelp')), stuBox));
+    const stepLabel = (id) => { const s = STEPS.find((x) => x.id === id); return s ? `${s.num} · ${s.short}` : id; };
+    const kindLabel = (k) => (k === 'ai' ? t('ai.button') : t('ui.solution'));
+    // the step chips of one student or one class: click to unlock or lock again
+    const chips = (g, onToggle) => h('div.unlockgrid', ['sol', 'ai'].map((kind) => h('div.row', { style: { gap: '4px', flexWrap: 'wrap', margin: '3px 0' } },
+      h('span.small', { style: { width: '120px' } }, kindLabel(kind)),
+      UNLOCK_STEPS().map((s) => { const on = !!((g || {})[kind] || {})[s.id]; return h('button.kchip.pk.small' + (on ? '.chosen' : ''), { type: 'button', title: s.title, onclick: () => onToggle(kind, s.id, !on) }, s.num); }))));
+    const drawHead = () => {
+      head.innerHTML = '';
+      if (!exam) { head.append(h('div.card', t('cloud.examNotFound'))); return; }
+      const url = examLink(tk);
+      head.append(h('div.card',
+        h('div.row', h('h1', { style: { fontSize: '32px', margin: 0 } }, exam.title || '?'), h('span.spacer'),
+          h('button.btn.small.danger', { onclick: () => UI.confirm(t('cloud.deleteExamQ'), async () => { await Cloud.deleteExam(tk); go('admin'); }) }, t('cloud.deleteExam'))),
+        h('div.row', { style: { marginTop: '8px' } }, h('input', { value: url, readonly: true, style: { flex: 1 }, onclick: (e) => e.target.select() }),
+          h('button.btn.small.primary', { onclick: () => navigator.clipboard.writeText(url).then(() => toast(t('admin.linkCopied'))) }, t('admin.copy'))),
+        h('div.row', { style: { marginTop: '8px', gap: '14px', flexWrap: 'wrap' } },
+          h('label.row', t('cloud.colMode') + ':', h('select', { onchange: (e) => Cloud.updateExam(tk, { mode: e.target.value }) },
+            h('option', { value: 'open', selected: exam.mode === 'open' }, t('cloud.modeOpen')), h('option', { value: 'login', selected: exam.mode === 'login' }, t('cloud.modeLogin')))),
+          h('label.row', h('input', { type: 'checkbox', checked: !!exam.hideSlides, onchange: (e) => Cloud.updateExam(tk, { hideSlides: e.target.checked }) }), t('admin.examHideSlides')),
+          Store.getTrace(exam.sourceId) ? h('button.btn.small', { title: t('cloud.refreshExamTitle'), onclick: () => UI.confirm(t('cloud.refreshExamQ'), async () => { await Cloud.refreshExam(tk, Store.getTrace(exam.sourceId)); toast(t('cloud.examRefreshed')); }) }, t('cloud.refreshExam')) : null)));
+    };
+    const drawRequests = () => {
+      reqBox.innerHTML = '';
+      if (!requests.length) { reqBox.append(h('p.small.muted', t('cloud.noRequests'))); return; }
+      reqBox.append(h('table.grid', h('tbody', requests.map((r) => h('tr',
+        h('td', h('b', `${r.surname} ${r.name}`), h('div.small.muted', r.cls)),
+        h('td.small', stepLabel(r.step)), h('td.small', kindLabel(r.kind)),
+        h('td.small.muted', new Date(r.at).toLocaleTimeString(I18n.lang)),
+        h('td', h('div.row',
+          h('button.btn.small.primary', { onclick: () => Cloud.grant(tk, r.uid, r.step, r.kind, true) }, t('cloud.grant')),
+          r.clsKey ? h('button.btn.small', { title: t('cloud.grantClassTitle'), onclick: () => Cloud.grantClass(tk, r.clsKey, r.step, r.kind, true, requests) }, t('cloud.grantClass', { cls: r.cls })) : null,
+          h('button.btn.small.ghost', { onclick: () => Cloud.denyRequest(tk, r.id) }, t('cloud.deny')))))))));
+    };
+    const drawClasses = () => {
+      clsBox.innerHTML = '';
+      const classes = [...new Map(students.filter((x) => x.clsKey).map((x) => [x.clsKey, x.cls])).entries()].sort();
+      if (!classes.length) { clsBox.append(h('p.small.muted', t('cloud.noStudents'))); return; }
+      classes.forEach(([key, label]) => clsBox.append(h('div.clsrow', h('b', label), chips(grants.classes[key], (kind, step, on) => Cloud.grantClass(tk, key, step, kind, on, requests)))));
+    };
+    const drawStudents = () => {
+      stuBox.innerHTML = '';
+      if (!students.length) { stuBox.append(h('p.small.muted', t('cloud.noStudents'))); return; }
+      const n = UNLOCK_STEPS().length;
+      stuBox.append(h('table.grid', h('thead', h('tr', h('th', t('cloud.student')), h('th', t('cloud.class')), h('th', t('cloud.progress')), h('th', t('cloud.lastSaved')), h('th', t('admin.colActions')))),
+        h('tbody', students.slice().sort((a, b) => (a.cls || '').localeCompare(b.cls || '') || (a.surname || '').localeCompare(b.surname || '')).map((x) => h('tr',
+          h('td', h('b', `${x.surname || ''} ${x.name || ''}`), h('div.small.muted', x.email || '')),
+          h('td.small', x.cls || ''),
+          h('td.small', x.json ? `${x.done || 0}/${n}` : t('cloud.notStarted')),
+          h('td.small.muted', x.updated ? new Date(x.updated).toLocaleString(I18n.lang) : ''),
+          h('td', h('div.row',
+            h('button.btn.small', { disabled: !x.json, onclick: () => openCloudReview(exam, x) }, UI.icon('eye'), t('cloud.openWork')),
+            h('button.btn.small', { onclick: () => studentUnlocks(x) }, t('cloud.unlocks')))))))));
+    };
+    const studentUnlocks = (x) => {
+      const body = h('div');
+      const draw = () => { body.innerHTML = ''; body.append(chips(grants.students[x.uid], async (kind, step, on) => { await Cloud.grant(tk, x.uid, step, kind, on); })); };
+      const off = Cloud.watchAllGrants(tk, (g) => { grants = g; draw(); drawClasses(); });
+      draw();
+      const md = modal([UI.icon('exam'), t('cloud.unlocks') + ' – ' + `${x.surname} ${x.name}`], h('div', h('p.small.muted', t('cloud.studentUnlockHelp')), body), { narrow: true, onClose: off });
+      return md;
+    };
+    pageOffs.push(Cloud.watchExam(tk, (e) => { exam = e; drawHead(); }));
+    pageOffs.push(Cloud.watchRequests(tk, (l) => { requests = l; drawRequests(); }));
+    pageOffs.push(Cloud.watchStudents(tk, (l) => { students = l; drawStudents(); drawClasses(); }));
+    pageOffs.push(Cloud.watchAllGrants(tk, (g) => { grants = g; drawClasses(); }));
+  }
+  // the work of a student signed in, opened as a work file: read-only, with the full solution of the test
+  async function openCloudReview(exam, x) {
+    let work, sol;
+    try { [work, sol] = await Promise.all([Cloud.studentWork(exam.token, x.uid), Cloud.getSolution(exam.token, 'L7')]); } catch (e) { UI.alert(e.message); return; }
+    if (!work) { toast(t('cloud.notStarted')); return; }
+    App.review = work;
+    App.reviewMeta = { name: `${x.name} ${x.surname}`, className: x.cls };
+    App.reviewTrace = Object.assign({}, exam.trace, { solution: sol, exam: false });
+    go('r/C1');
   }
   function showLink(x) {
     const url = traceLink(x);
@@ -415,11 +709,6 @@
     if (id === 'C6') return s.conceptual.relationships.length > 0;
     // the logical steps follow from the conceptual schema and the decisions of the solution
     return ERM.LSTEPS.includes(id) && s.conceptual.entities.length > 0;
-  }
-  function passwordTool() {
-    const a = h('input', { type: 'password', placeholder: t('admin.newPasswordPh') });
-    const out = h('pre', { style: { whiteSpace: 'pre-wrap', background: 'var(--paper)', padding: '8px', borderRadius: '8px', border: '1px solid var(--line)', display: 'none' } });
-    return h('div', h('div.row', a, h('button.btn.small', { onclick: async () => { if (!a.value) return; out.style.display = 'block'; out.textContent = `adminPasswordSha256: '${await UI.sha256(a.value)}'`; } }, t('admin.generateLine'))), out);
   }
   function traceForm(x) {
     const isNew = !x;
@@ -457,7 +746,7 @@
   }
   async function openReview() {
     const d = await readWorkFile(); if (!d) return;
-    App.review = d.work; App.reviewMeta = d.student || {};
+    App.review = d.work; App.reviewMeta = d.student || {}; App.reviewTrace = null;
     go('r/C1');
   }
 
